@@ -1,0 +1,19 @@
+spring:
+  application:
+    name: hr-engagement-service
+  config:
+    import: classpath:hr-common.yml
+  datasource:
+    url: jdbc:mysql://${MYSQL_HOST:localhost}:${MYSQL_PORT:3306}/chr_engagement_db?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC&characterEncoding=UTF-8
+  kafka:
+    consumer:
+      group-id: hr-engagement-service
+
+server:
+  port: ${ENGAGEMENT_SERVICE_PORT:29118}
+
+hr:
+  records:
+    enabled: true
+  audit:
+    base-path: /api/v1/engagement

@@ -1,0 +1,5 @@
+package com.hrportal.common.security;
+
+public enum Role {
+    EMPLOYEE, MANAGER, HR_ADMIN, HR_EXECUTIVE, PAYROLL_ADMIN, FINANCE_ADMIN, PROJECT_MANAGER, RECRUITER, IT_ADMIN, SUPER_ADMIN
+}
