@@ -1,0 +1,101 @@
+{
+  "name": "feedx",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "apps/feedx/src",
+  "projectType": "application",
+  "targets": {
+    "build": {
+      "executor": "@nx/webpack:webpack",
+      "outputs": ["{options.outputPath}"],
+      "defaultConfiguration": "production",
+      "options": {
+        "compiler": "babel",
+        "outputPath": "dist/apps/feedx",
+        "index": "apps/feedx/src/index.html",
+        "baseHref": "/",
+        "main": "apps/feedx/src/main.tsx",
+        "polyfills": "apps/feedx/src/polyfills.ts",
+        "tsConfig": "apps/feedx/tsconfig.app.json",
+        "assets": ["apps/feedx/src/favicon.ico", "apps/feedx/src/assets"],
+        "styles": ["apps/feedx/src/styles.css"],
+        "scripts": [],
+        "webpackConfig": "apps/feedx/webpack.config.js"
+      },
+      "configurations": {
+        "development": {
+          "extractLicenses": false,
+          "optimization": false,
+          "sourceMap": true,
+          "vendorChunk": true
+        },
+        "production": {
+          "optimization": true,
+          "outputHashing": "all",
+          "sourceMap": false,
+          "namedChunks": false,
+          "extractLicenses": true,
+          "vendorChunk": false,
+          "webpackConfig": "apps/feedx/webpack.config.prod.js"
+        }
+      }
+    },
+    "serve": {
+      "executor": "@nx/react:module-federation-dev-server",
+      "defaultConfiguration": "development",
+      "options": {
+        "buildTarget": "feedx:build",
+        "hmr": true,
+        "port": 4204
+      },
+      "configurations": {
+        "development": {
+          "buildTarget": "feedx:build:development"
+        },
+        "production": {
+          "buildTarget": "feedx:build:production",
+          "hmr": false
+        }
+      }
+    },
+    "lint": {
+      "executor": "@nx/linter:eslint",
+      "outputs": ["{options.outputFile}"],
+      "options": {
+        "lintFilePatterns": ["apps/feedx/**/*.{ts,tsx,js,jsx}"]
+      }
+    },
+    "lint:fix": {
+      "executor": "@nx/linter:eslint",
+      "outputs": ["{options.outputFile}"],
+      "options": {
+        "lintFilePatterns": ["apps/feedx/**/*.{ts,tsx,js,jsx}"],
+        "fix": true
+      }
+    },
+    "test": {
+      "executor": "@nx/jest:jest",
+      "outputs": ["{workspaceRoot}/coverage/apps/feedx"],
+      "options": {
+        "jestConfig": "apps/feedx/jest.config.ts",
+        "passWithNoTests": true
+      }
+    },
+    "serve-static": {
+      "executor": "@nx/web:file-server",
+      "defaultConfiguration": "development",
+      "options": {
+        "buildTarget": "feedx:build",
+        "port": 4204
+      },
+      "configurations": {
+        "development": {
+          "buildTarget": "feedx:build:development"
+        },
+        "production": {
+          "buildTarget": "feedx:build:production"
+        }
+      }
+    }
+  },
+  "tags": []
+}

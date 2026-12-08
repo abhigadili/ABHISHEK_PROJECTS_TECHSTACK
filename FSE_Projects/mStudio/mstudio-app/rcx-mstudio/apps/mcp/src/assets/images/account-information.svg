@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="50" height="50" viewBox="0 0 50 50">
+  <g id="account-information" transform="translate(-1016 -269)">
+    <circle id="Ellipse_23" data-name="Ellipse 23" cx="25" cy="25" r="25" transform="translate(1016 269)" fill="#3795ff" opacity="0.15"/>
+    <path id="account-details" d="M11,9A3,3,0,1,1,8,6a3,3,0,0,1,3,3m3,11H2V18c0-2.21,2.69-4,6-4s6,1.79,6,4m8-6v2H13V12m9-4v2H13V8m9-4V6H13V4Z" transform="translate(1029 282)" fill="#10355f"/>
+  </g>
+</svg>

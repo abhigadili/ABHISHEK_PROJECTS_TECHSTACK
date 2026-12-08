@@ -1,0 +1,181 @@
+/* Global styles for earn app - loaded after Tailwind CSS */
+/* This file contains specific overrides that need !important */
+
+/* Force no padding on specific div elements */
+/* Target div with exact classes: p-4 h-[88.3vh] overflow-auto */
+div.p-4.h-\[88\.3vh\].overflow-auto {
+    padding: 0 !important;
+    height: 93vh !important;
+}
+
+/* Alternative selector using attribute selector for partial matches */
+div[class*="p-4"][class*="h-[88.3vh]"][class*="overflow-auto"] {
+    padding: 0 !important;
+    height: 93vh !important;
+}
+
+/* More specific selector for the exact element */
+div[class="p-4 h-[88.3vh] overflow-auto"] {
+    padding: 0 !important;
+    height: 93vh !important;
+}
+
+/* Fallback: target any div with overflow-auto and specific height */
+div.overflow-auto[style*="height: 88.3vh"] {
+    padding: 0 !important;
+}
+
+/* Target the specific height class that Tailwind generates */
+div.h-\[88\.3vh\] {
+    padding: 0 !important;
+    height: 93vh !important;
+}
+
+/* Additional selector for any div with these classes in any order */
+div[class*="p-4"][class*="overflow-auto"][class*="h-\[88\.3vh\]"] {
+    padding: 0 !important;
+    height: 93vh !important;
+}
+
+textarea {
+    padding: 0 !important;
+}
+
+/* Ensure Select dropdowns can render outside scrollable containers */
+[data-radix-popper-content-wrapper] {
+    z-index: 10002 !important;
+}
+
+/* Fix for RDS Select dropdown positioning */
+[role="listbox"] {
+    z-index: 10002 !important;
+}
+
+/* Material-UI Menu/Popover fixes */
+.MuiPaper-root.MuiPopover-paper {
+    z-index: 10002 !important;
+}
+
+.MuiMenu-paper {
+    z-index: 10002 !important;
+}
+
+/* Ensure MUI dropdowns are visible */
+.MuiPaper-elevation8 {
+    z-index: 10002 !important;
+}
+
+/* Fix for any MUI components with high z-index */
+[style*="z-index: 9999999999999999"] {
+    z-index: 10002 !important;
+}
+
+/* Force all dropdowns to be visible */
+.MuiPopover-root {
+    z-index: 10002 !important;
+}
+
+/* Ensure menu items are visible */
+.MuiMenuItem-root {
+    z-index: 10002 !important;
+}
+
+/* Fix text overflow in RDS Select components */
+[role="combobox"] {
+    max-width: 100% !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    white-space: nowrap !important;
+}
+
+/* Ensure selected text in Select components is properly truncated */
+[data-radix-select-trigger] {
+    max-width: 100% !important;
+    overflow: hidden !important;
+}
+
+[data-radix-select-trigger] > span {
+    max-width: 100% !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    white-space: nowrap !important;
+}
+
+/* Override any conflicting z-index values */
+[style*="z-index"] {
+    z-index: 10002 !important;
+}
+
+/* Force visibility for dropdown menus */
+.MuiMenu-root .MuiPaper-root {
+    z-index: 10002 !important;
+    position: fixed !important;
+}
+
+/* Ensure dropdowns are not clipped by parent containers and can escape scrollable areas */
+.MuiPopover-paper {
+    z-index: 10002 !important;
+    position: fixed !important;
+    max-height: none !important;
+    overflow: visible !important;
+}
+
+/* Override any transform or positioning that might hide dropdowns */
+.MuiPaper-root[style*="transform"] {
+    z-index: 10002 !important;
+}
+
+/* Ensure proper positioning for MUI menus */
+.MuiMenu-paper {
+    z-index: 10002 !important;
+    position: fixed !important;
+}
+
+/* Allow dropdowns to escape scrollable containers */
+.MuiPopover-root {
+    z-index: 10002 !important;
+    position: fixed !important;
+}
+
+.MuiMultiSectionDigitalClockSection-root{
+    z-index: 2 !important;
+}
+
+.MuiDataGrid-columnSeparator{
+    min-height: 60px !important;
+}
+
+/* Hide column separator for the Actions column (last column) */
+.MuiDataGrid-columnHeader[data-field="actions"] .MuiDataGrid-columnSeparator,
+.MuiDataGrid-columnHeader[data-field="actions"] .MuiDataGrid-columnSeparator--sideRight,
+.MuiDataGrid-cell[data-field="actions"] .MuiDataGrid-columnSeparator {
+    display: none !important;
+    visibility: hidden !important;
+    opacity: 0 !important;
+}
+
+/* Add left padding to the Promotion Name column */
+.MuiDataGrid-columnHeader,
+.MuiDataGrid-cell {
+    padding-left: 15px !important;
+}
+
+.MuiBreadcrumbs-li{
+    margin-top: -1px !important;
+}
+
+/* Global button font weight increase */
+button {
+    font-weight: 500 !important;
+}
+
+/* Ensure RDS buttons also get the increased font weight */
+[data-testid="button"],
+button[class*="Button"],
+button[class*="button"] {
+    font-weight: 500 !important;
+}
+
+.MuiPaper-rounded {
+    border-radius: 12px !important;
+}

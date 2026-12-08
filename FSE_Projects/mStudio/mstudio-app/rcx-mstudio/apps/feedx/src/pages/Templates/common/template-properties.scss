@@ -1,0 +1,429 @@
+.mat-tree-view {
+  .button-left-container {
+    border-bottom: 1px solid #d0d5dd;
+    // background: #f9fafb;
+  }
+
+  .tree-container {
+    // overflow: auto;
+    padding: 0;
+    padding-top: 13px !important;
+    margin-top: 15px;
+    // background: #ffffff;
+    height: auto;
+    max-height: 800px;
+    min-height: 350px;
+    padding-left: 25px;
+
+    @media screen and (min-height: 1080px) {
+      min-height: 500px;
+    }
+  }
+
+  // Basic tree structure
+  ul,
+  li {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .mat-tree {
+    position: relative;
+    padding-left: 0;
+    padding-bottom: 2px;
+  }
+
+  // Remove all previous tree structure styling
+  li {
+    border: none !important;
+  }
+
+  // Tree node container
+  .wrap-tree-container {
+    position: relative;
+    margin-bottom: 12px;
+  }
+
+  // Tree line for the tree structure - this creates the vertical lines
+  .tree-line-parent {
+    position: absolute;
+    left: -20px;
+    top: 20px;
+    bottom: 20px;
+    width: 1px;
+    background-color: #d0d5dd;
+    z-index: 1;
+  }
+
+  .tree-line {
+    position: absolute;
+    left: 23px;
+    top: 42px;
+    bottom: -9px;
+    width: 1px;
+    background-color: #d0d5dd;
+    z-index: 1;
+  }
+
+  // This creates the horizontal lines
+  .tree-line-horizontal {
+    position: absolute;
+    left: 23px;
+    top: 18px;
+    width: 15px;
+    height: 1px;
+    background-color: #d0d5dd;
+    z-index: 1;
+  }
+
+  .tree-line-parent-horizontal {
+    position: absolute;
+    left: -20px;
+    //top: 15px;
+    width: 20px;
+    height: 1px;
+    background-color: #d0d5dd;
+    z-index: 1;
+  }
+
+  // Hide the tree line for the last child
+  .wrap-tree-container:last-child .tree-line {
+    display: none;
+  }
+
+  // Node styling
+  .template-properties-node {
+    // width: 250px;
+    height: 42px;
+    background-color: #ffffff;
+    border: 1px solid #d0d5dd;
+    border-radius: 4px;
+    margin-left: 25px;
+    margin-bottom: 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12px;
+    position: relative;
+    padding: 0;
+    z-index: 2;
+  }
+
+  // Root node has no margin
+  .mat-tree > li > .mat-tree-node {
+    margin-left: 0;
+  }
+
+  // Nested nodes container
+  .wrap-tree-nested-node {
+    position: relative;
+    padding-left: 6px;
+    margin-left: 0;
+
+    // No border
+    border-left: none !important;
+  }
+
+  // Field button styling
+  .field-btn {
+    // width: 230px;
+
+    &.child-active {
+      border-left: 6px solid #0f61b3 !important;
+      // width: 230px;
+      border-radius: 4px !important;
+      font-weight: 500;
+      font-size: 12px;
+      background: #f6fbff;
+
+      .expand-title {
+        color: #0f61b3;
+      }
+
+      .expand-button {
+        color: #0f61b3;
+      }
+    }
+  }
+
+  // Active button styling
+  .button-active {
+    border: 1px solid #5ea8f2 !important;
+    border-radius: 4px !important;
+    font-weight: 600;
+    font-size: 12px;
+
+    .expand-title {
+      color: #0f61b3;
+    }
+
+    .expand-button {
+      color: #0f61b3;
+    }
+  }
+
+  // Add button styling
+  .add-btn {
+    border: 1px dashed #98a2b3 !important;
+    border-radius: 4px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    // width: 230px;
+    height: 42px;
+
+    .expand-button-left-group {
+      justify-content: center;
+      width: 100%;
+
+      .expand-title {
+        font-size: 14px;
+        color: #0b4a87;
+      }
+
+      .expand-button {
+        color: #0b4a87;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .mat-icon-button {
+        padding: 0;
+        width: 24px;
+        height: 24px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-right: 4px;
+      }
+    }
+  }
+
+  // Button groups
+  .expand-button-left-group {
+    display: flex;
+    align-items: center;
+    padding-left: 6px;
+  }
+
+  .expand-right-button-group {
+    display: flex;
+    align-items: center;
+    padding-right: 6px;
+  }
+
+  // Button styling
+  .expand-button {
+    display: flex;
+    align-items: center;
+
+    .mat-icon-button {
+      padding: 0;
+      width: 24px;
+      height: 24px;
+      margin-right: 2px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+  }
+
+  .expand-title {
+    font-weight: 600;
+    font-size: 12px;
+    color: #344054;
+
+    &.field-title {
+      padding-left: 2px;
+    }
+  }
+
+  .expand-copy-button,
+  .expand-delete-button {
+    cursor: pointer;
+    margin-left: 4px;
+  }
+
+  // Tree node hover effects
+  .template-properties-node:hover {
+    box-shadow: 0px 4px 8px -2px rgba(0, 0, 0, 0.1);
+  }
+
+  // Top level nodes don't have horizontal lines
+  .mat-tree > li > .tree-line-horizontal {
+    display: none;
+  }
+
+  // Grid dots icon positioning
+  .h-5.w-5.ml-3 {
+    margin-left: 0;
+  }
+
+  // .parentNode-level0 {
+  //   width: 320px !important;
+  // }
+
+  // .childNode-level1 {
+  //   width: 255px !important;
+  // }
+
+  // .childNode-level2 {
+  //   width: 230px !important;
+  // }
+
+  // Enhanced tree line styles
+  .tree-line {
+    position: absolute;
+    left: 23px;
+    top: 42px;
+    bottom: -9px;
+    width: 1px;
+    background-color: #d0d5dd;
+    z-index: 1;
+
+    &.active {
+      bottom: 0; // Adjusts the length when expanded
+    }
+  }
+
+  .tree-line-horizontal {
+    position: absolute;
+    left: 0;
+    top: 18px;
+    width: 25px; // Extended to reach the node
+    height: 1px;
+    background-color: #d0d5dd;
+    z-index: 1;
+  }
+
+  // Tree structure improvements
+  .wrap-tree-container {
+    position: relative;
+    margin-bottom: 12px;
+
+    &:last-child .tree-line {
+      display: none; // Hide vertical line for last child
+    }
+
+    &.child-node {
+      margin-left: 0;
+    }
+  }
+
+  // Nested nodes container improvements
+  .wrap-tree-nested-node {
+    position: relative;
+    // padding-left: 38px; // Increased for proper indentation
+    margin-left: 0;
+    margin-top: 0;
+    margin-bottom: 0;
+    border-left: none !important;
+
+    &.expanded {
+      margin-bottom: 12px; // Add space when expanded
+    }
+  }
+
+  .ul-parentNode-level0 {
+    .nested-tree-container {
+      position: relative;
+
+      &::before {
+        content: '';
+        position: absolute;
+        // left: -15px;
+        // top: 0;
+        bottom: 24px;
+        width: 1px;
+        background-color: #d0d5dd;
+        z-index: 0;
+        left: 0px;
+        top: -8px;
+      }
+    }
+  }
+
+  .ul-childNode-level1 {
+    .nested-tree-container {
+      position: relative;
+
+      &::before {
+        content: '';
+        position: absolute;
+        bottom: 24px;
+        width: 1px;
+        background-color: #d0d5dd;
+        z-index: 0;
+        left: 30px;
+        top: -8px;
+      }
+    }
+  }
+
+  // Special styling for draggable nodes
+  .draggable-node {
+    position: relative;
+    z-index: 2;
+
+    // Connector to parent
+    &::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 18px;
+      width: 15px;
+      height: 1px;
+      background-color: #d0d5dd;
+      z-index: 1;
+    }
+  }
+
+  .draggable-node,
+  .add-button-container {
+    margin-left: 30px;
+  }
+
+  // Add button container
+  .add-button-container {
+    position: relative;
+    z-index: 2;
+    margin-top: 8px;
+
+    // Connector to parent
+    &::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 18px;
+      width: 15px;
+      height: 1px;
+      background-color: #d0d5dd;
+      z-index: 1;
+    }
+  }
+
+  // Top level nodes don't need horizontal lines
+  .mat-tree > li > .tree-line-horizontal {
+    display: none;
+  }
+
+  // Level-specific widths
+  // .parentNode-level0 {
+  //   width: 340px !important;
+  // }
+
+  // .childNode-level1 {
+  //   width: 275px !important;
+  // }
+
+  // .childNode-level2 {
+  //   width: 230px !important;
+  // }
+
+  // Remove unnecessary border styles
+  li ul {
+    border-top: none; // Remove the horizontal line that was creating double lines
+  }
+}

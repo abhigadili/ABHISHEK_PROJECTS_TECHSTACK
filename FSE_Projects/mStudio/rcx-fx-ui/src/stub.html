@@ -1,0 +1,32 @@
+<html>
+  <head>
+    <script lang="javascript">
+      let params = new URLSearchParams(window.location.search);
+      let error = params.get('error');
+      if (!error) {
+        sessionStorage.token = params.get('token');
+        sessionStorage.accessToken = params.get('accessToken')
+        sessionStorage.idtoken = params.get('idtoken');
+        sessionStorage.RCX_username = params.get('username');
+        sessionStorage.version = params.get('version');
+        sessionStorage.build = params.get('build');
+        sessionStorage.uiVersion = params.get('uiVersion');
+        sessionStorage.uiBuild = params.get('uiBuild');
+        sessionStorage.org = params.get('orgName');
+        sessionStorage.oktaEnabled = true;
+        sessionStorage.tokenTypeForCrud = params.get('tokenTypeForCrud') || 'access_token';
+        if (params.get('refreshToken') && params.get('refreshToken') !== 'undefined') {
+          sessionStorage.refreshToken = params.get('refreshToken');
+        }
+        sessionStorage.tokenExpirationBuffer = parseInt(params.get('tokenExpirationBuffer') || 120);
+        window.location = '/';
+      } else {
+        localStorage.setItem('oktaError', error);
+        window.location = '/error.html';
+      }
+    </script>
+  </head>
+  <body>
+    <p>SSO Login Successful!</p>
+  </body>
+</html>

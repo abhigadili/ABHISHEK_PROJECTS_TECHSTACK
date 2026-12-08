@@ -1,0 +1,194 @@
+@import '@lm-org/rds/lib/rds.css';
+
+/* 
+ * Tailwind CSS is loaded ONLY in the host app to prevent style conflicts in micro frontends.
+ * This ensures:
+ * - Single source of Tailwind CSS (no duplication)
+ * - No preflight resets being re-applied when switching apps
+ * - Consistent styling across all micro frontends
+ * - No style order conflicts
+ */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+
+.login-form .font-label .text-label-large {
+  font-size: 11px !important;
+  line-height: 14px !important;
+}
+
+
+/* Earn App Styles */
+.earn-stepper-v2 .MuiPaper-rounded, .stepper-version-1 .MuiPaper-rounded {
+  border-radius: 12px !important;
+}
+
+.earn-stepper-v2 .text-label-large, .stepper-version-1 .text-label-large {
+  font-size: 12px !important;
+  line-height: 14px !important;
+  font-weight: 500 !important;
+}
+
+.bg-[--md-sys-color-surface-container-lowest] .shadow-xl .max-w-5xl .w-full .overflow-hidden .pointer-events-auto .border {
+  margin-top: -200px !important;
+}
+
+.app-wrapper-mstudio .min-w-0.p-4{
+  padding: 0 !important;
+}
+
+.app-navbar {
+  width: 220px !important;
+}
+.mcp-drawer-component {
+  border-radius: 0px !important;
+  width: 42rem !important;
+}
+
+.dashboard-table-container
+table tbody tr:only-child td {
+  border-bottom: 0 !important;
+}
+
+.host-text-font-medium{
+  @apply !font-medium;
+}
+
+.host-text-font-semibold{
+  @apply !font-semibold;
+}
+.host-text-font-bold{
+  @apply !font-bold !important;
+}
+.host-text-font-normal{
+  @apply !font-normal !important;
+}
+.host-medium-title{
+  font-size: 16px !important;
+  font-weight: 600 !important;
+  line-height: 24px !important;
+}
+.host-headline-small{
+  font-size: 20px !important;
+  font-weight: 600 !important;
+}
+.host-title-large{
+  font-size: 18px !important;
+  font-weight: 600 !important;
+  line-height: 28px !important;
+}
+.host-body-medium{
+  font-size: 14px !important;
+  font-weight: 500 !important;
+  line-height: 20px !important;
+}
+
+.host-medium-font-display{
+  font-size: 36px !important;
+  font-weight: 500 !important;
+  line-height: 44px !important;
+}
+
+.host-large-title{
+  font-size: 16px !important;
+  font-weight: 400 !important;
+  line-height: 28px !important;
+}
+
+.points-drawer {
+  border-radius: 0px !important;
+  width: 45rem !important;
+}
+
+.points-drawer .MuiBox-root {
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+.points-drawer div:nth-child(2) {
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+.mcp-drawer-component div:has(> button:first-child:nth-last-child(2)) {
+  background-color: transparent !important;
+}
+
+.dashboard-date-picker > .MuiPickersOutlinedInput-root {
+  height: 46px !important;
+}
+
+.account-breadcrumb .rcx-breadcrumbs-link .breadcrumb-label {
+  color: var(--md-sys-color-primary) !important;
+}
+
+.table-with-chips-and-badge .MuiDataGrid-root .MuiDataGrid-columnHeader {
+  background-color: var(--md-sys-color-primary-container) !important;
+  color: var(--md-sys-color-primary) !important;
+}
+.table-with-chips-and-badge .MuiDataGrid-columnHeaderTitleContainerContent {
+  padding-top: 10px !important;
+  font-size: 12px !important;
+  font-weight: 500 !important;
+}
+
+.table-with-chips-and-badge .MuiDataGrid-overlayWrapperInner div:first-child span {
+  font-style: italic !important;
+  font-weight: 600 !important;
+}
+
+.feedx-dynamic-form label h6 {
+  font-size: 14px !important; 
+}
+/* .advanced-selectable-datatable .MuiDataGrid-columnHeader .MuiDataGrid-columnHeader--sortable .MuiDataGrid-withBorderColor{
+  font-size: 14px !important;
+  font-weight: 600 !important;
+} */
+
+.advanced-selectable-datatable .MuiDataGrid-topContainer .MuiDataGrid-columnHeaders .MuiDataGrid-columnHeader .MuiDataGrid-columnHeaderTitle {
+	 font-size: 14px !important;
+   font-weight: 600 !important;
+}
+
+/* .advanced-selectable-datatable .MuiDataGrid-virtualScrollerContent .MuiDataGrid-cell {
+	 font-size: 14px !important;
+} */
+
+.text-label-medium{
+  font-size: 12px !important;
+}
+
+.text-label-large{
+  font-size: 14px !important;
+}
+
+[class*="MuiFormControl-root-MuiTextField-root"] {
+  margin: 3px 0 3px !important;
+}
+
+.mcp-date-range-picker .MuiPickersOutlinedInput-root {
+  height: 34px !important;
+  min-height: 34px !important;
+}
+
+.mcp-drawer-component.translate-x-0 > div:first-child h3 {
+  color: var(--md-sys-color-on-primary) !important;
+}
+
+.mcp-drawer-component.translate-x-0 > div:first-child button svg {
+  color: var(--md-sys-color-on-primary) !important;
+}
+
+.mcp-drawer-component.translate-x-0 > div:first-child {
+  background-color: var(--md-sys-color-primary) !important;
+}
+
+.mcp-drawer-component > div:first-child button:hover {
+  background-color: transparent !important;
+}
+
+.current-app-mcp .MuiInputBase-root:not(.MuiInputBase-multiline), 
+.current-app-mcp .MuiPickersInputBase-root {
+  height: 42px !important;
+}

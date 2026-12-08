@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="50" height="50" viewBox="0 0 50 50">
+  <g id="recent-notes" transform="translate(-1029.485 -266)">
+    <circle id="Ellipse_22" data-name="Ellipse 22" cx="25" cy="25" r="25" transform="translate(1029.485 266)" fill="#ffa80f" opacity="0.15"/>
+    <g id="notes-tool-interface-symbol-svgrepo-com" transform="translate(1042.251 280.331)">
+      <g id="Group_181" data-name="Group 181" transform="translate(6.044)">
+        <path id="Path_15" data-name="Path 15" d="M19.442,29.375,23.113,25.5H19.442Z" transform="translate(-9.959 -7.451)" fill="#ffb738"/>
+        <path id="Path_16" data-name="Path 16" d="M19.643,3.139H18.381V4.2a1.769,1.769,0,1,1-3.539,0V3.139h-.221V4.2a1.769,1.769,0,0,1-3.539,0V3.139h-.222V4.2a1.769,1.769,0,1,1-3.539,0V3.139H6.044V23.085h8.514V18h5.1ZM16.611,15.567H9.091V14.152h7.52v1.416Zm0-3.038H9.091V11.114h7.52v1.416Zm0-2.993H9.091V8.121h7.52V9.537Z" transform="translate(-6.044 -0.917)" fill="#ffb738"/>
+        <path id="Path_17" data-name="Path 17" d="M9.911,4.343a1.062,1.062,0,0,0,1.062-1.062V1.062a1.062,1.062,0,1,0-2.123,0v2.22A1.062,1.062,0,0,0,9.911,4.343Z" transform="translate(-6.864)" fill="#ffb738"/>
+        <path id="Path_18" data-name="Path 18" d="M15.224,4.343a1.062,1.062,0,0,0,1.062-1.062V1.062a1.062,1.062,0,0,0-2.123,0v2.22A1.061,1.061,0,0,0,15.224,4.343Z" transform="translate(-8.416)" fill="#ffb738"/>
+        <path id="Path_19" data-name="Path 19" d="M20.536,4.343A1.062,1.062,0,0,0,21.6,3.281V1.062a1.062,1.062,0,0,0-2.123,0v2.22A1.062,1.062,0,0,0,20.536,4.343Z" transform="translate(-9.968)" fill="#ffb738"/>
+      </g>
+    </g>
+  </g>
+</svg>

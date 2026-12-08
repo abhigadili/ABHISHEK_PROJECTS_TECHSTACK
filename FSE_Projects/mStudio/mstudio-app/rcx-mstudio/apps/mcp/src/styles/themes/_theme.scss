@@ -1,0 +1,66 @@
+// Theme file - Angular Material references commented out for React compatibility
+// This file was migrated from Angular but Angular Material is not available in React
+
+// @use '@angular/material' as mat;
+
+// TODO(v15): As of v15 mat.legacy-core no longer includes default typography styles.
+//  The following line adds:
+//    1. Default typography styles for all components
+//    2. Styles for typography hierarchy classes (e.g. .mat-headline-1)
+//  If you specify typography styles for the components you use elsewhere, you should delete this line.
+//  If you don't need the default component typographies but still want the hierarchy styles,
+//  you can delete this line and instead use:
+//    `@include mat.legacy-typography-hierarchy(mat.define-typography-config());`
+/* TODO(mdc-migration): Remove all-legacy-component-typographies once all legacy components are migrated*/
+// @include mat.all-legacy-component-typographies();
+// @include mat.all-component-typographies(); // Commented out for React compatibility
+/* TODO(mdc-migration): Remove legacy-core once all legacy components are migrated*/
+// @include mat.legacy-core();
+// @include mat.core(); // Commented out for React compatibility
+
+// Color variables preserved for use in SCSS
+$mat-primary: (500 : #10355F, contrast: ( 500 : #ffffff ), 100 : #bed7f4, 700:	#07182c);
+$mat-accent: (500 : #F47B20, contrast: ( 500 : #ffffff ), 100: 	#f79b55, 700:	#c25a0a);
+$mat-warn: (500 : #C33A32, contrast: ( 500 : #ffffff ), 100: #cb3c34, 700: #a2302a);
+
+// Commented out Angular Material theme definitions for React compatibility
+// $member-care-portal-primary: mat.define-palette($mat-primary);
+// $member-care-portal-accent: mat.define-palette($mat-accent);
+// $member-care-portal-warn: mat.define-palette($mat-warn);
+
+// Typography config - simplified for React (no Angular Material dependencies)
+$custom-typography: (
+  font-family: 'Roboto, "Helvetica Neue", sans-serif',
+  // Typography levels can be defined here if needed for React components
+);
+
+// Commented out Angular Material theme definitions
+// $member-care-portal-theme: mat.define-light-theme((
+//   color: (
+//     primary: $member-care-portal-primary,
+//     accent: $member-care-portal-accent,
+//     warn: $member-care-portal-warn
+//   ),
+//   typography: $custom-typography
+// ));
+
+// @include mat.core();
+// @include mat.all-component-themes($member-care-portal-theme);
+// @include mat.typography-hierarchy($custom-typography);
+
+/* TODO(mdc-migration): Remove all-legacy-component-themes once all legacy components are migrated*/
+// @include mat.all-legacy-component-themes($member-care-portal-theme);
+
+// @include mat.all-component-themes($member-care-portal-theme);
+
+// @include mat.typography-hierarchy($custom-typography);
+// TODO(v15): As of v15 mat.legacy-core no longer includes default typography styles.
+//  The following line adds:
+//    1. Default typography styles for all components
+//    2. Styles for typography hierarchy classes (e.g. .mat-headline-1)
+//  If you specify typography styles for the components you use elsewhere, you should delete this line.
+//  If you don't need the default component typographies but still want the hierarchy styles,
+//  you can delete this line and instead use:
+//    `@include mat.legacy-typography-hierarchy($custom-typography);`
+// @include mat.all-component-typographies($custom-typography);
+// @include mat.core();

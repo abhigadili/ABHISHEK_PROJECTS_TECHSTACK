@@ -1,0 +1,6 @@
+{
+    "exceptions": [
+        "https://github.com/advisories/GHSA-wf5p-g6vw-rhxx",
+        "https://github.com/advisories/GHSA-c75v-2vq8-878f"
+    ]
+}

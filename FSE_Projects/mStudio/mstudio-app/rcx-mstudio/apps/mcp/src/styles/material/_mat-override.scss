@@ -1,0 +1,31 @@
+.mat-mdc-table {
+
+    .mat-mdc-header-cell,
+    .mat-mdc-cell {
+        padding: 8px;
+
+        &:first-child {
+            padding-left: 24px;
+        }
+
+        &:last-child {
+            padding-right: 24px;
+        }
+    }
+
+    .mat-mdc-header-cell {
+        font-size: 12px;
+        color: rgba(0, 0, 0, .54);
+        line-height: initial;
+    }
+
+    .mat-sort-header-button {
+        text-align: left;
+    }
+}
+.mat-mdc-table .mat-mdc-cell .mat-mdc-icon-button,.mat-mdc-table .mat-mdc-header-cell .mat-mdc-icon-button {
+    width: 0;
+    height: 30px;
+    line-height: 30px;
+    padding: 0;
+}

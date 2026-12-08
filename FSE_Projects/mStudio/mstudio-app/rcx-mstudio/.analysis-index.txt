@@ -1,0 +1,173 @@
+CODEBASE ANALYSIS REPORTS
+Generated: 2025-11-14
+Project: rcx-mstudio (feedx vs earn comparison)
+
+FILES CREATED:
+===============
+
+1. README_ANALYSIS.md
+   - Master index and navigation guide
+   - High-level overview for all audiences
+   - How to use the other documents
+   - Recommendations for immediate/short/medium/long-term actions
+
+2. DUPLICATION_SUMMARY.md
+   - Quick reference guide (10-15 min read)
+   - Executive summary with statistics
+   - Critical duplications highlighted
+   - 4-week implementation roadmap with checklists
+   - File-by-file duplication matrix
+   - Best for: Managers, team leads, sprint planning
+
+3. EXTRACTION_EXAMPLES.md
+   - Three detailed before/after code examples
+   - HTTP Client Factory extraction (93 lines saved)
+   - useAuth Hook unification (103 lines saved)
+   - Service Hook Factory pattern (123 lines saved)
+   - Complete implementation details
+   - Best for: Developers implementing the refactoring
+
+4. CODEBASE_ANALYSIS.md
+   - Complete technical deep-dive (60 min read)
+   - 17 detailed analysis sections
+   - Specific file examples of duplication
+   - Code patterns that could be abstracted
+   - Third-party library configurations
+   - Login page pattern analysis
+   - Summary of duplication levels
+   - Extraction opportunities with effort estimates
+   - Specific code patterns with abstractions
+   - Recommended library structure
+   - Migration strategy with risk assessment
+   - Best for: Technical leads, architects, decision-makers
+
+KEY STATISTICS:
+===============
+
+Total Duplicate Code: 500+ lines
+Duplication Levels:
+  - Authentication: 70-95% duplicated
+  - HTTP Client: 100% duplicated
+  - Redux Store: 90% duplicated
+  - Service Hooks: 60% duplicated
+
+New Libraries Needed: 6
+  1. libs/shared-http
+  2. libs/shared-auth
+  3. libs/shared-store
+  4. libs/shared-permissions
+  5. libs/shared-utils
+  6. libs/shared-services
+
+Estimated Effort: 32-40 hours (4 weeks)
+Code Reduction: 280+ lines saved
+
+READING GUIDE:
+==============
+
+For Quick Overview (15 minutes):
+  1. Read: README_ANALYSIS.md
+  2. Then: DUPLICATION_SUMMARY.md
+
+For Implementation (45 minutes):
+  1. Read: README_ANALYSIS.md
+  2. Read: EXTRACTION_EXAMPLES.md
+  3. Reference: CODEBASE_ANALYSIS.md as needed
+
+For Complete Understanding (2 hours):
+  1. Read: README_ANALYSIS.md
+  2. Read: DUPLICATION_SUMMARY.md
+  3. Read: EXTRACTION_EXAMPLES.md
+  4. Read: CODEBASE_ANALYSIS.md
+
+For Architectural Decisions (1 hour):
+  1. Read: DUPLICATION_SUMMARY.md (high-level overview)
+  2. Read: CODEBASE_ANALYSIS.md (sections 11-14)
+
+CRITICAL FILES TO EXTRACT:
+==========================
+
+Priority 1 (Must Extract - Week 1):
+  - /apps/feedx/src/services/http/axiosInstance.ts
+  - /apps/feedx/src/hooks/useAuth.ts
+  - /apps/feedx/src/context/AuthContext.tsx
+  - /apps/feedx/src/guards/AuthGuard.tsx
+  - /apps/feedx/src/guards/PrivateRoute.tsx
+  - /apps/feedx/src/redux/store.ts
+  - /apps/feedx/src/redux/slices/authSlice.ts
+  - /apps/feedx/src/redux/slices/commonServiceSlice.ts
+
+Priority 2 (Should Extract - Week 2):
+  - /apps/feedx/src/utils/dateTimeFormat.ts
+  - /apps/feedx/src/utils/textTrim.ts
+  - /apps/feedx/src/services/useCommonUtilService.ts
+  - /apps/feedx/src/services/utils/useUtils.ts
+
+Priority 3 (Can Extract - Week 3-4):
+  - /apps/feedx/src/services/connections/useConnections.ts
+  - /apps/feedx/src/services/integrations/useIntegrations.ts
+  - /apps/feedx/src/services/templates/useTemplates.ts
+  - /apps/feedx/src/services/partners/usePartners.ts
+  - /apps/feedx/src/context/DialogContext.tsx
+
+PHASE BREAKDOWN:
+================
+
+Phase 1: Foundation (Week 1 - 6-8 hours)
+  - Create libs/shared-http
+  - Create libs/shared-auth
+  - Test in both apps
+
+Phase 2: State Management (Week 2 - 7-9 hours)
+  - Create/Update libs/shared-store
+  - Create libs/shared-permissions
+  - Verify Redux integration
+
+Phase 3: Utilities & Services (Week 3 - 10-12 hours)
+  - Create libs/shared-utils
+  - Create libs/shared-services
+  - Convert feedx services
+
+Phase 4: Finalization (Week 4 - 5-7 hours)
+  - Create libs/shared-types
+  - Create libs/shared-ui (optional)
+  - Documentation and testing
+
+NEXT ACTIONS:
+=============
+
+Immediate (This Sprint):
+  [ ] Read README_ANALYSIS.md
+  [ ] Read DUPLICATION_SUMMARY.md
+  [ ] Review EXTRACTION_EXAMPLES.md
+  [ ] Share documents with team
+
+Short-term (Next Sprint):
+  [ ] Hold sync meeting to align on priorities
+  [ ] Add Phase 1 extraction tasks to sprint
+  [ ] Create libs/shared-http
+  [ ] Create libs/shared-auth
+  [ ] Begin testing in feedx
+
+Medium-term:
+  [ ] Complete Phase 2 extraction
+  [ ] Complete Phase 3 extraction
+  [ ] Update earn app to use shared libraries
+
+Long-term:
+  [ ] Complete Phase 4 extraction
+  [ ] Build new apps using shared libraries
+  [ ] Maintain and evolve extracted code
+
+DOCUMENT SIZES:
+===============
+
+README_ANALYSIS.md: 324 lines (~8 KB)
+DUPLICATION_SUMMARY.md: 272 lines (~7 KB)
+EXTRACTION_EXAMPLES.md: 678 lines (~18 KB)
+CODEBASE_ANALYSIS.md: 1,356 lines (~36 KB)
+
+Total Analysis: 2,630 lines (~69 KB)
+
+All files are markdown format for easy viewing in any text editor or GitHub.
+

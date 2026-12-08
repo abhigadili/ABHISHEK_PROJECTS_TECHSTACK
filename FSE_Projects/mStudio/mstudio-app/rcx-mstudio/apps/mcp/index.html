@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.ico" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Member Care Portal</title>
+    <base href="/" />
+    
+    <!-- Google Fonts -->
+    <link
+      href="https://fonts.googleapis.com/css?family=Roboto:300,400,500&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/icon?family=Material+Icons"
+      rel="stylesheet"
+    />
+    
+    <!-- Material Design Icons -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/@mdi/font@7.4.47/css/materialdesignicons.min.css"
+      rel="stylesheet"
+    />
+    
+    <script type="text/javascript">
+      function getParam( name, url ) {
+        if (!url) url = location.href;
+        try {
+            let params = new URLSearchParams(url.split('?')[1]);
+            let value = params.get(name);
+            return value !== '' ? value : null;
+        } catch (error) {
+            console.error('Error parsing URL:', error);
+            return null;
+        }
+      }
+      let oktaEnabled = getParam('okta');
+      if (window.sessionStorage.length == 0 && oktaEnabled !== 'false') {
+          if (oktaEnabled !== null && oktaEnabled !== undefined) {
+              window.sessionStorage.setItem('oktaEnabled', oktaEnabled);
+          }
+          if (!location.hash.startsWith('#/reset-password')) {
+              let urlParams = new URLSearchParams(window.location.search);
+
+              if (urlParams && urlParams.get('embedded') && urlParams.get('lid') && urlParams.get('deeplink')) {
+                  // Store the parameters in local storage
+                  window.sessionStorage.setItem('embedded', urlParams.get('embedded'));
+                  window.sessionStorage.setItem('lid', urlParams.get('lid'));
+                  window.sessionStorage.setItem('deeplink', urlParams.get('deeplink'));
+
+                  let paramStr = '?embedded=' + urlParams.get('embedded') + '&lid=' +
+                      urlParams.get('lid') + '&deeplink=' + urlParams.get('deeplink');
+                  window.location.replace("/int-login" + paramStr);
+              }
+          }
+      } else if (window.sessionStorage.length > 0 && (oktaEnabled === 'true' || window.sessionStorage.getItem('oktaEnabled') === 'true')){
+        let urlParams = new URLSearchParams(window.location.search);
+        if (urlParams && urlParams.get('embedded') && urlParams.get('lid') && urlParams.get('deeplink')) {
+          // Store the parameters in local storage
+          window.sessionStorage.setItem('embedded', urlParams.get('embedded'));
+          window.sessionStorage.setItem('lid', urlParams.get('lid'));
+          window.sessionStorage.setItem('deeplink', urlParams.get('deeplink'));
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <!-- <div id="root"></div> -->
+    <!-- <script type="module" src="./main.tsx"></script> -->
+  </body>
+</html>

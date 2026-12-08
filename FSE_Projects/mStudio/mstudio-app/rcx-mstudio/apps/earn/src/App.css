@@ -1,0 +1,136 @@
+.w-full .p-4{
+    padding: 0 !important;
+}
+
+/* MUI DataGrid sticky column fix - minimal styling */
+.MuiDataGrid-root .MuiDataGrid-columnHeader[data-field="actions"],
+.MuiDataGrid-root .MuiDataGrid-cell[data-field="actions"] {
+    position: sticky !important;
+    right: 0 !important;
+    z-index: 100 !important;
+    border-left: 1px solid #e0e0e0 !important;
+}
+
+/* Ensure the Actions column header stays aligned with its cells */
+.MuiDataGrid-root .MuiDataGrid-columnHeaders .MuiDataGrid-columnHeader[data-field="actions"] {
+    position: sticky !important;
+    right: 0 !important;
+    z-index: 102 !important;
+    border-left: 1px solid #e0e0e0 !important;
+    text-align: left !important;
+    justify-content: flex-start !important;
+}
+
+/* Align Actions header text to left */
+.MuiDataGrid-root .MuiDataGrid-columnHeader[data-field="actions"] .MuiDataGrid-columnHeaderTitle {
+    text-align: left !important;
+}
+
+
+/* Ensure no extra columns are created */
+.MuiDataGrid-root .MuiDataGrid-columnHeaders {
+    overflow: visible !important;
+}
+
+.MuiDataGrid-root .MuiDataGrid-virtualScroller {
+    overflow-x: auto !important;
+}
+
+/* Fix sticky positioning for the entire table */
+.MuiDataGrid-root {
+    overflow: visible !important;
+}
+
+.MuiDataGrid-root .MuiDataGrid-main {
+    overflow: visible !important;
+}
+
+/* Prevent extra empty columns */
+.MuiDataGrid-root .MuiDataGrid-columnHeaders .MuiDataGrid-columnHeader:last-child {
+    border-right: none !important;
+}
+
+.MuiDataGrid-root .MuiDataGrid-row .MuiDataGrid-cell:last-child {
+    border-right: none !important;
+}
+
+/* Remove hover effects from all cells */
+.MuiDataGrid-root .MuiDataGrid-cell:hover {
+    background-color: inherit !important;
+}
+
+.MuiDataGrid-root .MuiDataGrid-row:hover .MuiDataGrid-cell {
+    background-color: inherit !important;
+}
+
+/* Align all header cells to left */
+.MuiDataGrid-root .MuiDataGrid-columnHeader {
+    text-align: left !important;
+    justify-content: flex-start !important;
+    align-items: flex-start !important;
+}
+
+.MuiDataGrid-root .MuiDataGrid-columnHeaderTitle {
+    text-align: left !important;
+    justify-self: flex-start !important;
+    align-self: flex-start !important;
+}
+
+/* Additional header alignment fixes */
+.MuiDataGrid-root .MuiDataGrid-columnHeader .MuiDataGrid-columnHeaderTitleContainer {
+    justify-content: flex-start !important;
+    text-align: left !important;
+}
+
+.MuiDataGrid-root .MuiDataGrid-columnHeader .MuiDataGrid-columnHeaderTitleContainer .MuiDataGrid-columnHeaderTitle {
+    text-align: left !important;
+    justify-self: flex-start !important;
+}
+
+/* Add ellipsis for column content when resized */
+.MuiDataGrid-root .MuiDataGrid-cell {
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+}
+
+.MuiDataGrid-root .MuiDataGrid-columnHeaderTitle {
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+}
+
+/* Ensure proper ellipsis for specific content types */
+.MuiDataGrid-root .MuiDataGrid-cell span,
+.MuiDataGrid-root .MuiDataGrid-cell div {
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    max-width: 100% !important;
+}
+
+/* Hide empty columns */
+.MuiDataGrid-root .MuiDataGrid-columnHeader:empty,
+.MuiDataGrid-root .MuiDataGrid-cell:empty {
+    display: none !important;
+}
+
+/* Hide columns with no field name or empty field */
+.MuiDataGrid-root .MuiDataGrid-columnHeader:not([data-field]),
+.MuiDataGrid-root .MuiDataGrid-columnHeader[data-field=""] {
+    display: none !important;
+}
+
+.MuiDataGrid-root .MuiDataGrid-cell:not([data-field]),
+.MuiDataGrid-root .MuiDataGrid-cell[data-field=""] {
+    display: none !important;
+}
+
+/* Hide any extra columns that might be created by the table */
+.MuiDataGrid-root .MuiDataGrid-columnHeader:nth-last-child(2):not([data-field="actions"]) {
+    display: none !important;
+}
+
+.MuiDataGrid-root .MuiDataGrid-cell:nth-last-child(2):not([data-field="actions"]) {
+    display: none !important;
+}

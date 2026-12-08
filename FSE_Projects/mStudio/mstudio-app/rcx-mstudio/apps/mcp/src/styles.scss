@@ -1,0 +1,231 @@
+@import url('https://fonts.googleapis.com/icon?family=Material+Icons');
+/* Tailwind directives removed - Tailwind is loaded in host app only to prevent style conflicts in micro frontends */
+
+.login-page-title {
+  color: #fff !important;
+  font-weight: bold;
+}
+
+.appbar-header {
+  background-color: #fff !important;
+  z-index: 1 !important;
+  box-shadow: 0 2px 0 -3px #0003, 0 1px 3px #00000024, 0 1px 3px #0000001f !important;
+}
+
+.header-title-color {
+  color: var(--md-sys-color-primary) !important;
+}
+
+.member-search input {
+  height: 30px;
+}
+
+.nested-datatable [data-field='__detail_panel_toggle__'] {
+  display: flex !important;
+}
+
+.nested-datatable.MuiDataGrid-root{
+  border: none !important;
+  border-radius: unset !important;
+}
+
+.nested-datatable .MuiDataGrid-row--borderBottom .MuiDataGrid-columnHeader:nth-child(2):not([data-field="__detail_panel_toggle__"]),
+.nested-datatable .MuiDataGrid-cell:nth-child(2):not([data-field="__detail_panel_toggle__"]) {
+  padding-left: 25px !important;
+}
+
+.nested-datatable .MuiDataGrid-detailPanel .MuiDataGrid-cell:hover,
+.nested-datatable .MuiDataGrid-detailPanel .MuiDataGrid-cell:active,
+.nested-datatable .MuiDataGrid-detailPanel .MuiDataGrid-cell:focus {
+  box-shadow: none !important;
+  outline: none !important;
+}
+
+.nested-datatable .MuiDataGrid-virtualScrollerContent .MuiDataGrid-row .MuiDataGrid-cell{
+  font-size: 12px !important;
+}
+
+.nested-datatable .MuiDataGrid-columnHeaderTitle{
+  font-weight: 600 !important;
+}
+
+// .mcp-drawer-component>div:has(#drawer-title) {
+//   background-color: var(--md-sys-color-primary);
+//   color: var(--md-sys-color-on-primary) !important;
+// }
+
+// .mcp-drawer-component .transition-colors {
+//   background-color: var(--md-sys-color-on-primary) !important;
+// }
+
+// .mcp-drawer-component #drawer-title {
+//   color: var(--md-sys-color-on-primary) !important;
+// }
+
+.mcp-drawer-component > div:last-child {
+  padding: 0 !important;
+}
+.mcp-drawer-component > div[class*="transition"] {
+  padding: 0 !important;
+}
+.mcp-max-width-dialog {
+  min-width: 65rem !important;
+  width: 65rem;
+}
+/*This code is added because the dialog box was not appearing above the sidenav drawer */
+/* Ensure dialog appears above sidenav drawer */
+:global {
+  /* Lower drawer z-index */
+  .mcp-drawer-component {
+    z-index: 1200 !important;
+  }
+  
+  /* Dialog z-index - portal renders at body level, so high z-index ensures it's above drawer */
+  .MuiDialog-root,
+  .MuiDialog-container,
+  .MuiDialog-paper {
+    z-index: 1300 !important;
+  }
+  
+  .MuiBackdrop-root {
+    z-index: 1299 !important;
+  }
+}
+
+// .modal-textarea{
+//   // width: 362px !important;
+//   min-height: 100px;
+//   text-align: left;
+//   border-color: gray;
+//   border-radius: 10px;
+//   padding: 10px;
+// }
+
+
+.datetimepicker {
+  width: 90%
+}
+
+td,
+th {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 14px;
+  display: block;
+}
+
+.headers {
+  background-color: white;
+  padding: 5px;
+  position: fixed;
+  z-index: 99;
+  margin-top: -2px;
+}
+
+// tbody::before {
+//   line-height: 2em;
+//   display: block;
+//   content: '\200c';
+// }
+
+.text-left {
+  text-align: left;
+  word-break: break-all;
+}
+
+.sticky-header {
+  position: sticky;
+  top: 0;
+  background-color: white;
+  z-index: 99;
+  padding: 0 16px !important;
+}
+
+.alert {
+  position: relative;
+  display: block;
+  padding: 1em;
+  font-size: 1.0em;
+  font-weight: 400;
+  line-height: 1.2;
+  text-align: left;
+  margin-top: 0.4em;
+  margin-bottom: 0.4em;
+  background: transparent;
+  color: white;
+}
+
+.alert-error {
+  background: #ffeaea;
+  border: 0.5px solid #c0392b;
+  border-radius: 3px;
+  color: #c0392b;
+}
+
+.alert-warning {
+  background: #ffeaea;
+  border: 0.5px solid #ff8c00;
+  border-radius: 3px;
+  color: #ff8c00;
+  padding: 5px;
+  margin: 5px;
+}
+
+.cell-width {
+  max-width: 400px;
+  display: block;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.data-label {
+  font-weight: 500 !important;
+  line-height: 20px !important;
+  font-size: 14px !important;
+  color: #666 !important;
+}
+
+.member-search .MuiInputBase-root.MuiOutlinedInput-root {
+  height: unset !important;
+}
+
+#btnSearchMemner{
+  height: 44px !important;
+}
+
+.search-history-chips {
+  > div {
+    background-color: var(--md-sys-color-surface-container-highest) !important;
+    color: var(--md-sys-color-on-surface) !important;
+    cursor: pointer !important;
+    height: auto !important;
+    padding: 6px 12px !important;
+    gap: 8px !important;
+    font-size: 14px !important;
+    font-weight: 500 !important;
+
+    &:hover {
+      background-color: var(--md-sys-color-surface-container-high) !important;
+    }
+
+    button {
+      background-color: var(--md-sys-color-on-surface-variant) !important;
+      width: 16px !important;
+      height: 16px !important;
+      padding: 0 !important;
+      display: flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      margin-left: 0 !important;
+
+      svg {
+        color: var(--md-sys-color-surface) !important;
+        width: 10px !important;
+        height: 10px !important;
+        stroke-width: 3 !important;
+      }
+    }
+  }
+}

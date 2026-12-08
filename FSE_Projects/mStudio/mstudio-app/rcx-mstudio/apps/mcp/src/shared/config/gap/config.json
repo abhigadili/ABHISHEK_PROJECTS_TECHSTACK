@@ -1,0 +1,3788 @@
+{
+    "configurations": {
+        "member-enrollment": {
+        "title": "Member Enrollment",
+        "enabled": true,
+        "hide": false,
+        "description": "Enable new member registration and enrollment into the loyalty program with customizable form fields, template configurations, and enrollment workflow management."
+        },
+        "purchase-history": {
+        "title": "Activity History",
+        "enabled": true,
+        "hide": false,
+        "description": "Track and display comprehensive customer transaction history, point earnings, program interactions, and activity details with filtering and export capabilities."
+        },
+        "account-summary": {
+        "title": "Account Summary",
+        "enabled": true,
+        "hide": true,
+        "description": "Display comprehensive customer account information including personal details, contact information, tier status, and purse balances in a structured overview format."
+        },
+        "point-summary": {
+        "title": "Points/Balance Summary",
+        "enabled": true,
+        "hide": true,
+        "description": "Show detailed point balances, earning history, and expiration details across different point types with options for point transfers and adjustments."
+        },
+        "adjustment-history": {
+        "title": "Adjustment History",
+        "enabled": true,
+        "hide": true,
+        "description": "Show adjustment history."
+        },
+        "transfer-summary": {
+        "title": "Transfer Summary",
+        "enabled": true,
+        "hide": true,
+        "description": "Show Transfer summary."
+        },
+        "coupons": {
+        "title": "Benefits/Coupons",
+        "enabled": true,
+        "hide": true,
+        "tabName": "Marketplace Rewards",
+        "description": "Manage customer benefits, coupons, and entitlements including viewing active benefits, expiration dates, and redemption history."
+        },
+        "merge-history": {
+        "title": "Merge History",
+        "enabled": true,
+        "hide": true,
+        "description": "Handle account merging operations and maintain detailed audit trails of profile consolidations, including merge and unmerge request tracking."
+        },
+        "tier-history": {
+        "title": "Tier History",
+        "enabled": true,
+        "hide": true,
+        "description": "Monitor customer tier progression, upgrades, downgrades, tier-specific benefits, and provide tier adjustment capabilities with reason code tracking."
+        },
+        "rewards": {
+        "title": "Rewards",
+        "enabled": true,
+        "hide": true,
+        "description": "Configure and manage customer rewards, including reward policies, expiration tracking, void/renew operations, and reward redemption history."
+        },
+        "streaks-summary": {
+        "title": "Streaks",
+        "enabled": true,
+        "hide": true,
+        "description": "Track customer engagement streaks, consecutive activities, streak-based rewards, and provide streak cancellation capabilities with detailed event logging."
+        },
+        "segments": {
+        "title": "Segments",
+        "enabled": true,
+        "hide": true,
+        "description": "Define and manage customer segmentation rules and criteria for targeted marketing, personalized experiences, and segment-based program features."
+        },
+        "preferences": {
+        "title": "Preferences",
+        "enabled": true,
+        "hide": true,
+        "description": "Manage customer preferences, communication settings, consent tracking, and personalization options with expiration date management."
+        },
+        "terms-conditions": {
+        "title": "Terms & Conditions",
+        "enabled": true,
+        "hide": true,
+        "description": "Terms & Conditions"
+        },
+        "service-notes": {
+        "title": "Service Notes",
+        "enabled": true,
+        "hide": true,
+        "description": "Service Notes."
+        },
+        "loyalty-id": {
+        "title": "Loyalty ID",
+        "enabled": true,
+        "hide": true,
+        "tabName": "Affiliations",
+        "description": "Handle customer loyalty identifiers, card numbers, member identification across different loyalty programs, and manage primary/secondary ID relationships."
+        },
+        "aggregates": {
+        "title": "Aggregates",
+        "enabled": true,
+        "hide": true,
+        "description": "Manage customer aggregates including daily, weekly, monthly, quarterly, and yearly data aggregation, reporting, and aggregate value adjustments."
+        }
+    },
+    "dec-conf": "1.0-2",
+    "curr-dec-conf": "1.2-2",
+    "zero-dec-conf": "1.0-0",
+    "ignoreActive": false,
+    "activityDate": {
+        "type": "local",
+        "format": "YYYY-MM-DDTHH:mm:ss.SSS"
+    },
+    "card-types": {
+        "lid": "Profile ID",
+        "altLid": "Card ID"
+    },
+    "account": {
+        "bread-crumb": [
+            "firstName",
+            "lastName"
+        ],
+        "bread-crumb-ext": [
+            "loyaltyID"
+        ],
+        "labels": {
+        "loyalty-id": "Affiliations",
+        "coupons": "Marketplace Rewards"
+        },
+        "memberTag": {
+            "getMCPTags": true,
+            "type": "MCP Tags",
+            "srcChannelType": "MCP",
+            "srcChannelID": "Corporate"
+        },
+        "showProgramInBreadcrumb": true,
+        "programNameTruncateLength": -2
+    },
+    "disallowDiffProgAcc": true,
+    "member-search": {
+        "form": [
+            {
+                "type": "loyaltyId",
+                "cells": [
+                    {
+                        "field": "loyaltyId",
+                        "label": "Loyalty ID or Alt ID",
+                        "type": "string",
+                        "icon": "mdi-account-card-details-outline"
+                    }
+                ]
+            },
+            {
+                "type": "email",
+                "caseInsensitive": true,
+                "cells": [
+                    {
+                        "field": "email",
+                        "label": "Email",
+                        "type": "string",
+                        "icon": "mdi-email"
+                    }
+                ]
+            },
+            {
+                "type": "cellPhone",
+                "cells": [
+                    {
+                        "field": "cellPhone",
+                        "label": "Phone number",
+                        "type": "string",
+                        "icon": "mdi-cellphone-iphone"
+                    }
+                ]
+            },
+            {
+                "type": "name",
+                "caseInsensitive": true,
+                "cells": [
+                    {
+                        "field": "firstName",
+                        "label": "First name",
+                        "type": "string",
+                        "icon": "mdi-account"
+                    },
+                    {
+                        "field": "lastName",
+                        "label": "Last name",
+                        "type": "string",
+                        "icon": "mdi-account"
+                    }
+                ]
+            },
+            {
+                "type": "address",
+                "caseInsensitive": true,
+                "hide": false,
+                "cells": [
+                    {
+                        "field": "city",
+                        "label": "City",
+                        "type": "string",
+                        "icon": "mdi-account"
+                    },
+                    {
+                        "field": "state",
+                        "label": "State",
+                        "type": "string",
+                        "icon": "mdi-account"
+                    },
+                    {
+                        "field": "zipCode",
+                        "label": "Zip Code",
+                        "type": "string",
+                        "icon": "mdi-account"
+                    }
+                ]
+            }
+        ],
+        "showMemberEnrollButton": true,
+        "card-types": {
+            "lid": "Profile ID",
+            "altLid": "Card ID"
+        }
+    },
+    "enroll-member": {
+        "title": "Enroll Member",
+        "form": [
+            {
+                "field": "firstName",
+                "type": "string",
+                "label": "First Name",
+                "input-type": "textarea"
+            },
+            {
+                "field": "lastName",
+                "type": "string",
+                "label": "Last Name",
+                "input-type": "textarea"
+            },
+            {
+                "field": "email",
+                "type": "string",
+                "label": "Email",
+                "email": true,
+                "input-type": "textarea"
+            },
+            {
+                "field": "cellPhone",
+                "type": "string",
+                "label": "Phone Number",
+                "input-type": "textarea"
+            },
+            {
+                "field": "gender",
+                "type": "string",
+                "label": "Gender",
+                "input-type": "dropdown",
+                "displayFields": ["label"],
+                "model": "enums",
+                "query": {
+                    "type": "Gender",
+                    "lang": "en"
+                },
+                "queryOptions": {
+                    "sort": "label"
+                },
+                "initLimit": 100,
+                "selectAllOnClick": true,
+                "invalidErrorMessage": "Please select a Gender from the list"
+            },
+            {
+                "field": "address",
+                "type": "string",
+                "label": "Address",
+                "input-type": "textarea"
+            },
+            {
+                "field": "city",
+                "type": "string",
+                "label": "City",
+                "input-type": "textarea"
+            },
+            {
+                "field": "state",
+                "type": "string",
+                "label": "State",
+                "input-type": "textarea"
+            },
+            {
+                "field": "country",
+                "type": "string",
+                "label": "Country",
+                "input-type": "textarea"
+            },
+            {
+                "field": "zipCode",
+                "type": "string",
+                "label": "Zip Code",
+                "input-type": "textarea"
+            },
+            {
+                "field": "type",
+                "type": "string",
+                "label": "Member Type",
+                "defaultValue": "Individual",
+                "input-type": "dropdown",
+                "displayFields": ["value"],
+                "model": "enums",
+                "required": true,
+                "query": {
+                    "type": "MemberType",
+                    "lang": "en"
+                },
+                "queryOptions": {
+                    "sort": "label"
+                },
+                "initLimit": 100,
+                "selectAllOnClick": true,
+                "invalidErrorMessage": "Please select a MemberType from the list"
+            },
+            {
+                "field": "status",
+                "type": "string",
+                "label": "Status",
+                "defaultValue": "Active",
+                "input-type": "dropdown",
+                "displayFields": ["value"],
+                "model": "enums",
+                "required": true,
+                "edit": true,
+                "query": {
+                    "type": "MemberStatusType",
+                    "lang": "en"
+                },
+                "queryOptions": {
+                    "sort": "label"
+                },
+                "initLimit": 100,
+                "selectAllOnClick": true,
+                "invalidErrorMessage": "Please select a MemberStatusType from the list"
+            },
+            {
+                "field": "program",
+                "type": "string",
+                "label": "Program",
+                "input-type": "dropdown",
+                "required": true,
+                "displayFields": ["name"],
+                "model": "programs"
+            },
+            {
+                "field": "enrollDate",
+                "label": "Enroll Date",
+                "input-type": "date",
+                "required": true,
+                "type": "date",
+                "defaultValue": "current-date"
+            },
+            {
+                "field": "canPreview",
+                "label": "Can Preview",
+                "type": "checkbox",
+                "input-type": "checkbox",
+                "defaultValue": false,
+                "edit": true
+            }
+        ],
+        "template": {
+            "member.firstName": "{doc.firstName}",
+            "member.lastName": "{doc.lastName}",
+            "member.email": "{doc.email}",
+            "member.cellPhone": "{doc.cellPhone}",
+            "member.gender": "{doc.gender.value}",
+            "member.address": "{doc.address}",
+            "member.city": "{doc.city}",
+            "member.state": "{doc.state}",
+            "member.country": "{doc.country}",
+            "member.zipCode": "{doc.zipCode}",
+            "member.enrollDate": "{doc.enrollDate}",
+            "member.acquisitionChannel": "Web",
+            "member.enrollChannel": "Web",
+            "member.type": "{doc.type.value}",
+            "member.status": "{doc.status.value}",
+            "member.canPreview": "{doc.canPreview}",
+            "program": "{doc.program._id}",
+            "cardType": "Digital Card",
+            "assignCard": true,
+            "channel": "Mobile",
+            "loyaltyIds": [
+                {
+                    "name": "Digital Card"
+                }
+            ]
+        },
+        "templateParams": {
+            "useTransaction": true
+        },
+        "createSuccessMessage": "Member Enrolled Successfully",
+        "createErrorMessage": "Unable to enroll member, please try again",
+        "editSuccessMessage": "Updated member details successfully",
+        "editErrorMessage": "Unable to update member details, please try again"
+    },
+    "account-summary": {
+        "listview": {
+            "mcpApplets": {
+                "getMCPApplets": true,
+                "type": "MCP Applets",
+                "srcChannelType": "MCP",
+                "srcChannelID": "Corporate"
+            },
+            "data": [
+                [
+                    {
+                        "name": "Account Information",
+                        "icon": "assets/images/account-information.svg",
+                        "cells": [
+                            {
+                                "field": "loyaltyID",
+                                "label": "Loyalty ID Number",
+                                "type": "string",
+                                "default": "-",
+                                "copy": true
+                            },
+                            {
+                                "field": "enrollDate",
+                                "label": "Enroll Date",
+                                "type": "date",
+                                "pipe": "dateTimeFormat",
+                                "default": "-"
+                            },
+                            {
+                                "field": "dob",
+                                "label": "Birth Date",
+                                "type": "date",
+                                "pipe": "dateOnlyFormat",
+                                "pipeParams": "MMM DD",
+                                "default": "-"
+                            },
+                            {
+                                "field": "lastActivityDate",
+                                "label": "Last Activity Date",
+                                "type": "date",
+                                "pipe": "dateTimeFormat",
+                                "default": "-",
+                                "copy": true
+                            },
+                            {
+                                "field": "status",
+                                "label": "Status",
+                                "type": "string",
+                                "default": "-"
+                            },
+                            {
+                                "field": "program.name",
+                                "label": "Market",
+                                "type": "string",
+                                "default": "-",
+                                "copy": true,
+                                "showBasedOn": "showProgramInBreadcrumb"
+                            }
+                        ]
+                    }
+                ],
+                [
+                    {
+                        "name": "Tier Status",
+                        "redirectTo": "tier-history",
+                        "redirect": true,
+                        "storeTierFilter": "GGR USA Elite Status",
+                        "icon": "assets/images/tier-status.svg",
+                        "cells": [
+                            {
+                                "field": "primaryTier.level.name",
+                                "label": "Tier Level",
+                                "type": "string",
+                                "default": "-"
+                            },
+                            {
+                                "field": "primaryTier.prevLevelName",
+                                "label": "Previous Level",
+                                "type": "string",
+                                "default": "-"
+                            },
+                            {
+                                "field": "primaryTier.achievedOn",
+                                "label": "Achieved On",
+                                "type": "date",
+                                "pipe": "dateOnlyFormat",
+                                "default": "-"
+                            },
+                            {
+                                "field": "primaryTier.requalsOn",
+                                "label": "Expires On",
+                                "type": "date",
+                                "pipe": "dateOnlyFormat",
+                                "default": "-"
+                            },
+                            {
+                                "field": "ext.legacyTier",
+                                "label": "Legacy Tier",
+                                "type": "string",
+                                "default": "-"
+                            },
+                            {
+                                "field": "ext.legacyTierDate",
+                                "label": "Legacy Tier Achieved On",
+                                "type": "date",
+                                "pipe": "dateOnlyFormat",
+                                "default": "-"
+                            }
+                        ]
+                    },
+                    {
+                        "name": "Purse Balances",
+                        "key": "purseBalances",
+                        "icon": "assets/images/purse-balances.svg",
+                        "showTableView": true,
+                        "showLinkedMemberToggle": true,
+                        "toggleHandler": "changeToggle",
+                        "fetchFrom": "memberPurses",
+                        "redirectTo": "purchase-history",
+                        "redirect": true,
+                        "headers": [
+                            "Purse Name",
+                            "Total",
+                            "Available",
+                            "Pending",
+                            "Lifetime"
+                        ],
+                        "pursesToShow": [
+                            "Spend",
+                            "Points"
+                        ],
+                        "hideToolTip": true,
+                        "data": [
+                            {
+                                "field": "name",
+                                "type": "string",
+                                "default": "-",
+                                "hideToolTip": true
+                            },
+                            {
+                                "field": "balance",
+                                "type": "number",
+                                "default": "-",
+                                "applyDecFromMul": true,
+                                "handler": "getFormattedValue"
+                            },
+                            {
+                                "field": "availBalance",
+                                "type": "number",
+                                "default": "-",
+                                "applyDecFromMul": true,
+                                "handler": "getFormattedValue"
+                            },
+                            {
+                                "field": "pendingBalance",
+                                "type": "number",
+                                "default": "-",
+                                "applyDecFromMul": true,
+                                "handler": "getFormattedValue"
+                            },
+                            {
+                                "field": "accruedPoints",
+                                "type": "number",
+                                "default": "-",
+                                "applyDecFromMul": true,
+                                "handler": "getFormattedValue"
+                            }
+                        ]
+                    },
+                    {
+                        "name": "Recent Notes",
+                        "icon": "assets/images/recent-notes.svg",
+                        "showTableView": true,
+                        "showToolTip": true,
+                        "showBasedOn": "permissions.mcpNotes.read",
+                        "fetchFrom": "notes",
+                        "headers": ["Created At","Notes"],
+                        "redirectTo": "service-notes",
+                        "redirect": true,
+                        "data": [
+                        {
+                            "field": "createdAt",
+                            "type": "date",
+                            "pipe": "dateTimeFormat",
+                            "default": "-"
+                        },
+                        {
+                            "field": "note",
+                            "label": "Note",
+                            "type": "string",
+                            "default": "-"
+                        }
+                        ]
+                    }
+                ]
+            ],
+            "clearFraudFlag": {
+                "display": true,
+                "label": "Clear Fraud Flag",
+                "fetch-query": {
+                    "name": "Fraud Risk"
+                }
+            },
+            "showEditButton": true,
+            "showUnmergeButton": true,
+            "showLinkButton": true,
+            "showUnlinkButton": true,
+            "disablePreview": true,
+            "tierLevelNamesForNever": [
+                "Core",
+                "Bronze"
+            ]
+        },
+        "record-details": {
+            "name": "Unmerge Member",
+            "data": [
+                {
+                    "field": "loyaltyID",
+                    "label": "Victim IDs",
+                    "type": "string",
+                    "default": "-"
+                },
+                {
+                    "field": "firstName",
+                    "label": "First Name",
+                    "type": "string",
+                    "default": "-"
+                },
+                {
+                    "field": "lastName",
+                    "label": "Last Name",
+                    "type": "string",
+                    "default": "-"
+                },
+                {
+                    "field": "status",
+                    "label": "Status",
+                    "type": "string",
+                    "default": "-"
+                },
+                {
+                    "field": "email",
+                    "label": "Email",
+                    "type": "string",
+                    "default": "-"
+                },
+                {
+                    "field": "cellPhone",
+                    "label": "Phone",
+                    "type": "string",
+                    "default": "-"
+                },
+                {
+                    "field": "address",
+                    "label": "Address",
+                    "type": "string",
+                    "default": "-"
+                },
+                {
+                    "field": "city",
+                    "label": "City",
+                    "type": "string",
+                    "default": "-"
+                },
+                {
+                    "field": "state",
+                    "label": "State",
+                    "type": "string",
+                    "default": "-"
+                },
+                {
+                    "field": "country",
+                    "label": "Country",
+                    "type": "string",
+                    "default": "-"
+                },
+                {
+                    "field": "zipCode",
+                    "label": "Zipcode",
+                    "type": "string",
+                    "default": "-"
+                }
+            ]
+        },
+        "unlink-member": {
+            "listview": {
+                "tableName": "Unlink Member",
+                "header": "Unlink Member",
+                "data": [
+                    {
+                        "field": "program",
+                        "label": "Program",
+                        "type": "string",
+                        "default": "-"
+                    },
+                    {
+                        "field": "firstName",
+                        "label": "First Name",
+                        "type": "string",
+                        "default": "-"
+                    },
+                    {
+                        "field": "lastName",
+                        "label": "Last Name",
+                        "type": "string",
+                        "default": "-"
+                    },
+                    {
+                        "field": "loyaltyId",
+                        "label": "Loyalty ID",
+                        "type": "string",
+                        "default": "-"
+                    },
+                    {
+                        "label": "Actions",
+                        "type": "actions",
+                        "field": "__actions",
+                        "conditionalDisp": true,
+                        "sortDisabled": true
+                    }
+                ],
+                "actions": [
+                    {
+                        "icon": "close",
+                        "dontNotApplyClass": true,
+                        "handler": "unlinkMember",
+                        "desc": "Unlink Member"
+                    }
+                ]
+            }
+        },
+        "close-account": {
+            "title": "Close Account",
+            "form": [
+                {
+                    "field": "reasonCode",
+                    "label": "Reason Code",
+                    "type": "text",
+                    "input-type": "dropdown",
+                    "required": true,
+                    "model": "enums",
+                    "displayKey": "label",
+                    "query": {
+                        "type": "ActivityReasonCode",
+                        "lang": "en",
+                        "context": "Close Account"
+                    }
+                }
+            ],
+            "template": {
+                "type": "Close Account",
+                "srcChannelID": "Corporate",
+                "srcChannelType": "MCP",
+                "date": "{doc.date}",
+                "reasonCode": "{doc.reasonCode.value}"
+            },
+            "extTxnPrefix": "mcpAccClose-",
+            "successMessage": "Account closed successfully",
+            "errorMessage": "Unable to close account"
+        }
+    },
+    "terms-conditions": {
+        "listview": {
+            "data": [
+                {
+                    "field": "name",
+                    "label": "Name",
+                    "type": "string"
+                },
+                {
+                    "field": "value",
+                    "label": "Value",
+                    "type": "string"
+                },
+                {
+                    "field": "optedInDate",
+                    "label": "Consent Date",
+                    "type": "date",
+                    "pipe": "dateTimeFormat"
+                }
+            ],
+            "refresh": "populateTermsAndConditions"
+        }
+    },
+    "purchase-history": {
+        "listview": {
+            "data": [
+                {
+                    "field": "date",
+                    "label": "Date",
+                    "type": "date",
+                    "pipe": "dateOnlyFormat",
+                    "sortBy": "createdAt",
+                    "ignoreFormattingInCSV": true,
+                    "applyPipeInCSV": "utcDate"
+                },
+                {
+                    "field": "createdAt",
+                    "label": "Posting Date",
+                    "type": "date",
+                    "pipe": "dateOnlyFormat",
+                    "sortBy": "createdAt",
+                    "ignoreFormattingInCSV": true,
+                    "applyPipeInCSV": "utcDate"
+                },
+                {
+                    "field": "type",
+                    "label": "Type",
+                    "type": "string",
+                    "default": "-",
+                    "hasFilter": true,
+                    "showIcon": true,
+                    "iconField": "tierChangeIcon",
+                    "iconTooltipField": "tierChangeTitle"
+                },
+                {
+                    "field": "externalTxnId",
+                    "label": "Order #",
+                    "type": "string",
+                    "hasFilter": true,
+                    "default": "-",
+                    "expression": "['Purchase', 'Purchase Reissue'].includes('{{type}}') && '{{externalTxnId}}' !== 'undefined' ? '{{externalTxnId}}' : '-'"
+                },
+                {
+                    "field": "reasonCode",
+                    "label": "Reason",
+                    "type": "string",
+                    "default": "-",
+                    "fetchFromMap": true,
+                    "model": "enums",
+                    "queryKey": "value",
+                    "displayFields": ["label"],
+                    "hasFilter": true,
+                    "query": {
+                        "type": "ActivityReasonCode",
+                        "lang": "en"
+                    }
+                },
+                {
+                    "field": "locationId",
+                    "uniqueField": "location",
+                    "label": "Location",
+                    "type": "string",
+                    "default": "-",
+                    "fetchFromMap": true,
+                    "expectFrom": "location",
+                    "queryKey": "_id",
+                    "displayFields": ["name"],
+                    "model": "locations",
+                    "hasFilter": true,
+                    "setTitle": true
+                },
+                {
+                    "field": "value",
+                    "label": "Amount",
+                    "type": "number",
+                    "pipe": "currency",
+                    "subType": "currencyCode",
+                    "defaultCurrency": "USD",
+                    "decConfig": "zero",
+                    "default": "-",
+                    "hasFilter": true,
+                    "hasMultiplier": false,
+                    "filterByDisplayValue": true,
+                    "hasNegativeCheck": true
+                },
+                {
+                    "field": "currencyCode",
+                    "label": "Currency",
+                    "type": "string",
+                    "default": "-",
+                    "hasFilter": true
+                },
+                {
+                    "field": "result.data.points",
+                    "uniqueField": "dataPoints",
+                    "label": "Points",
+                    "type": "number",
+                    "default": "-",
+                    "hasFilter": true,
+                    "hasNegativeCheck": true
+                },
+                {
+                    "field": "result.data.totalPointsAfter",
+                    "uniqueField": "totalPointsAfter",
+                    "label": "Balance",
+                    "type": "number",
+                    "default": "-",
+                    "hasNegativeCheck": true,
+                    "hasFilter": true
+                },
+                {
+                    "label": "Actions",
+                    "type": "actions",
+                    "field": "__actions",
+                    "conditionalDisp": true,
+                    "sortDisabled": true,
+                    "model": "activityhistories"
+                },
+                {
+                    "field": "clickArrow",
+                    "type": "button",
+                    "icon": "mdi mdi-arrow-right mdi-24px",
+                    "showRecordDetails": true
+                }
+            ],
+            "actions": [
+                {
+                    "icon": "close",
+                    "dontNotApplyClass": true,
+                    "dispHandler": "canDispCancelAct",
+                    "handler": "cancelActivity",
+                    "desc": "Cancel Activity",
+                    "ref": "cancel-activity",
+                    "permissions": {
+                        "mcpCancelTxn": [
+                            "create"
+                        ],
+                        "activity": [
+                            "create"
+                        ]
+                    },
+                    "dataQuery": {
+                        "status": "Processed"
+                    }
+                }
+            ],
+            "tierChangeIconHandler": "getTierChangeIcon",
+            "fetchTierPolicies": true,
+            "tableStyle": "dynamic-table",
+            "columnFilter": true,
+            "refresh": "populateHistory",
+            "showRecordDetails": true,
+            "disableGlobalFilter": true,
+            "disableRowClick": true,
+            "populateMultiplier": true,
+            "enableCsvExport": true,
+            "exportFileName": "Activity_Histories",
+            "isExpandable": false,
+            "showQuickPurseFilters": true,
+            "calculatePursesBalances": true,
+            "enableColumnFilters": true,
+            "maximumDays": 90, 
+            "quickPurseFilterNames": [
+                {
+                    "name": "Available Points",
+                    "originalPurseName": "Points",
+                    "calculationExpression": "newAvail - prevAvail"
+                },
+                {
+                    "name": "Pending Points",
+                    "originalPurseName": "Points",
+                    "calculationExpression": "newPending - prevPending"
+                },
+                {
+                    "name": "Spend",
+                    "currencyCode": "USD"
+                }
+            ],
+            "currentPurseFilterName": "Available Points",
+            "grayOutRow": {
+                "key": "status",
+                "value": "Cancelled"
+            }
+        },
+        "fetch-query": {
+            "status": {
+                "$in": [
+                    "Processed",
+                    "Cancelled"
+                ]
+            },
+            "type": {
+                "$nin": [
+                    "Merge",
+                    "Requalify"
+                ]
+            }
+        },
+        "query-options": {
+            "sort": {
+                "date": -1,
+                "createdAt": -1
+            },
+            "select": "date,type,createdAt,locationId,location,value,currencyCode,result,createdBy,loyaltyID,reasonCode,srcChannelType,externalTxnId,couponCode,status,lineItems,tenderItems,bestOffers,program,ext,memberID"
+        },
+        "record-details": {
+            "name": "Activity Details",
+            "data": [
+                {
+                    "field": "loyaltyID",
+                    "label": "Loyalty ID",
+                    "type": "string",
+                    "default": "-"
+                },
+                {
+                    "field": "date",
+                    "label": "Date",
+                    "type": "date",
+                    "pipe": "utcDate"
+                },
+                {
+                    "field": "createdAt",
+                    "label": "Posting Date",
+                    "type": "date",
+                    "pipe": "utcDate"
+                },
+                {
+                    "field": "type",
+                    "label": "Type",
+                    "type": "string",
+                    "default": "-"
+                },
+                {
+                    "field": "couponCode",
+                    "label": "Action Code",
+                    "type": "string",
+                    "default": "-"
+                },
+                {
+                    "field": "locationId",
+                    "uniqueField": "location",
+                    "label": "Location",
+                    "type": "string",
+                    "default": "-",
+                    "fetchFromMap": true,
+                    "expectFrom": "location",
+                    "queryKey": "_id",
+                    "displayFields": ["desc"],
+                    "model": "locations",
+                    "hasFilter": true,
+                    "setTitle": true
+                },
+                {
+                    "field": "currencyCode",
+                    "label": "Currency",
+                    "type": "string",
+                    "default": "-"
+                },
+                {
+                    "field": "value",
+                    "label": "Amount",
+                    "type": "number",
+                    "pipe": "currency",
+                    "subType": "currencyCode",
+                    "defaultCurrency": "USD",
+                    "decConfig": "zero",
+                    "default": "-",
+                    "hasMultiplier": false,
+                    "hasNegativeCheck": true
+                },
+                {
+                    "field": "Spend",
+                    "label": "+/- Spend",
+                    "type": "number",
+                    "defaultCurrency": "USD",
+                    "default": "-",
+                    "hasNegativeCheck": true
+                },
+                {
+                    "field": "Available Points",
+                    "label": "+/- Available Points",
+                    "type": "number",
+                    "pipe": "number",
+                    "default": "-",
+                    "hasNegativeCheck": true,
+                    "calculationExpression": "newAvail - prevAvail"
+                },
+                {
+                    "field": "Pending Points",
+                    "label": "+/- Pending Points",
+                    "type": "number",
+                    "pipe": "number",
+                    "default": "-",
+                    "hasNegativeCheck": true,
+                    "calculationExpression": "newPending - prevPending"
+                },
+                {
+                    "field": "result.data.pointsRedeemed",
+                    "label": "Points Redeemed",
+                    "type": "number",
+                    "pipe": "number",
+                    "default": "-",
+                    "hasNegativeCheck": true
+                },
+                {
+                    "field": "status",
+                    "label": "Status",
+                    "type": "string",
+                    "default": "-"
+                },
+                {
+                    "field": "createdBy",
+                    "label": "User",
+                    "type": "string",
+                    "default": "-",
+                    "fetchFromMap": true,
+                    "model": "users",
+                    "queryKey": "_id",
+                    "displayFields": ["login"]
+                },
+                {
+                    "field": "srcChannelType",
+                    "label": "Channel",
+                    "type": "string",
+                    "default": "-"
+                },
+                {
+                    "field": "externalTxnId",
+                    "label": "Order #",
+                    "type": "string",
+                    "default": "-",
+                    "expression": "['Purchase', 'Purchase Reissue'].includes('{{type}}') && '{{externalTxnId}}' !== 'undefined' ? '{{externalTxnId}}' : '-'"
+                },
+                {
+                    "field": "result.data.purses",
+                    "label": "purses",
+                    "hidden": true
+                },
+                {
+                    "field": "lineItems",
+                    "label": "lineItems",
+                    "hidden": true
+                },
+                {
+                    "field": "tenderItems",
+                    "label": "tenderItems",
+                    "hidden": true
+                },
+                {
+                    "field": "ext",
+                    "label": "ext",
+                    "hidden": true
+                }
+            ],
+            "buttons": [
+                {
+                    "title": "Earn",
+                    "showPopup": "showAccruals",
+                    "childConfig": "earn-data",
+                    "viewType": "listView",
+                    "dispHandler": "canShowEarnDetails"
+
+                },
+                {
+                    "title": "Burn",
+                    "showPopup": "showRedemptions",
+                    "childConfig": "burn-data",
+                    "viewType": "listView",
+                    "dispHandler": "canShowBurnDetails"
+
+                },
+                {
+                    "title": "Line Items",
+                    "showPopup": "fetchData",
+                    "childConfig": "lineitems",
+                    "viewType": "listView",
+                    "dispHandler": "canShowLineItems"
+                },
+                {
+                    "title": "Tender",
+                    "showPopup": "getTenderItems",
+                    "childConfig": "tenderitems",
+                    "viewType": "listView",
+                    "dispHandler": "canShowTenderItems"
+                },
+                {
+                    "title": "Card Details",
+                    "showPopup": "getDependentData",
+                    "childConfig": "dependent-details",
+                    "viewType": "listView",
+                    "dispHandler": "canShowDependentData",
+                    "dataSourceField": "ext.cc",
+                    "dependentField": "type",
+                    "dependentValues": ["External Activity"]
+                }
+            ],
+            "btnContainer": {
+                "class": "btn-content"
+            }
+        },
+        "cancel-activity": {
+        "title": "Cancel Activity",
+        "form": [
+            {
+                "field": "reasonCode",
+                "type": "string",
+                "label": "Reason Code",
+                "input-type": "autocomplete",
+                "displayFields": ["label"],
+                "model": "enums",
+                "required": true,
+                "query": {
+                    "type": "ActivityReasonCode",
+                    "context": "CancelTransaction",
+                    "parVal": null,
+                    "lang": "en"
+                },
+                "initLimit": 100,
+                "invalidErrorMessage": "Please select a Reason Code from the list"
+            },
+            {
+                "field": "subReasonCode",
+                "type": "string",
+                "label": "Sub Reason Code",
+                "input-type": "autocomplete",
+                "displayFields": ["label"],
+                "model": "enums",
+                "dependsOn": [
+                    "reasonCode"
+                ],
+                "query": {
+                    "parType": "ActivityReasonCode",
+                    "parVal": "{doc.reasonCode.value}",
+                    "context": "CancelTransaction",
+                    "lang": "en"
+                },
+                "validations": [
+                    {
+                        "key": "subReasonCode",
+                        "label": "Sub Reason Code",
+                        "category": "DISABLE_IF_NO_INPUT",
+                        "model": "enums",
+                        "query": {
+                            "parType": "ActivityReasonCode",
+                            "parVal": "{doc.reasonCode.value}",
+                            "lang": "en"
+                        },
+                        "queryOptions": {
+                            "select": "_id"
+                        }
+                    }
+                ],
+                "initLimit": 100,
+                "invalidErrorMessage": "Please select a Sub Reason Code from the list"
+            }
+        ],
+        "template": {
+            "type": "Cancellation",
+            "reasonCode": "{doc.reasonCode.value}",
+            "subReasonCode": "{doc.subReasonCode.value}",
+            "srcChannelID": "Corporate",
+            "srcChannelType": "MCP",
+            "couponCode": "{record._id}",
+            "currencyCode": "{record.currencyCode}"
+        },
+        "extTxnPrefix": "mcpCancelTransaction-",
+        "extCouponCodePrefix": "_id:",
+        "closeSideNavWith": "Activity"
+        },
+        "earn-data": {
+            "listview": {
+                "header": "Earn Details",
+                "data": [
+                    {
+                        "field": "rule",
+                        "label": "Rule Description",
+                        "type": "string",
+                        "default": "-",
+                        "style": "mw-280",
+                        "headerClass": "mw-280",
+                        "setTitle": true
+                    },
+                    {
+                        "field": "pursePolicy",
+                        "label": "Currency",
+                        "type": "string",
+                        "default": "-"
+                    },
+                    {
+                        "field": "accruedPoints",
+                        "label": "Earned Points",
+                        "type": "number",
+                        "pipe": "number",
+                        "default": "-",
+                        "hasMultiplier": true,
+                        "ptMulField": "pursePolicy",
+                        "hasNegativeCheck": true,
+                        "showForFilter": "Earn"
+                    },
+                    {
+                        "field": "dtEarned",
+                        "label": "Earn Date",
+                        "type": "date",
+                        "pipe": "dateOnlyFormat",
+                        "default": "-",
+                        "showForFilter": "Earn"
+                    },
+                    {
+                        "field": "dtEscrowsOn",
+                        "label": "Vesting Date",
+                        "type": "date",
+                        "pipe": "dateOnlyFormat",
+                        "default": "-",
+                        "showForFilter": "Earn"
+                    }
+                ],
+                "tableStyle": "dynamic-table"
+            }
+        },
+        "burn-data": {
+            "listview": {
+                "header": "Burn Details",
+                "data": [
+                    {
+                        "field": "rule",
+                        "label": "Rule Description",
+                        "type": "string",
+                        "default": "-",
+                        "style": "mw-280",
+                        "headerClass": "mw-280",
+                        "setTitle": true
+                    },
+                    {
+                        "field": "pursePolicy",
+                        "label": "Currency",
+                        "type": "string",
+                        "default": "-"
+                    },
+                    {
+                        "field": "points",
+                        "label": "Redeemed Points",
+                        "type": "number",
+                        "pipe": "number",
+                        "default": "-",
+                        "hasMultiplier": true,
+                        "ptMulField": "pursePolicy",
+                        "hasNegativeCheck": true
+                    },
+                    {
+                        "field": "dtBurned",
+                        "label": "Redemption Date",
+                        "type": "date",
+                        "pipe": "dateOnlyFormat",
+                        "default": "-"
+                    }
+                ],
+                "tableStyle": "dynamic-table"
+            }
+        },
+        "lineitems": {
+        "listview": {
+            "tableName": "Line Items",
+            "header": "Line Items",
+            "isExpandable": false,
+            "data": [
+                {
+                    "field": "lineNo",
+                    "label": "Line Number",
+                    "type": "number",
+                    "pipe": "number",
+                    "default": "-"
+                },
+                {
+                    "field": "type",
+                    "label": "Type",
+                    "type": "string",
+                    "default": "-"
+                },
+                {
+                    "field": "itemSKU",
+                    "label": "Item SKU",
+                    "type": "string",
+                    "default": "-"
+                },
+                {
+                    "field": "product.desc",
+                    "label": "Product",
+                    "type": "string",
+                    "default": "-",
+                    "alternateField": ["ext.nonMerch.name","ext.nonMerch.desc","ext.nonMerch.brandCode"],
+                    "conditions": [
+                        {
+                            "field": "type",
+                            "operator": "!==",
+                            "value": "'Discount'"
+                        }
+                    ]
+                },
+                {
+                    "field": "ext.nonMerch.brandCode",
+                    "label": "Brand",
+                    "type": "string",
+                    "default": "-"
+                },
+                {
+                    "field": "itemPrice",
+                    "label": "Price",
+                    "type": "string",
+                    "pipe": "currency",
+                    "disableCurrencyCheck": true,
+                    "currencyCode": "USD",
+                    "decConfig": "curr",
+                    "default": "-"
+                },
+                {
+                    "field": "quantity",
+                    "label": "Quantity",
+                    "type": "number",
+                    "pipe": "number",
+                    "default": "-"
+                },
+                {
+                    "field": "itemAmount",
+                    "type": "number",
+                    "label": "Amount",
+                    "pipe": "currency",
+                    "disableCurrencyCheck": true,
+                    "currencyCode": "USD",
+                    "decConfig": "curr",
+                    "default": "-"
+                },
+                {
+                    "field": "discountAmount",
+                    "label": "Discount",
+                    "type": "number",
+                    "pipe": "currency",
+                    "disableCurrencyCheck": true,
+                    "currencyCode": "USD",
+                    "decConfig": "curr",
+                    "default": "-"
+                },
+                {
+                    "field": "targetedItems",
+                    "label": "Applied to",
+                    "type": "string",
+                    "default": "-"
+                }
+            ]
+        }
+        },
+        "tenderitems": {
+            "listview": {
+                "tableName": "Tender Items",
+                "header": "Tender Items",
+                "data": [
+                    {
+                        "field": "type",
+                        "label": "Tender Type",
+                        "type": "string",
+                        "default": "-",
+                        "model": "enums",
+                        "queryKey": "value",
+                        "displayFields": ["label"],
+                        "query": {
+                            "type": "PaymentMethod",
+                            "lang": "en"
+                        },
+                        "hasFilter": true,
+                        "fetchFromMap": true
+                    },
+                    {
+                        "field": "value",
+                        "label": "Tender Amount",
+                        "type": "number",
+                        "pipe": "currency",
+                        "disableCurrencyCheck": true,
+                        "currencyCode": "USD",
+                        "decConfig": "curr",
+                        "default": "-"
+                    }
+                ],
+                "footer-config": {
+                    "columns": [
+                        {
+                            "field": "type",
+                            "label": "Total"
+                        },
+                        {
+                            "field": "value",
+                            "aggregation": "sum"
+                        }
+                    ]
+                }
+            }
+        },
+        "dependent-details": {
+            "listview": {
+                "tableName": "Card Details",
+                "header": "Card Details",
+                "data": [
+                    {
+                        "field": "ext.cc.cardPlateCode",
+                        "label": "Card Code",
+                        "type": "string",
+                        "default": "-",
+                        "headerClass": "mw-70"
+                    },
+                    {
+                        "field": "ext.cc.transAmt",
+                        "label": "Amount",
+                        "type": "number",
+                        "pipe": "currency",
+                        "disableCurrencyCheck": true,
+                        "currencyCode": "USD",
+                        "default": "-"
+                    },
+                    {
+                        "field": "ext.cc.transDate",
+                        "label": "Date",
+                        "type": "date",
+                        "pipe": "dateOnlyFormat",
+                        "default": "-"
+                    },
+                    {
+                        "field": "ext.cc.mccCode",
+                        "label": "MCC",
+                        "type": "string",
+                        "default": "-"
+                    },
+                    {
+                        "field": "ext.cc.mccDesc",
+                        "label": "Category",
+                        "type": "string",
+                        "default": "-"
+                    },
+                    {
+                        "field": "ext.cc.earnMult",
+                        "label": "Multiplier",
+                        "type": "string",
+                        "default": "-"
+                    },
+                    {
+                        "field": "ext.cc.merchName",
+                        "label": "Merchant",
+                        "type": "string",
+                        "default": "-",
+                        "disableOverflowStyle": true
+                    
+                    }
+                ]
+            }
+        }
+    },
+    "point-summary": {
+        "listview": {
+            "data": [
+                {
+                    "field": "policyId.group",
+                    "alternateField": "policyId.name",
+                    "label": "Name",
+                    "type": "string"
+                },
+                {
+                    "field": "balance",
+                    "label": "Total",
+                    "type": "number",
+                    "style": "balance-primary mat-body-strong",
+                    "handler": "getElementBalance",
+                    "sortDisabled": true,
+                    "disableOverflowStyle": true,
+                    "default": 0
+                },
+                {
+                    "field": "availBalance",
+                    "label": "Available",
+                    "type": "number",
+                    "style": "balance-primary mat-body-strong",
+                    "handler": "getElementBalance",
+                    "sortDisabled": true,
+                    "disableOverflowStyle": true,
+                    "default": 0
+                },
+                {
+                    "field": "pendingBalance",
+                    "label": "Pending",
+                    "type": "number",
+                    "style": "balance-primary mat-body-strong",
+                    "handler": "getElementBalance",
+                    "sortDisabled": true,
+                    "disableOverflowStyle": true,
+                    "default": 0
+                },
+                {
+                    "field": "accruedPoints",
+                    "label": "Lifetime",
+                    "type": "number",
+                    "style": "balance-primary mat-body-strong",
+                    "handler": "getElementBalance",
+                    "sortDisabled": true,
+                    "disableOverflowStyle": true,
+                    "default": 0
+                },
+                {
+                    "field": "expandedDetail",
+                    "isExpandField": true,
+                    "label": " ",
+                    "type": "table",
+                    "ref": "locked-points",
+                    "key": "locked-points",
+                    "hideFilter": true,
+                    "hidePagination": true,
+                    "handler": "getLockedPoints",
+                    "showBasedOn": "hasLockedPoints"
+                },
+                {
+                    "type": "actions",
+                    "field": "__actions",
+                    "sortDisabled": true,
+                    "label": "Actions"
+                }
+            ],
+            "isExpandable": true,
+            "actions": [
+                {
+                    "text": "Transfer IN",
+                    "handler": "transferIn",
+                    "desc": "transferIn",
+                    "ref": "transfer-in",
+                    "dataValues": [
+                        "policyId.ext.allowTransfers"
+                    ],
+                    "permissions": {
+                        "mcpTransferIn": [
+                            "update"
+                        ]
+                    }
+                },
+                {
+                    "text": "Transfer OUT",
+                    "handler": "transferOut",
+                    "desc": "transferOut",
+                    "ref": "transfer-out",
+                    "dataValues": [
+                        "policyId.ext.allowTransfers"
+                    ],
+                    "permissions": {
+                        "mcpTransferOut": [
+                            "update"
+                        ]
+                    }
+                },
+                {
+                    "text": "Periods",
+                    "handler": "showPeriod",
+                    "desc": "Purse Group",
+                    "isGroup": true,
+                    "childConfig": "previous-period-balance",
+                    "viewType": "listView",
+                    "dataCheck": true,
+                    "dataValues": [
+                      "showPeriodBtn"
+                    ]
+                  }
+            ],
+            "row-filters": [],
+            "disableRowClick": true,
+            "showAddPoints": false,
+            "refresh": "populatePurses",
+            "applyDecFromMul": false,
+            "decimalsConf": "zero",
+            "showMemberFilters": true,
+            "memberFilters": [
+                "Member Balances",
+                "Linked Balances"
+            ],
+            "currentMemberFilter": "Member Balances",
+            "addLinkedBalances": true
+        },
+        "add-points": {
+            "form": [
+                {
+                    "field": "purse",
+                    "type": "string",
+                    "label": "Select Purse",
+                    "input-type": "dropdown",
+                    "displayFields": ["name"],
+                    "model": "purses",
+                    "required": true,
+                    "defaultToFirstVal": true
+                },
+                {
+                    "field": "value",
+                    "type": "string",
+                    "input-type": "number",
+                    "maxDecDigits": 2,
+                    "label": "Enter Dollar Amount",
+                    "required": true,
+                    "autofocus": true
+                },
+                {
+                    "field": "reasonCode",
+                    "type": "string",
+                    "label": "Reason Code",
+                    "input-type": "autocomplete",
+                    "selectAllOnClick": true,
+                    "displayFields": ["value"],
+                    "model": "enums",
+                    "query": {
+                        "type": "ActivityReasonCode",
+                        "lang": "en"
+                    },
+                    "createIfNotExists": false,
+                    "initLimit": 100,
+                    "invalidErrorMessage": "Please select a Reason Code from the list"
+                },
+                {
+                    "field": "property",
+                    "type": "string",
+                    "label": "Property",
+                    "input-type": "autocomplete",
+                    "displayFields": ["label"],
+                    "queryField": "label",
+                    "model": "enums",
+                    "query": {
+                        "type": "LocationSite",
+                        "lang": "en"
+                    },
+                    "queryOptions": {
+                        "sort": "label"
+                    },
+                    "initLimit": 100,
+                    "selectAllOnClick": true,
+                    "invalidErrorMessage": "Please select a Property from the list"
+                },
+                {
+                    "field": "location",
+                    "type": "object",
+                    "label": "Outlet",
+                    "input-type": "multicolumn-autocomplete",
+                    "selectAllOnClick": true,
+                    "model": "locations",
+                    "displayFields": ["name"],
+                    "queryOptions": {
+                        "limit": "10",
+                        "sort": "name",
+                        "select": "name,desc,ext"
+                    },
+                    "disableBasedOn": "!this.doc['property']",
+                    "queryKeys": [
+                        "ext.siteId"
+                    ],
+                    "queryValues": [
+                        "property.value"
+                    ],
+                    "optionTableColumns": [
+                        "name",
+                        "desc"
+                    ],
+                    "optionTableColumnHeaders": [
+                        "Code",
+                        "Name"
+                    ],
+                    "invalidErrorMessage": "Please select a Location from the list"
+                },
+                {
+                    "field": "date",
+                    "type": "datetime",
+                    "input-type": "datetime",
+                    "label": "Receipt Date/Time",
+                    "defaultValue": "current-date",
+                    "required": true
+                },
+                {
+                    "field": "ptVesting",
+                    "type": "string",
+                    "input-type": "dropdown",
+                    "label": "Point Vesting",
+                    "displayFields": ["label"],
+                    "model": "enums",
+                    "query": {
+                        "type": "PointVestingType",
+                        "lang": "en"
+                    },
+                    "initLimit": 10,
+                    "defaultValue": "Available Pending 7-days"
+                },
+                {
+                    "field": "pointsServiceNote",
+                    "type": "string",
+                    "input-type": "textarea",
+                    "label": "Enter Note"
+                }
+            ],
+            "append-to-activity": [
+                {
+                    "field": "locationId",
+                    "fetchKey": "location._id"
+                },
+                {
+                    "field": "couponCode",
+                    "fetchKey": "purse.name"
+                },
+                {
+                    "field": "reasonCode",
+                    "fetchKey": "reasonCode.value"
+                },
+                {
+                    "field": "srcChannelID",
+                    "fetchKey": "location.name"
+                },
+                {
+                    "field": "value",
+                    "fetchKey": "value"
+                },
+                {
+                    "field": "targetProgram",
+                    "fetchKey": "purse.program"
+                },
+                {
+                    "field": "date",
+                    "fetchKey": "date"
+                },
+                {
+                    "field": "ext.comment",
+                    "fetchKey": "pointsServiceNote"
+                }
+            ],
+            "option-filters": [],
+            "activity-template": {
+                "type": "Adjustment",
+                "srcChannelType": "MCP",
+                "externalTxnId": "",
+                "currencyCode": "USD"
+            },
+            "disableSavingNote": true,
+            "label": "Hoka Reward Points"
+        },
+        "previous-period-balance": {
+      "listview": {
+        "tableName": "Previous Purse Balances",
+        "data": [
+          {
+            "field": "policyId.periodStartDate",
+            "label": "Period Start Date",
+            "type": "date",
+            "sortDisabled": true,
+            "pipe": "dateTimeFormat",
+            "default": "-"
+          },
+          {
+            "field": "policyId.periodEndDate",
+            "label": "Period End Date",
+            "type": "date",
+            "sortDisabled": true,
+            "pipe": "dateTimeFormat"
+          },
+          {
+            "field": "policyId.periodCloseDate",
+            "label": "Period Close Date",
+            "type": "date",
+            "sortDisabled": true,
+            "pipe": "dateTimeFormat"
+          },
+          {
+            "field": "availBalance",
+            "label": "Closing Balance",
+            "type": "number",
+            "sortDisabled": true,
+            "pipe": "number",
+            "handler": "getElementBalance",
+            "default": 0
+          }
+        ]
+      }
+        },
+        "locked-points": {
+        "listview": {
+            "tableName": "Locked Points Details",
+            "header": "Locked Points Details",
+            "data": [
+                {
+                    "field": "points",
+                    "label": "Locked Points",
+                    "type": "number",
+                    "pipe": "number",
+                    "default": 0
+                },
+                {
+                    "field": "lockedTillDate",
+                    "label": "Locked Until",
+                    "type": "date",
+                    "pipe": "dateTimeFormat",
+                    "default": "-"
+                },
+                {
+                    "label": "Actions",
+                    "type": "actions",
+                    "field": "__actions",
+                    "sortDisabled": true
+                }
+            ],
+            "actions": [
+                {
+                    "text": "Unlock",
+                    "handler": "unlockPoints",
+                    "desc": "Unlock Points",
+                    "ref": "unlock-points"
+                }
+            ],
+            "tableStyle": "dynamic-table"
+        }
+        },
+        "unlock-points": {
+        "title": "Unlock Points",
+        "template": {
+            "type": "Unlock Points",
+            "srcChannelType": "MCP",
+            "srcChannelID": "Corporate",
+            "value": "{record.points}",
+            "couponCode": "{record.parentPurse.name}"
+        },
+        "extTxnPrefix": "mcpUnlockPoints-",
+        "closeHandler": "populatePurses",
+        "successMessage": "Points unlocked successfully.",
+        "errorMessage": "Error while unlocking points."
+        },
+        "adjust-points": {
+        "title": "Adjust Points",
+        "label": "Adjust Points",
+        "form": [
+            {
+                "field": "purse",
+                "type": "string",
+                "label": "Select purse",
+                "input-type": "dropdown",
+                "displayFields": ["name"],
+                "model": "pursepolicies",
+                "query": {
+                    "name": {
+                        "$in": [
+                            "Points",
+                            "Spend"
+                        ]
+                    },
+                    "program": "{memberData.program._id}"
+                },
+                "defaultValue": "Points",
+                "createIfNotExists": false,
+                "initLimit": 100,
+                "invalidErrorMessage": "Please select a purse from the list"
+            },
+            {
+                "field": "value",
+                "type": "number",
+                "input-type": "number",
+                "required": true,
+                "autofocus": true,
+                "label": "{doc.purse.name}"
+            },
+            {
+                "field": "reasonCode",
+                "type": "string",
+                "label": "Reason Code",
+                "input-type": "autocomplete",
+                "displayFields": ["label"],
+                "model": "enums",
+                "selectAllOnClick": true,
+                "query": {
+                    "type": "ActivityReasonCode",
+                    "context": "AdjustPoints",
+                    "parVal": null,
+                    "lang": "en"
+                },
+                "queryOptions": {
+                    "sort": "label"
+                },
+                "createIfNotExists": false,
+                "required": true,
+                "initLimit": 100,
+                "invalidErrorMessage": "Please select a Reason Code from the list"
+            },
+            {
+                "field": "accountingType",
+                "type": "string",
+                "label": "Accounting Type",
+                "input-type": "dropdown",
+                "displayFields": ["label"],
+                "model": "enums",
+                "dependsOn": [
+                    "reasonCode"
+                ],
+                "query": {
+                    "type": "AccountingType",
+                    "context": "{doc.purse.name}",
+                    "lang": "en"
+                },
+                "defaultToFirstVal": false,
+                "defaultValue": "{doc.reasonCode.ext.defaultAcctType}",
+                "defaultValueQueryKey": "value"
+            },
+            {
+                "field": "brandCode",
+                "type": "string",
+                "label": "Brand Code",
+                "input-type": "dropdown",
+                "displayFields": ["label"],
+                "model": "enums",
+                "query": {
+                    "type": "BrandCode",
+                    "context": "MCP",
+                    "lang": "en"
+                },
+                "defaultToFirstVal": false
+            }
+        ],
+        "template": {
+            "type": "Adjustment",
+            "srcChannelType": "MCP",
+            "srcChannelID": "Corporate",
+            "value": "{doc.value}",
+            "reasonCode": "{doc.reasonCode.value}",
+            "couponCode": "{doc.purse.name}",
+            "currencyCode": "{doc.purse.ext.ptsCurrCode}",
+            "ext.brandCode": "{doc.brandCode.value}",
+            "ext.sourceCode": "{doc.accountingType.value}"
+        },
+        "closeSideNavWith": "Purse",
+        "extTxnPrefix": "mcpPointAdj-",
+        "successMessage": "Points adjusted successfully.",
+        "errorMessage": "Error while adjusting points."
+        },
+        "transfer-in": {
+        "title": "Transfer IN",
+        "form": [
+            {
+                "field": "value",
+                "type": "number",
+                "input-type": "number",
+                "maxDecDigits": 2,
+                "label": "Enter Amount",
+                "required": true,
+                "min": 1
+            },
+            {
+                "field": "reasonCode",
+                "type": "string",
+                "label": "Reason Code",
+                "input-type": "autocomplete",
+                "displayFields": ["label"],
+                "model": "enums",
+                "required": true,
+                "query": {
+                    "type": "ActivityReasonCode",
+                    "parVal": null,
+                    "lang": "en",
+                    "context": "TransferPoints"
+                },
+                "queryOptions": {
+                    "sort": "label"
+                },
+                "initLimit": 100,
+                "invalidErrorMessage": "Please select a Reason Code from the list"
+            },
+            {
+                "field": "subReasonCode",
+                "type": "string",
+                "label": "Sub Reason Code",
+                "input-type": "autocomplete",
+                "displayFields": ["label"],
+                "model": "enums",
+                "dependsOn": [
+                    "reasonCode"
+                ],
+                "query": {
+                    "parType": "ActivityReasonCode",
+                    "parVal": "{doc.reasonCode.value}",
+                    "lang": "en",
+                    "context": "TransferPoints"
+                },
+                "queryOptions": {
+                    "sort": "label"
+                },
+                "validations": [
+                    {
+                        "key": "subReasonCode",
+                        "label": "Sub Reason Code",
+                        "category": "DISABLE_IF_NO_INPUT",
+                        "model": "enums",
+                        "query": {
+                            "parType": "ActivityReasonCode",
+                            "parVal": "{doc.reasonCode.value}",
+                            "lang": "en"
+                        },
+                        "queryOptions": {
+                            "select": "_id"
+                        }
+                    }
+                ],
+                "initLimit": 100,
+                "invalidErrorMessage": "Please select a Sub Reason Code from the list"
+            }
+        ],
+        "template": {
+            "type": "Point Transfer",
+            "value": "{doc.value}",
+            "reasonCode": "{doc.reasonCode.value}",
+            "subReasonCode": "{doc.subReasonCode.value}",
+            "srcChannelType": "MCP",
+            "srcChannelID": "Corporate"
+        },
+        "closeSideNavWith": "Purse",
+        "submitHandler": "submitTransfer"
+        },
+        "transfer-out": {
+            "title": "Transfer OUT",
+            "form": [
+                {
+                    "field": "value",
+                    "type": "number",
+                    "input-type": "number",
+                    "maxDecDigits": 2,
+                    "label": "Enter Amount",
+                    "required": true,
+                    "min": 1
+                },
+                {
+                    "field": "reasonCode",
+                    "type": "string",
+                    "label": "Reason Code",
+                    "input-type": "autocomplete",
+                    "displayFields": ["label"],
+                    "model": "enums",
+                    "required": true,
+                    "query": {
+                        "type": "ActivityReasonCode",
+                        "parVal": null,
+                        "lang": "en",
+                        "context": "TransferPoints"
+                    },
+                    "queryOptions": {
+                        "sort": "label"
+                    },
+                    "initLimit": 100,
+                    "invalidErrorMessage": "Please select a Reason Code from the list"
+                },
+                {
+                    "field": "subReasonCode",
+                    "type": "string",
+                    "label": "Sub Reason Code",
+                    "input-type": "autocomplete",
+                    "displayFields": ["label"],
+                    "model": "enums",
+                    "dependsOn": [
+                        "reasonCode"
+                    ],
+                    "query": {
+                        "parType": "ActivityReasonCode",
+                        "parVal": "{doc.reasonCode.value}",
+                        "lang": "en",
+                        "context": "TransferPoints"
+                    },
+                    "queryOptions": {
+                        "sort": "label"
+                    },
+                    "validations": [
+                        {
+                            "key": "subReasonCode",
+                            "label": "Sub Reason Code",
+                            "category": "DISABLE_IF_NO_INPUT",
+                            "model": "enums",
+                            "query": {
+                                "parType": "ActivityReasonCode",
+                                "parVal": "{doc.reasonCode.value}",
+                                "lang": "en"
+                            },
+                            "queryOptions": {
+                                "select": "_id"
+                            }
+                        }
+                    ],
+                    "initLimit": 100,
+                    "invalidErrorMessage": "Please select a Sub Reason Code from the list"
+                }
+            ],
+            "template": {
+                "type": "Point Transfer",
+                "value": "{doc.value}",
+                "reasonCode": "{doc.reasonCode.value}",
+                "subReasonCode": "{doc.subReasonCode.value}",
+                "srcChannelType": "MCP",
+                "srcChannelID": "Corporate"
+            },
+            "closeSideNavWith": "Purse",
+            "submitHandler": "submitTransfer"
+        }
+    },
+    "rewards": {
+        "listview": {
+            "hideDateFilter": true,
+            "data": [
+                {
+                    "field": "policyId.name",
+                    "uniqueField": "name",
+                    "label": "Name",
+                    "type": "string"
+                },
+                {
+                    "field": "effectiveDate",
+                    "label": "Effective Date",
+                    "type": "date",
+                    "pipe": "dateOnlyFormat"
+                },
+                {
+                    "field": "expiresOn",
+                    "label": "Expiration Date",
+                    "type": "date",
+                    "pipe": "dateOnlyFormat"
+                },
+                {
+                    "field": "redemptionDate",
+                    "label": "Redemption Date",
+                    "type": "date",
+                    "pipe": "dateOnlyFormat"
+                },
+                {
+                    "field": "status",
+                    "label": "Status",
+                    "type": "string",
+                    "default": "-"
+                },
+                {
+                    "field": "policyId.desc",
+                    "uniqueField": "description",
+                    "isExpandField": true,
+                    "label": "Description",
+                    "default": "-",
+                    "type": "text"
+                },
+                {
+                    "field": "issueValue",
+                    "label": "Issued value",
+                    "type": "number",
+                    "default": "-"
+                },
+                {
+                    "field": "ext.vendorRwdCode",
+                    "label": "Vendor Reward Code",
+                    "type": "string",
+                    "default": "-"
+                },
+                {
+                    "field": "ext.date",
+                    "label": "Fulfilment Date",
+                    "default": "-",
+                    "type": "date",
+                    "pipe": "dateOnlyFormat"
+                },
+                {
+                    "field": "ext.status",
+                    "label": "Fulfilment Status",
+                    "default": "-",
+                    "type": "string"
+                },
+                {
+                    "field": "ext.message",
+                    "label": "Fulfilment Message",
+                    "default": "-",
+                    "type": "string"
+                }
+            ],
+            "actions": [
+                {
+                    "text": "Return",
+                    "handler": "voidReward",
+                    "postActivity": true,
+                    "desc": "Return Reward",
+                    "dispHandler": "canDispVoid"
+                },
+                {
+                    "text": "Split",
+                    "handler": "processActivity",
+                    "ref": "split-reward",
+                    "desc": "Split Reward",
+                    "dispHandler": "canDispSplit"
+                },
+                {
+                    "text": "Renew",
+                    "desc": "Renew Reward",
+                    "dispHandler": "canDispRenew",
+                    "handler": "openRenewForm",
+                    "ref": "renew-reward",
+                    "permissions": {
+                        "activity": [
+                            "create"
+                        ],
+                        "renewReward": [
+                            "update"
+                        ]
+                    }
+                }
+            ],
+            "void-reward": {
+                "activity-template": {
+                    "type": "Void Reward",
+                    "srcChannelType": "MCP",
+                    "srcChannelID": "Corporate"
+                },
+                "confirm-dialog": {
+                    "hide": false,
+                    "header": "Confirm returning the reward",
+                    "message": "Are you sure you want to return the reward ",
+                    "viewType": "alert",
+                    "okBtnLabel": "Yes",
+                    "closeBtnLabel": "No"
+                },
+                "successMessage": "The reward has been returned successfully.",
+                "errorMessage": "Error occurred while the reward was being returned."
+            },
+            "isExpandable": true,
+            "getDivisions": true,
+            "refresh": "populateRewards",
+            "rewardTypes": {
+                "Redeemed": "Redeemed",
+                "Cancelled": "Cancelled",
+                "Expired": "Expired",
+                "Active": "Active",
+                "All": "All"
+            }
+        },
+        "split-reward": {
+        "title": "Split Reward",
+        "form": [
+            {
+                "field": "value",
+                "type": "number",
+                "label": "Split Value",
+                "input-type": "number",
+                "required": true,
+                "selectAllOnClick": true
+            },
+            {
+                "field": "reasonCode",
+                "type": "string",
+                "label": "Reason Code",
+                "input-type": "autocomplete",
+                "displayFields": ["label"],
+                "model": "enums",
+                "query": {
+                    "type": "ActivityReasonCode",
+                    "context": "SplitReward",
+                    "parVal": null,
+                    "lang": "en"
+                },
+                "queryOptions": {
+                    "sort": "label"
+                },
+                "required": true,
+                "createIfNotExists": false,
+                "initLimit": 100,
+                "invalidErrorMessage": "Please select a Reason Code from the list"
+            }
+        ],
+        "template": {
+            "value": "{doc.value}",
+            "reasonCode": "{doc.reasonCode.value}",
+            "type": "Void Reward",
+            "srcChannelType": "MCP",
+            "srcChannelID": "Corporate"
+        },
+        "submitHandler": "splitReward"
+        },
+        "add-reward": {
+        "title": "Add Reward",
+        "form": [
+            {
+                "field": "item",
+                "type": "string",
+                "input-type": "autocomplete",
+                "required": true,
+                "label": "Select Reward",
+                "model": "rewardpolicies",
+                "selectAllOnClick": true,
+                "query": {
+                    "program": {
+                        "$in": "{currentFilter.programIds}"
+                    },
+                    "intendedUse": "Reward",
+                    "effectiveDate": {
+                        "$lte": "{doc.date}"
+                    },
+                    "expirationDate": {
+                        "$gte": "CURRENT_DATE"
+                    },
+                    "divisions": {
+                        "$in": "{user.possibleDivisions}"
+                    },
+                    "isAppeasement": true
+                },
+                "excludePossibleDivsFromUser": [
+                    "Admin"
+                ],
+                "queryOptions": {
+                    "limit": 10,
+                    "sort": "name",
+                    "select": "name,program"
+                },
+                "displayFields": ["name"],
+                "initLimit": 10
+            },
+            {
+                "field": "reasonCode",
+                "type": "string",
+                "label": "Reason Code",
+                "input-type": "autocomplete",
+                "displayFields": ["label"],
+                "model": "enums",
+                "required": true,
+                "query": {
+                    "type": "ActivityReasonCode",
+                    "parVal": null,
+                    "lang": "en",
+                    "context": "AddReward"
+                },
+                "queryOptions": {
+                    "sort": "label"
+                },
+                "initLimit": 100,
+                "invalidErrorMessage": "Please select a Reason Code from the list"
+            },
+            {
+                "field": "subReasonCode",
+                "type": "string",
+                "label": "Sub Reason Code",
+                "input-type": "autocomplete",
+                "displayFields": ["label"],
+                "model": "enums",
+                "dependsOn": [
+                    "reasonCode"
+                ],
+                "query": {
+                    "parType": "ActivityReasonCode",
+                    "parVal": "{doc.reasonCode.value}",
+                    "lang": "en",
+                    "context": "AddReward"
+                },
+                "queryOptions": {
+                    "sort": "label"
+                },
+                "validations": [
+                    {
+                        "key": "subReasonCode",
+                        "label": "Sub Reason Code",
+                        "category": "DISABLE_IF_NO_INPUT",
+                        "model": "enums",
+                        "query": {
+                            "parType": "ActivityReasonCode",
+                            "parVal": "{doc.reasonCode.value}",
+                            "lang": "en"
+                        },
+                        "queryOptions": {
+                            "select": "_id"
+                        }
+                    }
+                ],
+                "initLimit": 100,
+                "invalidErrorMessage": "Please select a Sub Reason Code from the list"
+            }
+        ],
+        "template": {
+            "type": "Add Reward",
+            "couponCode": "{doc.item.name}",
+            "srcChannelType": "MCP",
+            "srcChannelID": "Corporate",
+            "reasonCode": "{doc.reasonCode.value}",
+            "subReasonCode": "{doc.subReasonCode.value}"
+        },
+        "validations": [],
+        "permissions": {
+            "mcpActAddReward": [
+                "update"
+            ]
+        },
+        "pickProgFrom": "doc.item.program",
+        "closeHandler": "populateRewards",
+        "extTxnPrefix": "mcpAddReward-",
+        "successMessage": "Add Reward transaction processed successfully.",
+        "errorMessage": "Error while reward being added."
+        }
+    },
+    "coupons": {
+        "listview": {
+            "data": [
+                {
+                    "field": "policyId.name",
+                    "uniqueField": "CName",
+                    "alternateField": "name",
+                    "label": "Name",
+                    "type": "string"
+                },
+                {
+                    "field": "policyId.effectiveDate",
+                    "label": "Effective Date",
+                    "alternateField": "effectiveDate",
+                    "type": "date",
+                    "pipe": "localDate"
+                },
+                {
+                    "field": "expiresOn",
+                    "label": "Expiration Date",
+                    "alternateField": "expirationDate",
+                    "type": "date",
+                    "pipe": "localDate"
+                },
+                {
+                    "field": "redemptionDate",
+                    "label": "Redemption Date",
+                    "type": "date",
+                    "pipe": "dateTimeFormat"
+                },
+                {
+                    "field": "status",
+                    "label": "Status",
+                    "type": "string",
+                    "default": "-"
+                },
+                {
+                    "field": "policyId.desc",
+                    "isExpandField": true,
+                    "uniqueField": "desc",
+                    "alternateField": "desc",
+                    "label": "Description",
+                    "type": "text",
+                    "default": "-"
+                }
+            ],
+            "actions": [
+                {
+                    "text": "Renew",
+                    "desc": "Renew Coupon",
+                    "dispHandler": "canDispRenew",
+                    "handler": "openRenewForm",
+                    "ref": "renew-coupon",
+                    "permissions": {
+                        "Activity": [
+                            "create"
+                        ],
+                        "renewCoupon": [
+                            "update"
+                        ]
+                    }
+                }
+            ],
+            "isExpandable": true,
+            "refresh": "populateCoupons",
+            "label": "Marketplace Rewards",
+            "showExpiredCoupons": true
+        },
+        "checkPermOnAddCoupon": true,
+        "add-coupon": {
+        "title": "Add Coupon",
+        "form": [
+            {
+                "field": "coupon",
+                "type": "string",
+                "label": "Select Coupon",
+                "input-type": "dropdown",
+                "displayFields": ["name"],
+                "options": true,
+                "optionsFilterHandler": "getCoupons",
+                "required": true,
+                "defaultToFirstVal": true
+            }
+        ],
+        "template": {
+            "type": "Adjustment Coupon",
+            "value": 0,
+            "couponCode": "{doc.coupon.name}",
+            "srcChannelType": "Staff",
+            "srcChannelID": "Corporate",
+            "targetProgram": "{doc.coupon.program}"
+        },
+        "validations": [],
+        "mandatoryAction": "giveOfferByLookup",
+        "closeSideNavWith": "Coupon",
+        "extTxnPrefix": "mcpCouponAdj-",
+        "successMessage": "Added Coupon Successfully",
+        "errorMessage": "Unable to add coupon, please try again"
+    }
+    },
+    "segments": {
+        "listview": {
+            "hideDisableMember": true,
+            "showAddSegments": true,
+            "data": [
+                {
+                    "field": "name",
+                    "label": "Name",
+                    "type": "string"
+                },
+                {
+                    "field": "ext.remark",
+                    "label": "Remark",
+                    "default": "-",
+                    "type": "string"
+                },
+                {
+                    "field": "createdAt",
+                    "label": "Created At",
+                    "type": "date",
+                    "pipe": "dateTimeFormat"
+                },
+                {
+                    "field": "createdBy",
+                    "label": "Created By",
+                    "type": "String",
+                    "default": "-",
+                    "fetchFromMap": true,
+                    "model": "users",
+                    "queryKey": "_id",
+                    "displayFields": ["login"]
+                },
+                {
+                    "field": "updatedBy",
+                    "label": "Updated By",
+                    "type": "String",
+                    "default": "-",
+                    "fetchFromMap": true,
+                    "model": "users",
+                    "queryKey": "_id",
+                    "displayFields": ["login"]
+                },
+                {
+                    "label": "Actions",
+                    "type": "actions",
+                    "field": "__actions",
+                    "sortDisabled": true
+                }
+            ],
+            "refresh": "populateSegments",
+            "actions": [
+                {
+                    "icon": "close",
+                    "dontNotApplyClass": true,
+                    "handler": "showRemoveSegmentConfirm",
+                    "desc": "Remove Segment",
+                    "permissions": {
+                        "memberSegment": [
+                            "delete"
+                        ]
+                    }
+                }
+            ],
+            "remove-segment": {
+                "confirm-dialog": {
+                    "hide": false,
+                    "header": "Remove Segment",
+                    "message": "Are you sure that you want to delete ",
+                    "viewType": "alert",
+                    "okBtnLabel": "Yes",
+                    "closeBtnLabel": "No"
+                },
+                "successMessage": "The segment has been removed successfully.",
+                "errorMessage": "Error occurred while the segment was being removed."
+            }
+        },
+        "add-segment": {
+        "title": "Add Segment",
+        "form": [
+            {
+                "field": "segment",
+                "type": "string",
+                "label": "Segment",
+                "input-type": "autocomplete",
+                "displayFields": ["name"],
+                "model": "segments",
+                "filterHandler": "filterMemberSegments",
+                "required": true,
+                "initLimit": 100,
+                "invalidErrorMessage": "Please select a Segment from the list"
+            }
+        ],
+        "template": {
+            "member": "{memberId}",
+            "segment": "{doc.segment._id}"
+        },
+        "permissions": {
+            "memberSegment": [
+            "create"
+            ],
+            "mcpSegment": [
+            "create"
+            ]
+        },
+        "submitHandler": "addSegments",
+        "validations": [],
+        "successMessage": "Added segment successfully.",
+        "errorMessage": "Error while segment being added."
+        }
+    },
+    "preferences": {
+        "listview": {
+            "showAddPreference": true,
+            "data": [
+                {
+                    "field": "name",
+                    "label": "Name",
+                    "type": "string"
+                },
+                {
+                    "field": "value",
+                    "label": "Value",
+                    "type": "string"
+                },
+                {
+                    "field": "optedInDate",
+                    "label": "Consent Date",
+                    "type": "date",
+                    "pipe": "dateTimeFormat"
+                },
+                {
+                    "field": "createdBy",
+                    "label": "Created By",
+                    "type": "String",
+                    "default": "-",
+                    "fetchFromMap": true,
+                    "model": "users",
+                    "queryKey": "_id",
+                    "displayFields": ["login"]
+                },
+                {
+                    "field": "updatedBy",
+                    "label": "Updated By",
+                    "type": "String",
+                    "default": "-",
+                    "fetchFromMap": true,
+                    "model": "users",
+                    "queryKey": "_id",
+                    "displayFields": ["login"]
+                },
+                {
+                    "label": "Actions",
+                    "type": "actions",
+                    "field": "__actions",
+                    "sortDisabled": true
+                }
+            ],
+            "refresh": "populatePreferences",
+            "actions": [
+                {
+                    "icon": "close",
+                    "dontNotApplyClass": true,
+                    "handler": "showRemovePreferenceConfirm",
+                    "desc": "Remove Preference",
+                    "permissions": {
+                        "memberPreference": [
+                            "delete"
+                        ],
+                        "actMemberPreference": [
+                            "delete"
+                        ]
+                    }
+                }
+            ],
+            "remove-preference": {
+                "confirm-dialog": {
+                    "hide": false,
+                    "header": "Remove Preference",
+                    "message": "Are you sure that you want to delete ",
+                    "viewType": "alert",
+                    "okBtnLabel": "Yes",
+                    "closeBtnLabel": "No"
+                },
+                "template": {
+                    "type": "Remove Preference",
+                    "srcChannelID": "Corporate",
+                    "srcChannelType": "MCP"
+                },
+                "extTxnPrefix": "mcpRemovePref-",
+                "successMessage": "The preference has been removed successfully.",
+                "errorMessage": "Error occurred while the preference was being removed."
+            }
+        },
+        "add-preference": {
+        "title": "Add Preference",
+        "form": [
+            {
+                "field": "preference",
+                "type": "string",
+                "label": "Preference",
+                "input-type": "autocomplete",
+                "displayFields": ["label"],
+                "model": "enums",
+                "filterHandler": "filterMemberPreference",
+                "required": true,
+                "query": {
+                    "type": "MemberPreferenceName",
+                    "lang": "en"
+                },
+                "queryOptions": {
+                    "sort": "label"
+                },
+                "initLimit": 100,
+                "invalidErrorMessage": "Please select a Preference from the list"
+            },
+            {
+                "field": "value",
+                "type": "string",
+                "label": "Value",
+                "required": true
+            },
+            {
+                "field": "optedInDate",
+                "type": "datetime",
+                "input-type": "datetime",
+                "label": "Date of opt-in",
+                "maxDate": true,
+                "required": true,
+                "defaultValue": "current-date"
+            }
+        ],
+        "template": {
+            "type": "Add Preference",
+            "srcChannelType": "MCP",
+            "couponCode": "{doc.preference.value}",
+            "srcChannelID": "Corporate",
+            "date": "{doc.optedInDate}",
+            "ext.preferenceValue": "{doc.value}"
+        },
+        "validations": [],
+        "closeHandler": "populatePreferences",
+        "extTxnPrefix": "mcpAddPref-",
+        "successMessage": "Added preference successfully.",
+        "errorMessage": "Error while preference being added."
+        }
+    },
+    "service-notes": {
+        "listview": {
+            "data": [
+                {
+                    "field": "createdAt",
+                    "label": "Created At",
+                    "type": "date",
+                    "pipe": "dateTimeFormat"
+                },
+                {
+                    "field": "createdBy.email",
+                    "uniqueField": "user",
+                    "label": "Added By",
+                    "type": "string"
+                },
+                {
+                    "field": "note",
+                    "label": "Note",
+                    "type": "string"
+                }
+            ],
+            "refresh": "populateNotes"
+        }
+    },
+    "search-results": {
+        "listview": {
+            "data": [
+                {
+                    "field": "lid",
+                    "label": "Loyalty ID",
+                    "type": "string"
+                },
+                {
+                    "field": "firstName",
+                    "label": "First Name",
+                    "type": "string"
+                },
+                {
+                    "field": "lastName",
+                    "label": "Last Name",
+                    "type": "string"
+                },
+                {
+                    "field": "altLid",
+                    "label": "Alt ID",
+                    "type": "string"
+                },
+                {
+                    "field": "email",
+                    "label": "Email Address",
+                    "type": "string"
+                },
+                {
+                    "field": "cellPhone",
+                    "label": "Phone Number",
+                    "type": "string"
+                },
+                {
+                    "field": "program.name",
+                    "label": "Market",
+                    "type": "string",
+                    "default": "-"
+                },
+                {
+                    "field": "clickArrow",
+                    "type": "button",
+                    "icon": "mdi mdi-arrow-right mdi-24px"
+                }
+            ]
+        }
+    },
+    "banner": {
+        "activity-template": {
+            "type": "MCP Member Alert",
+            "srcChannelType": "MCP",
+            "srcChannelID": "Corporate",
+            "currencyCode": "USD"
+        }
+    },
+    "streaks-summary": {
+        "listview": {
+            "data": [
+                {
+                    "field": "policyId.name",
+                    "label": "Name",
+                    "type": "string"
+                },
+                {
+                    "field": "policyId.description",
+                    "label": "Description",
+                    "type": "string"
+                },
+                {
+                    "field": "status",
+                    "label": "Status",
+                    "type": "string"
+                },
+                {
+                    "field": "startedAt",
+                    "label": "Started At",
+                    "type": "date",
+                    "pipe": "dateTimeFormat"
+                },
+                {
+                    "field": "changedAt",
+                    "label": "Changed At",
+                    "type": "date",
+                    "pipe": "dateTimeFormat"
+                },
+                {
+                    "field": "endedAt",
+                    "label": "Ended At",
+                    "type": "date",
+                    "pipe": "dateTimeFormat"
+                },
+                {
+                    "field": "expandedDetail",
+                    "isExpandField": true,
+                    "label": " ",
+                    "type": "table",
+                    "ref": "streak-goals",
+                    "key": "streak-goals",
+                    "hideFilter": true,
+                    "hidePagination": true,
+                    "handler": "fetchData"
+                },
+                {
+                    "field": "clickArrow",
+                    "type": "button",
+                    "childConfig": "Streak Details",
+                    "icon": "mdi mdi-arrow-right mdi-24px",
+                    "showPopup": "postStreakProgressActivity",
+                    "viewType": "bulletView"
+                }
+            ],
+            "isExpandable": true,
+            "refresh": "populateStreaks",
+            "actions": [
+                {
+                    "text": "Cancel",
+                    "handler": "streakCancel",
+                    "desc": "StreakCancel",
+                    "ref": "streak-cancel"
+                }
+            ]
+        },
+         "streak-goals": {
+        "listview": {
+            "data": [
+                {
+                    "field": "name",
+                    "label": "Name",
+                    "type": "string"
+                },
+                {
+                    "field": "desc",
+                    "label": "Description",
+                    "type": "string"
+                },
+                {
+                    "field": "status",
+                    "label": "Status",
+                    "type": "string"
+                },
+                {
+                    "field": "value",
+                    "label": "Value",
+                    "type": "string"
+                },
+                {
+                    "field": "target",
+                    "label": "Target",
+                    "type": "string",
+                    "default": "-"
+                },
+                {
+                    "field": "startedAt",
+                    "label": "Started At",
+                    "type": "date",
+                    "pipe": "dateTimeFormat"
+                },
+                {
+                    "field": "changedAt",
+                    "label": "Changed At",
+                    "type": "date",
+                    "pipe": "dateTimeFormat"
+                },
+                {
+                    "field": "endedAt",
+                    "label": "Ended At",
+                    "type": "date",
+                    "pipe": "dateTimeFormat"
+                },
+                {
+                    "field": "clickArrow",
+                    "type": "button",
+                    "icon": "mdi mdi-arrow-right mdi-24px",
+                    "showPopup": "populateESLogs",
+                    "childConfig": "streak-event-logs"
+                }
+            ],
+            "refresh": "populateStreaks"
+        }
+    },
+    "streak-event-logs": {
+        "listview": {
+            "header": "Streak Event Logs",
+            "tableName": "Activities",
+            "data": [
+                {
+                    "field": "actDate",
+                    "label": "Date",
+                    "type": "date",
+                    "pipe": "dateOnlyFormat",
+                    "ignoreFormattingInCSV": true,
+                    "applyPipeInCSV": "utcDate"
+                },
+                {
+                    "field": "actType",
+                    "label": "Type",
+                    "type": "String",
+                    "hasFilter": true,
+                    "default": "-"
+                },
+                {
+                    "field": "actLocationId.desc",
+                    "uniqueField": "location",
+                    "label": "Location",
+                    "type": "string",
+                    "default": "-",
+                    "queryKey": "_id",
+                    "displayFields": ["desc"],
+                    "model": "locations",
+                    "hasFilter": true,
+                    "setTitle": true
+                },
+                {
+                    "field": "actValue",
+                    "label": "Amount",
+                    "type": "number",
+                    "pipe": "currency",
+                    "decConfig": "zero",
+                    "default": "-",
+                    "hasFilter": true,
+                    "filterByDisplayValue": true
+                },
+                {
+                    "field": "actCurrencyCode",
+                    "label": "Currency",
+                    "type": "string",
+                    "default": "-",
+                    "hasFilter": true
+                },
+                {
+                    "field": "actReasonCode",
+                    "label": "Reason Code",
+                    "type": "string",
+                    "default": "-",
+                    "model": "enums",
+                    "queryKey": "value",
+                    "displayFields": ["label"],
+                    "hasFilter": true,
+                    "query": {
+                        "type": "ActivityReasonCode",
+                        "lang": "en"
+                    }
+                },
+                {
+                    "field": "goalChange",
+                    "label": "Goal Change",
+                    "type": "number",
+                    "pipe": "number",
+                    "default": "-",
+                    "hasFilter": true
+                },
+                {
+                    "field": "clickArrow",
+                    "type": "button",
+                    "icon": "mdi mdi-arrow-right mdi-24px",
+                    "showPopup": "fetchSideNavData",
+                    "pickProgram": true,
+                    "calculatePursesBalances": true,
+                    "quickPurseFilterNames": [
+                        "Spend",
+                        "Points"
+                    ],
+                    "viewType": "recordDetails",
+                    "childConfig": "streak-event-logs"
+                }
+            ],
+            "tableStyle": "dynamic-table",
+            "enableCsvExport": true,
+            "columnFilter": true,
+            "exportFileName": "Streak_Event_Logs",
+            "getRecordCfg": "streak-event-logs"
+        },
+        "record-details": {
+            "name": "Activity Details",
+            "data": [
+                {
+                    "field": "loyaltyID",
+                    "label": "Loyalty ID",
+                    "type": "string",
+                    "default": "-"
+                },
+                {
+                    "field": "date",
+                    "label": "Date",
+                    "type": "date",
+                    "pipe": "utcDate"
+                },
+                {
+                    "field": "createdAt",
+                    "label": "Posting Date",
+                    "type": "date",
+                    "pipe": "utcDate"
+                },
+                {
+                    "field": "type",
+                    "label": "Type",
+                    "type": "string",
+                    "default": "-"
+                },
+                {
+                    "field": "couponCode",
+                    "label": "Action Code",
+                    "type": "string",
+                    "default": "-"
+                },
+                {
+                    "field": "location.desc",
+                    "uniqueField": "location",
+                    "label": "Location",
+                    "type": "string",
+                    "default": "-",
+                    "expectFrom": "location",
+                    "queryKey": "_id",
+                    "displayFields": ["desc"],
+                    "model": "locations",
+                    "hasFilter": true,
+                    "setTitle": true
+                },
+                {
+                    "field": "currencyCode",
+                    "label": "Currency",
+                    "type": "string",
+                    "default": "-"
+                },
+                {
+                    "field": "value",
+                    "label": "Amount",
+                    "type": "number",
+                    "pipe": "currency",
+                    "subType": "currencyCode",
+                    "default": "-",
+                    "hasMultiplier": false
+                },
+                {
+                    "field": "Spend",
+                    "label": "+/- Spend",
+                    "type": "number",
+                    "defaultCurrency": "USD",
+                    "default": "-",
+                    "hasNegativeCheck": true
+                },
+                {
+                    "field": "Points",
+                    "label": "+/- Points",
+                    "type": "number",
+                    "pipe": "number",
+                    "default": "-",
+                    "hasNegativeCheck": true
+                },
+                {
+                    "field": "reasonCode",
+                    "label": "Reason Code",
+                    "type": "string",
+                    "default": "-",
+                    "model": "enums",
+                    "queryKey": "value",
+                    "displayFields": ["label"],
+                    "query": {
+                        "type": "ActivityReasonCode",
+                        "lang": "en"
+                    }
+                },
+                {
+                    "field": "subReasonCode",
+                    "label": "Sub Reason Code",
+                    "type": "string",
+                    "default": "-",
+                    "model": "enums",
+                    "queryKey": "value",
+                    "displayFields": ["label"],
+                    "query": {
+                        "type": "ActivityReasonCode",
+                        "lang": "en"
+                    }
+                },
+                {
+                    "field": "srcChannelType",
+                    "label": "Channel",
+                    "type": "string",
+                    "default": "-"
+                },
+                {
+                    "field": "externalTxnId",
+                    "label": "External Id",
+                    "type": "string",
+                    "default": "-"
+                }
+            ],
+            "popupCfg": {
+                "showPopup": "populateAccrualESLogs",
+                "handler": "populatePtMultipler"
+            }
+        }
+    }
+    },
+    "tier-history": {
+        "listview": {
+            "data": [
+                {
+                    "field": "date",
+                    "label": "Date",
+                    "type": "date",
+                    "pipe": "dateOnlyFormat",
+                    "sortBy": "createdAt"
+                },
+                {
+                    "field": "oldTierLevel",
+                    "label": "Old Tier",
+                    "type": "string",
+                    "default": "-"
+                },
+                {
+                    "field": "newTierLevel",
+                    "label": "New Tier",
+                    "type": "string",
+                    "default": "-"
+                },
+                {
+                    "field": "requalsOn",
+                    "label": "Expiration Date",
+                    "type": "date",
+                    "pipe": "dateOnlyFormat"
+                },
+                {
+                    "field": "user",
+                    "label": "User",
+                    "alternateField": [
+                        "createdBy.login"
+                    ],
+                    "type": "string",
+                    "default": "-"
+                },
+                {
+                    "field": "reason",
+                    "label": "Reason",
+                    "type": "string",
+                    "default": "-",
+                    "fetchFromMap": true,
+                    "model": "enums",
+                    "queryKey": "value",
+                    "displayFields": ["label"],
+                    "query": {
+                        "type": "ActivityReasonCode",
+                        "parVal": null,
+                        "lang": "en",
+                        "ignoreStatusCheck": true
+                    }
+                },
+                {
+                    "field": "subReason",
+                    "label": "Sub Reason",
+                    "type": "string",
+                    "default": "-",
+                    "fetchFromMap": true,
+                    "model": "enums",
+                    "queryKey": "value",
+                    "displayFields": ["label"],
+                    "query": {
+                        "type": "ActivityReasonCode",
+                        "lang": "en",
+                        "ignoreStatusCheck": true
+                    }
+                }
+            ],
+            "tableStyle": "dynamic-table",
+            "refresh": "populateHistory",
+            "showQuickTierFilters": true,
+            "quickTierFilterNames": ["Standard", "Legacy"],
+            "currentTierFilterName": "Standard"
+        },
+        "tier-adjustment": {
+        "title": "Adjust Tier Status",
+        "form": [
+          {
+            "field": "reasonCode",
+            "type": "string",
+            "label": "Reason Code",
+            "input-type": "autocomplete",
+            "displayFields": ["label"],
+            "model": "enums",
+            "required": true,
+            "query": {
+              "type": "ActivityReasonCode",
+              "context": "AdjustTier",
+              "parVal": null,
+              "lang": "en"
+            },
+            "queryOptions": {
+              "sort": "label"
+            },
+            "createIfNotExists": false,
+            "initLimit": 100,
+            "invalidErrorMessage": "Please select a Reason Code from the list"
+          },
+          {
+            "field": "subReasonCode",
+            "type": "string",
+            "label": "Sub Reason Code",
+            "input-type": "autocomplete",
+            "displayFields": ["label"],
+            "model": "enums",
+            "dependsOn": ["reasonCode"],
+            "query": {
+              "parType": "ActivityReasonCode",
+              "parVal": "{doc.reasonCode.value}",
+              "lang": "en"
+            },
+            "queryOptions": {
+              "sort": "label"
+            },
+            "validations": [
+              {
+                "key": "subReasonCode",
+                "label": "Sub Reason Code",
+                "category": "DISABLE_IF_NO_INPUT",
+                "model": "enums",
+                "query": {
+                  "parType": "ActivityReasonCode",
+                  "parVal": "{doc.reasonCode.value}",
+                  "lang": "en"
+                },
+                "queryOptions": {
+                  "select": "_id"
+                }
+              }
+            ],
+
+            "createIfNotExists": false,
+            "initLimit": 100,
+            "invalidErrorMessage": "Please select a Sub Reason Code from the list"
+          },
+          {
+            "field": "level",
+            "type": "string",
+            "label": "Select Tiers",
+            "input-type": "dropdown",
+            "displayFields": ["level.name"],
+            "model": "tierlevels",
+            "excludedLevels": ["Refused Name"],
+            "crh": "getTierLevels",
+            "crOpts": {
+              "currentLevel": "{memberData.tiers.0.level.name}"
+            },
+            "required": true,
+            "query": {
+              "primary": true,
+              "program" : "{program}"
+            },
+            "queryOptions": {
+              "select": "levels.number,levels.name,program"
+            }
+          },
+          {
+            "field": "note",
+            "type": "string",
+            "input-type": "textarea",
+            "label": "Enter Note"
+          }
+        ],
+        "template": {
+          "type": "Set Tier",
+          "srcChannelType": "MCP",
+          "srcChannelID": "Corporate",
+          "couponCode": "{doc.level.level.name}",
+          "reasonCode": "{doc.reasonCode.value}",
+          "subReasonCode": "{doc.subReasonCode.value}",
+          "ext.comment": "{doc.note}"
+        },
+        "permissions": {
+          "tierAdjustment": [
+            "update"
+          ]
+        },
+        "extTxnPrefix": "mcpAdjTier-",
+        "successMessage": "Tier Adjusted Successfully",
+        "errorMessage": "Unable to Adjust Tier",
+        "closeHandler": "populateHistAndUpdateMem"
+        },
+        "query-options": {
+            "sort": {
+                "date": -1,
+                "createdAt": -1
+            }
+        }
+    },
+    "merge-history": {
+        "listview": {
+            "data": [
+                {
+                    "field": "loyaltyId",
+                    "label": "Victim Id",
+                    "type": "string",
+                    "default": "-"
+                },
+                {
+                    "field": "firstName",
+                    "label": "First Name",
+                    "type": "string",
+                    "default": "-"
+                },
+                {
+                    "field": "lastName",
+                    "label": "Last Name",
+                    "type": "string",
+                    "default": "-"
+                },
+                {
+                    "field": "mergeReqDate",
+                    "label": "Merge Request Date",
+                    "type": "date",
+                    "default": "-",
+                    "pipe": "utcDate"
+                },
+                {
+                    "field": "mergeCompletionDate",
+                    "label": "Merge Completion Date",
+                    "type": "date",
+                    "default": "-",
+                    "pipe": "utcDate"
+                },
+                {
+                    "field": "unmergeReqDate",
+                    "label": "Unmerge Request Date",
+                    "type": "date",
+                    "default": "-",
+                    "pipe": "utcDate"
+                },
+                {
+                    "field": "unmergeCompletionDate",
+                    "label": "Unmerge Completion Date",
+                    "type": "date",
+                    "default": "-",
+                    "pipe": "utcDate"
+                },
+                {
+                    "field": "mergeStatus",
+                    "label": "Merge Status",
+                    "type": "string",
+                    "default": "-"
+                },
+                {
+                    "field": "unMergeStatus",
+                    "label": "UnMerge Status",
+                    "type": "string",
+                    "default": "-"
+                },
+                {
+                    "field": "clickArrow",
+                    "type": "button",
+                    "icon": "mdi mdi-arrow-right mdi-24px",
+                    "showRecordDetails": true
+                }
+            ],
+            "tableStyle": "dynamic-table",
+            "refresh": "getMergeHistory",
+            "showRecordDetails": true,
+            "query-options": {
+                "sort": {
+                    "updatedAt": -1
+                }
+            }
+        },
+        "record-details": {
+            "name": "Merge History Details",
+            "data": [
+                {
+                    "field": "loyaltyId",
+                    "label": "Loyalty Id",
+                    "type": "string"
+                },
+                {
+                    "field": "firstName",
+                    "label": "First Name",
+                    "type": "string",
+                    "default": "-"
+                },
+                {
+                    "field": "lastName",
+                    "label": "Last Name",
+                    "type": "string",
+                    "default": "-"
+                },
+                {
+                    "field": "email",
+                    "label": "Email",
+                    "type": "string",
+                    "default": "-"
+                },
+                {
+                    "field": "cellPhone",
+                    "label": "Phone",
+                    "type": "string",
+                    "default": "-"
+                },
+                {
+                    "field": "victimId",
+                    "label": "Victim Id",
+                    "type": "string"
+                },
+                {
+                    "field": "mergeReqDate",
+                    "label": "Merge Request Date",
+                    "type": "date",
+                    "default": "-",
+                    "pipe": "utcDate"
+                },
+                {
+                    "field": "mergeCompletionDate",
+                    "label": "Merge Completion Date",
+                    "type": "date",
+                    "default": "-",
+                    "pipe": "utcDate"
+                },
+                {
+                    "field": "unmergeReqDate",
+                    "label": "Unmerge Request Date",
+                    "type": "date",
+                    "default": "-",
+                    "pipe": "utcDate"
+                },
+                {
+                    "field": "unmergeCompletionDate",
+                    "label": "Unmerge Completion Date",
+                    "type": "date",
+                    "default": "-",
+                    "pipe": "utcDate"
+                },
+                {
+                    "field": "extMergeId",
+                    "label": "Ext Merge Id",
+                    "type": "string",
+                    "default": "-"
+                },
+                {
+                    "field": "mergeId",
+                    "label": "Merge Id",
+                    "type": "string"
+                },
+                {
+                    "field": "mergeStatus",
+                    "label": "Merge Status",
+                    "type": "string",
+                    "default": "-"
+                },
+                {
+                    "field": "unMergeStatus",
+                    "label": "UnMerge Status",
+                    "type": "string",
+                    "default": "-"
+                }
+            ]
+        }
+    },
+    "aggregates": {
+        "listview": {
+            "data": [
+                {
+                    "field": "metricName",
+                    "label": "Name",
+                    "type": "string",
+                    "default": "-"
+                },
+                {
+                    "field": "day",
+                    "label": "Day",
+                    "type": "date",
+                    "pipe": "dateOnlyIgnoringUtc",
+                    "default": "-",
+                    "showColumnHandler": "showAggColumn"
+                },
+                {
+                    "field": "week",
+                    "label": "Week",
+                    "type": "number",
+                    "default": "-",
+                    "showColumnHandler": "showAggColumn"
+                },
+                {
+                    "field": "month",
+                    "label": "Month",
+                    "type": "number",
+                    "default": "-",
+                    "showColumnHandler": "showAggColumn",
+                    "convertToMonthName": true
+                },
+                {
+                    "field": "quarter",
+                    "label": "Quarter",
+                    "type": "number",
+                    "default": "-",
+                    "showColumnHandler": "showAggColumn"
+                },
+                {
+                    "field": "halfYear",
+                    "label": "Half Year",
+                    "type": "number",
+                    "default": "-",
+                    "showColumnHandler": "showAggColumn"
+                },
+                {
+                    "field": "year",
+                    "label": "Year",
+                    "type": "number",
+                    "default": "-",
+                    "showColumnHandler": "showAggColumn"
+                },
+                {
+                    "field": "metricAggValue",
+                    "label": "Value",
+                    "type": "number",
+                    "default": "-"
+                },
+                {
+                    "field": "lastAggDate",
+                    "label": "Last Agg Date",
+                    "type": "date",
+                    "pipe": "dateTimeFormat",
+                    "default": "-"
+                }
+            ],
+            "row-filters": [],
+            "disableRowClick": true,
+            "refresh": "populateAggregates"
+        },
+        "aggregates-form": {
+        "title": "Aggregate Adjustment",
+        "form": [
+            {
+                "field": "name",
+                "type": "string",
+                "label": "Aggregate Name",
+                "displayFields": ["name"],
+                "input-type": "dropdown",
+                "required": true,
+                "model": "aggregatepolicies",
+                "query": {
+                    "program": {
+                        "$in": "{currentFilter.programIds}"
+                    }
+                },
+                "queryOptions": {
+                    "select": "name,aggregateTypes"
+                }
+            },
+            {
+                "field": "date",
+                "type": "datetime",
+                "input-type": "datetime",
+                "label": "Date/Time",
+                "defaultValue": "current-date",
+                "maxDate": true,
+                "required": true
+            },
+            {
+                "field": "value",
+                "type": "number",
+                "input-type": "number",
+                "label": "Enter Value",
+                "required": true
+            }
+        ],
+        "template": {
+            "type": "Aggregate Adjustment",
+            "couponCode": "{doc.name.name}",
+            "value": "{doc.value}",
+            "date": "{doc.date}",
+            "srcChannelType": "MCP",
+            "srcChannelID": "Corporate"
+        },
+        "permissions": {
+            "aggregatesBtn": [
+                "update"
+            ],
+            "activity": [
+                "create"
+            ]
+        },
+        "extTxnPrefix": "mcpAdjAggregates-"
+        }
+    },
+    "loyalty-id": {
+        "listview": {
+            "data": [
+                {
+                    "field": "ext.cardType",
+                    "label": "Card ID",
+                    "type": "string",
+                    "default": "-"
+                },
+                {
+                    "field": "loyaltyId",
+                    "label": "Loyalty Id",
+                    "type": "string"
+                },
+                {
+                    "field": "ext.cardBrand",
+                    "label": "Card Brand",
+                    "type": "string",
+                    "default": "-"
+                },
+                {
+                    "field": "ext.cardPlateCode",
+                    "label": "Card Plate Code",
+                    "type": "string",
+                    "default": "-"
+                },
+                {
+                    "field": "ext.isLuxe4LifeMember",
+                    "label": "Luxe For Life",
+                    "type": "string",
+                    "default": "-"
+                },
+                {
+                    "field": "ext.custRoleType",
+                    "label": "Customer Role Type",
+                    "type": "string",
+                    "default": "-"
+                },
+                {
+                    "field": "ext.cardLastFourNumber",
+                    "label": "Card Last Four Numbers",
+                    "type": "string",
+                    "default": "-"
+                },
+                {
+                    "field": "ext.isPostEnrollment",
+                    "label": "Is Post Enrollment",
+                    "type": "string",
+                    "default": "-"
+                },
+                {
+                    "field": "status",
+                    "label": "Status",
+                    "type": "string"
+                }
+            ],
+            "label": "Affiliations"
+        },
+        "filter-query": {
+            "name": "Card ID"
+        }
+    }
+}

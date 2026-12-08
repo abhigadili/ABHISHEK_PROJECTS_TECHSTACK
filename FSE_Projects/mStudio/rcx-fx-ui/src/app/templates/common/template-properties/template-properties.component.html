@@ -1,0 +1,12 @@
+<div class="form">
+  <app-dynamic-form
+    *ngIf="config"
+    [requiredData]="enumData"
+    [properties]="properties"
+    [data]="properties"
+    [config]="config"
+    [title]="'templateProperties'"
+    [handlers]="handler"
+    (formStatus)="updateFormGroup($event)">
+  </app-dynamic-form>
+</div>

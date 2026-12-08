@@ -1,0 +1,84 @@
+@import '@lm-org/rds/lib/rds.css';
+
+/* Tailwind directives removed - Tailwind is loaded in host app only to prevent style conflicts in micro frontends */
+
+.font-headline{
+   @apply !font-semibold;
+}
+.body-small-text-color{
+   color: #8e949c !important;
+}
+.typography-title-medium-text{
+   font-size: 20px !important;
+   line-height: 30px !important;
+}
+.typography-title-text{
+   font-size: 18px !important;
+   line-height: 28px !important;
+}
+.typography-label-medium{
+   font-size: 12px !important;
+   line-height: 16px !important;
+}
+.typography-title-text-color{
+   @apply typography-title-text;
+   color:  var(--md-sys-color-surface-variant) !important;
+}
+.justify-start-text{
+    justify-content: start !important;
+}
+.font-weight-headline{
+   @apply !font-medium;
+}
+.advanced-selectable-datatable .MuiDataGrid-root{
+   border: none;
+}
+.advanced-selectable-datatable .MuiDataGrid-container--top {
+   border-bottom-width: 1px !important;
+}
+.tree-view-node{
+   color: var(--md-sys-color-on-surface-variant) !important;
+}
+
+.child-active .expand-title .tree-view-node, 
+.button-active .expand-title .tree-view-node{
+    color: #0f61b3 !important;
+}
+
+.add-btn .expand-title .tree-view-node{
+    color: #0b4a87 !important;
+}
+
+.MuiMenu-list li {
+   height: 48px !important;
+}
+
+.MuiList-root .MuiMenu-list {
+   input:placeholder {
+      content: 'Search'!important;
+   }
+}
+.transform-modal .modal-content {
+   overflow-y: auto !important;
+   max-height: 70vh !important;
+}
+
+.table-filter-date-range-picker .MuiPickersInputBase-root .MuiPickersOutlinedInput-root {
+  height: 40px !important;
+}
+
+.table-filter-date-range-picker .MuiPickersInputBase-root {
+  height: 40px !important;
+}
+
+.table-filter-date-range-picker .MuiPickersOutlinedInput-root {
+  height: 40px !important;
+}
+
+.table-filter-date-range-picker .MuiInputBase-root {
+  height: 40px !important;
+}
+
+.mcp-drawer-component {
+   border-radius: 0px !important;
+ }

@@ -1,0 +1,12 @@
+/* Tailwind directives removed - Tailwind is loaded in host app only to prevent style conflicts in micro frontends */
+
+/* Basic font family setup - no !important to avoid conflicts with Tailwind */
+* {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
+}
+
+/* All specific overrides moved to styles.css to avoid conflicts with Tailwind utilities */
+
+.MuiPaper-rounded {
+    border-radius: 12px !important;
+}
