@@ -1,0 +1,11 @@
+# Add files here to ignore them from prettier formatting
+/dist
+/coverage
+/.nx/cache
+/.nx/workspace-data
+.angular
+
+# generated / data
+libs/api-contract/src/endpoints.generated.ts
+libs/i18n/src/phrases.json
+package-lock.json

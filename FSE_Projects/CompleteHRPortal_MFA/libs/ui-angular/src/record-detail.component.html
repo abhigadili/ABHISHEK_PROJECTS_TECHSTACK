@@ -1,0 +1,109 @@
+<div class="backdrop" (click)="close.emit()"></div>
+<aside class="panel" role="dialog" aria-modal="true">
+  @if (loading()) { <mat-progress-bar mode="indeterminate" /> } @if (rec(); as r) {
+  <div class="head">
+    <div style="min-width: 0">
+      <div class="hrp-muted" style="font-size: 12px">{{ ui.singular }} · {{ r.refCode }}</div>
+      <h2>{{ r.title }}</h2>
+      <hrp-status-chip [status]="r.status" />
+    </div>
+    <span class="hrp-spacer"></span>
+    @if (r.canEdit) { <button mat-icon-button aria-label="edit" (click)="edit.emit(r)"><hrp-icon name="edit" /></button
+    ><button mat-icon-button aria-label="delete" (click)="remove(r)"><hrp-icon name="delete_outline" /></button> }
+    <button mat-icon-button aria-label="close" (click)="close.emit()"><hrp-icon name="close" /></button>
+  </div>
+  @if (r.nextStatuses.length) {
+  <div class="hrp-actions" style="padding: 0 20px 8px">
+    @for (s of r.nextStatuses; track s) {
+    <button
+      mat-flat-button
+      [style.background]="danger(s) ? 'var(--hrp-danger)' : ''"
+      [disabled]="busy()"
+      (click)="move(r, s)"
+    >
+      → {{ label(s) }}
+    </button>
+    }
+  </div>
+  }
+  <mat-tab-group (selectedIndexChange)="tab.set($event)" animationDuration="150ms" class="tabs">
+    <mat-tab [label]="'common.details' | t"
+      ><div class="body grid">
+        @if (!ui.noOwner) {
+        <div>
+          <div class="k">{{ 'common.owner' | t }}</div>
+          <div>{{ r.ownerName || '—' }}</div>
+        </div>
+        } @if (r.assigneeEmployeeId) {
+        <div>
+          <div class="k">{{ 'common.assigned' | t }}</div>
+          <div>{{ assignee() }}</div>
+        </div>
+        } @for (f of fields(); track f.key) {
+        <div [class.full]="f.full || f.type === 'richtext'">
+          <div class="k">{{ f.label }}</div>
+          @if (f.type === 'richtext') {
+          <div class="hrp-richtext" [innerHTML]="safe(value(f, r))"></div>
+          } @else if (f.type === 'tags') { @for (t of arr(value(f, r)); track t) {
+          <span class="hrp-chip" style="margin: 0 4px 4px 0">{{ t }}</span> } @empty { — } } @else {
+          <div style="word-break: break-word">{{ show(f, value(f, r)) }}</div>
+          }
+        </div>
+        }
+        <div>
+          <div class="k">{{ 'common.created' | t }}</div>
+          <div>{{ dt(r.createdAt) }}</div>
+        </div>
+        <div>
+          <div class="k">{{ 'common.updated' | t }}</div>
+          <div>{{ dt(r.updatedAt) }}</div>
+        </div>
+      </div></mat-tab
+    >
+    <mat-tab [label]="('common.timeline' | t) + ' / ' + ('common.comments' | t)"
+      ><div class="body">
+        @for (c of timeline(); track c.id) {
+        <div class="tl">
+          <span class="hrp-avatar" style="width: 30px; height: 30px; font-size: 11px">{{
+            c.kind === 'STATUS' ? '↔' : initials(c.authorName)
+          }}</span>
+          <div>
+            <div style="font-size: 12px">
+              <strong>{{ c.authorName }}</strong> <span class="hrp-muted">· {{ dt(c.createdAt) }}</span>
+            </div>
+            <div [style.color]="c.kind === 'STATUS' ? 'var(--hrp-text-muted)' : ''" style="white-space: pre-wrap">
+              {{ c.body }}
+            </div>
+          </div>
+        </div>
+        }
+        <div class="hrp-row" style="align-items: flex-start; margin-top: 12px">
+          <mat-form-field appearance="outline" style="flex: 1" subscriptSizing="dynamic">
+            <textarea matInput rows="2" [placeholder]="'common.comment' | t" [(ngModel)]="commentText"></textarea>
+          </mat-form-field>
+          <button mat-flat-button [disabled]="!commentText.trim() || busy()" (click)="addComment(r)">
+            {{ 'common.send' | t }}
+          </button>
+        </div>
+      </div></mat-tab
+    >
+    <mat-tab [label]="'common.attachments' | t"
+      ><div class="body">
+        @for (a of files(); track a.id) {
+        <div class="hrp-card hrp-row" style="padding: 12px; margin-bottom: 8px">
+          <hrp-icon name="attach_file" /><span
+            style="flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis"
+            >{{ a.fileName }}</span
+          ><span class="hrp-muted">{{ kb(a.sizeBytes) }} KB</span
+          ><button mat-icon-button (click)="dl(r, a)" aria-label="download"><hrp-icon name="download" /></button>
+        </div>
+        }
+        <input #f type="file" hidden (change)="upload(r, $event)" />
+        <button mat-stroked-button (click)="f.click()" [disabled]="busy()">
+          <hrp-icon name="upload" /> {{ 'common.upload' | t }}
+        </button>
+      </div></mat-tab
+    >
+  </mat-tab-group>
+  }
+</aside>

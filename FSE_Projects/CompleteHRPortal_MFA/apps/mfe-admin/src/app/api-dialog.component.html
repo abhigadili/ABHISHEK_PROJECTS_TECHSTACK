@@ -1,0 +1,264 @@
+<h2 mat-dialog-title>{{ trying() ? 'Try now' : 'Endpoint preview' }}</h2>
+<mat-dialog-content #scroller>
+  <div class="top">
+    <span class="hrp-chip" [class]="cls(e.method)">{{ e.method }}</span
+    ><code class="path">{{ e.path }}</code>
+  </div>
+  <div class="hrp-muted" style="font-size: 12.5px">
+    Module <strong>{{ e.service }}</strong> · Requires {{ e.auth || 'any authenticated user' }}
+  </div>
+
+  <h4>Request URL &amp; connection</h4>
+  <div class="kv">
+    <span class="k">Request URL</span
+    ><span class="v mono"
+      >{{ fullUrl }}
+      <button
+        mat-icon-button
+        aria-label="copy url"
+        style="width: 28px; height: 28px; padding: 2px"
+        (click)="copy(fullUrl)"
+      >
+        <hrp-icon name="content_copy" [size]="16" /></button
+    ></span>
+    <span class="k">Base address</span><span class="v mono">{{ base }}</span> <span class="k">Environment</span
+    ><span class="v chips"
+      ><span class="hrp-chip" [class]="env.tone">{{ env.label }}</span
+      ><span class="hrp-chip" [class]="url.protocol === 'https:' ? 'success' : 'warning'">{{
+        url.protocol === 'https:' ? 'HTTPS (encrypted)' : 'HTTP (not encrypted)'
+      }}</span></span
+    >
+    <span class="k">Remote address</span><span class="v mono">{{ url.hostname }}:{{ port }} → {{ env.resolved }}</span>
+    <span class="k">Forwarded to</span><span class="v mono">{{ upstream }}</span> <span class="k">Browser origin</span
+    ><span class="v mono">{{ origin }}</span> <span class="k">Cross-origin</span
+    ><span class="v"
+      ><span class="hrp-chip" [class]="crossOrigin ? 'warning' : 'success'">{{
+        crossOrigin ? 'Yes — CORS applies' : 'No — same origin'
+      }}</span></span
+    >
+  </div>
+
+  <h4>CORS handling (API gateway)</h4>
+  <div class="kv">
+    <span class="k">Allowed origins</span
+    ><span class="v chips"
+      >@for (o of cors.allowedOrigins; track o) {
+      <span class="hrp-chip" [class]="o === origin ? 'success' : ''"
+        >{{ o }}{{ o === origin ? ' ✓ this page' : '' }}</span
+      >
+      }</span
+    >
+    <span class="k">Allowed methods</span
+    ><span class="v chips"
+      >@for (m of cors.allowedMethods; track m) {
+      <span class="hrp-chip" [class]="m === e.method ? 'success' : ''">{{ m }}</span> }</span
+    >
+    <span class="k">Allowed headers</span><span class="v">{{ cors.allowedHeaders.join(', ') }}</span>
+    <span class="k">Exposed headers</span><span class="v">{{ cors.exposedHeaders.join(', ') }}</span>
+    <span class="k">Credentials</span
+    ><span class="v">{{
+      cors.allowCredentials ? 'Allowed (cookies)' : 'Not allowed — stateless bearer token in the Authorization header'
+    }}</span>
+    <span class="k">Preflight cache</span><span class="v">{{ cors.maxAgeSeconds }} s (Access-Control-Max-Age)</span>
+    <span class="k">Policy verdict</span
+    ><span class="v"
+      ><span class="hrp-chip" [class]="policyOk ? 'success' : 'danger'">{{
+        !crossOrigin
+          ? 'Not needed (same origin)'
+          : policyOk
+          ? 'This page + ' + e.method + ' are allowed'
+          : 'Origin or method not in the allow-list'
+      }}</span></span
+    >
+    <span class="k">Live preflight test</span
+    ><span class="v"
+      >@if (probe() === 'running') { <span class="hrp-muted">testing…</span> } @else {
+      <span class="hrp-chip" [class]="probe() === 'ok' ? 'success' : 'danger'">{{ probeText() }}</span> }</span
+    >
+  </div>
+
+  @if (trying()) {
+  <div class="panel try" #tryPanel>
+    <h4 style="margin-top: 0">Try now — real request</h4>
+    @if (resolving()) {
+    <div class="hrp-muted" style="display: flex; gap: 8px; align-items: center; margin: 6px 0">
+      <mat-spinner diameter="16" /> Looking up real data from the backend…
+    </div>
+    } @else {
+    <div class="hrp-muted" style="font-size: 12.5px">
+      Pre-filled with live records from the HR database where possible — edit anything before sending.
+    </div>
+    } @if (params.length) {
+    <div class="pgrid" style="margin-top: 10px">
+      @for (p of params; track p.key) {
+      <mat-form-field appearance="outline" subscriptSizing="dynamic"
+        ><mat-label>{{ p.name }} ({{ p.in }}{{ p.required ? ', required' : '' }})</mat-label
+        ><input matInput [(ngModel)]="p.value"
+      /></mat-form-field>
+      }
+    </div>
+    } @if (hasBody) {
+    <mat-form-field appearance="outline" subscriptSizing="dynamic" style="width: 100%; margin-top: 10px"
+      ><mat-label>Request body (JSON)</mat-label
+      ><textarea
+        matInput
+        rows="7"
+        style="font-family: ui-monospace, Menlo, monospace; font-size: 12px"
+        [(ngModel)]="body"
+      ></textarea>
+    </mat-form-field>
+    } @if (e.method !== 'GET') {
+    <p class="warn">
+      <hrp-icon name="warning_amber" [size]="18" /><span
+        >This sends a <strong>real {{ e.method }}</strong> request against the live database using
+        <strong>your</strong> permissions; it is audited by the target service.</span
+      >
+    </p>
+    }
+    <div style="margin-top: 12px">
+      <button mat-flat-button [disabled]="busy() || resolving()" (click)="send()">
+        @if (busy()) { <mat-spinner diameter="18" /> } @else { <hrp-icon name="send" /> Send request }
+      </button>
+    </div>
+
+    @if (sent(); as r) {
+    <h4>Request sent</h4>
+    <div class="box">
+      <button mat-icon-button class="copy" aria-label="copy" (click)="copy(r.text)">
+        <hrp-icon name="content_copy" [size]="18" />
+      </button>
+      <pre>{{ r.text }}</pre>
+    </div>
+    <h4>
+      Response
+      <span class="hrp-chip" [class]="ok() ? 'success' : 'danger'" style="margin-left: 6px">{{ status() }}</span>
+      <span class="hrp-muted" style="text-transform: none; letter-spacing: 0">{{ ms() }} ms</span>
+    </h4>
+    @if (respMeta()) {
+    <div class="hrp-muted mono" style="font-size: 12px; margin-bottom: 6px; white-space: pre-wrap">
+      {{ respMeta() }}
+    </div>
+    }
+    <div class="box">
+      <button mat-icon-button class="copy" aria-label="copy" (click)="copy(out())">
+        <hrp-icon name="content_copy" [size]="18" />
+      </button>
+      <pre>{{ out() }}</pre>
+    </div>
+    }
+  </div>
+  } @if (c.pathParams.length || c.queryParams.length) {
+  <h4>Parameters</h4>
+  <table class="ft">
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>In</th>
+        <th>Type</th>
+        <th>Required</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (p of c.pathParams; track p.name) {
+      <tr>
+        <td>{{ p.name }}</td>
+        <td>path</td>
+        <td>{{ p.type }}</td>
+        <td>yes</td>
+      </tr>
+      } @for (p of c.queryParams; track p.name) {
+      <tr>
+        <td>{{ p.name }}</td>
+        <td>query</td>
+        <td>{{ p.type }}</td>
+        <td>{{ p.required ? 'yes' : 'no' }}{{ p.default ? ' (default ' + p.default + ')' : '' }}</td>
+      </tr>
+      }
+    </tbody>
+  </table>
+  }
+
+  <h4>Request structure</h4>
+  @if (!e.req) {
+  <div class="none">No request body.</div>
+  } @else {
+  <div class="hrp-muted" style="font-size: 12.5px; margin-bottom: 6px">
+    Body: <strong>{{ label(e.req) }}</strong>
+  </div>
+  @if (c.requestRows.length) {
+  <table class="ft">
+    <thead>
+      <tr>
+        <th>Field</th>
+        <th>Type</th>
+        <th>Required</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (r of c.requestRows; track $index) {
+      <tr>
+        <td [style.padding-left.px]="10 + r.depth * 18">{{ r.name }}</td>
+        <td>{{ r.type }}</td>
+        <td>{{ r.required ? 'yes' : 'no' }}</td>
+      </tr>
+      }
+    </tbody>
+  </table>
+  } }
+
+  <h4>Sample request</h4>
+  @if (c.requestSample !== undefined) {
+  <div class="box">
+    <button mat-icon-button class="copy" aria-label="copy" (click)="copy(reqText)">
+      <hrp-icon name="content_copy" [size]="18" />
+    </button>
+    <pre>{{ reqText }}</pre>
+  </div>
+  } @else {
+  <div class="none">
+    {{ e.method }} {{ e.path }} — no body. Send the path{{ c.queryParams.length ? ' and query parameters' : '' }} only.
+  </div>
+  }
+
+  <h4>Response structure</h4>
+  @if (!e.res) {
+  <div class="none">No response body (empty 2xx).</div>
+  } @else {
+  <div class="hrp-muted" style="font-size: 12.5px; margin-bottom: 6px">
+    Returns: <strong>{{ label(e.res) }}</strong>
+  </div>
+  @if (c.responseRows.length) {
+  <table class="ft">
+    <thead>
+      <tr>
+        <th>Field</th>
+        <th>Type</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (r of c.responseRows; track $index) {
+      <tr>
+        <td [style.padding-left.px]="10 + r.depth * 18">{{ r.name }}</td>
+        <td>{{ r.type }}</td>
+      </tr>
+      }
+    </tbody>
+  </table>
+  } }
+
+  <h4>Sample response</h4>
+  @if (c.responseSample !== undefined) {
+  <div class="box">
+    <button mat-icon-button class="copy" aria-label="copy" (click)="copy(resText)">
+      <hrp-icon name="content_copy" [size]="18" />
+    </button>
+    <pre>{{ resText }}</pre>
+  </div>
+  } @else {
+  <div class="none">204 No Content</div>
+  }
+</mat-dialog-content>
+<mat-dialog-actions align="end">
+  <button mat-button mat-dialog-close>Close</button>
+  @if (!trying()) { <button mat-flat-button (click)="startTry()"><hrp-icon name="play_arrow" /> Try now</button> }
+</mat-dialog-actions>

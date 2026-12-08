@@ -1,0 +1,15 @@
+<div class="hrp-page" style="gap: 12px; padding-bottom: 0">
+  <hrp-page-header
+    title="People & Access"
+    subtitle="Create and maintain employees, logins, roles, project and customer assignments."
+  />
+  <mat-tab-group animationDuration="150ms" [(selectedIndex)]="tab"
+    ><mat-tab label="Employees / Members" /><mat-tab label="Users & access" /><mat-tab label="Customers" /><mat-tab
+      label="Projects"
+  /></mat-tab-group>
+</div>
+<div class="hrp-page" style="padding-top: 12px">
+  @switch (tab()) { @case (0) { @if (employees(); as c) { <hrp-crud-page [cfg]="c" [reloadKey]="reload()" /> } } @case
+  (1) { <hrp-crud-page [cfg]="users" /> } @case (2) { <hrp-crud-page [cfg]="customers" /> } @case (3) { @if (projects();
+  as c) { <hrp-crud-page [cfg]="c" /> } } }
+</div>

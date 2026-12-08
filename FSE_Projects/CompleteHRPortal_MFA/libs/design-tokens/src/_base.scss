@@ -1,0 +1,537 @@
+// Framework-neutral primitives used by every remote (cards, grids, headers, chips, tables) — class prefix hrp-.
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+html,
+body {
+  height: 100%;
+}
+body {
+  margin: 0;
+  font-family: var(--hrp-font);
+  background: var(--hrp-bg);
+  color: var(--hrp-text);
+  -webkit-font-smoothing: antialiased;
+  font-size: 14px;
+  line-height: 1.5;
+}
+a {
+  color: var(--hrp-primary);
+  text-decoration: none;
+}
+a:hover {
+  text-decoration: underline;
+}
+::selection {
+  background: var(--hrp-primary-soft);
+  color: var(--hrp-primary-soft-text);
+}
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--hrp-border-strong) transparent;
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+.hrp-page {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 16px 24px 28px;
+  max-width: 2200px;
+  margin: 0 auto;
+  width: 100%;
+  animation: hrp-fade-in 0.28s ease backwards;
+}
+/* opacity only: a transform on a page ancestor would become the containing block of position:fixed drawers/dialogs and clip them */
+@keyframes hrp-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.hrp-page-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+}
+.hrp-page-head h1 {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+.hrp-page-head p {
+  margin: 2px 0 0;
+  color: var(--hrp-text-muted);
+}
+.hrp-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+.hrp-card {
+  background: var(--hrp-surface);
+  border: 1px solid var(--hrp-border);
+  border-radius: var(--hrp-radius);
+  box-shadow: var(--hrp-shadow-sm);
+  padding: 20px;
+  min-width: 0;
+}
+.hrp-card.flush {
+  padding: 0;
+  overflow: hidden;
+}
+.hrp-card h2,
+.hrp-card-title {
+  margin: 0 0 12px;
+  font-size: 15px;
+  font-weight: 650;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.hrp-grid {
+  display: grid;
+  gap: 16px;
+}
+.hrp-grid.cols-2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.hrp-grid.cols-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.hrp-grid.cols-4 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.hrp-grid.cols-auto {
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+}
+.hrp-grid.main-side {
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+}
+@media (max-width: 1100px) {
+  .hrp-grid.cols-4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .hrp-grid.cols-3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .hrp-grid.main-side {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 700px) {
+  .hrp-grid.cols-2,
+  .hrp-grid.cols-3,
+  .hrp-grid.cols-4 {
+    grid-template-columns: 1fr;
+  }
+  .hrp-page {
+    padding: 16px;
+  }
+}
+.hrp-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  position: relative;
+  overflow: hidden;
+}
+.hrp-stat .label {
+  color: var(--hrp-text-muted);
+  font-size: 12.5px;
+  font-weight: 500;
+}
+.hrp-stat .value {
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+.hrp-stat .hint {
+  color: var(--hrp-text-muted);
+  font-size: 12px;
+}
+.hrp-stat .icon {
+  position: absolute;
+  right: 16px;
+  top: 16px;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  background: var(--hrp-primary-soft);
+  color: var(--hrp-primary);
+}
+.hrp-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+  background: var(--hrp-neutral-soft);
+  color: var(--hrp-text-2);
+}
+.hrp-chip.info {
+  background: var(--hrp-info-soft);
+  color: var(--hrp-info);
+}
+.hrp-chip.success {
+  background: var(--hrp-success-soft);
+  color: var(--hrp-success);
+}
+.hrp-chip.warning {
+  background: var(--hrp-warning-soft);
+  color: var(--hrp-warning);
+}
+.hrp-chip.danger {
+  background: var(--hrp-danger-soft);
+  color: var(--hrp-danger);
+}
+.hrp-chip.primary {
+  background: var(--hrp-primary-soft);
+  color: var(--hrp-primary-soft-text);
+}
+.hrp-muted {
+  color: var(--hrp-text-muted);
+}
+.hrp-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.hrp-spacer {
+  flex: 1;
+}
+.hrp-avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: inline-grid;
+  place-items: center;
+  font-weight: 700;
+  font-size: 13px;
+  background: var(--hrp-primary-soft);
+  color: var(--hrp-primary-soft-text);
+  flex: none;
+}
+.hrp-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 6px;
+  padding: 48px 16px;
+  color: var(--hrp-text-muted);
+}
+.hrp-empty .icon {
+  font-size: 44px;
+  opacity: 0.5;
+}
+.hrp-skeleton {
+  background: linear-gradient(90deg, var(--hrp-surface-2) 25%, var(--hrp-surface-3) 37%, var(--hrp-surface-2) 63%);
+  background-size: 400% 100%;
+  animation: hrp-shimmer 1.4s ease infinite;
+  border-radius: 8px;
+}
+@keyframes hrp-shimmer {
+  0% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0 50%;
+  }
+}
+.hrp-table-wrap {
+  overflow-x: auto;
+}
+.hrp-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.5px;
+}
+.hrp-table th {
+  text-align: left;
+  font-weight: 600;
+  color: var(--hrp-text-muted);
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 10px 14px;
+  background: var(--hrp-surface-2);
+  border-bottom: 1px solid var(--hrp-border);
+  white-space: nowrap;
+  position: sticky;
+  top: 0;
+}
+.hrp-table td {
+  padding: 11px 14px;
+  border-bottom: 1px solid var(--hrp-border);
+  vertical-align: middle;
+}
+.hrp-table tbody tr:hover {
+  background: var(--hrp-surface-2);
+}
+.hrp-table tbody tr.clickable {
+  cursor: pointer;
+}
+.material-icons {
+  font-family: 'Material Icons';
+  font-weight: normal;
+  font-style: normal;
+  font-size: 20px;
+  line-height: 1;
+  letter-spacing: normal;
+  text-transform: none;
+  display: inline-block;
+  white-space: nowrap;
+  word-wrap: normal;
+  direction: ltr;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ---- consistent stat-card heights (host elements are display:inline by default, so grid stretch never reached the card) ---- */
+hrp-stat-card {
+  display: block;
+  min-width: 0;
+}
+hrp-stat-card > .hrp-card,
+.hrp-grid > .hrp-card.hrp-stat {
+  height: 100%;
+}
+.hrp-stat {
+  min-height: 104px;
+  justify-content: flex-start;
+}
+.hrp-grid > * {
+  min-width: 0;
+}
+.hrp-grid {
+  align-items: stretch;
+}
+/* ---- buttons: icon + label always share one centre line ---- */
+.mat-mdc-button .mdc-button__label,
+.mat-mdc-outlined-button .mdc-button__label,
+.mat-mdc-unelevated-button .mdc-button__label,
+.mat-mdc-raised-button .mdc-button__label {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  line-height: 1.2;
+}
+.mat-mdc-button .material-icons,
+.mat-mdc-outlined-button .material-icons,
+.mat-mdc-unelevated-button .material-icons,
+.mat-mdc-raised-button .material-icons {
+  font-size: 18px;
+  width: 18px;
+  height: 18px;
+  line-height: 18px;
+  margin: 0;
+  vertical-align: middle;
+}
+.mat-mdc-button hrp-icon,
+.mat-mdc-outlined-button hrp-icon,
+.mat-mdc-unelevated-button hrp-icon,
+.mat-mdc-raised-button hrp-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.mat-mdc-button > .mat-icon,
+.mat-mdc-outlined-button > .mat-icon,
+.mat-mdc-unelevated-button > .mat-icon {
+  margin: 0 6px 0 -2px;
+}
+.mat-mdc-button,
+.mat-mdc-outlined-button,
+.mat-mdc-unelevated-button,
+.mat-mdc-raised-button {
+  vertical-align: middle;
+}
+.mat-mdc-icon-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.MuiButton-root {
+  line-height: 1.2;
+}
+.MuiButton-root .MuiButton-startIcon,
+.MuiButton-root .MuiButton-endIcon {
+  display: inline-flex;
+  align-items: center;
+  margin-top: 0;
+  margin-bottom: 0;
+}
+/* material overlays (dialogs, menus, selects, snackbars) must sit above in-page drawers (z-index 1100) */
+.cdk-overlay-container {
+  z-index: 1400 !important;
+}
+.MuiTabScrollButton-root {
+  width: 32px;
+}
+.MuiTabScrollButton-root.Mui-disabled {
+  width: 0;
+  opacity: 0;
+  overflow: hidden;
+}
+
+/* ---- long table content: one line + ellipsis; "more" link opens the full text (see shell cell-popover) ---- */
+.hrp-table td,
+.mat-mdc-cell,
+.MuiTableCell-body {
+  max-width: 320px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  position: relative;
+}
+.hrp-table td.hrp-wrap,
+.hrp-table td.act {
+  max-width: none;
+  overflow: visible;
+}
+.hrp-more::after {
+  content: 'more';
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  padding: 2px 4px 2px 22px;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--hrp-primary);
+  cursor: pointer;
+  background: linear-gradient(90deg, transparent, var(--hrp-surface) 45%);
+}
+.hrp-more:hover::after {
+  text-decoration: underline;
+}
+tr:hover > .hrp-more::after {
+  background: linear-gradient(90deg, transparent, var(--hrp-surface-2) 45%);
+}
+.hrp-cell-pop {
+  position: fixed;
+  z-index: 1600;
+  width: min(460px, calc(100vw - 16px));
+  max-height: 60vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--hrp-surface);
+  color: var(--hrp-text);
+  border: 1px solid var(--hrp-border-strong);
+  border-radius: 12px;
+  box-shadow: var(--hrp-shadow-lg);
+  animation: hrp-fade-in 0.12s ease;
+}
+.hrp-cell-pop-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--hrp-border);
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--hrp-text-muted);
+}
+.hrp-cell-pop-head strong {
+  flex: 1;
+  font-weight: 650;
+}
+.hrp-cell-pop-head button {
+  border: 0;
+  background: transparent;
+  color: var(--hrp-primary);
+  font-weight: 600;
+  font-size: 12px;
+  cursor: pointer;
+  padding: 4px 8px;
+  border-radius: 6px;
+}
+.hrp-cell-pop-head button:hover {
+  background: var(--hrp-primary-soft);
+}
+.hrp-cell-pop-body {
+  padding: 12px 14px;
+  overflow: auto;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+/* dialog form controls always use the full available width */
+.mat-mdc-dialog-content .mat-mdc-form-field,
+.mat-mdc-dialog-content .mdc-text-field {
+  width: 100%;
+}
+
+/* ---- context menus: icon and label share one centre line, fixed small gap ---- */
+.mat-mdc-menu-item {
+  min-height: 40px;
+}
+.mat-mdc-menu-item .mat-mdc-menu-item-text {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  line-height: 1.2;
+}
+.mat-mdc-menu-item hrp-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  margin: 0;
+}
+.mat-mdc-menu-item .material-icons,
+.mat-mdc-menu-item .mat-icon {
+  font-size: 20px;
+  width: 20px;
+  height: 20px;
+  line-height: 20px;
+  margin: 0;
+  vertical-align: middle;
+  color: var(--hrp-text-muted);
+}
+.mat-mdc-menu-item:hover .material-icons {
+  color: var(--hrp-primary);
+}
+.MuiMenuItem-root {
+  gap: 12px;
+  align-items: center;
+  min-height: 40px;
+}
+.MuiMenuItem-root .MuiListItemIcon-root {
+  min-width: 0 !important;
+  margin: 0 !important;
+  display: inline-flex;
+  align-items: center;
+}
+.MuiMenuItem-root .MuiListItemIcon-root svg,
+.MuiMenuItem-root .material-icons {
+  font-size: 20px;
+}
+.MuiMenuItem-root .MuiListItemText-root {
+  margin: 0;
+}

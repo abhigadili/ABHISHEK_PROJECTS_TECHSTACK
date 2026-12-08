@@ -1,0 +1,14 @@
+<div class="hrp-page" style="gap: 12px; padding-bottom: 0">
+  <hrp-page-header [title]="title()" [subtitle]="hub().subtitle" />
+  <mat-tab-group
+    [selectedIndex]="index()"
+    (selectedIndexChange)="select($event)"
+    animationDuration="150ms"
+    mat-stretch-tabs="false"
+    mat-align-tabs="start"
+  >
+    @for (t of hub().tabs; track t.collection) { <mat-tab [label]="t.label" /> }
+  </mat-tab-group>
+</div>
+@if (current(); as t) { @if (t.custom && hub().custom?.[t.custom]; as cmp) { <ng-container *ngComponentOutlet="cmp" /> }
+@else { <hrp-record-workspace [module]="t.module ?? hub().module" [collection]="t.collection" [hideHeader]="true" /> } }

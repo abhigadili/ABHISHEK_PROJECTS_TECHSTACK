@@ -1,0 +1,96 @@
+@if (ui(); as u) {
+<div class="hrp-page">
+  @if (!hideHeader) {
+  <hrp-page-header
+    [title]="title || host.t('cat.' + module + '.' + collection, u.label)"
+    [subtitle]="subtitle || u.description || ''"
+  >
+    <ng-content />
+    @if (canCreate()) {
+    <button mat-flat-button (click)="openCreate()">
+      <hrp-icon name="add" /> {{ 'common.new' | t }} {{ u.singular }}
+    </button>
+    }
+  </hrp-page-header>
+  } @if (stats(); as s) { @if (s.byStatus.length) {
+  <div class="hrp-actions" role="group">
+    <button class="hrp-chip pill" [class.primary]="!status()" (click)="setStatus('')">
+      {{ 'common.all' | t }} · {{ s.total }}
+    </button>
+    @for (b of s.byStatus; track b.status) {
+    <button
+      class="hrp-chip pill"
+      [class.primary]="status() === b.status"
+      (click)="setStatus(status() === b.status ? '' : b.status)"
+    >
+      {{ label(b.status) }} · {{ b.count }}
+    </button>
+    }
+  </div>
+  } }
+  <div class="hrp-card flush">
+    <div class="hrp-row bar">
+      <mat-form-field appearance="outline" subscriptSizing="dynamic" class="search"
+        ><mat-label>{{ 'common.search' | t }}</mat-label
+        ><input matInput [ngModel]="q()" (ngModelChange)="onSearch($event)" /><hrp-icon matSuffix name="search"
+      /></mat-form-field>
+      @if (info()?.statuses?.length) {
+      <mat-form-field appearance="outline" subscriptSizing="dynamic" style="width: 190px"
+        ><mat-label>{{ 'common.status' | t }}</mat-label>
+        <mat-select [ngModel]="status()" (ngModelChange)="setStatus($event)"
+          ><mat-option value="">{{ 'common.all' | t }}</mat-option
+          >@for (s of info()!.statuses; track s) { <mat-option [value]="s">{{ label(s) }}</mat-option> }</mat-select
+        ></mat-form-field
+      >
+      } @if (info()?.canViewAll) {
+      <mat-button-toggle-group [ngModel]="scope()" (ngModelChange)="setScope($event)" hideSingleSelectionIndicator>
+        <mat-button-toggle value="all">{{ 'common.all' | t }}</mat-button-toggle
+        ><mat-button-toggle value="mine">{{ 'common.mine' | t }}</mat-button-toggle
+        ><mat-button-toggle value="assigned">{{ 'common.assigned' | t }}</mat-button-toggle>
+      </mat-button-toggle-group>
+      }
+      <span class="hrp-spacer"></span>
+      @if (hideHeader && canCreate()) {
+      <button mat-flat-button (click)="openCreate()">
+        <hrp-icon name="add" /> {{ 'common.new' | t }} {{ u.singular }}
+      </button>
+      } @if (u.kanban && allowKanban) {
+      <mat-button-toggle-group [ngModel]="view()" (ngModelChange)="setView($event)" hideSingleSelectionIndicator>
+        <mat-button-toggle value="table" aria-label="table"><hrp-icon name="table_rows" /></mat-button-toggle
+        ><mat-button-toggle value="board" aria-label="board"><hrp-icon name="view_kanban" /></mat-button-toggle>
+      </mat-button-toggle-group>
+      }
+      <button mat-button (click)="reload()"><hrp-icon name="refresh" /> {{ 'common.refresh' | t }}</button>
+    </div>
+    @if (view() === 'board') {
+    <div style="padding: 14px">
+      <hrp-kanban
+        [statuses]="info()?.statuses ?? []"
+        [rows]="rows()"
+        (open)="openId.set($event.id)"
+        (move)="onMove($event.record, $event.to)"
+      />
+    </div>
+    } @else {
+    <hrp-data-table
+      [columns]="columns()"
+      [rows]="rows()"
+      [total]="total()"
+      [page]="page()"
+      [size]="size()"
+      [sort]="sort()"
+      [loading]="loading()"
+      [error]="error()"
+      (pageChange)="onPage($event)"
+      (sortChange)="onSort($event)"
+      (rowClick)="openId.set($event.id)"
+      (retry)="reload()"
+    />
+    }
+  </div>
+  @if (openId(); as id) {
+  <hrp-record-detail [ui]="u" [id]="id" (close)="openId.set(null)" (edit)="openEdit($event)" (changed)="reload()" /> }
+</div>
+} @else {
+<div class="hrp-empty">Unknown collection {{ module }}/{{ collection }}</div>
+}

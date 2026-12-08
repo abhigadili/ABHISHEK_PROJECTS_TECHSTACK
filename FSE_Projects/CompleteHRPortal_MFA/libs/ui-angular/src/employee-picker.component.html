@@ -1,0 +1,19 @@
+<mat-form-field appearance="outline" style="width: 100%" [subscriptSizing]="'dynamic'">
+  <mat-label>{{ label }}</mat-label>
+  <input
+    matInput
+    [ngModel]="text()"
+    (ngModelChange)="onType($event)"
+    [matAutocomplete]="auto"
+    [disabled]="disabled"
+    autocomplete="off"
+  />
+  <mat-autocomplete #auto="matAutocomplete" (optionSelected)="pick($event.option.value)">
+    @for (o of options(); track o.id) {
+    <mat-option [value]="o"
+      >{{ o.fullName }} <small style="opacity: 0.6">({{ o.employeeCode }})</small></mat-option
+    >
+    }
+  </mat-autocomplete>
+  @if (error) { <mat-error>{{ error }}</mat-error> }
+</mat-form-field>

@@ -1,0 +1,43 @@
+<div class="hrp-page" style="gap: 12px; padding-bottom: 0">
+  <hrp-page-header
+    title="Notification Administration"
+    subtitle="System templates, e-mail delivery, broadcast messages and the event stream."
+    ><button mat-flat-button (click)="send()"><hrp-icon name="send" /> Send notification</button></hrp-page-header
+  >
+  <mat-tab-group [(selectedIndex)]="tab" animationDuration="120ms"
+    ><mat-tab label="Templates" /><mat-tab label="E-mail settings" /><mat-tab label="Event history" /><mat-tab
+      label="Kafka topics"
+  /></mat-tab-group>
+</div>
+<div class="hrp-page" style="padding-top: 12px">
+  @switch (tab()) { @case (0) { <hrp-crud-page [cfg]="templates" /> } @case (1) {
+  <section class="hrp-card" style="max-width: 640px">
+    <h2><hrp-icon name="mail" />E-mail delivery</h2>
+    @if (mail(); as m) {
+    <div class="hrp-grid cols-2">
+      <div>
+        <div class="hrp-muted">Mode</div>
+        <b>{{ m.mode }}</b>
+      </div>
+      <div>
+        <div class="hrp-muted">Enabled</div>
+        <b>{{ m.enabled ? 'Yes' : 'No' }}</b>
+      </div>
+      <div>
+        <div class="hrp-muted">Host</div>
+        {{ m.host || '—' }}:{{ m.port || '' }}
+      </div>
+      <div>
+        <div class="hrp-muted">From</div>
+        {{ m.fromAddress || '—' }}
+      </div>
+    </div>
+    }
+    <div style="margin-top: 12px"><button mat-flat-button (click)="editMail()">Edit settings</button></div>
+    <p class="hrp-muted">
+      LOG mode writes e-mails to the service log (safe for demos). SMTP mode sends through the configured relay; the
+      password is kept in the server environment.
+    </p>
+  </section>
+  } @case (2) { <hrp-crud-page [cfg]="events" /> } @case (3) { <hrp-crud-page [cfg]="topics" /> } }
+</div>

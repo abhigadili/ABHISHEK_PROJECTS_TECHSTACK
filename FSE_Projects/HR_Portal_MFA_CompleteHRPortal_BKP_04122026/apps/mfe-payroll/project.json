@@ -1,0 +1,88 @@
+{
+  "name": "mfe_payroll",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "apps/mfe-payroll/src",
+  "projectType": "application",
+  "tags": [],
+  "targets": {
+    "build": {
+      "executor": "@nx/webpack:webpack",
+      "outputs": ["{options.outputPath}"],
+      "defaultConfiguration": "production",
+      "options": {
+        "compiler": "babel",
+        "outputPath": "dist/apps/mfe-payroll",
+        "index": "apps/mfe-payroll/src/index.html",
+        "baseHref": "/",
+        "main": "apps/mfe-payroll/src/main.ts",
+        "tsConfig": "apps/mfe-payroll/tsconfig.app.json",
+        "assets": [
+          "apps/mfe-payroll/src/favicon.ico",
+          "apps/mfe-payroll/src/assets"
+        ],
+        "styles": ["apps/mfe-payroll/src/styles.scss"],
+        "scripts": [],
+        "webpackConfig": "apps/mfe-payroll/webpack.config.ts"
+      },
+      "configurations": {
+        "development": {
+          "extractLicenses": false,
+          "optimization": false,
+          "sourceMap": true,
+          "vendorChunk": true
+        },
+        "production": {
+          "fileReplacements": [
+            {
+              "replace": "apps/mfe-payroll/src/environments/environment.ts",
+              "with": "apps/mfe-payroll/src/environments/environment.prod.ts"
+            }
+          ],
+          "optimization": true,
+          "outputHashing": "all",
+          "sourceMap": false,
+          "namedChunks": false,
+          "extractLicenses": true,
+          "vendorChunk": false,
+          "webpackConfig": "apps/mfe-payroll/webpack.config.prod.ts"
+        }
+      }
+    },
+    "serve": {
+      "executor": "@nx/react:module-federation-dev-server",
+      "defaultConfiguration": "development",
+      "options": {
+        "buildTarget": "mfe_payroll:build",
+        "hmr": true,
+        "port": 4203
+      },
+      "configurations": {
+        "development": {
+          "buildTarget": "mfe_payroll:build:development"
+        },
+        "production": {
+          "buildTarget": "mfe_payroll:build:production",
+          "hmr": false
+        }
+      }
+    },
+    "lint": {
+      "executor": "@nx/eslint:lint"
+    },
+    "serve-static": {
+      "executor": "@nx/react:module-federation-static-server",
+      "defaultConfiguration": "production",
+      "options": {
+        "serveTarget": "mfe_payroll:serve"
+      },
+      "configurations": {
+        "development": {
+          "serveTarget": "mfe_payroll:serve:development"
+        },
+        "production": {
+          "serveTarget": "mfe_payroll:serve:production"
+        }
+      }
+    }
+  }
+}

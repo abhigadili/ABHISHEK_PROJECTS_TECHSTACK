@@ -1,0 +1,24 @@
+<div class="hrp-page" style="gap: 12px; padding-bottom: 0">
+  <hrp-page-header
+    title="Document Management"
+    subtitle="Verify employee documents, track expiry, control access and maintain categories."
+  />
+  <mat-tab-group [(selectedIndex)]="tab" animationDuration="120ms"
+    ><mat-tab label="Pending verification" /><mat-tab label="Expiring soon" /><mat-tab label="By employee" /><mat-tab
+      label="Categories"
+  /></mat-tab-group>
+</div>
+<div class="hrp-page" style="padding-top: 12px">
+  @switch (tab()) { @case (0) { <hrp-crud-page [cfg]="pending" /> } @case (1) {
+  <div class="hrp-row">
+    <mat-form-field appearance="outline" subscriptSizing="dynamic" style="width: 160px"
+      ><mat-label>Within days</mat-label
+      ><input matInput type="number" [ngModel]="days()" (ngModelChange)="days.set($event)"
+    /></mat-form-field>
+  </div>
+  <hrp-crud-page [cfg]="expiring()" /> } @case (2) {
+  <div style="max-width: 420px">
+    <hrp-employee-picker label="Employee" [value]="emp()" (valueChange)="emp.set($event)" />
+  </div>
+  @if (byEmp(); as c) { <hrp-crud-page [cfg]="c" /> } } @case (3) { <hrp-crud-page [cfg]="categories" /> } }
+</div>

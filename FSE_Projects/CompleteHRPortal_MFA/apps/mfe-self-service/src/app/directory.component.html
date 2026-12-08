@@ -1,0 +1,138 @@
+<div class="hrp-page">
+  <hrp-page-header title="Employee Directory" [subtitle]="filtered().length + ' of ' + all().length + ' people'" />
+  <div class="hrp-card">
+    <div class="hrp-row" style="flex-wrap: wrap">
+      <mat-form-field appearance="outline" subscriptSizing="dynamic" style="width: 300px"
+        ><mat-label>Search name, email or code</mat-label
+        ><input matInput [ngModel]="q()" (ngModelChange)="q.set($event)" /><hrp-icon matSuffix name="search"
+      /></mat-form-field>
+      <mat-form-field appearance="outline" subscriptSizing="dynamic" style="width: 200px"
+        ><mat-label>Department</mat-label
+        ><mat-select [ngModel]="dept()" (ngModelChange)="dept.set($event)"
+          ><mat-option value="">All</mat-option>@for (d of depts(); track d[0]) {
+          <mat-option [value]="d[0]">{{ d[1] }}</mat-option> }</mat-select
+        ></mat-form-field
+      >
+      <mat-form-field appearance="outline" subscriptSizing="dynamic" style="width: 200px"
+        ><mat-label>Location</mat-label
+        ><mat-select [ngModel]="loc()" (ngModelChange)="loc.set($event)"
+          ><mat-option value="">All</mat-option>@for (d of locs(); track d[0]) {
+          <mat-option [value]="d[0]">{{ d[1] }}</mat-option> }</mat-select
+        ></mat-form-field
+      >
+      <mat-form-field appearance="outline" subscriptSizing="dynamic" style="width: 200px"
+        ><mat-label>Designation</mat-label
+        ><mat-select [ngModel]="desig()" (ngModelChange)="desig.set($event)"
+          ><mat-option value="">All</mat-option>@for (d of desigs(); track d[0]) {
+          <mat-option [value]="d[0]">{{ d[1] }}</mat-option> }</mat-select
+        ></mat-form-field
+      >
+      <span class="hrp-spacer"></span>
+      <mat-button-toggle-group [ngModel]="view()" (ngModelChange)="view.set($event)" hideSingleSelectionIndicator
+        ><mat-button-toggle value="cards"><hrp-icon name="grid_view" /></mat-button-toggle
+        ><mat-button-toggle value="hierarchy"><hrp-icon name="account_tree" /></mat-button-toggle
+        ><mat-button-toggle value="az"><hrp-icon name="sort_by_alpha" /></mat-button-toggle
+      ></mat-button-toggle-group>
+    </div>
+  </div>
+  @if (view() === 'cards') { @if (filtered().length) {
+  <div class="hrp-grid cols-auto">
+    @for (e of filtered(); track e.id) {
+    <article class="hrp-card card" (click)="open(e)">
+      <span class="hrp-avatar big">{{ ini(e.fullName) }}</span>
+      <div style="min-width: 0">
+        <strong>{{ e.fullName }}</strong>
+        <div class="hrp-muted" style="font-size: 12.5px">{{ org()?.designations?.[e.designationId ?? ''] }}</div>
+        <div class="hrp-muted" style="font-size: 12.5px">
+          {{ org()?.departments?.[e.departmentId ?? ''] }} · {{ org()?.locations?.[e.locationId ?? ''] }}
+        </div>
+        <div style="font-size: 12.5px; margin-top: 4px">
+          <a href="mailto:{{ e.workEmail }}" (click)="$event.stopPropagation()">{{ e.workEmail }}</a>
+        </div>
+      </div>
+    </article>
+    }
+  </div>
+  } @else {
+  <div class="hrp-card"><hrp-empty icon="person_search" /></div>
+  } } @else if (view() === 'az') {
+  <div class="hrp-card">
+    @for (g of groups(); track g[0]) {
+    <div style="display: flex; gap: 16px; padding: 8px 0; border-bottom: 1px solid var(--hrp-border)">
+      <b style="width: 28px; font-size: 18px; color: var(--hrp-primary)">{{ g[0] }}</b>
+      <div style="display: flex; flex-wrap: wrap; gap: 6px 18px">
+        @for (e of g[1]; track e.id) { <a style="cursor: pointer" (click)="open(e)">{{ e.fullName }}</a> }
+      </div>
+    </div>
+    }
+  </div>
+  } @else {
+  <div class="hrp-card">
+    <ul class="tree">
+      @for (n of roots(); track n.e.id) {
+      <ng-container *ngTemplateOutlet="nodeTpl; context: { $implicit: n }" />
+      }
+    </ul>
+  </div>
+  <ng-template #nodeTpl let-n
+    ><li>
+      <div class="hrp-row node" (click)="open(n.e)">
+        @if (n.kids.length) {
+        <button class="tg" (click)="toggle(n.e.id); $event.stopPropagation()">
+          {{ collapsed().has(n.e.id) ? '▸' : '▾' }}
+        </button>
+        } @else { <span class="tg"></span> }<span class="hrp-avatar">{{ ini(n.e.fullName) }}</span
+        ><span
+          ><strong>{{ n.e.fullName }}</strong
+          ><br /><small class="hrp-muted">{{ org()?.designations?.[n.e.designationId ?? ''] }}</small></span
+        >
+      </div>
+      @if (n.kids.length && !collapsed().has(n.e.id)) {
+      <ul>
+        @for (k of n.kids; track k.e.id) {
+        <ng-container *ngTemplateOutlet="nodeTpl; context: { $implicit: k }" />
+        }
+      </ul>
+      }
+    </li></ng-template
+  >
+  }
+</div>
+@if (sel(); as e) {
+<div class="backdrop" (click)="sel.set(null)"></div>
+<aside class="panel">
+  <button class="x" (click)="sel.set(null)"><hrp-icon name="close" /></button>
+  <div style="text-align: center">
+    <span class="hrp-avatar huge">{{ ini(e.fullName) }}</span>
+    <h2 style="margin: 12px 0 2px">{{ e.fullName }}</h2>
+    <div class="hrp-muted">{{ org()?.designations?.[e.designationId ?? ''] }}</div>
+    <div style="margin-top: 6px"><hrp-status-chip [status]="e.status" /></div>
+  </div>
+  <div class="kv">
+    <span>Employee ID</span><b>{{ e.employeeCode }}</b
+    ><span>Email</span
+    ><b
+      ><a href="mailto:{{ e.workEmail }}">{{ e.workEmail }}</a></b
+    ><span>Department</span><b>{{ org()?.departments?.[e.departmentId ?? ''] }}</b
+    ><span>Location</span><b>{{ org()?.locations?.[e.locationId ?? ''] }}</b> <span>Reports to</span
+    ><b>{{ managerName() || '—' }}</b
+    ><span>Availability</span
+    ><b
+      ><span class="hrp-chip" [class]="onLeave() ? 'warning' : 'success'">{{
+        onLeave() ? 'On leave today' : 'Available'
+      }}</span></b
+    >
+  </div>
+  <h3>Team members ({{ team().length }})</h3>
+  @for (t of team(); track t.id) {
+  <div class="hrp-row" style="padding: 4px 0">
+    <span class="hrp-avatar" style="width: 28px; height: 28px; font-size: 11px">{{
+      ini(t.firstName + ' ' + t.lastName)
+    }}</span
+    >{{ t.firstName }} {{ t.lastName }}
+  </div>
+  } @empty {
+  <div class="hrp-muted">No direct reports.</div>
+  }
+</aside>
+}

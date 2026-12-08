@@ -1,0 +1,115 @@
+<div class="hrp-page" style="gap: 12px; padding-bottom: 0">
+  <hrp-page-header title="Leave" subtitle="Balances, applications, calendars and approvals." />
+  <mat-tab-group
+    [selectedIndex]="index()"
+    (selectedIndexChange)="select($event)"
+    animationDuration="120ms"
+    mat-stretch-tabs="false"
+    mat-align-tabs="start"
+  >
+    <mat-tab label="Overview" /><mat-tab label="Apply" /><mat-tab label="History" /><mat-tab
+      label="My calendar"
+    /><mat-tab label="Team calendar" /><mat-tab [label]="'Approvals' + (pending() ? ' (' + pending() + ')' : '')" />@if
+    (hr) { <mat-tab label="Policies & balances" /> }
+  </mat-tab-group>
+</div>
+<div class="hrp-page" style="padding-top: 12px">
+  @switch (index()) { @case (0) {
+  <div class="hrp-grid cols-3">
+    @for (b of balances(); track b.leaveTypeId) {
+    <section class="hrp-card">
+      <div class="hrp-row">
+        <strong>{{ b.leaveTypeName }}</strong
+        ><span class="hrp-spacer"></span><hrp-chip>{{ b.leaveTypeCode }}</hrp-chip>
+      </div>
+      <div style="font-size: 30px; font-weight: 700; margin: 6px 0">
+        {{ b.available }} <small class="hrp-muted" style="font-size: 13px">days available</small>
+      </div>
+      <mat-progress-bar mode="determinate" [value]="pct(b)" />
+      <div class="hrp-muted" style="font-size: 12px; margin-top: 6px">
+        Entitled {{ b.opening + b.accrued + b.carriedForward + b.adjusted }} · used {{ b.used }} · pending
+        {{ b.pending }}@if (b.carriedForward) { · carried {{ b.carriedForward }} }
+      </div>
+    </section>
+    }
+  </div>
+  @if (upcomingLeaves().length) {
+  <section class="hrp-card">
+    <h2><hrp-icon name="upcoming" />Upcoming team leave</h2>
+    @for (u of upcomingLeaves(); track u.applicationId) {
+    <div class="hrp-row" style="padding: 4px 0">
+      <b>{{ u.employeeName }}</b
+      ><span>{{ u.leaveTypeName }}</span
+      ><span class="hrp-muted">{{ u.fromDate }} → {{ u.toDate }}</span>
+    </div>
+    }
+  </section>
+  }
+  <section class="hrp-card">
+    <h2><hrp-icon name="savings" />Leave encashment</h2>
+    @if (encashable().length) { @for (e of encashable(); track e.leaveTypeId) {
+    <div class="hrp-row" style="padding: 6px 0">
+      <span>{{ e.leaveTypeName }} — encashable {{ e.encashableDays }} days</span><span class="hrp-spacer"></span
+      ><button mat-stroked-button (click)="encash(e)">Encash…</button>
+    </div>
+    } } @else {
+    <div class="hrp-muted">No encashable balance under your policy right now.</div>
+    }
+  </section>
+  <section class="hrp-card flush">
+    <div style="padding: 16px 20px 0"><h2>Balance history</h2></div>
+    @if (cfgHistory(); as c) { <hrp-crud-page [cfg]="c" /> }
+  </section>
+  } @case (1) {
+  <section class="hrp-card" style="max-width: 760px">
+    <h2><hrp-icon name="edit_calendar" />Apply for leave</h2>
+    <form [formGroup]="form" (ngSubmit)="apply()" class="hrp-grid cols-2" novalidate>
+      <mat-form-field appearance="outline" style="grid-column: 1/-1"
+        ><mat-label>Leave type</mat-label
+        ><mat-select formControlName="leaveTypeId"
+          >@for (b of balances(); track b.leaveTypeId) {
+          <mat-option [value]="b.leaveTypeId">{{ b.leaveTypeName }} — {{ b.available }} available</mat-option>
+          }</mat-select
+        ><mat-error>Select a leave type</mat-error></mat-form-field
+      >
+      <mat-form-field appearance="outline"
+        ><mat-label>From</mat-label><input matInput type="date" formControlName="fromDate" /><mat-error
+          >Required</mat-error
+        ></mat-form-field
+      >
+      <mat-form-field appearance="outline"
+        ><mat-label>To</mat-label><input matInput type="date" formControlName="toDate" /><mat-error
+          >Required</mat-error
+        ></mat-form-field
+      >
+      <mat-slide-toggle formControlName="halfDayStart">Half day on first day</mat-slide-toggle
+      ><mat-slide-toggle formControlName="halfDayEnd">Half day on last day</mat-slide-toggle>
+      <mat-form-field appearance="outline" style="grid-column: 1/-1"
+        ><mat-label>Reason</mat-label><textarea matInput rows="3" formControlName="reason"></textarea>
+      </mat-form-field>
+      <div style="grid-column: 1/-1" class="hrp-row">
+        <span class="hrp-muted"
+          >Estimated duration: <strong>{{ days() }}</strong> day(s) (weekends/holidays are excluded by the server)</span
+        ><span class="hrp-spacer"></span
+        ><button mat-flat-button type="submit" [disabled]="busy()">Submit application</button>
+      </div>
+    </form>
+  </section>
+  } @case (2) { @if (cfgHistoryApps(); as c) { <hrp-crud-page [cfg]="c" /> } } @case (3) {
+  <section class="hrp-card"><hrp-month-calendar [cells]="myCells()" (monthChange)="loadMy($event)" /></section>
+  } @case (4) {
+  <section class="hrp-card">
+    <hrp-month-calendar [cells]="teamCells()" (monthChange)="loadTeam($event)" />
+    <p class="hrp-muted" style="margin-top: 8px">
+      Shows who is on leave in your team / department (or everyone for HR).
+    </p>
+  </section>
+  } @case (5) { @if (cfgApprovals(); as c) { <hrp-crud-page [cfg]="c" /> } @if (cfgCancel(); as c) {
+  <hrp-crud-page [cfg]="c" /> } } @case (6) {
+  <div class="hrp-actions">
+    <button mat-flat-button (click)="adjust()"><hrp-icon name="tune" /> Adjust balance</button
+    ><button mat-stroked-button (click)="runJob('accrual')">Run monthly accrual</button
+    ><button mat-stroked-button (click)="runJob('carry-forward')">Run year-end carry-forward</button>
+  </div>
+  @if (cfgTypes(); as c) { <hrp-crud-page [cfg]="c" /> } @if (cfgPolicies(); as c) { <hrp-crud-page [cfg]="c" /> } } }
+</div>

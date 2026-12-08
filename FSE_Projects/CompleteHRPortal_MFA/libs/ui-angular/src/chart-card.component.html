@@ -1,0 +1,19 @@
+<div class="hrp-card" style="display: flex; flex-direction: column; gap: 8px">
+  <div class="hrp-row">
+    <div>
+      <div class="hrp-card-title" style="margin: 0">{{ title() }}</div>
+      @if (subtitle()) {
+      <div class="hrp-muted" style="font-size: 12px">{{ subtitle() }}</div>
+      }
+    </div>
+    <span class="hrp-spacer"></span><ng-content />
+  </div>
+  <div [style.height.px]="height()" style="min-width: 0">
+    @if (loading()) {
+    <div class="hrp-skeleton" style="height: 100%"></div>
+    } @else if (error()) { <hrp-error [message]="error()" /> } @else if (empty()) { <hrp-empty icon="bar_chart" /> }
+    @else {
+    <div echarts [options]="themed()" [autoResize]="true" style="height: 100%; width: 100%"></div>
+    }
+  </div>
+</div>

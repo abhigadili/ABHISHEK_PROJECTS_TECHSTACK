@@ -1,0 +1,85 @@
+<div class="hrp-page">
+  <hrp-page-header
+    title="API Explorer & Endpoint Coverage"
+    subtitle="Every backend endpoint, the micro-frontend page that uses it, and a safe console for GET/POST requests under your own permissions."
+  />
+  <div class="hrp-grid cols-4">
+    <hrp-stat-card label="Endpoints" [value]="all.length" icon="api" />
+    <hrp-stat-card
+      label="Integrated in UI"
+      [value]="count('integrated')"
+      tone="success"
+      icon="check_circle"
+      [hint]="pct()"
+    />
+    <hrp-stat-card label="Partial" [value]="count('partial')" tone="warning" icon="timelapse" />
+    <hrp-stat-card label="Not integrated" [value]="count('not-integrated')" tone="danger" icon="block" />
+  </div>
+  <div class="hrp-card flush">
+    <div class="hrp-row" style="padding: 14px; flex-wrap: wrap">
+      <mat-form-field appearance="outline" subscriptSizing="dynamic" style="width: 280px"
+        ><mat-label>Search path or page</mat-label><input matInput [ngModel]="q()" (ngModelChange)="q.set($event)"
+      /></mat-form-field>
+      <mat-form-field appearance="outline" subscriptSizing="dynamic" style="width: 200px"
+        ><mat-label>Module</mat-label
+        ><mat-select [ngModel]="svc()" (ngModelChange)="svc.set($event)"
+          ><mat-option value="">All</mat-option>@for (s of services; track s) {
+          <mat-option [value]="s">{{ s }}</mat-option> }</mat-select
+        ></mat-form-field
+      >
+      <mat-form-field appearance="outline" subscriptSizing="dynamic" style="width: 180px"
+        ><mat-label>Status</mat-label
+        ><mat-select [ngModel]="st()" (ngModelChange)="st.set($event)"
+          ><mat-option value="">All</mat-option><mat-option value="integrated">Integrated</mat-option
+          ><mat-option value="partial">Partial</mat-option
+          ><mat-option value="not-integrated">Not integrated</mat-option></mat-select
+        ></mat-form-field
+      >
+      <span class="hrp-spacer"></span><span class="hrp-muted">{{ rows().length }} shown</span>
+    </div>
+    <div class="hrp-table-wrap" style="max-height: 60vh">
+      <table class="hrp-table">
+        <thead>
+          <tr>
+            <th>Method</th>
+            <th>Path</th>
+            <th>Module</th>
+            <th>Requires</th>
+            <th>Frontend</th>
+            <th>Status</th>
+            <th style="text-align: right">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (e of rows(); track e.method + e.path) {
+          <tr>
+            <td>
+              <span
+                class="hrp-chip"
+                [class]="e.method === 'GET' ? 'info' : e.method === 'DELETE' ? 'danger' : 'primary'"
+                >{{ e.method }}</span
+              >
+            </td>
+            <td style="font-family: monospace; font-size: 12.5px; max-width: 520px">{{ e.path }}</td>
+            <td>{{ e.service }}</td>
+            <td style="font-size: 12px" class="hrp-muted">{{ e.auth || 'authenticated' }}</td>
+            <td>{{ e.frontend }}</td>
+            <td>
+              <span
+                class="hrp-chip"
+                [class]="e.status === 'integrated' ? 'success' : e.status === 'partial' ? 'warning' : 'danger'"
+                [title]="e.note ?? ''"
+                >{{ e.status }}</span
+              >
+            </td>
+            <td class="act">
+              <button mat-stroked-button class="sm" (click)="preview(e)"><hrp-icon name="visibility" /> Preview</button
+              ><button mat-flat-button class="sm" (click)="tryNow(e)"><hrp-icon name="play_arrow" /> Try now</button>
+            </td>
+          </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

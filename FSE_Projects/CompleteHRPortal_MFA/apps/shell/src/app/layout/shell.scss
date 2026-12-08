@@ -1,0 +1,331 @@
+.hrp-shell {
+  display: flex;
+  min-height: 100vh;
+}
+.hrp-sidebar {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  flex: none;
+  background: var(--hrp-sidebar-bg);
+  color: var(--hrp-sidebar-text);
+  transition: width 0.22s ease;
+  overflow: hidden;
+  z-index: 20;
+}
+.side {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: var(--hrp-sidebar-bg);
+  color: var(--hrp-sidebar-text);
+}
+.side .brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: var(--hrp-header-h);
+  padding: 0 20px;
+  flex: none;
+}
+.side .brand .logo {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #6366f1, #8b5cf6);
+  display: grid;
+  place-items: center;
+  color: #fff;
+  flex: none;
+}
+.side .brand .name {
+  font-weight: 700;
+  font-size: 17px;
+  color: #fff;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+.side nav {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 8px 12px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.nav-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-weight: 500;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background 0.15s, color 0.15s;
+  text-align: left;
+  white-space: nowrap;
+}
+.nav-row:hover {
+  background: rgba(255, 255, 255, 0.07);
+  color: #fff;
+  text-decoration: none;
+}
+.nav-row.active {
+  background: var(--hrp-sidebar-active-bg);
+  color: var(--hrp-sidebar-active);
+  box-shadow: inset 3px 0 0 var(--hrp-primary);
+}
+.nav-row.has-active {
+  color: #fff;
+}
+.nav-row.child {
+  padding-left: 46px;
+  font-size: 13.5px;
+  font-weight: 450;
+}
+.nav-sub {
+  display: grid;
+  transition: grid-template-rows 0.22s ease;
+}
+.hrp-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+.hrp-header {
+  position: sticky;
+  top: 0;
+  z-index: 15;
+  height: var(--hrp-header-h);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0 20px;
+  background: color-mix(in srgb, var(--hrp-surface) 88%, transparent);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--hrp-border);
+}
+.hrp-header .burger {
+  display: none;
+}
+.crumbs {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  color: var(--hrp-text-muted);
+  font-size: 13px;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+}
+.crumbs a {
+  display: inline-flex;
+  align-items: center;
+  color: inherit;
+}
+.crumbs a:last-of-type,
+.crumbs span:last-child {
+  color: var(--hrp-text);
+  font-weight: 600;
+}
+.hrp-gsearch {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  border: 1px solid var(--hrp-border);
+  border-radius: 12px;
+  background: var(--hrp-surface-2);
+  width: 340px;
+  max-width: 34vw;
+  color: var(--hrp-text-muted);
+  margin-right: 8px;
+}
+.hrp-gsearch kbd {
+  font-size: 11px;
+  padding: 1px 6px;
+  border-radius: 6px;
+  border: 1px solid var(--hrp-border-strong);
+  background: var(--hrp-surface);
+}
+.gs-hit {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  width: 100%;
+  padding: 10px 14px;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  text-align: left;
+  font: inherit;
+  color: var(--hrp-text);
+}
+.gs-hit:hover {
+  background: var(--hrp-surface-2);
+}
+.notif-row {
+  display: flex;
+  gap: 10px;
+  width: 100%;
+  padding: 12px 16px;
+  border: 0;
+  border-bottom: 1px solid var(--hrp-border);
+  cursor: pointer;
+  font: inherit;
+  color: var(--hrp-text);
+  background: transparent;
+  align-items: flex-start;
+}
+.userbtn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  padding: 4px 8px;
+  border-radius: 12px;
+  color: var(--hrp-text);
+  font: inherit;
+}
+.userbtn:hover {
+  background: var(--hrp-surface-2);
+}
+.userbtn .who {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  line-height: 1.2;
+}
+.userbtn .who small {
+  color: var(--hrp-text-muted);
+}
+.hrp-content {
+  flex: 1;
+  min-width: 0;
+}
+.hrp-banner {
+  background: var(--hrp-danger-soft);
+  color: var(--hrp-danger);
+  padding: 8px 20px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-weight: 500;
+}
+@media (max-width: 960px) {
+  .hrp-header .burger {
+    display: inline-flex;
+  }
+  .hrp-header .collapse {
+    display: none;
+  }
+  .hrp-gsearch {
+    max-width: 100%;
+    width: auto;
+    flex: 1;
+  }
+  .userbtn .who {
+    display: none;
+  }
+  .crumbs {
+    display: none;
+  }
+}
+@media (max-width: 640px) {
+  .hrp-gsearch kbd {
+    display: none;
+  }
+  .hrp-header {
+    padding: 0 8px;
+  }
+}
+@media (max-width: 520px) {
+  .hdr-opt {
+    display: none !important;
+  }
+  .hrp-header {
+    padding: 0 4px;
+    gap: 0;
+  }
+  .userbtn {
+    padding: 2px;
+  }
+  .userbtn > .material-icons {
+    display: none;
+  }
+  .hrp-gsearch {
+    padding: 6px 8px;
+  }
+  .hrp-main {
+    overflow-x: clip;
+  }
+}
+.auth-wrap {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+}
+.auth-hero {
+  background: radial-gradient(1200px 600px at 10% 10%, #6366f1 0%, transparent 60%),
+    radial-gradient(900px 500px at 90% 90%, #0ea5e9 0%, transparent 55%), #0f172a;
+  color: #fff;
+  padding: 56px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.auth-hero h1 {
+  font-size: 40px;
+  line-height: 1.1;
+  margin: 0 0 12px;
+  letter-spacing: -0.02em;
+}
+.auth-hero ul {
+  list-style: none;
+  padding: 0;
+  margin: 24px 0 0;
+  display: grid;
+  gap: 12px;
+}
+.auth-hero li {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  opacity: 0.92;
+}
+.auth-form {
+  display: grid;
+  place-items: center;
+  padding: 32px;
+  background: var(--hrp-bg);
+}
+.auth-card {
+  width: 100%;
+  max-width: 420px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.auth-card h2 {
+  margin: 0;
+  font-size: 26px;
+}
+@media (max-width: 900px) {
+  .auth-wrap {
+    grid-template-columns: 1fr;
+  }
+  .auth-hero {
+    display: none;
+  }
+}

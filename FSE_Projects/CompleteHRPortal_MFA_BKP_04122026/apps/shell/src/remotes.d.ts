@@ -1,0 +1,9 @@
+declare module 'mfe_self_service/mount';
+declare module 'mfe_time_leave/mount';
+declare module 'mfe_payroll/mount';
+declare module 'mfe_talent/mount';
+declare module 'mfe_workforce/mount';
+declare module 'mfe_people_services/mount';
+declare module 'mfe_analytics/mount';
+declare module 'mfe_admin/mount';
+declare module '*.json';

@@ -1,0 +1,26 @@
+diff --git a/node_modules/@nx/module-federation/src/with-module-federation/angular/utils.js b/node_modules/@nx/module-federation/src/with-module-federation/angular/utils.js
+index 2c3d761..9e7c57a 100644
+--- a/node_modules/@nx/module-federation/src/with-module-federation/angular/utils.js
++++ b/node_modules/@nx/module-federation/src/with-module-federation/angular/utils.js
+@@ -74,7 +74,7 @@ async function getModuleFederationConfig(mfConfig, options = { isServer: false }
+         dependencies.workspaceLibraries = dependencies.workspaceLibraries.filter((lib) => mfConfig.shared(lib.importKey, {}) !== false);
+         dependencies.npmPackages = dependencies.npmPackages.filter((pkg) => mfConfig.shared(pkg, {}) !== false);
+     }
+-    const sharedLibraries = (0, utils_1.shareWorkspaceLibraries)(dependencies.workspaceLibraries);
++    const sharedLibraries = (0, utils_1.shareWorkspaceLibraries)(dependencies.workspaceLibraries, undefined, 'webpack');
+     const npmPackages = (0, utils_1.sharePackages)(Array.from(new Set([
+         ...exports.DEFAULT_ANGULAR_PACKAGES_TO_SHARE,
+         ...dependencies.npmPackages.filter((pkg) => !exports.DEFAULT_NPM_PACKAGES_TO_AVOID.includes(pkg)),
+diff --git a/node_modules/@nx/module-federation/src/with-module-federation/webpack/utils.js b/node_modules/@nx/module-federation/src/with-module-federation/webpack/utils.js
+index fda6158..5065224 100644
+--- a/node_modules/@nx/module-federation/src/with-module-federation/webpack/utils.js
++++ b/node_modules/@nx/module-federation/src/with-module-federation/webpack/utils.js
+@@ -51,7 +51,7 @@ async function getModuleFederationConfig(mfConfig, options = { isServer: false }
+         dependencies.workspaceLibraries = dependencies.workspaceLibraries.filter((lib) => mfConfig.shared(lib.importKey, {}) !== false);
+         dependencies.npmPackages = dependencies.npmPackages.filter((pkg) => mfConfig.shared(pkg, {}) !== false);
+     }
+-    const sharedLibraries = (0, utils_1.shareWorkspaceLibraries)(dependencies.workspaceLibraries);
++    const sharedLibraries = (0, utils_1.shareWorkspaceLibraries)(dependencies.workspaceLibraries, undefined, 'webpack');
+     const npmPackages = (0, utils_1.sharePackages)(dependencies.npmPackages);
+     const sharedDependencies = {
+         ...sharedLibraries.getLibraries(project.root),

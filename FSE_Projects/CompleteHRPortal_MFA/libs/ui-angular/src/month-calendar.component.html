@@ -1,0 +1,26 @@
+<div class="cal">
+  <div class="hrp-row" style="margin-bottom: 10px">
+    <button mat-icon-button (click)="shift(-1)" aria-label="previous month"><hrp-icon name="chevron_left" /></button
+    ><strong style="min-width: 150px; text-align: center">{{ label() }}</strong
+    ><button mat-icon-button (click)="shift(1)" aria-label="next month"><hrp-icon name="chevron_right" /></button
+    ><button mat-button (click)="goToday()">Today</button><span class="hrp-spacer"></span><ng-content />
+  </div>
+  <div class="grid head">
+    @for (d of dows; track d) {
+    <div>{{ d }}</div>
+    }
+  </div>
+  <div class="grid">
+    @for (c of days(); track c.iso) {
+    <div class="cell" [class.off]="!c.inMonth" [class.today]="c.iso === todayIso" [class.weekend]="c.weekend">
+      <div class="n">{{ c.day }}</div>
+      @for (i of (cells[c.iso] ?? []).slice(0, 3); track $index) {
+      <span class="hrp-chip pill" [class]="i.tone === 'neutral' ? '' : i.tone" [title]="i.title ?? i.text">{{
+        i.text
+      }}</span>
+      }@if ((cells[c.iso] ?? []).length > 3) {
+      <small class="hrp-muted">+{{ (cells[c.iso] ?? []).length - 3 }} more</small> }
+    </div>
+    }
+  </div>
+</div>

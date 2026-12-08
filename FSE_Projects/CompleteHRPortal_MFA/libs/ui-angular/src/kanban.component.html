@@ -1,0 +1,27 @@
+<div class="board" cdkDropListGroup>
+  @for (s of statuses; track s) {
+  <div class="col" cdkDropList [cdkDropListData]="s" (cdkDropListDropped)="drop($event)">
+    <div class="hrp-row">
+      <span class="hrp-chip" [class]="tone(s)">{{ label(s) }}</span
+      ><span class="hrp-spacer"></span><span class="hrp-muted">{{ by(s).length }}</span>
+    </div>
+    @for (r of by(s); track r.id) {
+    <div class="card" cdkDrag [cdkDragData]="r" (click)="open.emit(r)">
+      <div class="t">{{ r.title }}</div>
+      <div class="m hrp-muted">
+        <span>{{ r.refCode }}</span> @if (r.category) { <span>· {{ r.category.replace('_', ' ') }}</span> } @if
+        (r.priority) {
+        <span class="hrp-chip" [class]="r.priority === 'URGENT' || r.priority === 'HIGH' ? 'danger' : ''">{{
+          r.priority
+        }}</span>
+        } @if (r.amount) { <span>· {{ money(r.amount) }}</span> } @if (r.dueDate) {
+        <span>· {{ date(r.dueDate) }}</span> }
+      </div>
+      @if (r.ownerName) {
+      <div class="o">{{ r.ownerName }}</div>
+      }
+    </div>
+    }
+  </div>
+  }
+</div>

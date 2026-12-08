@@ -1,0 +1,203 @@
+<div class="hrp-page">
+  <section class="hero hrp-card">
+    <div style="min-width: 0">
+      <div class="hrp-muted">{{ greeting() }}</div>
+      <h1>{{ name() }}</h1>
+      <div class="hrp-row" style="flex-wrap: wrap; gap: 8px">
+        <hrp-chip>{{ roleLabel() }}</hrp-chip> @if (designation()) {
+        <span class="hrp-muted">{{ designation() }} · {{ department() }}</span> }
+      </div>
+    </div>
+    <span class="hrp-spacer"></span>
+    <div class="completion">
+      <div class="hrp-muted" style="font-size: 12px">{{ 'dash.profileCompletion' | t }}</div>
+      <div class="pct">{{ completion() }}%</div>
+      <mat-progress-bar mode="determinate" [value]="completion()" /><a
+        (click)="go('/ess/profile')"
+        style="cursor: pointer; font-size: 12px"
+        >Complete your profile →</a
+      >
+    </div>
+  </section>
+
+  <section class="hrp-card">
+    <h2><hrp-icon name="bolt" />{{ 'dash.quickActions' | t }}</h2>
+    <div class="hrp-actions">
+      @if (!today()) {
+      <button mat-flat-button (click)="punch('in')" [disabled]="busy()">
+        <hrp-icon name="login" /> {{ 'dash.checkIn' | t }}
+      </button>
+      } @else if (!today()?.checkOut) {
+      <button mat-flat-button (click)="punch('out')" [disabled]="busy()">
+        <hrp-icon name="logout" /> {{ 'dash.checkOut' | t }} <small>(in {{ time(today()?.checkIn) }})</small>
+      </button>
+      } @else { <hrp-chip tone="success">Worked {{ minutes(today()?.workedMinutes) }} today</hrp-chip> }
+      <button mat-stroked-button (click)="go('/tl/leave?tab=apply')">
+        <hrp-icon name="beach_access" /> {{ 'dash.applyLeave' | t }}
+      </button>
+      <button mat-stroked-button (click)="go('/tl/timesheets')">
+        <hrp-icon name="timer" /> {{ 'dash.logTime' | t }}
+      </button>
+      <button mat-stroked-button (click)="go('/ps/expenses?new=1')">
+        <hrp-icon name="receipt_long" /> {{ 'dash.submitExpense' | t }}
+      </button>
+      <button mat-stroked-button (click)="go('/ps/helpdesk?new=1')">
+        <hrp-icon name="support_agent" /> {{ 'dash.raiseTicket' | t }}
+      </button>
+      <button mat-stroked-button (click)="go('/ess/documents')"><hrp-icon name="upload_file" /> Upload document</button>
+    </div>
+  </section>
+
+  <div class="hrp-grid cols-4">
+    <hrp-stat-card
+      [label]="'dash.present' | t"
+      [value]="att()?.presentDays ?? 0"
+      icon="how_to_reg"
+      tone="success"
+      [hint]="'of ' + (att()?.workingDays ?? 0) + ' working days'"
+      [loading]="loading()"
+    />
+    <hrp-stat-card
+      label="Leave taken"
+      [value]="att()?.leaveDays ?? 0"
+      icon="beach_access"
+      tone="info"
+      hint="this month"
+      [loading]="loading()"
+    />
+    <hrp-stat-card
+      [label]="'dash.late' | t"
+      [value]="att()?.lateCount ?? 0"
+      icon="schedule"
+      tone="warning"
+      [hint]="(att()?.lateMinutes ?? 0) + ' min total'"
+      [loading]="loading()"
+    />
+    <hrp-stat-card
+      label="Leave available"
+      [value]="leaveTotal()"
+      icon="event_available"
+      [hint]="'days across ' + balances().length + ' types'"
+      [loading]="loading()"
+    />
+  </div>
+
+  @if (mgr(); as m) {
+  <section class="hrp-card">
+    <h2><hrp-icon name="supervisor_account" />My team</h2>
+    <div class="hrp-grid cols-4">
+      <div class="team-kpi">
+        <b>{{ m.teamMembers?.length ?? 0 }}</b
+        ><small class="hrp-muted">direct reports</small>
+      </div>
+      <div class="team-kpi">
+        <b>{{ m.pendingLeaveApprovals?.length ?? 0 }}</b
+        ><small class="hrp-muted">leave approvals pending</small>
+      </div>
+      <div class="team-kpi">
+        <b>{{ m.pendingTimesheetApprovals?.length ?? 0 }}</b
+        ><small class="hrp-muted">timesheets to approve</small>
+      </div>
+      <div class="team-kpi">
+        <b>{{ m.upcomingEmployeeReviews?.length ?? 0 }}</b
+        ><small class="hrp-muted">upcoming reviews</small>
+      </div>
+    </div>
+  </section>
+  }
+  <div class="hrp-grid main-side">
+    <div style="display: flex; flex-direction: column; gap: 16px; min-width: 0">
+      <div class="hrp-grid cols-2">
+        <hrp-chart-card
+          [title]="'dash.attendance' | t"
+          [option]="attOpt()"
+          [loading]="loading()"
+          [empty]="!att()"
+          [height]="250"
+        />
+        <hrp-chart-card
+          [title]="'dash.leaveBalance' | t"
+          [option]="leaveOpt()"
+          [loading]="loading()"
+          [empty]="!balances().length"
+          [height]="250"
+        />
+      </div>
+      <section class="hrp-card">
+        <h2><hrp-icon name="campaign" />{{ 'dash.announcements' | t }}</h2>
+        @for (a of announcements(); track a.id) {
+        <article class="ann">
+          <div class="hrp-row">
+            <strong>{{ a.title }}</strong
+            ><span class="hrp-spacer"></span><hrp-chip tone="info">{{ a.category || 'General' }}</hrp-chip>
+          </div>
+          <div class="hrp-richtext hrp-muted" [innerHTML]="safe(a.data?.['body'])"></div>
+          <small class="hrp-muted">{{ date(a.createdAt) }}</small>
+        </article>
+        } @empty {
+        <div class="hrp-muted">No announcements right now.</div>
+        }
+      </section>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 16px; min-width: 0">
+      <section class="hrp-card">
+        <h2><hrp-icon name="task_alt" />{{ 'dash.approvals' | t }}</h2>
+        @for (t of tasks(); track t.title) {
+        <a class="row" (click)="go(t.link)"
+          ><hrp-icon [name]="t.icon" /><span style="flex: 1; min-width: 0"
+            ><strong>{{ t.title }}</strong
+            ><br /><small class="hrp-muted">{{ t.sub }}</small></span
+          ></a
+        >
+        } @empty {
+        <div class="hrp-muted">Nothing is waiting for you.</div>
+        }
+      </section>
+      <section class="hrp-card">
+        <h2><hrp-icon name="celebration" />{{ 'dash.holidays' | t }}</h2>
+        @for (h of holidays(); track h.id) {
+        <div class="row">
+          <span class="date"
+            ><b>{{ day(h.holidayDate) }}</b
+            ><small>{{ mon(h.holidayDate) }}</small></span
+          ><span style="flex: 1"
+            ><strong>{{ h.name }}</strong
+            ><br /><small class="hrp-muted">{{ h.type }}</small></span
+          >
+        </div>
+        } @empty {
+        <div class="hrp-muted">No upcoming holidays.</div>
+        }
+      </section>
+      <section class="hrp-card">
+        <h2><hrp-icon name="cake" />{{ 'dash.birthdays' | t }}</h2>
+        @for (b of birthdays(); track b.key) {
+        <div class="row">
+          <span class="hrp-avatar">{{ b.initials }}</span
+          ><span style="flex: 1"
+            ><strong>{{ b.name }}</strong
+            ><br /><small class="hrp-muted">{{ b.label }}</small></span
+          >
+        </div>
+        } @empty {
+        <div class="hrp-muted">Nothing in the next 30 days.</div>
+        }
+      </section>
+      <section class="hrp-card">
+        <h2><hrp-icon name="event" />{{ 'dash.events' | t }}</h2>
+        @for (e of events(); track e.id) {
+        <div class="row">
+          <hrp-icon name="event" /><span style="flex: 1"
+            ><strong>{{ e.title }}</strong
+            ><br /><small class="hrp-muted"
+              >{{ dt(e.data?.['startsAt']) }} {{ e.data?.['venue'] ? '· ' + e.data?.['venue'] : '' }}</small
+            ></span
+          >
+        </div>
+        } @empty {
+        <div class="hrp-muted">No upcoming events.</div>
+        }
+      </section>
+    </div>
+  </div>
+</div>

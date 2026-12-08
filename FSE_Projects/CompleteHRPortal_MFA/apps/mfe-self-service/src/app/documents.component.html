@@ -1,0 +1,28 @@
+<div class="hrp-page">
+  <hrp-page-header
+    title="My Documents"
+    subtitle="Upload personal documents, download employment letters and track verification and expiry."
+  >
+    <button mat-flat-button (click)="uploadDoc()">
+      <hrp-icon name="upload_file" /> Upload document
+    </button></hrp-page-header
+  >
+  <div class="hrp-grid cols-4">
+    <hrp-stat-card label="Documents" [value]="docs().length" icon="folder" />
+    <hrp-stat-card label="Verified" [value]="count('VERIFIED') + count('APPROVED')" icon="verified" tone="success" />
+    <hrp-stat-card
+      label="Pending verification"
+      [value]="count('PENDING') + count('UPLOADED')"
+      icon="hourglass_top"
+      tone="warning"
+    />
+    <hrp-stat-card
+      label="Expiring ≤ 60 days"
+      [value]="expiring()"
+      icon="event_busy"
+      tone="danger"
+      hint="reminders appear in your notifications"
+    />
+  </div>
+  @if (cfg(); as c) { <hrp-crud-page [cfg]="c" [reloadKey]="key()" /> }
+</div>

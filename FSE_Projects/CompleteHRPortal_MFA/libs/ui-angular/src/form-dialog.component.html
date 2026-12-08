@@ -1,0 +1,132 @@
+<h2 mat-dialog-title>{{ data.title }}</h2>
+<form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+  <mat-dialog-content>
+    <div class="grid">
+      @for (f of data.fields; track f.key) {
+      <div [class.full]="fullKeys.has(f.key)">
+        @switch (f.type) { @case ('select') {
+        <mat-form-field appearance="outline" subscriptSizing="dynamic"
+          ><mat-label>{{ f.label }}</mat-label>
+          <mat-select [formControlName]="f.key">
+            @if (!f.required) { <mat-option [value]="''">—</mat-option> } @if (f.choices) { @for (o of f.choices; track
+            o.value) { <mat-option [value]="o.value">{{ o.label }}</mat-option> } } @else { @for (o of f.options ?? [];
+            track o) { <mat-option [value]="o">{{ title(o) }}</mat-option> } }
+          </mat-select>
+          <mat-error>{{ err(f.key) }}</mat-error></mat-form-field
+        >
+        } @case ('multiselect') {
+        <mat-form-field appearance="outline" subscriptSizing="dynamic"
+          ><mat-label>{{ f.label }}</mat-label>
+          <mat-select multiple [formControlName]="f.key" panelClass="hrp-ms-panel">
+            <mat-select-trigger>{{ selectedLabels(f) }}</mat-select-trigger>
+            @if (f.choices) { @for (o of f.choices; track o.value) {
+            <mat-option [value]="o.value">{{ o.label }}</mat-option> } } @else { @for (o of f.options ?? []; track o) {
+            <mat-option [value]="o">{{ title(o) }}</mat-option> } }
+          </mat-select>
+          <mat-error>{{ err(f.key) }}</mat-error></mat-form-field
+        >
+        } @case ('textarea') {
+        <mat-form-field appearance="outline" subscriptSizing="dynamic"
+          ><mat-label>{{ f.label }}</mat-label
+          ><textarea matInput rows="3" [formControlName]="f.key"></textarea
+          ><mat-error>{{ err(f.key) }}</mat-error></mat-form-field
+        >
+        } @case ('richtext') {
+        <div class="lbl">{{ f.label }}</div>
+        <hrp-rich-text [value]="form.get(f.key)?.value ?? ''" (valueChange)="form.get(f.key)?.setValue($event)" /> @if
+        (err(f.key)) {
+        <div class="bad">{{ err(f.key) }}</div>
+        } } @case ('number') {
+        <mat-form-field appearance="outline" subscriptSizing="dynamic"
+          ><mat-label>{{ f.label }}</mat-label
+          ><input matInput type="number" [formControlName]="f.key" /><mat-error>{{
+            err(f.key)
+          }}</mat-error></mat-form-field
+        >
+        } @case ('money') {
+        <mat-form-field appearance="outline" subscriptSizing="dynamic"
+          ><mat-label>{{ f.label }}</mat-label
+          ><input matInput type="number" step="0.01" [formControlName]="f.key" /><mat-error>{{
+            err(f.key)
+          }}</mat-error></mat-form-field
+        >
+        } @case ('date') {
+        <mat-form-field appearance="outline" subscriptSizing="dynamic"
+          ><mat-label>{{ f.label }}</mat-label
+          ><input matInput type="date" [formControlName]="f.key" /><mat-error>{{
+            err(f.key)
+          }}</mat-error></mat-form-field
+        >
+        } @case ('datetime') {
+        <mat-form-field appearance="outline" subscriptSizing="dynamic"
+          ><mat-label>{{ f.label }}</mat-label
+          ><input matInput type="datetime-local" [formControlName]="f.key" /><mat-error>{{
+            err(f.key)
+          }}</mat-error></mat-form-field
+        >
+        } @case ('email') {
+        <mat-form-field appearance="outline" subscriptSizing="dynamic"
+          ><mat-label>{{ f.label }}</mat-label
+          ><input matInput type="email" [formControlName]="f.key" /><mat-error>{{
+            err(f.key)
+          }}</mat-error></mat-form-field
+        >
+        } @case ('bool') { <mat-slide-toggle [formControlName]="f.key">{{ f.label }}</mat-slide-toggle> } @case
+        ('rating') {
+        <div class="lbl">{{ f.label }}</div>
+        <div class="stars">
+          @for (i of [1,2,3,4,5]; track i) {
+          <button
+            type="button"
+            class="star"
+            [class.on]="(form.get(f.key)?.value ?? 0) >= i"
+            (click)="form.get(f.key)?.setValue(i)"
+          >
+            ★
+          </button>
+          }
+        </div>
+        } @case ('tags') {
+        <mat-form-field appearance="outline" subscriptSizing="dynamic"
+          ><mat-label>{{ f.label }}</mat-label>
+          <mat-chip-grid #grid>
+            @for (t of tagList(f.key); track t) {
+            <mat-chip-row (removed)="removeTag(f.key, t)"
+              >{{ t }}<button matChipRemove type="button">×</button></mat-chip-row
+            >
+            }
+          </mat-chip-grid>
+          <input
+            [placeholder]="'common.add' | t"
+            [matChipInputFor]="grid"
+            [matChipInputSeparatorKeyCodes]="[13, 188]"
+            (matChipInputTokenEnd)="addTag(f.key, $event.value); $event.chipInput.clear()"
+          />
+          <mat-error>{{ err(f.key) }}</mat-error></mat-form-field
+        >
+        } @case ('employee') {
+        <hrp-employee-picker
+          [label]="f.label + (f.required ? ' *' : '')"
+          [value]="form.get(f.key)?.value"
+          (valueChange)="form.get(f.key)?.setValue($event)"
+          [error]="err(f.key)"
+        />
+        } @default {
+        <mat-form-field appearance="outline" subscriptSizing="dynamic"
+          ><mat-label>{{ f.label }}</mat-label
+          ><input matInput [formControlName]="f.key" /><mat-error>{{ err(f.key) }}</mat-error></mat-form-field
+        >
+        } } @if (f.hint && !err(f.key)) {
+        <div class="hint">{{ f.hint }}</div>
+        }
+      </div>
+      }
+    </div>
+  </mat-dialog-content>
+  <mat-dialog-actions align="end">
+    <button mat-button type="button" mat-dialog-close>{{ 'common.cancel' | t }}</button>
+    <button mat-flat-button type="submit" [disabled]="busy()">
+      @if (busy()) { <mat-spinner diameter="18" /> } @else { {{ data.submitLabel || ('common.save' | t) }} }
+    </button>
+  </mat-dialog-actions>
+</form>

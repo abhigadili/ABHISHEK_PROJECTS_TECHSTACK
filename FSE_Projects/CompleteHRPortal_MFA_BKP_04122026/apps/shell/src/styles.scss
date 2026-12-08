@@ -1,0 +1,6 @@
+@use '../../../libs/design-tokens/src/index' as hrp;
+
+#root { min-height: 100%; }
+[data-remote] { max-width: 100%; overflow-x: clip; }
+.hrp-richtext { line-height: 1.6; } .hrp-richtext p { margin: 0 0 .6em; } .hrp-richtext ul, .hrp-richtext ol { margin: 0 0 .6em 1.2em; padding: 0; }
+.jodit-container { border-radius: 10px !important; border-color: var(--hrp-border) !important; }

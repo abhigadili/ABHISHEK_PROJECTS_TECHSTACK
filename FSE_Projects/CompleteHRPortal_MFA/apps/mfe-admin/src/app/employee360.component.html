@@ -1,0 +1,121 @@
+<h2 mat-dialog-title><hrp-icon name="person_search" /> 360° view — {{ emp.fullName }}</h2>
+<mat-dialog-content style="min-width: min(900px, 90vw); min-height: 360px"
+  ><mat-tab-group (selectedIndexChange)="load($event)" animationDuration="100ms">
+    <mat-tab label="Attendance"
+      ><div class="p">
+        @if (att(); as a) {
+        <div class="hrp-grid cols-4">
+          <div>
+            <b>{{ a.presentDays }}</b
+            ><br /><small class="hrp-muted">present</small>
+          </div>
+          <div>
+            <b>{{ a.absentDays }}</b
+            ><br /><small class="hrp-muted">absent</small>
+          </div>
+          <div>
+            <b>{{ a.leaveDays }}</b
+            ><br /><small class="hrp-muted">leave</small>
+          </div>
+          <div>
+            <b>{{ a.lateCount }}</b
+            ><br /><small class="hrp-muted">late</small>
+          </div>
+        </div>
+        }
+        <h4>Recent days</h4>
+        @for (c of cal(); track c.date) {
+        <div class="r">
+          <span>{{ c.date }}</span
+          ><hrp-status-chip [status]="c.status" /><span class="hrp-muted">{{
+            c.workedMinutes ? (c.workedMinutes / 60).toFixed(1) + ' h' : ''
+          }}</span>
+        </div>
+        } @empty { <span class="hrp-muted">No data</span> }
+        <h4>Recent punches</h4>
+        @for (r of recs(); track r.id) {
+        <div class="r">
+          <span>{{ r.workDate }}</span
+          ><span>{{ time(r.checkIn) }} – {{ time(r.checkOut) }}</span
+          ><span class="hrp-muted">{{ r.workMode }}</span>
+        </div>
+        }
+        <h4>Shift assignments</h4>
+        @for (s of shifts(); track s.id) {
+        <div class="r">
+          <span>{{ s.shiftId.slice(0, 8) }}</span
+          ><span>{{ s.effectiveFrom }} → {{ s.effectiveTo || 'open' }}</span>
+        </div>
+        } @empty { <span class="hrp-muted">Default shift</span> }
+      </div></mat-tab
+    >
+    <mat-tab label="Leave"
+      ><div class="p">
+        <h4>Applications</h4>
+        @for (l of leaves(); track l.id) {
+        <div class="r">
+          <span>{{ l.leaveTypeName }}</span
+          ><span>{{ l.fromDate }} → {{ l.toDate }} ({{ l.days }}d)</span><hrp-status-chip [status]="l.status" />
+        </div>
+        } @empty { <span class="hrp-muted">No applications</span> }
+        <h4>Balance reconciliation</h4>
+        @for (b of recon(); track b.leaveTypeCode) {
+        <div class="r">
+          <span>{{ b.leaveTypeCode }}</span
+          ><span>recorded {{ b.recordedBalance ?? b.available }} · computed {{ b.computedBalance ?? '—' }}</span
+          ><span class="hrp-chip" [class]="b.consistent === false ? 'danger' : 'success'">{{
+            b.consistent === false ? 'mismatch' : 'ok'
+          }}</span>
+        </div>
+        }
+        <h4>Unpaid days (payroll)</h4>
+        <div>{{ unpaid() }}</div>
+      </div></mat-tab
+    >
+    <mat-tab label="Payroll & timesheets"
+      ><div class="p">
+        <h4>Payslips</h4>
+        @for (p of slips(); track p.id) {
+        <div class="r">
+          <span>{{ p.payrollMonth }}</span
+          ><span>gross {{ p.gross }}</span
+          ><b>net {{ p.net }}</b>
+        </div>
+        } @empty { <span class="hrp-muted">No payslips or no access</span> }
+        <h4>Timesheets</h4>
+        @for (t of sheets(); track t.id) {
+        <div class="r">
+          <span>{{ t.weekStart }}</span
+          ><span>{{ t.totalHours }} h</span><hrp-status-chip [status]="t.status" />
+        </div>
+        } @empty { <span class="hrp-muted">No timesheets</span> }
+      </div></mat-tab
+    >
+    <mat-tab label="Performance"
+      ><div class="p">
+        <h4>Reviews</h4>
+        @for (r of reviews(); track r.id) {
+        <div class="r">
+          <span>{{ r.cycleId.slice(0, 8) }}</span
+          ><hrp-status-chip [status]="r.status" /><span>final {{ r.finalRating ?? '—' }}</span>
+        </div>
+        } @empty { <span class="hrp-muted">No reviews</span> }
+        <h4>Goals</h4>
+        @for (g of goals(); track g.id) {
+        <div class="r">
+          <span>{{ g.title }}</span
+          ><span>{{ g.progress }}%</span><hrp-status-chip [status]="g.status" />
+        </div>
+        } @empty { <span class="hrp-muted">No goals</span> }
+        <h4>Feedback received</h4>
+        @for (f of feedback(); track f.id) {
+        <div class="r">
+          <span>{{ f.type }}</span
+          ><span>{{ f.comment }}</span
+          ><span>{{ f.rating }}★</span>
+        </div>
+        } @empty { <span class="hrp-muted">None</span> }
+      </div></mat-tab
+    >
+  </mat-tab-group></mat-dialog-content
+><mat-dialog-actions align="end"><button mat-button mat-dialog-close>Close</button></mat-dialog-actions>

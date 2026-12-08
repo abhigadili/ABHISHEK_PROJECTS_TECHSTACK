@@ -1,0 +1,39 @@
+<div class="hrp-page">
+  <hrp-page-header title="Holidays" subtitle="Public, company and regional holidays." />
+  <div class="hrp-row" style="flex-wrap: wrap">
+    <mat-form-field appearance="outline" subscriptSizing="dynamic" style="width: 140px"
+      ><mat-label>Year</mat-label
+      ><mat-select [ngModel]="year()" (ngModelChange)="setYear($event)"
+        >@for (y of years; track y) { <mat-option [value]="y">{{ y }}</mat-option> }</mat-select
+      ></mat-form-field
+    >
+    <mat-form-field appearance="outline" subscriptSizing="dynamic" style="width: 220px"
+      ><mat-label>Location</mat-label
+      ><mat-select [ngModel]="loc()" (ngModelChange)="setLoc($event)"
+        ><mat-option value="">All locations</mat-option>@for (l of locs(); track l[0]) {
+        <mat-option [value]="l[0]">{{ l[1] }}</mat-option> }</mat-select
+      ></mat-form-field
+    >
+    <mat-button-toggle-group [ngModel]="view()" (ngModelChange)="view.set($event)" hideSingleSelectionIndicator
+      ><mat-button-toggle value="calendar">Calendar</mat-button-toggle
+      ><mat-button-toggle value="list">List</mat-button-toggle>@if (hr) {
+      <mat-button-toggle value="years">Holiday years</mat-button-toggle> }</mat-button-toggle-group
+    >
+  </div>
+  @if (view() === 'calendar') {
+  <section class="hrp-card">
+    <hrp-month-calendar [month]="month()" [cells]="cells()" (monthChange)="month.set($event)" />
+  </section>
+  } @else if (view() === 'years') { <hrp-crud-page [cfg]="yearsCfg" /> } @else { @if (cfg(); as c) {
+  <hrp-crud-page [cfg]="c" /> } } @if (view() === 'calendar' && upcoming().length) {
+  <section class="hrp-card">
+    <h2>Upcoming</h2>
+    @for (h of upcoming(); track h.id) {
+    <div class="hrp-row" style="padding: 4px 0">
+      <b style="min-width: 110px">{{ h.holidayDate }}</b
+      >{{ h.name }} <span class="hrp-chip">{{ h.type }}</span>
+    </div>
+    }
+  </section>
+  }
+</div>

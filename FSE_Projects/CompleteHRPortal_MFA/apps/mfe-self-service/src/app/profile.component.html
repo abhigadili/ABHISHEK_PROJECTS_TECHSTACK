@@ -1,0 +1,130 @@
+<div class="hrp-page" style="gap: 12px; padding-bottom: 0">
+  <hrp-page-header title="My Profile" subtitle="Your personal, contact, education, employment and payment details." />
+  @if (emp(); as e) {
+  <section class="hrp-card head">
+    <label class="photo" title="Change photo"
+      ><img [src]="photo() || ''" [hidden]="!photo()" alt="" /><span [hidden]="!!photo()" class="ini">{{
+        initials()
+      }}</span
+      ><input type="file" accept="image/*" hidden (change)="upload($event)" /><span class="cam"
+        ><hrp-icon name="photo_camera" [size]="16" /></span
+    ></label>
+    <div style="min-width: 0">
+      <h2 style="margin: 0 0 4px; font-size: 22px">{{ e.fullName }}</h2>
+      <div class="hrp-muted">
+        {{ e.employeeCode }} · {{ org()?.designations?.[e.designationId ?? ''] }} ·
+        {{ org()?.departments?.[e.departmentId ?? ''] }}
+      </div>
+      <div style="margin-top: 6px"><hrp-status-chip [status]="e.status" /></div>
+    </div>
+  </section>
+  }
+  <mat-tab-group
+    [selectedIndex]="index()"
+    (selectedIndexChange)="select($event)"
+    animationDuration="120ms"
+    mat-stretch-tabs="false"
+    mat-align-tabs="start"
+  >
+    <mat-tab label="Personal & contact" /><mat-tab label="Emergency contacts" /><mat-tab label="Addresses" /><mat-tab
+      label="Family & dependents"
+    /><mat-tab label="Education" /><mat-tab label="Employment history" /><mat-tab
+      label="Skills & certifications"
+    /><mat-tab label="Bank details" /><mat-tab label="Tax information" /><mat-tab label="Change requests" />
+  </mat-tab-group>
+</div>
+@switch (index()) { @case (0) { @if (emp(); as e) {
+<div class="hrp-page" style="padding-top: 12px">
+  <section class="hrp-card">
+    <div class="hrp-row" style="margin-bottom: 12px">
+      <h2 style="margin: 0">Personal information</h2>
+      <span class="hrp-spacer"></span
+      ><button mat-stroked-button (click)="editContact()"><hrp-icon name="edit" /> Update contact</button>
+    </div>
+    <div class="hrp-grid cols-3">
+      @for (f of personal(); track f[0]) {
+      <div>
+        <div class="hrp-muted" style="font-size: 12px">{{ f[0] }}</div>
+        <div>{{ f[1] || '—' }}</div>
+      </div>
+      }
+    </div>
+  </section>
+  <section class="hrp-card">
+    <h2>Employment</h2>
+    <div class="hrp-grid cols-3">
+      @for (f of employment(); track f[0]) {
+      <div>
+        <div class="hrp-muted" style="font-size: 12px">{{ f[0] }}</div>
+        <div>{{ f[1] || '—' }}</div>
+      </div>
+      }
+    </div>
+    <p class="hrp-muted" style="margin-top: 12px">
+      Name, date of birth and organisation fields are changed through a
+      <a (click)="select(9)" style="cursor: pointer">profile change request</a> so HR can verify them.
+    </p>
+  </section>
+</div>
+} } @case (1) { @if (emergency(); as c) { <hrp-crud-page [cfg]="c" /> } } @case (2) { @if (addresses(); as c) {
+<hrp-crud-page [cfg]="c" /> } } @case (3) { <hrp-record-workspace module="profile" collection="dependents" /> } @case
+(4) { @if (education(); as c) { <hrp-crud-page [cfg]="c" /> } } @case (5) { @if (experience(); as c) {
+<hrp-crud-page [cfg]="c" /> } @if (profileHistory().length || statusHistory().length) {
+<div class="hrp-page" style="padding-top: 0">
+  <section class="hrp-card">
+    <h2>Profile change log</h2>
+    @for (h of profileHistory().slice(0, 8); track h['id']) {
+    <div class="hrp-row" style="padding: 4px 0; font-size: 13px">
+      <span class="hrp-chip">{{ h['field'] ?? h['changeType'] }}</span
+      ><span class="hrp-muted">{{ h['oldValue'] }} → {{ h['newValue'] }}</span>
+    </div>
+    }@for (h of statusHistory().slice(0, 5); track h['id']) {
+    <div class="hrp-row" style="padding: 4px 0; font-size: 13px">
+      <hrp-status-chip [status]="h['toStatus'] ?? h['status']" /><span class="hrp-muted">{{ h['reason'] }}</span>
+    </div>
+    }
+  </section>
+</div>
+} @if (history().length) {
+<div class="hrp-page" style="padding-top: 0">
+  <section class="hrp-card">
+    <h2>Company history</h2>
+    @for (h of history(); track h['id']) {
+    <div class="hrp-row" style="padding: 6px 0">
+      <hrp-status-chip [status]="h['changeType']" /><span>{{ h['effectiveDate'] }}</span
+      ><span class="hrp-muted">{{ h['remarks'] || h['reason'] || '' }}</span>
+    </div>
+    }
+  </section>
+</div>
+} } @case (6) { <hrp-record-workspace module="learning" collection="skills" /><hrp-record-workspace
+  module="learning"
+  collection="certifications"
+/>
+} @case (7) {
+<div class="hrp-page" style="padding-top: 12px">
+  <section class="hrp-card">
+    <div class="hrp-row" style="margin-bottom: 12px">
+      <h2 style="margin: 0">Bank account</h2>
+      <span class="hrp-spacer"></span
+      ><button mat-flat-button (click)="editBank()">
+        <hrp-icon name="edit" /> {{ bank() ? 'Update' : 'Add' }} bank details
+      </button>
+    </div>
+    @if (bank(); as b) {
+    <div class="hrp-grid cols-3">
+      @for (f of bankFields(b); track f[0]) {
+      <div>
+        <div class="hrp-muted" style="font-size: 12px">{{ f[0] }}</div>
+        <div>{{ f[1] || '—' }}</div>
+      </div>
+      }
+    </div>
+    <p class="hrp-muted" style="margin-top: 12px">Account number is masked; the full number is stored encrypted.</p>
+    } @else {
+    <div class="hrp-muted">No bank details yet.</div>
+    }
+  </section>
+</div>
+} @case (8) { <hrp-record-workspace module="profile" collection="tax-info" /> } @case (9) {
+<hrp-record-workspace module="profile" collection="change-requests" /> } }

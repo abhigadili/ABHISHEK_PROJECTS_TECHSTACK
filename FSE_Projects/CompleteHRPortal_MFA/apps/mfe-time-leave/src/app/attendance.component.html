@@ -1,0 +1,114 @@
+<div class="hrp-page" style="gap: 12px; padding-bottom: 0">
+  <hrp-page-header
+    title="Attendance"
+    subtitle="Clock in/out, history, regularization, work-from-home and team reports."
+  />
+  <mat-tab-group
+    [selectedIndex]="index()"
+    (selectedIndexChange)="select($event)"
+    animationDuration="120ms"
+    mat-stretch-tabs="false"
+    mat-align-tabs="start"
+  >
+    <mat-tab label="Today" /><mat-tab label="History & calendar" /><mat-tab label="Regularization" /><mat-tab
+      label="Work from home"
+    /><mat-tab label="Approvals" />@if (lead) { <mat-tab label="Team report" /> } @if (hr) {
+    <mat-tab label="Shifts & biometric" /> }
+  </mat-tab-group>
+</div>
+<div class="hrp-page" style="padding-top: 12px">
+  @switch (index()) { @case (0) {
+  <section class="hrp-card hero">
+    <div>
+      <div class="hrp-muted">{{ dateLabel }}</div>
+      <div class="clock">{{ clock() }}</div>
+      @if (rec(); as r) {
+      <div class="hrp-row" style="gap: 10px; flex-wrap: wrap">
+        <hrp-chip tone="success">In {{ hm(r.checkIn) }}</hrp-chip
+        >@if (r.checkOut) { <hrp-chip tone="info">Out {{ hm(r.checkOut) }}</hrp-chip> }
+        <hrp-chip tone="neutral">{{ r.workMode }}</hrp-chip> @if (r.lateMinutes) {
+        <hrp-chip tone="warning">Late {{ r.lateMinutes }} min</hrp-chip> }
+      </div>
+      <div class="hrp-muted" style="margin-top: 6px">
+        Worked: <strong>{{ r.checkOut ? mins(r.workedMinutes) : liveWorked() }}</strong>
+      </div>
+      } @else {
+      <div class="hrp-muted">You have not checked in today.</div>
+      }
+    </div>
+    <span class="hrp-spacer"></span>
+    <div style="display: flex; flex-direction: column; gap: 10px; align-items: flex-end">
+      @if (!rec()) {
+      <mat-form-field appearance="outline" subscriptSizing="dynamic" style="width: 170px"
+        ><mat-label>Work mode</mat-label
+        ><mat-select [(ngModel)]="mode"
+          ><mat-option value="OFFICE">Office</mat-option><mat-option value="WFH">Work from home</mat-option
+          ><mat-option value="FIELD">On site</mat-option></mat-select
+        ></mat-form-field
+      ><button mat-flat-button class="big" (click)="punch('in')" [disabled]="busy()">
+        <hrp-icon name="login" /> Check in
+      </button>
+      } @else if (!rec().checkOut) {
+      <button mat-flat-button class="big" (click)="punch('out')" [disabled]="busy()">
+        <hrp-icon name="logout" /> Check out
+      </button>
+      }
+    </div>
+  </section>
+  <div class="hrp-grid cols-4">
+    <hrp-stat-card
+      label="Present days"
+      [value]="sum()?.presentDays ?? 0"
+      icon="how_to_reg"
+      tone="success"
+      [hint]="'of ' + (sum()?.workingDays ?? 0) + ' working days'"
+    /><hrp-stat-card
+      label="Late arrivals"
+      [value]="sum()?.lateCount ?? 0"
+      icon="schedule"
+      tone="warning"
+      [hint]="(sum()?.lateMinutes ?? 0) + ' min'"
+    /><hrp-stat-card
+      label="Early departures"
+      [value]="sum()?.earlyCount ?? 0"
+      icon="directions_run"
+      tone="info"
+    /><hrp-stat-card
+      label="Overtime"
+      [value]="mins(sum()?.overtimeMinutes)"
+      icon="more_time"
+      [hint]="(sum()?.missingPunches ?? 0) + ' missing punch(es)'"
+    />
+  </div>
+  } @case (1) {
+  <section class="hrp-card"><hrp-month-calendar [cells]="cells()" (monthChange)="loadMonth($event)" /></section>
+  @if (cfgHistory(); as c) { <hrp-crud-page [cfg]="c" /> } } @case (2) { @if (cfgCorrections(); as c) {
+  <hrp-crud-page [cfg]="c" /> } } @case (3) { @if (cfgWfh(); as c) { <hrp-crud-page [cfg]="c" /> } } @case (4) { @if
+  (cfgPendingCorr(); as c) { <hrp-crud-page [cfg]="c" /> } @if (cfgPendingWfh(); as c) { <hrp-crud-page [cfg]="c" /> } }
+  @case (5) {
+  <div class="hrp-row">
+    <mat-form-field appearance="outline" subscriptSizing="dynamic" style="width: 200px"
+      ><mat-label>Month</mat-label
+      ><input matInput type="month" [ngModel]="teamMonth()" (ngModelChange)="teamMonth.set($event)"
+    /></mat-form-field>
+  </div>
+  @if (cfgTeam(); as c) { <hrp-crud-page [cfg]="c" /> }
+  <h2 style="margin: 8px 0 0">Daily report</h2>
+  <div class="hrp-row">
+    <mat-form-field appearance="outline" subscriptSizing="dynamic" style="width: 200px"
+      ><mat-label>Date</mat-label><input matInput type="date" [ngModel]="day()" (ngModelChange)="day.set($event)"
+    /></mat-form-field>
+  </div>
+  @if (cfgDaily(); as c) { <hrp-crud-page [cfg]="c" /> } } @case (6) {
+  <div class="hrp-actions">
+    <button mat-flat-button (click)="assignShift()"><hrp-icon name="schedule" /> Assign shift</button
+    ><button mat-stroked-button (click)="simulate()">
+      <hrp-icon name="fingerprint" /> Simulate biometric punch import</button
+    ><button mat-stroked-button (click)="missingJob()"><hrp-icon name="report" /> Run missing-punch detection</button>
+  </div>
+  <p class="hrp-muted">
+    The biometric import posts synthetic device punches (09:00 in / 18:00 out) for the selected employees — a
+    demonstration of the integration endpoint, not a real device.
+  </p>
+  @if (cfgShifts(); as c) { <hrp-crud-page [cfg]="c" /> } } }
+</div>

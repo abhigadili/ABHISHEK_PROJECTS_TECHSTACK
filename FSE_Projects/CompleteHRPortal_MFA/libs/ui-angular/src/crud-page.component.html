@@ -1,0 +1,61 @@
+<div [class.hrp-page]="!cfg.hideHeader">
+  @if (!cfg.hideHeader) {
+  <hrp-page-header [title]="cfg.title" [subtitle]="cfg.subtitle ?? ''"
+    ><ng-content />@if (write && cfg.create) {
+    <button mat-flat-button (click)="openForm()">
+      <hrp-icon name="add" /> {{ 'common.new' | t }} {{ cfg.singular }}
+    </button>
+    }</hrp-page-header
+  >
+  }
+  <div class="hrp-card flush">
+    <div class="hrp-row" style="padding: 14px; flex-wrap: wrap">
+      <mat-form-field appearance="outline" subscriptSizing="dynamic" style="width: 300px; max-width: 100%"
+        ><mat-label>{{ 'common.search' | t }}</mat-label
+        ><input matInput [ngModel]="q()" (ngModelChange)="search$.next($event)" /><hrp-icon matSuffix name="search"
+      /></mat-form-field>
+      <span class="hrp-spacer"></span>
+      @if (cfg.hideHeader) { <ng-content /> @if (write && cfg.create) {
+      <button mat-flat-button (click)="openForm()">
+        <hrp-icon name="add" /> {{ 'common.new' | t }} {{ cfg.singular }}
+      </button>
+      } }
+      <button mat-button (click)="load()"><hrp-icon name="refresh" /> {{ 'common.refresh' | t }}</button>
+    </div>
+    <hrp-data-table
+      [columns]="columns()"
+      [rows]="shown()"
+      [total]="total()"
+      [page]="page()"
+      [size]="size()"
+      [loading]="loading()"
+      [error]="error()"
+      [emptyHint]="cfg.emptyHint"
+      (pageChange)="onPage($event)"
+      (rowClick)="onRow($event)"
+      (retry)="load()"
+      [cellTemplates]="{ _: actionsTpl }"
+      [clickable]="write && !!cfg.update"
+    />
+  </div>
+</div>
+<ng-template #actionsTpl let-r
+  ><button
+    mat-icon-button
+    [matMenuTriggerFor]="menu"
+    (click)="$event.stopPropagation(); sel.set(r)"
+    aria-label="actions"
+  >
+    <hrp-icon name="more_vert" /></button
+></ng-template>
+<mat-menu #menu="matMenu">
+  @if (write && cfg.update) {
+  <button mat-menu-item (click)="openForm(sel())"><hrp-icon name="edit" /> {{ 'common.edit' | t }}</button> } @for (a of
+  visibleActions(); track a.label) {
+  <button mat-menu-item (click)="runAction(a)"><hrp-icon [name]="a.icon ?? 'bolt'" /> {{ a.label }}</button> } @if
+  (write && cfg.remove) {
+  <button mat-menu-item (click)="remove()" style="color: var(--hrp-danger)">
+    <hrp-icon name="delete_outline" /> {{ 'common.delete' | t }}
+  </button>
+  }
+</mat-menu>

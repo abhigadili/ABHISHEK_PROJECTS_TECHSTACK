@@ -1,0 +1,6 @@
+<div class="hrp-card hrp-stat">
+  @if (icon) { <span class="icon" [style.background]="bg" [style.color]="fg"><hrp-icon [name]="icon" /></span> }
+  <span class="label">{{ label }}</span>
+  @if (loading) { <span class="hrp-skeleton" style="height: 36px; width: 90px"></span> } @else {
+  <span class="value">{{ value }}</span> } @if (hint) { <span class="hint">{{ hint }}</span> }
+</div>

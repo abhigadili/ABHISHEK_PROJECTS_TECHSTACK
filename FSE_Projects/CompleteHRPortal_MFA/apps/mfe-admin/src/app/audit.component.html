@@ -1,0 +1,13 @@
+<div class="hrp-page">
+  <hrp-page-header
+    title="Audit & Activity"
+    subtitle="Immutable history of who changed what. Records cannot be edited or deleted — enforced by database triggers."
+  />
+  <mat-form-field appearance="outline" style="max-width: 420px" subscriptSizing="dynamic"
+    ><mat-label>Source</mat-label
+    ><mat-select [ngModel]="source()" (ngModelChange)="source.set($event)"
+      >@for (s of sources; track s.path) { <mat-option [value]="s.path">{{ s.label }}</mat-option> }</mat-select
+    ></mat-form-field
+  >
+  @if (cfg(); as c) { <hrp-crud-page [cfg]="c" /> }
+</div>

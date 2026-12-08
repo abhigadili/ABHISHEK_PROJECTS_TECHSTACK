@@ -1,0 +1,65 @@
+<div class="hrp-page">
+  <hrp-page-header
+    title="Import / Export"
+    subtitle="Bulk-load employees from a spreadsheet or export the employee master."
+  />
+  <div class="hrp-grid cols-2">
+    <section class="hrp-card">
+      <h2><hrp-icon name="download" />Export employees</h2>
+      <p class="hrp-muted">Downloads every employee visible to you with department, designation and location names.</p>
+      <div class="hrp-actions">
+        <button mat-flat-button (click)="exportRows('xlsx')" [disabled]="busy()">Excel (.xlsx)</button
+        ><button mat-stroked-button (click)="exportRows('csv')" [disabled]="busy()">CSV</button
+        ><button mat-stroked-button (click)="template()">Import template</button>
+      </div>
+    </section>
+    <section class="hrp-card">
+      <h2><hrp-icon name="upload" />Import employees</h2>
+      <p class="hrp-muted">
+        Columns: firstName, lastName, workEmail, dateOfBirth, gender, employmentType, joiningDate, department,
+        designation, location (names as in the organization structure).
+      </p>
+      <input #f type="file" accept=".csv,.xlsx,.xls" hidden (change)="onFile($event)" /><button
+        mat-flat-button
+        (click)="f.click()"
+        [disabled]="busy()"
+      >
+        Choose file…
+      </button>
+      @if (busy()) { <mat-progress-bar mode="determinate" [value]="progress()" style="margin-top: 12px" /> }
+    </section>
+  </div>
+  @if (results().length) {
+  <section class="hrp-card flush">
+    <div style="padding: 16px 20px 0">
+      <h2>Import result — {{ okCount() }} created, {{ results().length - okCount() }} failed</h2>
+    </div>
+    <div class="hrp-table-wrap">
+      <table class="hrp-table">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Employee</th>
+            <th>Result</th>
+            <th>Message</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (r of results(); track r.row) {
+          <tr>
+            <td>{{ r.row }}</td>
+            <td>{{ r.name }}</td>
+            <td>
+              <span class="hrp-chip" [class]="r.ok ? 'success' : 'danger'">{{ r.ok ? 'Created' : 'Failed' }}</span>
+            </td>
+            <td>{{ r.message }}</td>
+          </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </section>
+  }
+  <h2 style="margin: 8px 0 0">Job log</h2>
+  <hrp-record-workspace module="config" collection="data-jobs" [hideHeader]="true" />
+</div>

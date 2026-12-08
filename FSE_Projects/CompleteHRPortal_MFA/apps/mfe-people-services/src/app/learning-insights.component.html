@@ -1,0 +1,37 @@
+<div class="hrp-page">
+  <div class="hrp-grid cols-4">
+    <hrp-stat-card label="Courses" [value]="courses()" icon="school" [loading]="loading()" />
+    <hrp-stat-card label="Enrolments" [value]="enrolTotal()" icon="assignment_ind" tone="info" [loading]="loading()" />
+    <hrp-stat-card
+      label="Completion rate"
+      [value]="completion()"
+      icon="task_alt"
+      tone="success"
+      [loading]="loading()"
+    />
+    <hrp-stat-card
+      label="Certifications expiring ≤ 90d"
+      [value]="expiring()"
+      icon="workspace_premium"
+      tone="warning"
+      [loading]="loading()"
+    />
+  </div>
+  <div class="hrp-grid cols-2">
+    <hrp-chart-card title="Enrolments by status" [option]="statusOpt()" [loading]="loading()" [empty]="!enrolTotal()" />
+    <hrp-chart-card
+      title="Training mix (courses by type)"
+      [option]="mixOpt()"
+      [loading]="loading()"
+      [empty]="!courses()"
+    />
+  </div>
+  <hrp-chart-card
+    title="Skill-gap analysis (team average level vs required)"
+    subtitle="Average proficiency per skill area compared with role requirements"
+    [option]="gapOpt()"
+    [loading]="loading()"
+    [empty]="!gapCount()"
+    [height]="320"
+  />
+</div>

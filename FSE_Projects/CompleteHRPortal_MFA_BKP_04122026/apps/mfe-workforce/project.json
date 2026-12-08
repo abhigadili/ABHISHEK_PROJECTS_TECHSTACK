@@ -1,0 +1,88 @@
+{
+  "name": "mfe_workforce",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "apps/mfe-workforce/src",
+  "projectType": "application",
+  "tags": [],
+  "targets": {
+    "build": {
+      "executor": "@nx/webpack:webpack",
+      "outputs": ["{options.outputPath}"],
+      "defaultConfiguration": "production",
+      "options": {
+        "compiler": "babel",
+        "outputPath": "dist/apps/mfe-workforce",
+        "index": "apps/mfe-workforce/src/index.html",
+        "baseHref": "/",
+        "main": "apps/mfe-workforce/src/main.ts",
+        "tsConfig": "apps/mfe-workforce/tsconfig.app.json",
+        "assets": [
+          "apps/mfe-workforce/src/favicon.ico",
+          "apps/mfe-workforce/src/assets"
+        ],
+        "styles": ["apps/mfe-workforce/src/styles.scss"],
+        "scripts": [],
+        "webpackConfig": "apps/mfe-workforce/webpack.config.ts"
+      },
+      "configurations": {
+        "development": {
+          "extractLicenses": false,
+          "optimization": false,
+          "sourceMap": true,
+          "vendorChunk": true
+        },
+        "production": {
+          "fileReplacements": [
+            {
+              "replace": "apps/mfe-workforce/src/environments/environment.ts",
+              "with": "apps/mfe-workforce/src/environments/environment.prod.ts"
+            }
+          ],
+          "optimization": true,
+          "outputHashing": "all",
+          "sourceMap": false,
+          "namedChunks": false,
+          "extractLicenses": true,
+          "vendorChunk": false,
+          "webpackConfig": "apps/mfe-workforce/webpack.config.prod.ts"
+        }
+      }
+    },
+    "serve": {
+      "executor": "@nx/react:module-federation-dev-server",
+      "defaultConfiguration": "development",
+      "options": {
+        "buildTarget": "mfe_workforce:build",
+        "hmr": true,
+        "port": 4205
+      },
+      "configurations": {
+        "development": {
+          "buildTarget": "mfe_workforce:build:development"
+        },
+        "production": {
+          "buildTarget": "mfe_workforce:build:production",
+          "hmr": false
+        }
+      }
+    },
+    "lint": {
+      "executor": "@nx/eslint:lint"
+    },
+    "serve-static": {
+      "executor": "@nx/react:module-federation-static-server",
+      "defaultConfiguration": "production",
+      "options": {
+        "serveTarget": "mfe_workforce:serve"
+      },
+      "configurations": {
+        "development": {
+          "serveTarget": "mfe_workforce:serve:development"
+        },
+        "production": {
+          "serveTarget": "mfe_workforce:serve:production"
+        }
+      }
+    }
+  }
+}

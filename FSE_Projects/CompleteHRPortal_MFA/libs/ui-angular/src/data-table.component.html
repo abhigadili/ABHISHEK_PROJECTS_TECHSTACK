@@ -1,0 +1,45 @@
+@if (error) { <hrp-error [message]="error" (retry)="retry.emit()" /> } @else if (loading && rows.length === 0) {
+<hrp-skeleton-rows /> } @else if (!loading && rows.length === 0) {
+<hrp-empty [title]="emptyTitle" [hint]="emptyHint" /> } @else {
+<div class="wrap" [class.busy]="loading">
+  <table
+    mat-table
+    [dataSource]="rows"
+    matSort
+    [matSortActive]="sortField"
+    [matSortDirection]="sortDir"
+    (matSortChange)="onSort($event)"
+  >
+    @for (c of cols; track c.key) {
+    <ng-container [matColumnDef]="c.key">
+      <th
+        mat-header-cell
+        *matHeaderCellDef
+        [mat-sort-header]="c.key"
+        [disabled]="!c.sortable"
+        [style.width]="c.width"
+        [style.text-align]="c.align"
+      >
+        {{ c.header }}
+      </th>
+      <td mat-cell *matCellDef="let r" [style.text-align]="c.align">
+        @switch (c.type) { @case ('status') { <hrp-status-chip [status]="str(c.value?.(r))" /> } @case ('tpl') {
+        <ng-container *ngTemplateOutlet="cellTemplates?.[c.key] ?? null; context: { $implicit: r }" /> } @default {
+        {{ c.value ? c.value(r) : '' }} } }
+      </td>
+    </ng-container>
+    }
+    <tr mat-header-row *matHeaderRowDef="keys; sticky: true"></tr>
+    <tr mat-row *matRowDef="let r; columns: keys" [class.clickable]="clickable" (click)="rowClick.emit(r)"></tr>
+  </table>
+</div>
+@if (total !== null) {
+<mat-paginator
+  [length]="total"
+  [pageIndex]="page"
+  [pageSize]="size"
+  [pageSizeOptions]="[10, 20, 50, 100]"
+  (page)="onPage($event)"
+  [showFirstLastButtons]="true"
+/>
+} }
