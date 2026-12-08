@@ -1,0 +1,17 @@
+var config = {
+    REST_URL: process.env.REST_URL || 'https://rcx-crud.sales.rcx-demo.lmvi.net',
+    VERSION: process.env.RLE_VERSION || '/api/v1',
+    PORT: process.env.PORT || 3001,
+    AWS_DEFAULT_REGION: process.env.AWS_DEFAULT_REGION || 'us-west-2',
+    COGNITO_USER_POOL_ID: process.env.COGNITO_USER_POOL_ID || 'us-west-2_RBQnGKlcf',
+    COGNITO_CLIENT_ID: process.env.COGNITO_CLIENT_ID || '5eo1hjeri3ot3ucdf9dkt3r7ls',
+    RC_REST_URL: process.env.RC_REST_URL || 'https://rcx-rc.sales.rcx-demo.lmvi.net',
+    LOG_LEVEL: process.env.LOG_LEVEL || 'DEBUG',
+    USER_NAME: process.env.USER_NAME || '',
+    USER_PASSWORD: process.env.USER_PASSWORD || '',
+    DEFAULT_PROGRAM: process.env.DEFAULT_PROGRAM || '67588d753a6f4acbefa1beae',
+    logFormat: ":remote-addr - - \":method :url HTTP/:http-version\" :status :content-length \":referrer\" \":user-agent\" \":response-time ms\" ",
+    cardName: process.env.CARD_NAME || 'CardID'
+};
+
+module.exports = config;

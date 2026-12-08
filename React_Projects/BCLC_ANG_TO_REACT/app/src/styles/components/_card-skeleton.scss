@@ -1,0 +1,45 @@
+.skeleton {
+  background: #f6f7f8;
+  background-image: linear-gradient(
+    to right,
+    #f6f7f8 0%,
+    #edeef1 20%,
+    #f6f7f8 40%,
+    #f6f7f8 100%
+  );
+  background-repeat: no-repeat;
+  background-size: 800px 104px;
+  animation: shimmer 1.5s linear infinite;
+  position: relative;
+  
+  .line {
+    height: 10px;
+    margin-bottom: 10px;
+    border-radius: 2px;
+    
+    &.h-10 { height: 10px; }
+    &.h-15 { height: 15px; }
+    &.h-20 { height: 20px; }
+    &.h-30 { height: 30px; }
+    
+    &.w-25 { width: 25%; }
+    &.w-50 { width: 50%; }
+    &.w-75 { width: 75%; }
+    &.w-100 { width: 100%; }
+  }
+  
+  .square {
+    width: 100%;
+    padding-bottom: 100%;
+    border-radius: 4px;
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -468px 0;
+  }
+  100% {
+    background-position: 468px 0;
+  }
+}

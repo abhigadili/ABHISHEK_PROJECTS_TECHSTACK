@@ -1,0 +1,551 @@
+# RDS Design System - Cursor AI Rules
+
+**This file serves TWO audiences:**
+1. 🏗️ **Library Developers** - Building the RDS library itself
+2. 🚀 **App Developers** - Using RDS to build applications
+
+**IMPORTANT:** Read the section that applies to YOUR use case!
+
+---
+
+# 🚀 SECTION 1: FOR APP DEVELOPERS (Using RDS in Your Application)
+
+> **Are you building an application WITH RDS components?** This section is for you.
+
+## What is RDS?
+
+**ReactorCX Design System (RDS)** - A React component library (`@lm-org/rds`) that implements Material Design 3 with TailwindCSS and ReactorCX branding. Use it to build consistent, on-brand React applications.
+
+---
+
+## 🚨 CRITICAL RULES - Always Follow These
+
+### Component Import Rules
+```tsx
+// ✅ CORRECT - Only import from @lm-org/rds
+import { Button, TextField, Card, Typography } from '@lm-org/rds';
+
+// ❌ NEVER DO THIS - Don't import from MUI directly
+import { Button } from '@mui/material';  // WRONG!
+```
+
+### Styling Rules
+```tsx
+// ✅ CORRECT - Use built-in variants and Tailwind for layout
+<Button variant="filled" color="primary" className="mt-4">
+  Submit
+</Button>
+
+// ❌ NEVER DO THIS - Don't use sx prop or inline styles
+<Button sx={{ backgroundColor: 'red' }}>Submit</Button>  // WRONG!
+<Button style={{ color: 'blue' }}>Submit</Button>        // WRONG!
+
+// ❌ NEVER DO THIS - Don't create styled components
+const CustomButton = styled(Button)({...});              // WRONG!
+```
+
+### What You Can Do
+- ✅ Use built-in component **variants**: `filled`, `outlined`, `tonal`, `elevated`, `text`
+- ✅ Use built-in **colors**: `primary`, `secondary`, `success`, `error`, `warning`
+- ✅ Use **Tailwind classes** for layout, spacing, and positioning
+- ✅ Combine RDS components to build features
+
+### What You Cannot Do
+- ❌ NEVER import from `@mui/material` or other MUI packages
+- ❌ NEVER use `sx` prop or inline `style` attributes
+- ❌ NEVER use `styled()` from `@emotion/styled`
+- ❌ NEVER override the theme or create custom themes
+
+---
+
+## ⚡ Quick Setup (New Project)
+
+### Step 1: Install Dependencies
+```bash
+npm create vite@latest my-app -- --template react-ts
+cd my-app
+npm install @lm-org/rds tailwindcss@3 postcss autoprefixer lucide-react deepmerge @emotion/styled @emotion/react @mui/material
+```
+
+### Step 2: Configure Tailwind
+```bash
+npx tailwindcss init -p
+```
+
+Update `tailwind.config.js`:
+```js
+import merge from 'deepmerge';
+import libraryConfig from '@lm-org/rds/lib/tailwind.config';
+
+const appConfig = {
+  content: [
+    './index.html',
+    './src/**/*.{js,ts,jsx,tsx}',
+  ],
+  plugins: [],
+};
+
+export default merge(libraryConfig, appConfig);
+```
+
+### Step 3: Setup Styles
+Update `src/index.css`:
+```css
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+```
+
+### Step 4: Wrap App with ThemeProvider
+```tsx
+import { ThemeProvider, Button, Typography } from '@lm-org/rds';
+import '@lm-org/rds/lib/rds.css';
+
+function App() {
+  return (
+    <ThemeProvider>
+      <div className="min-h-screen p-8">
+        <Typography variant="headline-large">Hello RDS</Typography>
+        <Button variant="filled" color="primary">Get Started</Button>
+      </div>
+    </ThemeProvider>
+  );
+}
+```
+
+---
+
+## 📚 Available RDS Components
+
+### Form Controls
+- **Button** - `variant: filled | outlined | tonal | text | elevated`
+- **TextField** - Text input with label
+- **Select** - Dropdown selection
+- **Checkbox** - Checkboxes
+- **Radio** / **RadioGroup** - Radio buttons
+- **Switch** - Toggle switches
+- **DatePicker** - Date selection
+- **Slider** - Range slider
+- **Rating** - Star ratings
+- **Autocomplete** - Searchable dropdown
+
+### Display Components
+- **Card** - Container with elevation
+- **Typography** - Text with M3 type scale
+- **Avatar** - User avatars
+- **Badge** - Notification badges
+- **Chip** - Tags and filters
+- **Divider** - Visual separators
+
+### Data Display
+- **Table** - Basic tables
+- **DataGrid** - Advanced data tables
+- **List** - List items
+- **TreeView** - Hierarchical tree
+- **ProgressIndicator** - Loading states
+- **Skeleton** - Loading placeholders
+
+### Navigation
+- **AppBar** - Top navigation bar
+- **AppNav** - Side navigation
+- **AppSwitcher** - Application switcher
+- **AppWrapper** - Complete app layout
+- **Breadcrumbs** - Breadcrumb navigation
+- **Menu** - Dropdown menus
+- **Tabs** - Tab navigation
+- **Pagination** - Page navigation
+
+### Feedback
+- **Alert** - Alerts and notifications
+- **Dialog** - Modal dialogs
+- **Modal** - Modal overlays
+- **Snackbar** - Toast notifications
+- **Tooltip** - Hover tooltips
+- **Backdrop** - Overlay backdrop
+
+### Layout
+- **Box** - Flexible container
+- **Container** - Centered container
+- **Paper** - Surface with elevation
+- **Fab** - Floating action button
+- **SpeedDial** - Floating action menu
+- **Stepper** - Step progress indicator
+
+---
+
+## 🎨 Common Patterns for App Developers
+
+### Login Form
+```tsx
+import { Button, TextField, Typography, Card } from '@lm-org/rds';
+
+function LoginForm() {
+  return (
+    <div className="flex items-center justify-center min-h-screen">
+      <Card className="w-full max-w-md p-6">
+        <Typography variant="headline-large" className="mb-6">
+          Sign In
+        </Typography>
+        <form className="space-y-4">
+          <TextField id="email" label="Email" type="email" fullWidth />
+          <TextField id="password" label="Password" type="password" fullWidth />
+          <Button type="submit" variant="filled" color="primary" fullWidth>
+            Sign In
+          </Button>
+        </form>
+      </Card>
+    </div>
+  );
+}
+```
+
+### Data Table
+```tsx
+import { DataGrid, Chip } from '@lm-org/rds';
+
+function UsersTable() {
+  const columns = [
+    { field: 'id', headerName: 'ID', width: 90 },
+    { field: 'name', headerName: 'Name', width: 200 },
+    {
+      field: 'status',
+      headerName: 'Status',
+      renderCell: (params) => (
+        <Chip
+          label={params.value}
+          color={params.value === 'active' ? 'success' : 'default'}
+        />
+      )
+    },
+  ];
+
+  const rows = [
+    { id: 1, name: 'John Doe', status: 'active' },
+  ];
+
+  return (
+    <div className="p-6">
+      <DataGrid rows={rows} columns={columns} className="h-[600px]" />
+    </div>
+  );
+}
+```
+
+### Dashboard Layout
+```tsx
+import { AppWrapper, Card, Typography } from '@lm-org/rds';
+
+function Dashboard() {
+  return (
+    <AppWrapper
+      appName="My App"
+      currentApp="dashboard"
+      navigationItems={[
+        { label: 'Dashboard', path: '/', icon: 'home' },
+        { label: 'Users', path: '/users', icon: 'users' },
+      ]}
+    >
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-6 p-6">
+        <Card className="p-6">
+          <Typography variant="title-medium">Total Users</Typography>
+          <Typography variant="headline-large" className="mt-2">
+            1,234
+          </Typography>
+        </Card>
+      </div>
+    </AppWrapper>
+  );
+}
+```
+
+---
+
+## ⚠️ Common Mistakes to Avoid
+
+### ❌ WRONG - Direct MUI imports
+```tsx
+import { Button } from '@mui/material'; // NEVER DO THIS
+```
+
+### ❌ WRONG - Custom styling with sx
+```tsx
+<Button sx={{ backgroundColor: 'red' }}>Custom</Button> // NEVER DO THIS
+```
+
+### ❌ WRONG - Creating styled components
+```tsx
+const CustomButton = styled(Button)({...}); // NEVER DO THIS
+```
+
+### ✅ CORRECT - Using RDS components
+```tsx
+import { Button } from '@lm-org/rds';
+<Button variant="filled" color="error">Error Button</Button>
+```
+
+---
+
+## 🎯 When Suggesting Code for App Developers
+
+1. **Always check RDS components first** before suggesting alternatives
+2. **Use exact import patterns** from @lm-org/rds
+3. **Reference component props** from RDS documentation
+4. **Suggest RDS alternatives** when asked for custom components
+5. **NEVER suggest MUI components** or custom solutions
+
+---
+
+# 🏗️ SECTION 2: FOR LIBRARY DEVELOPERS (Developing RDS Library)
+
+> **Are you working ON the RDS library source code?** This section is for you.
+
+## 🚨 Library Developer Context
+
+**This repository IS the RDS library itself.**
+
+- You are DEVELOPING the component library
+- You CAN use MUI as a base (RDS wraps MUI components)
+- You SHOULD maintain Material Design 3 principles
+- Components are exported from src/index.ts
+
+---
+
+## 📁 Repository Structure
+
+```
+src/
+├── components/common/     # Exportable RDS components
+├── theme/                 # Theme system and ThemeProvider
+├── utils/                 # Utility functions
+├── pages/                 # Documentation website pages
+└── index.ts              # Main export file
+
+public/                    # Documentation assets
+lib/                       # Build output (library package)
+dist/                      # Build output (documentation website)
+```
+
+---
+
+## 🎯 Development Guidelines for Library Developers
+
+### When Adding New Components
+
+1. **Create component directory:**
+   ```
+   src/components/common/NewComponent/
+   ├── NewComponent.tsx
+   ├── index.ts
+   └── __tests__/
+       └── NewComponent.test.tsx
+   ```
+
+2. **Export from main index:**
+   ```typescript
+   // src/index.ts
+   export * from './components/common/NewComponent';
+   ```
+
+3. **Follow Material Design 3:**
+   - Use M3 color tokens (--md-sys-color-*)
+   - Follow M3 typography scale
+   - Apply M3 elevation and motion
+
+4. **Write tests:**
+   - Unit tests with Jest + React Testing Library
+   - E2E tests with Playwright if needed
+
+### When Modifying Existing Components
+
+1. **Read the component first** before making changes
+2. **Check all usages** in the documentation site
+3. **Update tests** to match changes
+4. **Run tests** before committing
+
+### Styling Approach for Library Development
+
+- ✅ **ALLOWED**: Use MUI's theming system as base
+- ✅ **ALLOWED**: Apply M3 design tokens via CSS variables
+- ✅ **ALLOWED**: Extend MUI components with custom props
+- ✅ **ALLOWED**: Use Emotion for component styling
+- ✅ **ALLOWED**: TailwindCSS for layout (documented for users)
+
+### Documentation Updates
+
+When adding or modifying components, update:
+- **CLAUDE.md**: User-facing documentation (how to USE the library)
+- **Component pages**: In src/pages/components/ for the docs site
+- **README.md**: Package overview if needed
+
+---
+
+## 🔧 Common Commands for Library Developers
+
+```bash
+# Development
+npm run dev                    # Start docs site dev server
+npm run build:lib              # Build library package
+npm run build:web              # Build documentation website
+
+# Testing
+npm test                       # Run Jest unit tests
+npm run test:watch             # Jest watch mode
+npm run test:coverage          # Generate coverage report
+npm run test:e2e              # Run Playwright E2E tests
+npm run test:e2e:ui           # Playwright UI mode
+
+# Code Quality
+npm run lint                   # Check for linting errors
+npm run lint:fix               # Auto-fix linting issues
+
+# Release & Publish
+npm run release:dry-run       # Preview release
+npm run release               # Create release (auto-bumps version)
+npm run publish:lib           # Build + version + publish to npm
+```
+
+---
+
+## 📦 Build System
+
+### Library Build (vite.lib.config.ts)
+- Entry: src/index.ts
+- Outputs: lib/ directory
+- Formats: UMD and ES modules
+- Includes: TypeScript declarations
+
+### Documentation Build (vite.web.config.ts)
+- Entry: index.html
+- Outputs: dist/ directory
+- Standard React app build
+
+---
+
+## 🎨 Theme System Architecture
+
+- **Base theme**: src/theme/theme.ts
+- **ThemeProvider**: src/theme/ThemeContext.tsx
+- **Color tokens**: M3 design tokens in CSS variables
+- **Tailwind config**: tailwind.config.js (extended with M3 colors)
+
+All components should consume theme tokens for consistency.
+
+---
+
+## ✅ Testing Guidelines
+
+### Unit Tests (Jest)
+- Location: src/**/__tests__/*.test.tsx
+- Setup: src/test/setup.ts
+- Run: `npm test`
+
+### E2E Tests (Playwright)
+- Location: src/**/__tests__/e2e/*.spec.ts
+- Config: playwright.config.ts
+- Run: `npm run test:e2e`
+
+---
+
+## 🚀 Release Workflow for Library Developers
+
+### Conventional Commits
+This project uses conventional commits for automated changelog generation.
+
+**Format:** `<type>(<scope>): <subject>`
+
+**Types:**
+- `feat` - New feature or component
+- `fix` - Bug fix
+- `docs` - Documentation changes
+- `style` - Code style/formatting
+- `refactor` - Code refactoring
+- `perf` - Performance improvements
+- `test` - Tests
+- `build` - Build system or dependencies
+- `ci` - CI/CD changes
+- `chore` - Other changes
+
+**Examples:**
+```bash
+feat(Button): add loading state with spinner
+fix(TextField): resolve autofocus issue on mount
+docs(README): update installation instructions
+refactor(theme): simplify color token structure
+```
+
+### Creating Releases
+```bash
+npm run release:dry-run       # Preview release
+npm run release               # Create release (auto-bumps version)
+npm run publish:lib           # Build + release + publish to npm
+```
+
+**The release process automatically:**
+1. Analyzes commits since last release
+2. Generates CHANGELOG.md
+3. Bumps version in package.json
+4. Creates git tag
+5. Publishes to npm
+6. Updates my-app.zip
+
+---
+
+## ⚠️ Important: Library Development vs. App Development
+
+### This Repository (RDS Library Development)
+- Develops the @lm-org/rds package
+- CAN use MUI as a base
+- Wraps and exports components
+- Builds to lib/ directory
+- Follows library development rules (this section)
+
+### Downstream Projects (Using RDS)
+- Import from @lm-org/rds
+- NEVER import from @mui/material
+- Follow Section 1 rules (App Developer rules)
+- Use built-in variants only
+
+---
+
+## 🔍 When in Doubt (Library Developers)
+
+1. **Check existing components** for patterns
+2. **Follow Material Design 3** guidelines
+3. **Maintain consistency** with existing code
+4. **Write tests** for new functionality
+5. **Update documentation** if adding features
+
+---
+
+## 📚 Key Files to Reference
+
+- **CLAUDE.md**: Complete user documentation (how to USE RDS)
+- **CHANGELOG_SYSTEM.md**: Release workflow documentation
+- **RELEASE_WORKFLOW.md**: Quick release guide
+- **AI_GUIDELINES_CLEANUP.md**: History of docs cleanup
+- **package.json**: Build scripts and dependencies
+- **tsconfig.json**: TypeScript configuration
+- **vite.lib.config.ts**: Library build configuration
+- **vite.web.config.ts**: Docs site build configuration
+
+---
+
+# 🎯 QUICK CONTEXT DETECTION
+
+**How to know which section applies to you:**
+
+### Use Section 1 (App Developer) if:
+- ✅ You're building an application WITH RDS
+- ✅ You import components from `@lm-org/rds`
+- ✅ You're NOT modifying the RDS library source code
+- ✅ Your code is in a separate project/repository
+
+### Use Section 2 (Library Developer) if:
+- ✅ You're working in THIS repository
+- ✅ You're modifying files in `src/components/`
+- ✅ You're adding/updating RDS components
+- ✅ You're building/publishing the library itself
+
+---
+
+**When suggesting code, ALWAYS clarify which context you're in first!**

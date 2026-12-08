@@ -1,0 +1,56 @@
+.promo-section {
+  padding: 60px 0;
+}
+
+.promo-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+}
+
+.promo-item {
+  background-color: var(--primary-color);
+  border-radius: 8px;
+  overflow: hidden;
+  height: 200px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 20px;
+}
+
+.promo-content {
+  color: var(--white);
+}
+
+.promo-content h3 {
+  font-size: 1.5rem;
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+
+.promo-content p {
+  margin-bottom: 15px;
+}
+
+.promo-content .btn {
+  background-color: var(--white);
+  color: var(--primary-color);
+}
+
+.promo-content .btn:hover {
+  background-color: var(--light-gray);
+}
+
+@media (max-width: 992px) {
+  .promo-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 576px) {
+  .promo-grid {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,294 @@
+#!groovy
+
+pipeline {
+  options {
+    buildDiscarder(logRotator(numToKeepStr: '5'))
+    disableConcurrentBuilds()
+    ansiColor('xterm')
+  }
+  agent {label 'primary-slave'}
+  stages {
+    
+    stage('Build') {
+      steps {
+        script {
+          sh '''
+            SBI/build.sh
+          '''
+        }
+      }
+    }
+    stage('Test') {
+      steps {
+        script {
+          sh '''
+            SBI/test.sh
+          '''
+        }
+      }
+    }
+    stage('Clover') {
+       
+      when {
+        expression {
+          fileExists("jenkins-test-results/clover.xml")
+        }
+      }
+      steps {
+        step([
+          $class: 'CloverPublisher',
+          cloverReportDir: 'jenkins-test-results',
+          cloverReportFileName: 'clover.xml',
+          healthyTarget: [methodCoverage: 70, conditionalCoverage: 80, statementCoverage: 80], // optional, default is: method=70, conditional=80, statement=80
+        ])
+      }
+    }
+    stage('Checkstyle') {
+       
+      steps {
+        step([$class: 'CheckStylePublisher',
+          canRunOnFailed: true,
+          defaultEncoding: '',
+          pattern: '**/checkstyle-*.xml',
+          healthy: '',
+          unHealthy: '',
+          useStableBuildAsReference: true
+        ])
+      }
+    }
+    stage('TAP') {
+       
+      steps {
+        step([$class: "TapPublisher", testResults: "jenkins-test-results/*.tap"])
+      }
+    }
+    stage('Container Build') {
+       
+      when {
+        environment name: 'CHANGE_ID', value: ''
+        expression {
+          fileExists("SBI/dockerize.sh")
+        }
+      }
+      steps {
+        script {
+          sh '''
+            SBI/dockerize.sh
+          '''
+        }
+      }
+    }
+    stage('Deploy to ECS') {
+
+      when {
+        environment name: 'CHANGE_ID', value: ''
+        expression {
+          fileExists("SBI/deploy.sh") && fileExists("image_meta.env")
+        }
+      }
+      steps {
+        script {
+          // Load the image tag from the previous stage
+          def imageTag = sh(script: "grep IMAGE_TAG image_meta.env | cut -d'=' -f2", returnStdout: true).trim()
+          def imageUri = sh(script: "grep IMAGE_URI image_meta.env | cut -d'=' -f2", returnStdout: true).trim()
+          def serviceName = sh(script: "grep SERVICE_NAME image_meta.env | cut -d'=' -f2", returnStdout: true).trim()
+
+          echo "Deploying service: ${serviceName} with image: ${imageUri}"
+
+          sh "SBI/deploy.sh ${imageUri}"
+        }
+      }
+    }
+    stage('Deploy') {
+       
+      when {
+        environment name: 'CHANGE_ID', value: ''
+        expression {
+          fileExists("SBI/service-manifest.txts")
+        }
+      }
+      steps {
+        script {
+          def services = readFile('SBI/service-manifest.txt').readLines()
+          for (int i = 0; i < services.size(); i++) {
+            def fields = services[i].split( ':' )
+            if (fields.size() == 2) {
+              def (service,type) = fields
+              def jobname = 'Deployment/Deploy ' + type + ' Service'
+              println('Deploying via ' + jobname + ' for service ' + service)
+              build job: jobname,
+                parameters: [
+                  string(name: 'BRANCH', value: env.BRANCH_NAME),
+                  string(name: 'SERVICE', value: service)
+                ],
+                wait: false
+            } else {
+              println('Skipping invalid service manifest entry: ' + services[i])
+            }
+          }
+        }
+      }
+    }
+  }
+  post {
+        always {
+            script {
+                currentBuild.result = currentBuild.currentResult
+                    processBuildFailLog()
+            }
+        }
+        success {
+            script {
+                handleScanStatusSuccess()
+            }
+        }
+        fixed {
+            script {
+                sendEmailOnBuildFixed()
+            }
+        }
+        failure {
+            script {
+                handleBuildFailure()
+            }
+        }
+        unstable {
+            script {
+                sendEmailOnUnstablePipeline()
+            }
+        }
+    }
+}
+// Function to process build_fail.log
+def processBuildFailLog() {
+    sh '''
+          if  [ -f build_fail.log ];then
+            tail -50 build_fail.log  >> build_fail.txt && rm -f build_fail.log && mv build_fail.txt build_fail.log && \
+            rm -f build_fail.log-txt* && unix2dos -f build_fail.log
+          fi
+       '''
+}
+
+// Function to handle scan status success
+def handleScanStatusSuccess() {
+    if (fileExists('scan_status.log')) {
+        env.SCAN_STATUS = readFile('scan_status.log').trim()
+        if (env.SCAN_STATUS == 'fail') {
+            sendEmailOnScanFailure()
+        }
+    }
+}
+
+// Function to send email on build fixed
+def sendEmailOnBuildFixed() {
+    emailext(attachLog: true, body: "${currentBuild.result}: ${BUILD_URL}", compressLog: true,
+        subject: "Jenkins build back to normal: ${currentBuild.fullDisplayName}",
+        recipientProviders: [[$class: 'CulpritsRecipientProvider'], [$class: 'RequesterRecipientProvider']],
+        to: getRecipientEmail())
+}
+
+// Function to handle build failure
+def handleBuildFailure() {
+    if (fileExists('build_fail.log')) {
+        sendEmailOnBuildFailure('build_fail.log')
+    } else {
+        sendEmailOnBuildFailure(null)
+    }
+}
+
+// Function to send email on unstable pipeline
+def sendEmailOnUnstablePipeline() {
+    emailext(attachLog: true, body: "${currentBuild.result}: ${BUILD_URL}", compressLog: true,
+        subject: "Unstable Pipeline: ${currentBuild.fullDisplayName}",
+        recipientProviders: [[$class: 'CulpritsRecipientProvider'], [$class: 'RequesterRecipientProvider']],
+        to: getRecipientEmail())
+}
+
+// Function to send email on scan failure
+def sendEmailOnScanFailure() {
+    emailext(attachmentsPattern: 'scan_report.log',
+        attachLog: true,
+        body: "${currentBuild.result}: ${BUILD_URL}",
+        subject: "Build Success Jenkins ${currentBuild.fullDisplayName}",
+        recipientProviders: [[$class: 'CulpritsRecipientProvider'], [$class: 'RequesterRecipientProvider']],
+        to: getRecipientEmail())
+}
+
+// Function to send email on build failure
+def sendEmailOnBuildFailure(attachment) {
+    emailext(attachmentsPattern: attachment,
+        attachLog: true,
+        body: "${currentBuild.result}: ${BUILD_URL}",
+        subject: "Build failed in Jenkins: ${currentBuild.fullDisplayName}",
+        to: getRecipientEmail())
+}
+
+def getViewNameForJob(jobName) {
+    def jobNameParts = jobName.split('/')
+
+    // Iterate through top-level views
+    for (view in Jenkins.instance.views) {
+        if (view instanceof ListView && view.items.find { it.name in jobNameParts }) {
+            return view.name
+        } else if (view instanceof hudson.plugins.nested_view.NestedView) {
+            // Iterate through nested views
+            def nestedViews = view.getViews()
+            for (nestedView in nestedViews) {
+                if (nestedView.items.find { it.name in jobNameParts }) {
+                    // Return view name based on predefined values
+                    return ["Clients", "QA"].contains(view.name) ? view.name : nestedView.name
+                }
+            }
+        }
+    }
+    // If no matching view is found, return null
+    return null
+}
+
+def printJobAndView(jobName, parentView, nestedView = null) {
+    if (nestedView != null) {
+        println("Job Name: ${jobName}, View: ${parentView}, Nested View: ${nestedView}")
+    } else {
+        println("Job Name: ${jobName}, View: ${parentView}")
+    }
+}
+
+// Function to get recipient email based on branch name
+def getRecipientEmail() {
+    def jobName = env.JOB_NAME
+    echo "JOB_NAME : ${env.JOB_NAME}"
+    echo "BRANCH_NAME: ${env.BRANCH_NAME}"
+    def viewName = getViewNameForJob(jobName)
+    echo "VIEW_NAME: ${viewName}"
+    if (env.BRANCH_NAME ==~ /^PR-.*/) {
+        def CHANGE_AUTHOR_EMAIL = sh(returnStdout: true, script: 'git log -1 --format="%aE" HEAD').trim()
+        echo "CHANGE_AUTHOR_EMAIL: ${CHANGE_AUTHOR_EMAIL}"
+        // Extract the part between '+' and '@'
+        def matcher = (CHANGE_AUTHOR_EMAIL =~ /(?<=\+)([^@]+)(?=@)/)
+        def extractedPart = matcher ? matcher[0][0] : null
+        // Replace '-' with '@'
+        def modifiedPart = extractedPart ? extractedPart.replaceAll('-', '@') : null
+        // Append '.com'
+        def modifiedEmail = modifiedPart ? modifiedPart + '.com' : null
+        // Proceed with the framed email if available, otherwise, use the originalname
+        def emailToUse = modifiedEmail ?: CHANGE_AUTHOR_EMAIL
+        echo "Email to use: ${emailToUse}"
+        return "${emailToUse}"
+    } else if ((env.BRANCH_NAME == 'develop' || env.BRANCH_NAME ==~ /^feature-.*/ || env.BRANCH_NAME ==~ /^bug-.*/ || env.BRANCH_NAME ==~ /^hotfix-.*/) && ("Java".equals(viewName) || "Models".equals(viewName) || "Clients".equals(viewName) || "JavaOngoing".equals(viewName))){
+        return 'rcxjavaoffshore@loyaltymethods.com,rcx-devops@loyaltymethods.com'
+    }
+      else if ((env.BRANCH_NAME == 'develop' || env.BRANCH_NAME ==~ /^feature-.*/ || env.BRANCH_NAME ==~ /^bug-.*/ || env.BRANCH_NAME ==~ /^hotfix-.*/) && ("Nodejs".equals(viewName) || "CoreOngoing".equals(viewName))){
+      return 'rcxcoreteam@loyaltymethods.com,rcx-devops@loyaltymethods.com'
+    }
+      else if ((env.BRANCH_NAME == 'develop' || env.BRANCH_NAME ==~ /^feature-.*/ || env.BRANCH_NAME ==~ /^bug-.*/ || env.BRANCH_NAME ==~ /^hotfix-.*/) && ("BI".equals(viewName)) ){
+      return 'data-dev@loyaltymethods.com,RCX-Data-QA@loyaltymethods.com,rcx-devops@loyaltymethods.com'
+    }
+      else if ((env.BRANCH_NAME == 'develop'|| env.BRANCH_NAME ==~ /^feature-.*/ || env.BRANCH_NAME ==~ /^bug-.*/ || env.BRANCH_NAME ==~ /^hotfix-.*/) && ("QA".equals(viewName))){
+      return 'RCX-QA-Offshore@loyaltymethods.com,rcx-devops@loyaltymethods.com'
+    }
+      else if (env.BRANCH_NAME == 'master' || env.BRANCH_NAME == 'qa') {
+        return 'RCXHydTeam@loyaltymethods.com'
+    } else {
+        return 'rcx-devops@loyaltymethods.com'
+    }
+}

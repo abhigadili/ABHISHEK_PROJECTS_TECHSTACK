@@ -1,0 +1,48 @@
+{
+  "name": "rcx-mss-portal",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "start": "node app.js",
+    "start-local": "concurrently \"npm run start-server\" \"npm run start-client\"",
+    "start-server": "nodemon app.js",
+    "start-client": "cd app && npm run dev",
+    "build": "cd app && npm install --legacy-peer-deps && npm run build",
+    "test": "echo 'Skipping tests' && exit 0"
+  },
+  "dependencies": {
+    "amazon-cognito-identity-js": "^4.4.0",
+    "aws-sdk": "^2.768.0",
+    "axios": "^1.7.9",
+    "compression": "^1.7.5",
+    "cors": "^2.8.5",
+    "ejs": "^3.1.5",
+    "express": "^4.21.2",
+    "express-validator": "^6.6.1",
+    "helmet": "^4.1.1",
+    "jsonwebtoken": "^9.0.2",
+    "jwk-to-pem": "^2.0.4",
+    "log4js": "^6.3.0",
+    "nocache": "^2.1.0",
+    "node-fetch": "^2.6.1",
+    "node-rest-client": "^3.1.0",
+    "react": "^18.3.1"
+  },
+  "browserslist": {
+    "production": [
+      ">0.2%",
+      "not dead",
+      "not op_mini all"
+    ],
+    "development": [
+      "last 1 chrome version",
+      "last 1 firefox version",
+      "last 1 safari version"
+    ]
+  },
+  "devDependencies": {
+    "autoprefixer": "^10.4.21",
+    "concurrently": "^9.1.2",
+    "nodemon": "^3.1.9"
+  }
+}

@@ -1,0 +1,32 @@
+create table table_name(
+	col1	datatype, ....
+)
+PARTITION BY RANGE(YEAR(column))(
+	PARTITION P1 VALUES LESS THAN 2025,
+	PARTITION P2 VALUES LESS THAN 2026,
+	PARTITION P3 VALUES LESS THAN MAX,
+)
+
+
+
+
+mysql
+performance_schema
+sys
+cricket_universe
+RestaurantDB
+OrderDB
+DeliveryDB
+PaymentDB
+StudentDB
+CourseDB
+EnrollmentDB
+NotificationDB
+
+
+
+CREATE TABLE `logs` (
+  `id` int NOT NULL COMMENT 'Surrogate key',
+  `message` text COMMENT 'Raw log line',
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci COMMENT='Application audit log'

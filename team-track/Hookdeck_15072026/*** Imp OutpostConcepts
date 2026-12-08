@@ -1,0 +1,607 @@
+Why should we use Outpost in my application? This could be the question, then what to answer?
+
+
+What is Outpost?
+
+
+Hookdeck Outpost is an open-source self-hostable outbound webhook and event delivery platform.
+
+Webhook in the sense receive a notification over HTTP. Instead of polling option, it would suggest the WebHook concept.
+
+Instead of our application sending HTTP requests directly to customer webhook endpoints, our application publishes events to Outpost. Outpost then reliably delivers those events to all configured destinations.
+
+
+Why do we need Outpost?
+
+Imagine you have 1,000 customers.
+
+Each customer has their own webhook URL:
+
+
+Assume we have a Java Spring Boot application called Student Management System.
+
+Whenever a student is created or updated, the Java application publishes an event to Outpost, and Outpost delivers it to registered webhook endpoints.
+
+
+Your customers are:
+
+ABC School
+XYZ College
+PQR University
+
+
+
+Whenever a student is created, each customer wants to receive a webhook.
+
+Instead of sending HTTP requests directly from your Java application, you use Outpost.
+
+
+
+
+1. Tenant
+
+A Tenant represents one customer (or one isolated organization) in your application.
+
+Example:
+
+Customer	Tenant
+ABC School	Tenant A
+XYZ College	Tenant B
+PQR University	Tenant C
+
+
+
+2. Destination
+
+A Destination is simply Where should Outpost send the webhook?
+
+
+https://abc.com/webhook
+
+https://xyz.com/student-event
+
+https://erp.company.com/api/webhooks
+
+
+
+3. Event
+
+An Event is simply Something happened.
+
+Examples
+
+student.created
+
+student.updated
+
+student.deleted
+
+payment.completed
+
+order.shipped
+
+
+
+
+4. Publish
+
+Publish means Send this event to Outpost.
+
+Suppose Java application says
+
+Student Created
+
+↓
+
+Publish
+
+↓
+
+Outpost
+
+Outpost stores the event and delivers it.
+
+Think:
+
+Publish = Notify Outpost
+
+
+
+
+5. Delivery
+
+Delivery means Outpost sends HTTP POST to the destination.
+
+Outpost
+
+↓
+
+POST
+
+↓
+
+https://abc.com/webhook
+
+That's Delivery.
+
+6. Retry
+
+Suppose https://abc.com/webhook is down.
+
+500 or
+
+Connection Refused
+
+Outpost waits.
+
+Then tries again.
+
+Attempt 1
+
+↓
+
+Attempt 2
+
+↓
+
+Attempt 3
+
+That's Retry.
+
+7. Delivery Attempt
+
+Every time Outpost calls POST
+
+it creates one Delivery Attempt.
+
+Example
+
+Attempt 1
+
+500
+
+Attempt
+
+2
+
+500
+
+Attempt
+
+3
+
+200
+
+Now event becomes
+
+Delivered
+
+8. Secret
+
+A Secret is just a password shared between Outpost and your webhook receiver.
+
+Example
+
+MySecret123
+
+Outpost uses it to generate an HMAC signature. HMAC (Hash-based Message Authentication Code) is a cryptographic technique used to verify that a webhook request is genuine and that its payload has not been modified during transmission.
+
+Your Java receiver recalculates the signature using the same secret.
+
+If both signatures match, the request is authentic.
+
+9. Signature
+
+Signature proves "This webhook really came from Outpost."
+
+Headers X-Outpost-Signature Receiver verifies it.
+
+If payload is modified Invalid Signature Reject.
+
+10. Portal
+
+Portal is simply a UI.
+
+Instead of writing SQL like
+
+INSERT Destination
+
+customers can use
+
+Add Destination
+
+Edit Destination
+
+Delete Destination
+
+View Logs
+
+through a web page.
+
+
+
+So, We are using Outpost because our application needed to deliver webhooks reliably to multiple external customers. Instead of building and maintaining webhook infrastructure ourselves—such as destination management, automatic retries, HMAC signing, delivery tracking, and a customer self-service portal—we integrated Outpost. This allowed our team to focus on business features while using a dedicated service for webhook delivery.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Problem 1 - Every customer has a different URL
+
+	Customer A
+
+	https://abc.com/webhook
+
+	Customer B
+
+	https://xyz.com/order
+
+	Customer C
+
+	https://erp.company.com/events
+
+	Your application now needs to store and manage all these URLs.
+
+	Outpost already does this.
+	
+	
+Problem 2 - Retry Logic
+
+	Suppose ERP is down.
+
+	Should you
+
+	retry?
+	retry how many times?
+	wait how long?
+	log failures?
+
+	You could implement it yourself.
+
+	Outpost already provides reliable retry behavior.
+
+Problem 3 - Security
+
+	Customers don't want anyone sending fake webhooks.
+
+	You need	HMAC signing, Secret management
+
+	Outpost provides this mechanism.
+
+Problem 4 - Delivery Logs
+
+	Customer calls support:
+
+	"We never received Order #123."
+
+	Without Outpost:
+
+	You search application logs.
+
+	With Outpost:
+
+	Open the delivery history and check:
+
+	Was it sent?
+	How many attempts?
+	HTTP response?
+	Timestamp?
+	
+Problem 5 - Customer Portal
+
+	Customers often ask:
+
+	"Can we change our webhook URL?"
+
+	Without Outpost:
+
+	They contact support.
+
+	Someone updates the database.
+
+	Deploy if needed.
+
+	With Outpost:
+
+	The customer can manage their webhook configuration through the provided portal.
+	
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+# Hookdeck Outpost - Demo Notes (Rephrased)
+
+* **Hookdeck Outpost** is an open-source, self-hostable platform designed for reliable outbound webhook and event delivery.
+* It enables applications to send events to external systems in a secure, scalable, and fault-tolerant manner.
+* Outpost manages webhook delivery, retries, security, monitoring, and customer configuration, eliminating the need to build these capabilities from scratch.
+
+## Webhook
+
+* A webhook is an HTTP-based notification sent automatically when a specific event occurs.
+* It follows an event-driven approach, where the receiver is notified immediately instead of repeatedly checking (polling) for updates.
+* Webhooks reduce unnecessary network requests and provide near real-time communication between applications.
+* When an event occurs, the sender pushes the event to the receiver through an HTTP request.
+
+## How Outpost Works
+
+* Instead of sending HTTP requests directly to customer webhook endpoints, the application publishes events to Outpost.
+* Outpost receives, stores, and processes these events before delivering them to all configured webhook destinations.
+* Outpost acts as an intermediary between the application and external customer systems.
+* This architecture improves reliability, scalability, and simplifies webhook management.
+
+## Example Scenario
+
+* Consider a Java Spring Boot application named **Student Management System**.
+* Whenever a student is created, updated, or deleted, the application generates an event.
+* Instead of calling every customer's webhook URL directly, the application publishes the event to Outpost.
+* Outpost identifies all configured destinations and delivers the webhook to each customer independently.
+* If one customer's endpoint is unavailable, it does not affect deliveries to other customers.
+
+## Customer Example
+
+* Example customers include:
+
+  * ABC School
+  * XYZ College
+  * PQR University
+* Each customer registers its own webhook endpoint.
+* Whenever a student-related event occurs, every subscribed customer receives the corresponding webhook notification through Outpost.
+
+---
+
+# Core Concepts
+
+## 1. Tenant
+
+* A **Tenant** represents a single customer or an isolated organization within Outpost.
+* Each tenant maintains its own webhook configurations, destinations, secrets, and delivery history.
+* Tenant isolation ensures that one customer's configuration does not impact another customer's data or webhook processing.
+
+**Example**
+
+* ABC School → Tenant A
+* XYZ College → Tenant B
+* PQR University → Tenant C
+
+---
+
+## 2. Destination
+
+* A **Destination** specifies the endpoint where Outpost should deliver webhook events.
+* Each destination is typically an HTTP or HTTPS URL exposed by the customer.
+* A tenant can configure one or multiple destinations depending on business requirements.
+* Outpost sends webhook requests to these registered destinations.
+
+**Example Destinations**
+
+* `https://abc.com/webhook`
+* `https://xyz.com/student-event`
+* `https://erp.company.com/api/webhooks`
+
+---
+
+## 3. Event
+
+* An **Event** represents an occurrence or action within the application.
+* Events describe business activities that external systems may need to know about.
+* Every event is identified using a descriptive event name.
+* Applications publish events whenever relevant business operations occur.
+
+**Example Events**
+
+* `student.created`
+* `student.updated`
+* `student.deleted`
+* `payment.completed`
+* `order.shipped`
+
+---
+
+## 4. Publish
+
+* **Publish** means sending an event from the application to Outpost.
+* The application notifies Outpost that a business event has occurred.
+* After receiving the event, Outpost stores it and prepares it for delivery.
+* Publishing only sends the event to Outpost; it does not directly contact customer webhook endpoints.
+
+---
+
+## 5. Delivery
+
+* **Delivery** is the process where Outpost sends an HTTP POST request to a configured webhook destination.
+* Outpost is responsible for transmitting the event payload to the customer's endpoint.
+* Every successful webhook transmission is considered a completed delivery.
+* Delivery occurs independently for each configured destination.
+
+---
+
+## 6. Retry
+
+* **Retry** is Outpost's automatic mechanism for handling failed webhook deliveries.
+* If a destination is unavailable, returns an error, or the connection fails, Outpost does not immediately discard the event.
+* Instead, it retries the delivery based on the configured retry policy.
+* Automatic retries help ensure reliable event delivery even during temporary failures.
+
+**Typical Failure Examples**
+
+* HTTP 500 Internal Server Error
+* Connection Refused
+* Network Timeout
+* Service Unavailable
+
+---
+
+## 7. Delivery Attempt
+
+* Every individual HTTP POST request made by Outpost is called a **Delivery Attempt**.
+* Each attempt records the request status and response received from the destination.
+* Multiple delivery attempts may occur until the webhook succeeds or reaches the retry limit.
+* Delivery history provides complete visibility into each webhook execution.
+
+**Example**
+
+* Attempt 1 → HTTP 500
+
+* Attempt 2 → HTTP 500
+
+* Attempt 3 → HTTP 200
+
+* Once a successful response is received, the event is marked as **Delivered**.
+
+---
+
+## 8. Secret
+
+* A **Secret** is a shared confidential value known only to Outpost and the webhook receiver.
+* It is used to generate a cryptographic HMAC signature for every webhook request.
+* The receiving application uses the same secret to independently calculate the signature.
+* If both signatures match, the receiver can trust that the request originated from Outpost and that the payload has not been altered during transmission.
+
+---
+
+## 9. Signature
+
+* A **Signature** verifies the authenticity and integrity of every webhook request.
+* Outpost generates the signature using the shared secret and includes it in the request headers (for example, `X-Outpost-Signature`).
+* The receiving application validates the signature before processing the webhook.
+* If the payload is modified or the signature does not match, the webhook request should be rejected.
+
+---
+
+## 10. Portal
+
+* The **Portal** is Outpost's web-based management interface.
+* It allows customers to configure and manage webhook settings without interacting with the database.
+* Through the portal, users can perform common administrative tasks in a self-service manner.
+
+**Typical Portal Features**
+
+* Add webhook destinations
+* Update existing destinations
+* Delete webhook destinations
+* View delivery logs
+* Monitor webhook status
+* Manage webhook configurations
+
+---
+
+# Why We Use Outpost
+
+* Our application needs to deliver webhook notifications reliably to multiple external customers.
+* Building a complete webhook infrastructure internally requires significant development and maintenance effort.
+* Outpost provides a ready-to-use solution for managing webhook delivery, allowing the application to focus on core business functionality.
+* It handles destination management, automatic retries, secure HMAC signing, delivery tracking, logging, and customer self-service capabilities.
+* By integrating Outpost, webhook delivery becomes more reliable, secure, scalable, and easier to manage across multiple customers.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+I want below atleast at any cost.
+
+1. Register a Destination
+2. Publish an Event
+3. Successful Delivery
+4. Retry
+5. Delivery Logs
+6. Signature Verification
+7. Customer Portal
+* Idempotency/Deduplication
+
+
+Remaining are not required as of now.
+

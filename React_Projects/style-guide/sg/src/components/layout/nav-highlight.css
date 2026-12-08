@@ -1,0 +1,25 @@
+/* Active nav item background - reduced opacity so it's not too dark.
+   Fallback for browsers without color-mix() (Safari <16.4, Firefox <113, Chrome <111). */
+.app-nav-item-active-bg {
+  background-color: var(--md-sys-color-secondary-container-lowest);
+  background-color: color-mix(in srgb, var(--md-sys-color-secondary-container) 25%, transparent);
+}
+
+/* Remove nav highlight animation */
+
+.nav-highlight-animate {
+  animation: navHighlightPulse 1s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 0 0 3px var(--md-sys-color-secondary-container, #f3e8ff);
+}
+
+@keyframes navHighlightPulse {
+  0% {
+    box-shadow: 0 0 0 6px var(--md-sys-color-secondary-container, #f3e8ff);
+  }
+  60% {
+    box-shadow: 0 0 0 3px var(--md-sys-color-secondary-container, #f3e8ff);
+  }
+  100% {
+    box-shadow: none;
+  }
+} 

@@ -1,0 +1,68 @@
+1. Java
+	1. Kafka implemetation with example
+	2. Understand LAGS, partitions, topics with example
+	3. Kibana local setup
+	4. Grafana local setup
+	5. Devops
+	6. Scaling
+	7. Replica Sets, sharding
+	
+	
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+https://vpc-rcx-seiperf2-perf-egoc5ahxnste7kdxxv77pglc7i.us-west-2.es.amazonaws.com/_plugin/kibana/app/kibana#/discover?_g=(refreshInterval:(pause:!f,value:5000),time:(from:now-15m,mode:quick,to:now))&_a=(columns:!(message,service,severity,target,subservice),filters:!((%27$state%27:(store:appState),meta:(alias:!n,disabled:!f,index:ebc1aeb0-2689-11f1-a2b0-a718a58ff49b,key:severity,negate:!f,params:(query:ERROR,type:phrase),type:phrase,value:ERROR),query:(match:(severity:(query:ERROR,type:phrase)))),(%27$state%27:(store:appState),meta:(alias:!n,disabled:!f,index:ebc1aeb0-2689-11f1-a2b0-a718a58ff49b,key:service,negate:!f,params:(query:rcx-member-ep-change-stream,type:phrase),type:phrase,value:rcx-member-ep-change-stream),query:(match:(service:(query:rcx-member-ep-change-stream,type:phrase))))),index:ebc1aeb0-2689-11f1-a2b0-a718a58ff49b,interval:auto,query:(language:lucene,query:%27%27),sort:!(%27@timestamp%27,desc))
+
+
+
+
+
+Caused by: com.mongodb.MongoCommandException: Command failed with error 11 (UserNotFound): 'Could not find user "CN=Perf-member-ep-change-stream,OU=RCX-SEIPerf2-Perf MongoDB Client,O=ReactorCX LLC,L=Seattle,ST=Washington,C=US" for db "$external"' on server db1.rcx-seiperf2.lmvi.net:27017. The full response is {"ok": 0.0, "errmsg": "Could not find user \"CN=Perf-member-ep-change-stream,OU=RCX-SEIPerf2-Perf MongoDB Client,O=ReactorCX LLC,L=Seattle,ST=Washington,C=US\" for db \"$external\"", "code": 11, "codeName": "UserNotFound", "$clusterTime": {"clusterTime": {"$timestamp": {"t": 1788247227, "i": 1}}, "signature": {"hash": {"$binary": {"base64": "AAAAAAAAAAAAAAAAAAAAAAAAAAA=", "subType": "00"}}, "keyId": 0}}, "operationTime": {"$timestamp": {"t": 1788247227, "i": 1}}}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+'not authorized on local to execute command { create: "oplog_checkpoint_Staging-bpmiddlewaredb-event-queue_0", capped: true, size: 1024, max: 5, $db: "local", $clusterTime: { clusterTime: Timestamp(1745393526, 6), signature: { hash: BinData(0, 7E604A9381DA435C759A87C44EAF4F3B3FB77207), keyId: 7463944435009585194 } }, lsid: { id: UUID("e2c54396-4cc8-4c00-8ab6-2b3afa3ae76a") } }' on server db1.rcx-bp.lmvi.net:27017. The full response is {"operationTime": {"$timestamp": {"t": 1745393526, "i": 6}}, "ok": 0.0, "errmsg": "not authorized on local to execute command { create: \"oplog_checkpoint_Staging-bpmiddlewaredb-event-queue_0\", capped: true, size: 1024, max: 5, $db: \"local\", $clusterTime: { clusterTime: Timestamp(1745393526, 6), signature: { hash: BinData(0, 7E604A9381DA435C759A87C44EAF4F3B3FB77207), keyId: 7463944435009585194 } }, lsid: { id: UUID(\"e2c54396-4cc8-4c00-8ab6-2b3afa3ae76a\") } }", "code": 13, "codeName": "Unauthorized", "$clusterTime": {"clusterTime": {"$timestamp": {"t": 1745393526, "i": 6}}, "signature": {"hash": {"$binary": {"base64": "fmBKk4HaQ1x1mofETq9POz+3cgc=", "subType": "00"}}, "keyId": 7463944435009585194}}}

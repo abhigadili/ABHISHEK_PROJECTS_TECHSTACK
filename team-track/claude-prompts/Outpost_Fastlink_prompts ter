@@ -1,0 +1,367 @@
+curl -sS -X POST $MW_URL/api/v1/outpost/tenants/$TENANT_ID/destinations \
+    -H "Content-Type: application/json" \
+    -d '{"type":"webhook","topics":["fastlink.viewed","fastlink.created","fastlink.updated","fastlink.removed"],"config":{"url":"http://rcx-webhook-receiver:8000/from-fastlink-walkthrough"}}' | python3 -m json.tool
+    
+    
+    
+{
+    "id": "3512c478-104d-4663-86ff-e84c8f9d5b1c",
+    "tenant_id": "bp-fastlink-demo",
+    "type": "webhook",
+    "topics": [
+        "fastlink.viewed",
+        "fastlink.created",
+        "fastlink.updated",
+        "fastlink.removed"
+    ],
+    "config": {
+        "url": "http://rcx-webhook-receiver:8000/from-fastlink-walkthrough"
+    },
+    "credentials": {
+        "secret": "whsec_e6dff78e1ae7676c8fa7b63fc2d8f706edab7e05fe1cee6985be9dc005294183"
+    },
+    "created_at": "2026-07-14T19:05:10.712772198Z",
+    "updated_at": "2026-07-14T19:05:10.712772198Z",
+    "target": "http://rcx-webhook-receiver:8000/from-fastlink-walkthrough"
+}
+
+
+
+export DEST_ID="3512c478-104d-4663-86ff-e84c8f9d5b1c"
+
+
+
+
+curl -sS -X POST $MW_URL/api/v1/fastlink/loyInstr \
+    -H "Content-Type: application/json" -H "Authorization: Bearer demo-token" \
+    -d '{"loyInstr":"bpoutpostdemo-loyinstr-001"}' | python3 -m json.tool
+    
+    
+
+
+{
+    "id": "6a567740e45ef90efe9df8a3",
+    "loyInstr": "bpoutpostdemo-loyinstr-001",
+    "loyaltyId": "bpoutpostdemo-lid-001",
+    "createdAt": "2026-07-14T23:22:00.543Z",
+    "updatedAt": "2026-07-14T23:22:00.543Z"
+}
+
+
+
+
+
+
+sleep 2
+curl -sS "$OUTPOST_URL/api/v1/tenants/$TENANT_ID/destinations/$DEST_ID/attempts" -H "Authorization: Bearer $API_KEY" | python3 -m json.tool
+
+
+
+{
+    "models": [
+        {
+            "id": "b2639766-1fae-42bd-ac29-6f8dd9f5c915",
+            "tenant_id": "bp-fastlink-demo",
+            "status": "success",
+            "time": "2026-07-14T19:07:32.461141Z",
+            "code": "200",
+            "attempt_number": 1,
+            "manual": false,
+            "destination_type": "webhook",
+            "event_id": "ff38e5d6a3636ca97564b5fdd9b12a9137d2198ee6a30f273b487ae1c8551543",
+            "destination_id": "3512c478-104d-4663-86ff-e84c8f9d5b1c"
+        }
+    ],
+    "pagination": {
+        "order_by": "time",
+        "dir": "desc",
+        "limit": 100,
+        "next": null,
+        "prev": null
+    }
+}
+
+
+
+export EVENT_ID="ff38e5d6a3636ca97564b5fdd9b12a9137d2198ee6a30f273b487ae1c8551543"
+
+
+
+
+
+curl -sS $MW_URL/api/v1/outpost/events/$EVENT_ID | python3 -m json.tool
+
+
+{
+    "id": "ff38e5d6a3636ca97564b5fdd9b12a9137d2198ee6a30f273b487ae1c8551543",
+    "tenant_id": "bp-fastlink-demo",
+    "matched_destination_ids": [
+        "f4b8b26a-8a53-4a7c-aa14-713f942c1e1b",
+        "47b75b0b-78b7-43f7-925a-32213da7507c",
+        "4e45d262-2175-4a6b-a46c-a8997b226e8d",
+        "cb11997a-6ef5-4d74-b88c-e4571bf07678",
+        "3512c478-104d-4663-86ff-e84c8f9d5b1c"
+    ],
+    "topic": "fastlink.viewed",
+    "time": "2026-07-14T19:07:32.444485Z",
+    "eligible_for_retry": true,
+    "data": {
+        "loyaltyId": "bpoutpostdemo-lid-001",
+        "loyInstr": "bpoutpostdemo-loyinstr-001",
+        "action": "viewed",
+        "sequence": 3,
+        "requestName": "fetchfastlinkbyloyinstr"
+    }
+}
+
+
+
+
+
+
+
+
+curl -sS -X POST $MW_URL/api/v1/fastlink/loyInstr \
+    -H "Content-Type: application/json" -H "Authorization: Bearer demo-token" \
+    -d '{"loyInstr":"bpoutpostdemo-loyinstr-001"}' -o /dev/null -w "status: %{http_code}\n"
+  sleep 2
+  docker logs rcx-webhook-receiver --tail 10
+
+
+
+Header: X-Acme-Timestamp: 2026-07-14T19:15:13Z
+Header: X-Acme-Topic: fastlink.viewed
+Body (raw): {"loyaltyId":"bpoutpostdemo-lid-001","loyInstr":"bpoutpostdemo-loyinstr-001","action":"viewed","sequence":4,"requestName":"fetchfastlinkbyloyinstr"}
+Body (pretty): {
+  "loyaltyId": "bpoutpostdemo-lid-001",
+  "loyInstr": "bpoutpostdemo-loyinstr-001",
+  "action": "viewed",
+  "sequence": 4,
+  "requestName": "fetchfastlinkbyloyinstr"
+}
+
+
+
+
+
+
+
+
+docker logs rcx-webhook-receiver --tail 40 | grep -E "Event-Id|Topic:|Path:"
+
+
+Header: X-Acme-Topic: fastlink.viewed
+Path: /from-fastlink
+Header: X-Acme-Event-Id: 1d7b8927de836c06836978876ac7ce8ccb032c755cef7df5d8b76094f8dde6e2
+Header: X-Acme-Topic: fastlink.viewed
+Path: /from-fastlink-ui
+Header: X-Acme-Event-Id: 1d7b8927de836c06836978876ac7ce8ccb032c755cef7df5d8b76094f8dde6e2
+Header: X-Acme-Topic: fastlink.viewed
+
+
+
+
+
+~ $ docker logs rcx-webhook-receiver 2>&1 | grep -A5 "Path: /from-fastlink-walkthrough" | grep "Event-Id"
+Header: X-Acme-Event-Id: ff38e5d6a3636ca97564b5fdd9b12a9137d2198ee6a30f273b487ae1c8551543
+Header: X-Acme-Event-Id: ff38e5d6a3636ca97564b5fdd9b12a9137d2198ee6a30f273b487ae1c8551543
+Header: X-Acme-Event-Id: 1d7b8927de836c06836978876ac7ce8ccb032c755cef7df5d8b76094f8dde6e2
+Header: X-Acme-Event-Id: 1d7b8927de836c06836978876ac7ce8ccb032c755cef7df5d8b76094f8dde6e2
+~ $ 
+
+
+
+
+
+~ $ curl -sS $OUTPOST_URL/api/v1/publish -H "Content-Type: application/json" -H "Authorization: Bearer $API_KEY" \
+>     -d '{"id":"walkthrough-idempotency-demo-001","tenant_id":"'"$TENANT_ID"'","topic":"fastlink.viewed","data":{"demo":"idempotency"}}'; echo
+{"id":"walkthrough-idempotency-demo-001","duplicate":false,"destination_ids":["4e45d262-2175-4a6b-a46c-a8997b226e8d","cb11997a-6ef5-4d74-b88c-e4571bf07678","3512c478-104d-4663-86ff-e84c8f9d5b1c","f4b8b26a-8a53-4a7c-aa14-713f942c1e1b","47b75b0b-78b7-43f7-925a-32213da7507c"]}
+~ $ 
+~ $ 
+~ $ curl -sS $OUTPOST_URL/api/v1/publish -H "Content-Type: application/json" -H "Authorization: Bearer $API_KEY" \
+>     -d '{"id":"walkthrough-idempotency-demo-001","tenant_id":"'"$TENANT_ID"'","topic":"fastlink.viewed","data":{"demo":"idempotency"}}'; echo
+{"id":"walkthrough-idempotency-demo-001","duplicate":true,"destination_ids":["f4b8b26a-8a53-4a7c-aa14-713f942c1e1b","47b75b0b-78b7-43f7-925a-32213da7507c","4e45d262-2175-4a6b-a46c-a8997b226e8d","cb11997a-6ef5-4d74-b88c-e4571bf07678","3512c478-104d-4663-86ff-e84c8f9d5b1c"]}
+
+
+
+
+
+
+curl -sS $MW_URL/api/v1/outpost/config | python3 -m json.tool
+
+{
+    "retryBackoffMillis": 500,
+    "eventFiltering": {
+        "publishMutationEvents": true,
+        "publishViewEvents": true
+    },
+    "baseUrl": "http://localhost:3333",
+    "maxPublishRetries": 3,
+    "dlqEnabled": true,
+    "readTimeoutMillis": 5000,
+    "enforceHttps": true,
+    "topics": {
+        "fastlinkCreated": "fastlink.created",
+        "fastlinkUpdated": "fastlink.updated",
+        "fastlinkRemoved": "fastlink.removed",
+        "fastlinkViewed": "fastlink.viewed"
+    },
+    "ratePermitsPerSecond": 50.0,
+    "tenantId": "bp-fastlink-demo",
+    "connectTimeoutMillis": 5000,
+    "enabled": true
+}
+
+
+
+
+curl -sS -X PUT $MW_URL/api/v1/outpost/config/event-filtering \
+    -H "Content-Type: application/json" -d '{"publishViewEvents":false}' | python3 -m json.tool
+    
+    
+{
+    "retryBackoffMillis": 500,
+    "eventFiltering": {
+        "publishMutationEvents": true,
+        "publishViewEvents": false
+    },
+    "baseUrl": "http://localhost:3333",
+    "maxPublishRetries": 3,
+    "dlqEnabled": true,
+    "readTimeoutMillis": 5000,
+    "enforceHttps": true,
+    "topics": {
+        "fastlinkCreated": "fastlink.created",
+        "fastlinkUpdated": "fastlink.updated",
+        "fastlinkRemoved": "fastlink.removed",
+        "fastlinkViewed": "fastlink.viewed"
+    },
+    "ratePermitsPerSecond": 50.0,
+    "tenantId": "bp-fastlink-demo",
+    "connectTimeoutMillis": 5000,
+    "enabled": true
+}
+
+
+
+
+
+curl -sS -X POST $MW_URL/api/v1/fastlink/loyInstr \
+    -H "Content-Type: application/json" -H "Authorization: Bearer demo-token" \
+    -d '{"loyInstr":"bpoutpostdemo-loyinstr-001"}' -o /dev/null -w "status: %{http_code}\n"
+
+
+status: 200
+
+
+
+~ $   docker logs rcx-webhook-receiver --tail 5
+Header: X-Acme-Topic: fastlink.viewed
+Body (raw): {"demo":"idempotency"}
+Body (pretty): {
+  "demo": "idempotency"
+}
+
+
+
+
+
+
+curl -sS -X PUT $MW_URL/api/v1/outpost/config/event-filtering \
+    -H "Content-Type: application/json" -d '{"publishViewEvents":true}'
+
+
+{"retryBackoffMillis":500,"eventFiltering":{"publishMutationEvents":true,"publishViewEvents":true},"baseUrl":"http://localhost:3333","maxPublishRetries":3,"dlqEnabled":true,"readTimeoutMillis":5000,"enforceHttps":true,"topics":{"fastlinkCreated":"fastlink.created","fastlinkUpdated":"fastlink.updated","fastlinkRemoved":"fastlink.removed","fastlinkViewed":"fastlink.viewed"},"ratePermitsPerSecond":50.0,"tenantId":"bp-fastlink-demo","connectTimeoutMillis":5000,"enabled":true}
+
+
+
+
+
+
+
+~ $ curl -sS -X PATCH $MW_URL/api/v1/outpost/tenants/$TENANT_ID/destinations/$DEST_ID \
+>     -H "Content-Type: application/json" -d '{"config":{"url":"http://host-does-not-exist.invalid:9999/nope"}}' | python3 -m json.tool
+{
+    "timestamp": 1784057827101,
+    "status": 500,
+    "error": "Internal Server Error",
+    "path": "/api/v1/outpost/tenants/bp-fastlink-demo/destinations/3512c478-104d-4663-86ff-e84c8f9d5b1c"
+}
+
+
+
+
+
+
+
+
+
+
+
+
+export FAIL_EVENT_ID="4b82e855c595040eacbfb583e429bc0ebc72983eb4d0b19a7acc9a83f89b963a"
+
+
+
+curl -sS -X PATCH $MW_URL/api/v1/outpost/tenants/$TENANT_ID/destinations/$DEST_ID \
+    -H "Content-Type: application/json" -d '{"config":{"url":"http://rcx-webhook-receiver:8000/from-fastlink-walkthrough"}}' | python3 -m json.tool
+    
+    
+curl -sS -X POST "$MW_URL/api/v1/outpost/events/$FAIL_EVENT_ID/retry?destinationId=$DEST_ID" | python3 -m json.tool
+  sleep 2
+  curl -sS "$OUTPOST_URL/api/v1/tenants/$TENANT_ID/destinations/$DEST_ID/attempts" -H "Authorization: Bearer $API_KEY" | python3 -m json.tool
+
+
+
+
+
+
+
+  echo "MW_URL=$MW_URL"
+  echo "TENANT_ID=$TENANT_ID"
+  echo "DEST_ID=$DEST_ID"
+
+
+
+
+
+~ $ curl -sS -X POST $MW_URL/api/v1/outpost/tenants/$TENANT_ID/destinations/$DEST_ID/rotate-secret | python3 -m json.tool
+{
+    "id": "0dda3463-caee-45c6-9bb8-729ff7ad02d1",
+    "tenant_id": "bp-fastlink-demo",
+    "type": "webhook",
+    "topics": [
+        "fastlink.viewed",
+        "fastlink.created",
+        "fastlink.updated",
+        "fastlink.removed"
+    ],
+    "config": {
+        "url": "http://rcx-webhook-receiver:8000/from-fastlink-walkthrough"
+    },
+    "credentials": {
+        "secret": "whsec_509bf3ab40f0afb4cc8f345dfde3658ef10571aa2dd9a42cf1ecba79f7867117"
+    },
+    "created_at": "2026-07-14T20:30:22.747461895Z",
+    "updated_at": "2026-07-14T20:30:22.747461895Z",
+    "target": "http://rcx-webhook-receiver:8000/from-fastlink-walkthrough"
+}
+
+
+
+
+
+
+
+
+
+
+
+
+When I am demoing your 18 steps process, they will treat this demo as scrap because, they will not get what they wanted for. They thought like we are explaining only about outpost features, but not how we
+  implemented in production app/desired app. For example, their demo scenarion is one api is failing to connect due to network error or some other error, then they want to have a demo how retry is happened?
+  and if it happened, they want to know the proof from real example, similar like all. If we have 100 different endpoints and if we have 100 same kind of endpoints with different ids and how we can handle this
+  dynamic tenants or destinations or publish call for each request. They will only see them in the demo, not this kind of step wise. That's why I am asking, if we have any curl endpoint related to
+  Create/update/delete Fastlink in the steps demo, then we have to explain, okay by this endpoint, in background outpost is handling so and so kind of jobs, can we explain in such a way? then how? and how to
+  implement then?
+

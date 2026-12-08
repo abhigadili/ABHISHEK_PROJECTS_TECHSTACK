@@ -1,0 +1,1029 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700;800;900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  /* Focus styles for Switch components */
+
+  /* Enhanced focus styles for switch labels - only for keyboard navigation */
+  .switch-input:focus-visible~.switch-track {
+    outline: 1px solid var(--md-sys-color-primary) !important;
+    outline-offset: 4px !important;
+  }
+
+  /* Focus styles for interactive chips - only for keyboard navigation */
+  [role="button"]:focus-visible {
+    outline: 2px solid var(--md-sys-color-primary) !important;
+    outline-offset: 2px !important;
+    border-radius: 9999px !important;
+  }
+
+  :root {
+    /* Brand Primary Color - Always the same */
+
+    --md-sys-color-primary: #153E6E;
+    --md-sys-color-on-primary: #fff;
+    --md-sys-color-primary-container: #D6E3F3;
+    --md-sys-color-primary-container-low: #E8F0F8;
+    --md-sys-color-primary-container-pressed: #C4D7E9;
+    --md-sys-color-on-primary-container: #001B3A;
+    --md-sys-color-primary-hover: #1E5A9E;
+    --md-sys-color-primary-pressed: #2A7AD1;
+
+    /* Brand Secondary Color - Always the same */
+    --md-sys-color-secondary: #FF8201;
+    --md-sys-color-on-secondary: #fff;
+    --md-sys-color-secondary-container: #FFDCC3;
+    --md-sys-color-secondary-container-low: #FFE7D1;
+    --md-sys-color-secondary-container-lowest: #fef9f5;
+    --md-sys-color-secondary-container-pressed: #FFD1A8;
+    --md-sys-color-on-secondary-container: #2B1700;
+    --md-sys-color-secondary-hover: #E67401;
+    --md-sys-color-secondary-pressed: #CC6601;
+
+    /* M3 System Colors - Light Theme (with primary color influence) */
+    --md-sys-color-surface: #f6f8fb;
+    --md-sys-color-on-surface: #1b1c1f;
+    --md-sys-color-surface-variant: #4a5261;
+    --md-sys-color-on-surface-variant: #49454F;
+    --md-sys-color-surface-container-lowest: #ffffff;
+    --md-sys-color-surface-container-low: #f2f6fa;
+    --md-sys-color-surface-container: #edf2f8;
+    --md-sys-color-surface-container-high: #e7ecf5;
+    --md-sys-color-surface-container-highest: #e1e8f2;
+
+    --md-sys-color-outline: #5b747e;
+    --md-sys-color-outline-variant: #EAECF0;
+
+    /* Success Colors */
+    --md-sys-color-success: #30814b;
+    --md-sys-color-on-success: #ffffff;
+    --md-sys-color-success-container: #c2f2ce;
+    --md-sys-color-success-container-low: #D6F7DF;
+    --md-sys-color-success-container-pressed: #A8E8B8;
+    --md-sys-color-on-success-container: #00220f;
+    --md-sys-color-success-hover: #126034;
+    --md-sys-color-success-pressed: #10552E;
+
+    /* Error Colors */
+    --md-sys-color-error: #B3261E;
+    --md-sys-color-on-error: #FFFFFF;
+    --md-sys-color-error-container: #F9DEDC;
+    --md-sys-color-error-container-low: #FDF2F1;
+    --md-sys-color-on-error-container: #410E0B;
+    --md-sys-color-error-hover: #A12219;
+    --md-sys-color-error-pressed: #8F1F17;
+
+    /* Info Colors */
+    --md-sys-color-info: #29B6F6;
+    --md-sys-color-on-info: #FFFFFF;
+    --md-sys-color-info-container: #E1F5FE;
+    --md-sys-color-info-container-low: #F3FAFF;
+    --md-sys-color-info-container-pressed: #C8E6F7;
+    --md-sys-color-info-container-hover: #D4EDFA;
+    --md-sys-color-on-info-container: #01579B;
+    --md-sys-color-info-hover: #0288D1;
+    --md-sys-color-info-pressed: #0277BD;
+
+    /* Warning Colors */
+    --md-sys-color-warning: #FFA726;
+    --md-sys-color-on-warning: #FFFFFF;
+    --md-sys-color-warning-container: #FFF3E0;
+    --md-sys-color-on-warning-container: #7A4F00;
+    --md-sys-color-warning-hover: #FB8C00;
+    --md-sys-color-warning-pressed: #EF6C00;
+
+    /* Tier Colors (loyalty/reward tiers) */
+    --md-sys-color-tier-gold: #FFD700;
+    --md-sys-color-tier-silver: #C0C0C0;
+    --md-sys-color-tier-bronze: #CD7F32;
+
+    /* Elevation */
+    --md-sys-elevation-1: 0px 1px 3px 1px #00000026, 0px 1px 2px 0px #0000004d;
+    --md-sys-elevation-2: 0px 2px 6px 2px #00000026, 0px 1px 2px 0px #0000004d;
+    --md-sys-elevation-3: 0px 1px 3px 0px #0000004d, 0px 4px 8px 3px #00000026;
+
+    /* Typography - Inter font stack */
+    --md-sys-font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+    /* Display */
+    --md-sys-typescale-display-large-size: 40px;
+    --md-sys-typescale-display-large-line-height: 48px;
+    --md-sys-typescale-display-large-weight: 400;
+    --md-sys-typescale-display-large-tracking: -0.25px;
+
+    /* Headline */
+    --md-sys-typescale-headline-large-size: 28px;
+    --md-sys-typescale-headline-large-line-height: 36px;
+    --md-sys-typescale-headline-large-weight: 500;
+
+    /* Body */
+    --md-sys-typescale-body-large-size: 14px;
+    --md-sys-typescale-body-large-line-height: 20px;
+    --md-sys-typescale-body-large-weight: 400;
+    --md-sys-typescale-body-large-tracking: 0.15px;
+
+    /* Spacing */
+    --md-sys-spacing-1: 4px;
+    --md-sys-spacing-2: 8px;
+    --md-sys-spacing-3: 12px;
+    --md-sys-spacing-4: 16px;
+    --md-sys-spacing-5: 20px;
+    --md-sys-spacing-6: 24px;
+    --md-sys-spacing-7: 28px;
+    --md-sys-spacing-8: 32px;
+
+    --color-brand-primary: #FF8201;
+    --color-brand-secondary: #153E6E;
+
+    /* Material Design 3 surface variants - Light Theme (derived from primary) */
+    --md-sys-color-surface-dim: #e3ebf3;
+    --md-sys-color-surface-bright: #fbfcfe;
+    --md-sys-color-inverse-surface: #322f35;
+    --md-sys-color-on-inverse-surface: #f5eff7;
+    --md-sys-color-scrim: rgba(0, 0, 0, 0.32);
+    --md-sys-color-shadow: rgba(0, 0, 0, 0.15);
+  }
+
+  [data-theme="dark"] {
+    /* Brand Primary Color - Swapped with secondary in dark theme */
+    --md-sys-color-primary: #FF8201;
+    --md-sys-color-on-primary: #fff;
+    --md-sys-color-primary-container: #553100;
+    --md-sys-color-primary-container-low: #3D2300;
+    --md-sys-color-primary-container-pressed: #6B3E00;
+    --md-sys-color-on-primary-container: #FFDCC3;
+    --md-sys-color-primary-hover: #E67401;
+    --md-sys-color-primary-pressed: #CC6601;
+
+
+    /* Brand Secondary Color - Swapped with primary in dark theme */
+    --md-sys-color-secondary: #153E6E;
+    --md-sys-color-on-secondary: #fff;
+    --md-sys-color-secondary-container: #003062;
+    --md-sys-color-secondary-container-low: #00214A;
+    --md-sys-color-secondary-container-lowest: #001B3A;
+    --md-sys-color-secondary-container-pressed: #00407A;
+    --md-sys-color-on-secondary-container: #D6E3F3;
+    --md-sys-color-secondary-hover: #1E5A9E;
+    --md-sys-color-secondary-pressed: #2A7AD1;
+
+    /* M3 System Colors - Dark Theme */
+    --md-sys-color-surface: #1a1d24;
+    --md-sys-color-on-surface: #E6E1E5;
+    --md-sys-color-surface-variant: #424650;
+    --md-sys-color-on-surface-variant: #CAC4D0;
+    --md-sys-color-surface-container-lowest: #0d1016;
+    --md-sys-color-surface-container-low: #1b1e25;
+    --md-sys-color-surface-container: #1f222a;
+    --md-sys-color-surface-container-high: #292c35;
+    --md-sys-color-surface-container-highest: #343742;
+
+    --md-sys-color-outline: #938F99;
+    --md-sys-color-outline-variant: #49454F;
+
+    /* Success Colors */
+    --md-sys-color-success: #30814b;
+    --md-sys-color-on-success: #ffffff;
+    --md-sys-color-success-container: #0B3D1E;
+    --md-sys-color-success-container-low: #062D14;
+    --md-sys-color-success-container-pressed: #154D2A;
+    --md-sys-color-on-success-container: #c2f2ce;
+    --md-sys-color-success-hover: #126034;
+    --md-sys-color-success-pressed: #10552E;
+
+    /* Error Colors */
+    --md-sys-color-error: #F2B8B5;
+    --md-sys-color-on-error: #601410;
+    --md-sys-color-error-container: #8C1D18;
+    --md-sys-color-error-container-low: #6B1612;
+    --md-sys-color-on-error-container: #F9DEDC;
+    --md-sys-color-error-hover: #D32F2F;
+    --md-sys-color-error-pressed: #C62828;
+
+    /* Info Colors */
+    --md-sys-color-info: #81D4FA;
+    --md-sys-color-on-info: #01579B;
+    --md-sys-color-info-container: #0277BD;
+    --md-sys-color-info-container-low: #01579B;
+    --md-sys-color-info-container-pressed: #039BE5;
+    --md-sys-color-info-container-hover: #0288D1;
+    --md-sys-color-on-info-container: #E1F5FE;
+    --md-sys-color-info-hover: #4FC3F7;
+    --md-sys-color-info-pressed: #29B6F6;
+
+    /* Warning Colors */
+    --md-sys-color-warning: #FFD180;
+    --md-sys-color-on-warning: #7A4F00;
+    --md-sys-color-warning-container: #FF8F00;
+    --md-sys-color-on-warning-container: #FFF3E0;
+    --md-sys-color-warning-hover: #FFE0B2;
+    --md-sys-color-warning-pressed: #FFCC80;
+
+    /* Tier Colors (lighter for dark backgrounds) */
+    --md-sys-color-tier-gold: #FFE04A;
+    --md-sys-color-tier-silver: #D4D4D4;
+    --md-sys-color-tier-bronze: #E09050;
+
+    /* Elevation */
+    --md-sys-elevation-1: 0px 1px 3px 1px rgba(0, 0, 0, 0.30), 0px 1px 2px 0px rgba(0, 0, 0, 0.40);
+    --md-sys-elevation-2: 0px 2px 6px 2px rgba(0, 0, 0, 0.30), 0px 1px 2px 0px rgba(0, 0, 0, 0.40);
+    --md-sys-elevation-3: 0px 1px 3px 0px rgba(0, 0, 0, 0.40), 0px 4px 8px 3px rgba(0, 0, 0, 0.30);
+
+    /* Material Design 3 surface variants - Dark Theme (derived from primary) */
+    --md-sys-color-surface-dim: #0f1520;
+    --md-sys-color-surface-bright: #2a3442;
+    --md-sys-color-inverse-surface: #e7e0ec;
+    --md-sys-color-on-inverse-surface: #322f35;
+    --md-sys-color-scrim: rgba(0, 0, 0, 0.60);
+    --md-sys-color-shadow: rgba(0, 0, 0, 0.40);
+  }
+
+  [data-theme='light'] body {
+    background-color: var(--md-sys-color-surface-container-lowest);
+  }
+}
+
+@layer components {
+
+  /* Typography Classes */
+  .typography-headline-large {
+    @apply text-headline-large font-headline;
+  }
+
+  .typography-title-large {
+    @apply text-title-large font-title;
+  }
+
+  .typography-title-medium {
+    @apply text-title-medium font-title;
+  }
+
+  .typography-title-small {
+    @apply text-title-small font-title;
+  }
+
+  .typography-label-large {
+    @apply text-label-large font-label;
+  }
+
+  .typography-body-large {
+    @apply text-body-large font-body;
+  }
+
+  .typography-label-small {
+    @apply text-label-small font-label;
+  }
+
+  /* Button Styles */
+  .btn-primary {
+    @apply bg-[--md-sys-color-primary] text-[--md-sys-color-on-primary] hover:bg-[--md-sys-color-primary-hover] active:bg-[--md-sys-color-primary-pressed] transition-colors;
+  }
+
+  .btn-secondary {
+    @apply bg-[--md-sys-color-secondary] text-[--md-sys-color-on-secondary] hover:bg-[--md-sys-color-secondary-hover] active:bg-[--md-sys-color-secondary-pressed] transition-colors;
+  }
+
+  .btn-error {
+    @apply bg-[--md-sys-color-error] text-[--md-sys-color-on-error] hover:bg-[--md-sys-color-error-hover] active:bg-[--md-sys-color-error-pressed] transition-colors;
+  }
+
+  .btn-success {
+    @apply bg-[--md-sys-color-success] text-[--md-sys-color-on-success] hover:bg-[--md-sys-color-success-hover] active:bg-[--md-sys-color-success-pressed] transition-colors;
+  }
+
+
+  .btn-outline {
+    @apply border-2 border-[--md-sys-color-outline-variant] text-[--md-sys-color-on-surface] hover:bg-[--md-sys-color-surface-container-high] active:bg-[--md-sys-color-surface-container-highest] transition-colors;
+  }
+
+  /* Form Label Styles */
+  .form-label {
+    @apply block text-label-large font-label text-[--md-sys-color-on-surface] mb-1;
+  }
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@keyframes indeterminate-bar {
+  0% {
+    transform: translateX(-100%);
+  }
+
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+.animate-indeterminate-bar {
+  animation: indeterminate-bar 1.5s infinite linear;
+  width: 50% !important;
+}
+
+/*
+ * Global Typography Setup
+ * Using Inter font with system font fallbacks for crisp rendering
+ */
+html,
+body {
+  font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+  font-weight: 400;
+  color: var(--md-sys-color-on-surface);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+/* Headings */
+h1 {
+  @apply text-display-large;
+}
+
+h2 {
+  @apply text-headline-large;
+}
+
+h3 {
+  @apply text-headline-medium;
+}
+
+h4 {
+  @apply text-headline-small;
+}
+
+h5 {
+  @apply text-title-large;
+}
+
+h6 {
+  @apply text-title-medium;
+}
+
+/* Labels and form elements */
+label,
+.label {
+  @apply text-label-large;
+}
+
+/* Body text */
+p,
+.body {
+  @apply text-body-large;
+}
+
+/* Small text / captions */
+small,
+.caption {
+  @apply text-body-small;
+}
+
+/* List styling */
+ul,
+ol {
+  @apply text-body-large;
+}
+
+ul li,
+ol li {
+  @apply text-body-large leading-relaxed;
+}
+
+/* Font weight utilities */
+.font-regular {
+  font-weight: 400;
+}
+
+.font-medium {
+  font-weight: 500;
+}
+
+.font-semibold {
+  font-weight: 600;
+}
+
+.font-bold {
+  font-weight: 700;
+}
+
+/* Section heading styles for pages */
+.section-title {
+  @apply text-headline-medium font-medium text-[--md-sys-color-on-surface];
+}
+
+.section-subtitle {
+  @apply text-title-large font-medium text-[--md-sys-color-on-surface];
+}
+
+.section-description {
+  @apply text-body-large text-[--md-sys-color-on-surface-variant];
+}
+
+/* Card title styles */
+.card-title {
+  @apply text-title-large font-medium text-[--md-sys-color-on-surface];
+}
+
+.card-subtitle {
+  @apply text-title-medium font-medium text-[--md-sys-color-on-surface];
+}
+
+.card-description {
+  @apply text-body-medium text-[--md-sys-color-on-surface-variant];
+}
+
+@layer utilities {
+  .bg-primary {
+    background-color: var(--md-sys-color-primary) !important;
+  }
+
+  .text-on-primary {
+    color: var(--md-sys-color-on-primary) !important;
+  }
+
+  .bg-primary-hover {
+    background-color: var(--md-sys-color-primary-hover) !important;
+  }
+
+  .bg-primary-pressed {
+    background-color: var(--md-sys-color-primary-pressed) !important;
+  }
+
+  .bg-primary-container {
+    background-color: var(--md-sys-color-primary-container) !important;
+  }
+
+  .bg-primary-container-low {
+    background-color: var(--md-sys-color-primary-container-low) !important;
+  }
+
+  .bg-primary-container-pressed {
+    background-color: var(--md-sys-color-primary-container-pressed) !important;
+  }
+
+  .text-on-primary-container {
+    color: var(--md-sys-color-on-primary-container) !important;
+  }
+
+  .bg-secondary-container {
+    background-color: var(--md-sys-color-secondary-container) !important;
+  }
+
+  .bg-secondary-container-low {
+    background-color: var(--md-sys-color-secondary-container-low) !important;
+  }
+
+  .bg-secondary-container-pressed {
+    background-color: var(--md-sys-color-secondary-container-pressed) !important;
+  }
+
+  .text-on-secondary-container {
+    color: var(--md-sys-color-on-secondary-container) !important;
+  }
+
+  .bg-success-container {
+    background-color: var(--md-sys-color-success-container) !important;
+  }
+
+  .bg-success-container-low {
+    background-color: var(--md-sys-color-success-container-low) !important;
+  }
+
+  .bg-success-container-pressed {
+    background-color: var(--md-sys-color-success-container-pressed) !important;
+  }
+
+  .text-on-success-container {
+    color: var(--md-sys-color-on-success-container) !important;
+  }
+
+  .bg-surface-container {
+    background-color: var(--md-sys-color-surface-container) !important;
+  }
+
+  .bg-surface-container-high {
+    background-color: var(--md-sys-color-surface-container-high) !important;
+  }
+
+  .bg-surface-container-highest {
+    background-color: var(--md-sys-color-surface-container-highest) !important;
+  }
+
+  .text-on-surface {
+    color: var(--md-sys-color-on-surface) !important;
+  }
+
+  .text-on-surface-variant {
+    color: var(--md-sys-color-on-surface-variant) !important;
+  }
+
+  .border-outline {
+    border-color: var(--md-sys-color-outline) !important;
+  }
+
+  .border-primary {
+    border-color: var(--md-sys-color-primary) !important;
+  }
+
+  /* Surface Variant utilities */
+  .bg-surface-variant {
+    background-color: var(--md-sys-color-surface-variant) !important;
+  }
+
+  .text-surface-variant {
+    color: var(--md-sys-color-surface-variant) !important;
+  }
+
+  .text-on-surface-variant {
+    color: var(--md-sys-color-on-surface-variant) !important;
+  }
+
+  /* Surface Dim utilities */
+  .bg-surface-dim {
+    background-color: var(--md-sys-color-surface-dim) !important;
+  }
+
+  .text-surface-dim {
+    color: var(--md-sys-color-surface-dim) !important;
+  }
+
+  /* Surface Bright utilities */
+  .bg-surface-bright {
+    background-color: var(--md-sys-color-surface-bright) !important;
+  }
+
+  .text-surface-bright {
+    color: var(--md-sys-color-surface-bright) !important;
+  }
+
+  /* Inverse Surface utilities */
+  .bg-inverse-surface {
+    background-color: var(--md-sys-color-inverse-surface) !important;
+  }
+
+  .text-inverse-surface {
+    color: var(--md-sys-color-inverse-surface) !important;
+  }
+
+  .text-on-inverse-surface {
+    color: var(--md-sys-color-on-inverse-surface) !important;
+  }
+
+  /* Scrim utilities */
+  .bg-scrim {
+    background-color: var(--md-sys-color-scrim) !important;
+  }
+
+  .text-scrim {
+    color: var(--md-sys-color-scrim) !important;
+  }
+
+  /* Shadow utilities */
+  .bg-shadow {
+    background-color: var(--md-sys-color-shadow) !important;
+  }
+
+  .text-shadow {
+    color: var(--md-sys-color-shadow) !important;
+  }
+
+  /* Outline Variant utilities */
+  .bg-outline-variant {
+    background-color: var(--md-sys-color-outline-variant) !important;
+  }
+
+  .text-outline-variant {
+    color: var(--md-sys-color-outline-variant) !important;
+  }
+
+}
+
+.custom-date-range-popper {
+  border-radius: 18px !important;
+  border: 1.5px solid var(--md-sys-color-outline-variant) !important;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.18) !important;
+  overflow: visible !important;
+}
+
+/* Robust selector for MUI picker popover Paper */
+.MuiPaper-root.MuiPickerPopper-paper,
+[class*="MuiPaper-root"][class*="MuiPickerPopper-paper"],
+[class*="MuiPaper-root"].MuiPickerPopper-paper,
+[class*="MuiPaper-root"][class*="MuiPaper-elevation"][class*="MuiPickerPopper-paper"] {
+  border-radius: 12px !important;
+  border: 1.5px solid var(--md-sys-color-outline-variant) !important;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.18) !important;
+  overflow: visible !important;
+}
+
+/* Add border radius to time picker menu items */
+.MuiMultiSectionDigitalClockSection-item {
+  border-radius: 10px !important;
+  padding: 4px !important;
+  width: 36px !important;
+  font-size: 14px !important;
+}
+
+/* Filled style for OK button in MUI picker dialog */
+.MuiPickersLayout-action .MuiButton-contained {
+  background-color: var(--md-sys-color-primary) !important;
+  color: var(--md-sys-color-on-primary) !important;
+  box-shadow: none !important;
+}
+
+.MuiPickersLayout-action .MuiButton-contained:hover {
+  background-color: var(--md-sys-color-primary-hover) !important;
+}
+
+.MuiPickersLayout-action .MuiButton-contained:active {
+  background-color: var(--md-sys-color-primary-pressed) !important;
+}
+
+/* Force 8px border radius for all picker day cells */
+.MuiPickersDay-root,
+.MuiDateRangePickerDay-day {
+  border-radius: 8px !important;
+}
+
+.MuiPickersDay-root:focus.Mui-selected {
+  background-color: var(--md-sys-color-primary) !important;
+}
+
+.MuiMultiSectionDigitalClockSection .MuiPickersLayout-contentWrapper {
+  width: 150px !important;
+}
+
+.MuiMultiSectionDigitalClockSection-root {
+  width: 50px !important;
+}
+
+.MuiDialogActions-root.MuiPickersLayout-actionBar {
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+}
+
+.MuiPickersLayout-contentWrapper {
+  max-height: 355px !important;
+}
+
+.MuiPickersSlideTransition-root.MuiDayCalendar-slideTransition {
+  min-height: 255px !important;
+}
+
+.MuiDialogActions-root.MuiDialogActions-spacing {
+  padding-right: 12px !important;
+}
+
+/* Unset overflow for the calendar root to prevent clipping */
+.MuiDateCalendar-root {
+  overflow: unset !important;
+}
+
+/* Set width to auto for the digital clock root to allow natural sizing */
+.MuiMultiSectionDigitalClock-root {
+  width: auto !important;
+}
+
+/* Force vertical divider to show a border and be visible */
+.MuiDivider-root.MuiDivider-vertical {
+  border-left: 1px solid var(--md-sys-color-outline-variant-light) !important;
+  background: none !important;
+  opacity: 1 !important;
+}
+
+/* Custom styles for MUI DataGrid column menu popover */
+.MuiDataGrid-menu .MuiDataGrid-menuList,
+.MuiDataGrid-menu .MuiMenu-list,
+.MuiDataGrid-menu .MuiList-root {
+  border-radius: 10px !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.10) !important;
+  border: 1px solid #d0d5dd !important;
+}
+
+.MuiDataGrid-menu .MuiDataGrid-menuList .MuiTypography-body1 {
+  font-size: 14px !important;
+}
+
+/* Override MUI Button hover styles for tonal secondary buttons */
+.MuiButton-containedSecondary:hover {
+  background-color: var(--md-sys-color-secondary-container-low) !important;
+}
+
+.MuiButton-containedSecondary:active {
+  background-color: var(--md-sys-color-secondary-container-pressed) !important;
+}
+
+.MuiPickersInputBase-root {
+  font-size: 14px !important;
+}
+
+.MuiYearCalendar-button {
+  height: 30px !important;
+  width: 70px !important;
+  font-size: 14px !important;
+  line-height: 28px !important;
+}
+
+.MuiMonthCalendar-button {
+  font-size: 14px !important;
+}
+
+.rcx-form-label {
+  font-size: 12px !important;
+  color: var(--md-sys-color-on-surface-variant) !important;
+  font-weight: 500 !important;
+  line-height: 1.5;
+}
+
+/* Global Info Icon Standardization */
+.rcx-form-label {
+  font-size: 12px !important;
+  color: var(--md-sys-color-on-surface-variant) !important;
+  font-weight: 500 !important;
+  line-height: 1.5;
+}
+
+/* Standardize all Info icons to match FormLabel size */
+svg[data-lucide="info"] {
+  width: 12px !important;
+  height: 12px !important;
+}
+
+/* Ensure Info icons in tooltips are also standardized */
+.tooltip svg[data-lucide="info"] {
+  width: 14px;
+  height: 14px;
+}
+
+/* Custom breakpoint for OnThisPage component */
+@media (min-width: 1690px) {
+  .show-on-1690 {
+    display: block !important;
+  }
+}
+
+/* Style for MUI DataTable column menu (Material 3 style) */
+.MuiDataGrid-menu {
+  border-radius: 16px !important;
+}
+
+#rootP {
+  width: 100%;
+}
+
+.MuiDataGrid-toolbar {
+  padding: 14px 6px !important;
+  background-color: var(--md-sys-color-surface-container-lowest) !important;
+  border: 0 !important;
+}
+
+.MuiDataGrid-toolbar button:nth-child(2) {
+  display: none !important;
+}
+
+
+/* MUI DataGrid Toolbar Customization */
+
+/* Hide the filter button */
+.MuiDataGrid-toolbar .MuiButton-root[data-testid="filter-button"],
+.MuiDataGrid-toolbar .MuiButton-root[aria-label*="filter"],
+.MuiDataGrid-toolbar .MuiButton-root[aria-label*="Filter"] {
+  display: none !important;
+}
+
+/* Make icon buttons primary color */
+.MuiDataGrid-toolbar .MuiIconButton-root {
+  color: var(--md-sys-color-primary) !important;
+}
+
+.MuiDataGrid-toolbar .MuiIconButton-root:hover {
+  background-color: var(--md-sys-color-primary-container) !important;
+  color: var(--md-sys-color-on-primary-container) !important;
+}
+
+/* Make regular buttons primary color */
+.MuiDataGrid-toolbar .MuiButton-root {
+  color: var(--md-sys-color-primary) !important;
+}
+
+.MuiDataGrid-toolbar .MuiButton-root:hover {
+  background-color: var(--md-sys-color-primary-container) !important;
+  color: var(--md-sys-color-on-primary-container) !important;
+}
+
+/* Ensure search field maintains proper styling */
+.MuiDataGrid-toolbar .MuiInputBase-root {
+  background-color: var(--md-sys-color-surface) !important;
+}
+
+.MuiDataGrid-toolbar .MuiInputBase-root:hover {
+  border-color: var(--md-sys-color-primary) !important;
+}
+
+.MuiDataGrid-toolbar .MuiInputBase-root.Mui-focused {
+  border-color: var(--md-sys-color-primary) !important;
+}
+
+.MuiOutlinedInput-root.MuiInputBase-formControl.MuiInputBase-adornedStart {
+  padding-left: 8px !important;
+}
+
+.MuiOutlinedInput-root.MuiInputBase-formControl.MuiInputBase-adornedStart .MuiSelect-select {
+  padding-left: 4px !important;
+}
+
+.MuiDataGrid-columnHeader:focus .MuiDataGrid-columnSeparator,
+.MuiDataGrid-columnSeparator {
+  opacity: 1 !important;
+  color: var(--md-sys-color-outline-variant) !important;
+}
+
+.MuiTypography-subtitle1 {
+  font-size: 14px !important;
+}
+
+/* DataGrid Detail Panel Background Color */
+.MuiDataGrid-detailPanel {
+  background-color: var(--md-sys-color-surface-container) !important;
+}
+
+.MuiDataGrid-detailPanelExpanded {
+  background-color: var(--md-sys-color-surface-container) !important;
+}
+
+/* Prevent ID column from shrinking on hover */
+.MuiDataGrid-columnHeader[data-field="id"],
+.MuiDataGrid-cell[data-field="id"] {
+  min-width: 110px !important;
+  width: 120px !important;
+  flex-shrink: 0 !important;
+}
+
+.MuiDataGrid-columnHeader[data-field="id"]:hover,
+.MuiDataGrid-cell[data-field="id"]:hover {
+  min-width: 110px !important;
+  width: 120px !important;
+  flex-shrink: 0 !important;
+}
+
+/* Fix table header styling */
+.MuiDataGrid-columnHeaders {
+  border-bottom: 1px solid var(--md-sys-color-outline-variant) !important;
+}
+
+.MuiDataGrid-columnHeader {
+  background-color: #f9fafb !important;
+  font-weight: 600 !important;
+  font-size: 14px !important;
+  color: var(--md-sys-color-on-surface) !important;
+}
+
+.MuiDataGrid-columnHeader:focus,
+.MuiDataGrid-columnHeader:focus-within {
+  outline: none !important;
+}
+
+/* Fix sorting column header border */
+.MuiDataGrid-columnHeader--sorted {
+  border-bottom: 1px solid var(--md-sys-color-outline-variant) !important;
+}
+
+/* Fix table row styling */
+.MuiDataGrid-row {
+  background-color: var(--md-sys-color-surface) !important;
+  border-bottom: 1px solid var(--md-sys-color-outline-variant) !important;
+}
+
+.MuiDataGrid-row:nth-of-type(even) {
+  background-color: var(--md-sys-color-surface-container-lowest) !important;
+}
+
+.MuiDataGrid-row:hover {
+  background-color: var(--md-sys-color-surface-container-low) !important;
+}
+
+/* Active/Clicked row selection styling */
+.MuiDataGrid-row.row-selected {
+  background-color: var(--md-sys-color-surface-container-high) !important;
+}
+
+.MuiDataGrid-row.row-selected:hover {
+  background-color: var(--md-sys-color-surface-container-low) !important;
+}
+
+.MuiDataGrid-row.row-selected .MuiDataGrid-cell {
+  background-color: var(--md-sys-color-surface-container-low) !important;
+}
+
+.MuiDataGrid-columnHeader--sorted {
+  border-bottom: 2px solid var(--md-sys-color-primary) !important;
+}
+
+.MuiListSubheader-sticky {
+  pointer-events: none !important;
+}
+
+.MuiMenuItem-root .MuiCheckbox-root {
+  margin-right: 0px !important;
+}
+
+.MuiDayCalendar-root.Mui-selected,
+.MuiMultiSectionDigitalClockSection-root.Mui-selected,
+.MuiPickerPopper-root.Mui-selected,
+.MuiDateRangeCalendar-root.Mui-selected {
+  background-color: var(--md-sys-color-primary) !important;
+  font-weight: 500 !important;
+}
+
+/* DataGrid Column Drag Preview Customization */
+.MuiDataGrid-root .MuiDataGrid-columnHeader {
+  cursor: grab;
+  transition: box-shadow 0.2s, background 0.2s;
+}
+
+/* Button Group Font Weight Override */
+.rcx-button-group .MuiButton-root,
+.rcx-button-group .MuiToggleButton-root {
+  font-weight: 400 !important;
+}
+
+/* Button Font Weight Override */
+.MuiButton-root {
+  font-weight: 400 !important;
+}
+
+.MuiDataGrid-root .MuiDataGrid-columnHeader:hover {
+  background-color: var(--md-sys-color-surface-variant);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.MuiDataGrid-root .MuiDataGrid-columnHeader.MuiDataGrid-columnHeader--dragging {
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15);
+  opacity: 0.9;
+  border: 2px solid var(--md-sys-color-primary);
+  z-index: 1500;
+  cursor: grabbing;
+  transform: rotate(1deg);
+  min-width: 200px;
+  width: max-content;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.MuiDataGrid-root .MuiDataGrid-columnHeader--dragging .MuiDataGrid-columnHeaderTitleContainer {
+  font-size: 14px;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 180px;
+}
+
+.MuiDataGrid-root .MuiDataGrid-columnHeader--dragging .MuiDataGrid-columnHeaderTitle {
+  color: var(--md-sys-color-on-primary-container) !important;
+  font-size: 16px;
+}
+
+.MuiDataGrid-root .MuiDataGrid-columnHeader--dragging .MuiDataGrid-iconButtonContainer,
+.MuiDataGrid-root .MuiDataGrid-columnHeader--dragging .MuiDataGrid-menuIcon,
+.MuiDataGrid-root .MuiDataGrid-columnHeader--dragging .MuiDataGrid-sortIcon,
+.MuiDataGrid-root .MuiDataGrid-columnHeader--dragging button,
+.MuiDataGrid-root .MuiDataGrid-columnHeader--dragging .MuiIconButton-root,
+.MuiDataGrid-root .MuiDataGrid-columnHeader--dragging svg {
+  display: none !important;
+}
+
+.MuiDataGrid-root .MuiDataGrid-columnHeader.MuiDataGrid-columnHeader--moving {
+  background: var(--md-sys-color-primary-container);
+  box-shadow: 0 4px 16px 0 rgba(0, 0, 0, 0.10);
+  opacity: 0.7;
+  border: 2px solid var(--md-sys-color-primary) !important;
+  z-index: 1400;
+}
+
+/* Toolbar Menu Box Shadow - Only for DataGrid toolbar menus */
+#export-menu .MuiMenu-paper {
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15) !important;
+}
+
+.app-navbar::-webkit-scrollbar {
+  width: 2px;
+}
+
+.app-navbar {
+  scrollbar-width: thin;
+}

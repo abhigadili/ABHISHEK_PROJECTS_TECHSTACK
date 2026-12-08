@@ -1,0 +1,160 @@
+.loginContainer {
+  display: flex;
+  height: 100vh;
+  width: 100%;
+}
+
+.leftPanel {
+  /* flex: 1; */
+  background-color: #F47B20 !important; /* Orange color from the screenshot */
+  display: flex;
+  align-items: flex-end;
+  width: 60%;
+  padding: 75px;
+  z-index: 0;
+  opacity: 0.8;
+}
+
+.welcomeText {
+  color: white;
+  /* font-size: 2rem;
+  font-weight: bold; */
+  margin-bottom: 60px;
+  padding-left: 70px;
+  font: 400 34px / 40px Roboto, "Helvetica Neue", sans-serif;
+  font-weight: bolder;
+}
+
+.rightPanel {
+  /* flex: 1; */
+  background-color: #f5f5f5;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 40%;
+}
+
+.formWrapper {
+  width: 42%;
+  max-width: 400px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.logo {
+  width: 250px;
+  margin-bottom: 40px;
+}
+
+.form {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.inputGroup {
+  width: 100%;
+  margin-bottom: 15px;
+}
+
+.inputField {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #d3d6db;
+  border-radius: 4px;
+  font-size: 1rem;
+  --tw-ring-color: none !important;
+  height: 40px;
+}
+
+input[type="password"] {
+    border: 1px solid #d3d6db;
+    border-radius: 5px;
+    height: 40px;
+    --tw-ring-color: none !important;
+  }
+
+input[type="password"]:focus , input[type="password"]:active, [type='password']:focus {
+    --tw-ring-color: none !important;
+    border: 1px solid #6b7280 !important;
+  }
+.inputField:focus, .inputField:focus {
+  border: 1px solid #6b7280 ;
+  --tw-ring-color: none !important;
+}
+
+.lockIcon {
+  font-size: 1rem;
+  margin-right: 8px;
+}
+
+.formFooter {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  margin-top: 10px;
+}
+.forgotPassword:hover {
+  text-decoration: underline;
+}
+
+.errorInput {
+  border: 1px solid #dc3545 !important;
+  background-color: #fff !important;
+  outline: none;
+  --tw-ring-color: none !important;
+}
+
+.errorText {
+  color: #dc3545;
+  font-size: 1rem;
+  font-weight: 500;
+  margin-top: 4px;
+  text-align: left;
+}
+
+/* Add these styles to your Login.module.css file */
+
+.rememberMeSection {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  margin-top: 20px;
+}
+
+.rememberMe {
+  display: flex;
+  align-items: center;
+  color: #333;
+  font-size: 14px;
+}
+
+.rememberMeCheckbox {
+  margin-right: 8px;
+}
+
+.forgotPassword {
+  color: #0b4a87 !important;
+  text-decoration: none !important;
+  font-size: 14px !important;
+  font-weight: 500 !important;
+}
+
+.loginButton {
+  background-color: #e0e0e0;
+  color: rgba(0, 0, 0, 0.38);
+  width: 100%;
+  padding: 10px;
+  border: none;
+  border-radius: 4px;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 12px;
+}

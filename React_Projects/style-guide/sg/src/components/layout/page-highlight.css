@@ -1,0 +1,17 @@
+.section-highlight-animate {
+  animation: sectionHighlightPulse 1.5s cubic-bezier(0.4, 0, 0.2, 1);
+  background-color: var(--md-sys-color-secondary-container, #f3e8ff) !important;
+  transition: background-color 0.3s;
+}
+
+@keyframes sectionHighlightPulse {
+  0% {
+    background-color: var(--md-sys-color-secondary-container, #f3e8ff);
+  }
+  60% {
+    background-color: var(--md-sys-color-secondary-container, #f3e8ff);
+  }
+  100% {
+    background-color: inherit;
+  }
+} 

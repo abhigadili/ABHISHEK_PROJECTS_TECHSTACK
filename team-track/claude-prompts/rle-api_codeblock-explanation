@@ -1,0 +1,198 @@
+❯ read the project /Documents/RCX_CORE/rle-api/ and go to file 'lib/app/controllers/account.js', and help me understand where are 'rle/models' or 'rle/errors'? and how to check the code/implementation of        
+  findOne, lean, select, exec and then code as per the code Models.Account.findOne({'members.member': memberId}).lean(true).select('-events').exec().then().                                                       
+  
+● I'll explore the project structure to answer your question about the module resolution and Mongoose-style query methods.
+
+● Bash(cd /Documents/RCX_CORE/rle-api/ 2>/dev/null && pwd || echo "PATH_NOT_FOUND")
+  ⎿  PATH_NOT_FOUND
+
+  Searched for 1 pattern (ctrl+o to expand)
+ 
+● Found it. Let me look at the target file and the project's module resolution setup.
+ 
+  Read 1 file (ctrl+o to expand)
+
+● Bash(cd /home/agadili/Documents/RCX_CORE/rle-api/ && cat package.json 2>/dev/null | head -60)
+  ⎿  {
+       "name": "RCX",
+       "version": "2.6.1",
+     … +58 lines (ctrl+o to expand)
+
+● Bash(cd /home/agadili/Documents/RCX_CORE/rle-api/ && echo "--- node_modules/rle ---"; ls -la node_modules/rle 2>/dev/null; echo "--- find rle dirs ---"; find . -maxd…)
+  ⎿  --- node_modules/rle ---
+     --- find rle dirs ---
+     --- NODE_PATH in package.json/env files ---
+     --- check .babelrc/jsconfig/module-alias ---
+
+● Bash(cd /home/agadili/Documents/RCX_CORE/rle-api/ && echo "--- lib dir structure ---"; find lib -maxdepth 2 -type d; echo "--- search for require('rle ---"; grep -rn…)
+  ⎿  --- lib dir structure ---
+     lib
+     lib/model-funcs
+     … +146 lines (ctrl+o to expand)
+
+● Bash(cd /home/agadili/Documents/RCX_CORE/rle-api/ && echo "--- any 'rle' symlink anywhere ---"; find . -maxdepth 4 -iname "rle" 2>/dev/null; echo "--- check for syml…)
+  ⎿  --- any 'rle' symlink anywhere ---
+     --- check for symlink at root pointing to lib ---
+     --- Procfile ---
+     … +16 lines (ctrl+o to expand)
+
+● Bash(cd /home/agadili/Documents/RCX_CORE/rle-api/ && echo "--- index.js ---"; cat index.js 2>/dev/null | head -50; echo "--- search app-module-path / module-alias /…)
+  ⎿  --- index.js ---
+     // we need newrelic code as the first line.
+     // cfg is not loaded yet.
+     … +49 lines (ctrl+o to expand)
+
+● Bash(cd /home/agadili/Documents/RCX_CORE/rle-api/ && echo "--- bin/preinstall.js ---"; cat bin/preinstall.js 2>/dev/null; echo "--- bin/postinstall.js ---"; cat bin/…)
+  ⎿  --- bin/preinstall.js ---
+     /**
+      * @file Installs all sub module dependencies
+     … +98 lines (ctrl+o to expand)
+
+● Found it — bin/postinstall.js creates a symlink node_modules/rle -> ../lib on install. So require('rle/models') → lib/models, require('rle/errors') → lib/errors. Let me confirm and check the model/error
+  definitions plus the mongoose query methods.
+
+● Bash(cd /home/agadili/Documents/RCX_CORE/rle-api/ && echo "--- symlink check ---"; ls -la node_modules/rle 2>/dev/null; echo "--- lib/models/index.js ---"; ls lib/mo…)
+  ⎿  --- symlink check ---
+     --- lib/models/index.js ---
+     account.js
+     … +31 lines (ctrl+o to expand)
+
+● Bash(cd /home/agadili/Documents/RCX_CORE/rle-api/ && echo "=== lib/models/index.js ==="; cat lib/models/index.js | head -60)
+  ⎿  === lib/models/index.js ===
+     /**
+      * @file RLE data models that holds all information about
+     … +58 lines (ctrl+o to expand)
+
+  Read 1 file (ctrl+o to expand)
+
+● Bash(cd /home/agadili/Documents/RCX_CORE/rle-api/ && echo "=== lib/errors/index.js ==="; cat lib/errors/index.js 2>/dev/null | head -80; echo "=== lib/errors dir ===…)
+  ⎿  === lib/errors/index.js ===
+     'use strict';
+     module.exports = {
+     … +16 lines (ctrl+o to expand)
+
+● Bash(cd /home/agadili/Documents/RCX_CORE/rle-api/ && find node_modules/@lm-org/model-defs -maxdepth 2 -iname "*account*" 2>/dev/null; echo "---"; find node_modules/@…)
+  ⎿  ---
+
+● Bash(cd /home/agadili/Documents/RCX_CORE/rle-api/ && ls node_modules 2>/dev/null | wc -l; echo "exists?"; test -d node_modules && echo yes || echo no)
+  ⎿  1
+     exists?
+     yes
+
+● Bash(cd /home/agadili/Documents/RCX_CORE/rle-api/ && ls node_modules/; echo "---mongoose installed?---"; test -d node_modules/mongoose && echo yes || echo no)
+  ⎿  zstd-napi
+     ---mongoose installed?---
+     no
+
+● Bash(for d in /home/agadili/rcx/rle-api /home/agadili/Downloads/Downloads_02022026/Documents/Documents_Till_27042025/rcx2222/rle-api /home/agadili/rcx/rcx-devops/inf…)
+  ⎿  == /home/agadili/rcx/rle-api ==
+     mongoose installed
+     model-defs installed
+     … +6 lines (ctrl+o to expand)
+
+● Good — /home/agadili/rcx/rle-api has everything installed. Let me confirm it's the same codebase and dig into the actual implementations there.
+
+● Bash(cd /home/agadili/rcx/rle-api/ && echo "--- confirm symlink ---"; ls -la node_modules/rle; echo "--- confirm same account.js ---"; diff lib/app/controllers/accou…)
+  ⎿  --- confirm symlink ---
+     lrwxrwxrwx 1 agadili agadili 6 May  1  2025 node_modules/rle -> ../lib
+     --- confirm same account.js ---
+     … +3 lines (ctrl+o to expand)
+
+● Confirmed identical. Now let's inspect @lm-org/model-defs/account.js to see getModel(), plus the mongoose Query methods themselves.
+
+  Read 1 file (ctrl+o to expand)
+
+● Bash(cd /home/agadili/rcx/rle-api/ && echo "=== def-export.js ==="; cat node_modules/@lm-org/model-defs/util/def-export.js)
+  ⎿  === def-export.js ===
+     'use strict';
+     const getModel = require('./get-model');
+     … +12 lines (ctrl+o to expand)
+
+● Bash(cd /home/agadili/rcx/rle-api/ && echo "=== get-model.js ==="; cat node_modules/@lm-org/model-defs/util/get-model.js)
+  ⎿  === get-model.js ===
+     'use strict';
+     const mongoose = require('mongoose');
+     … +18 lines (ctrl+o to expand)
+
+● Bash(cd /home/agadili/rcx/rle-api/ && grep -n '"version"' node_modules/mongoose/package.json; echo "--- findOne in query.js ---"; grep -n "^Query.prototype.findOne"…)
+  ⎿  4:  "version": "6.13.6",
+     --- findOne in query.js ---
+     2586:Query.prototype.findOne = function(conditions, projection, options, callback) {
+     … +59 lines (ctrl+o to expand)
+
+● All standard mongoose internals, exactly as expected. Now let's pull lean, select, and exec.
+
+● Bash(cd /home/agadili/rcx/rle-api/ && echo "--- lean ---"; grep -n "^Query.prototype.lean" -A 30 node_modules/mongoose/lib/query.js | head -40; echo; echo "--- selec…)
+  ⎿  --- lean ---
+     2050:Query.prototype.lean = function(v) {
+     2051-  this._mongooseOptions.lean = arguments.length ? v : true;
+     … +81 lines (ctrl+o to expand)
+
+● Bash(cd /home/agadili/rcx/rle-api/ && echo "--- exec ---"; grep -n "^Query.prototype.exec" -A 60 node_modules/mongoose/lib/query.js | head -70)
+  ⎿  --- exec ---
+     4911:Query.prototype.exec = function exec(op, callback) {
+     4912-  const _this = this;
+     … +59 lines (ctrl+o to expand)
+
+● Bash(cd /home/agadili/rcx/rle-api/ && tail -30 lib/models/index.js; echo "=== errors/definition.js (head) ==="; head -40 lib/errors/definition.js)
+  ⎿      StreakPolicy: require('./streak-policy'),
+         GoalPolicy: require('./goal-policy'),
+         ProgramStreaksData: require('./program-streaks-data'),
+     … +67 lines (ctrl+o to expand)
+
+● I now have the full picture. Here's how it all resolves:
+
+  1. Where rle/models and rle/errors actually live
+
+  They're not npm packages — they resolve via a symlink created at install time:
+
+  bin/postinstall.js:
+  // creates symlink to /lib in node_modules/rle
+  fs.symlinkSync('../lib', 'node_modules/rle', 'dir');
+
+
+  lib/models/index.js — a plain object mapping model names to their schema-def modules, e.g. Account: require('./account').
+
+  lib/models/account.js:
+  var AccountDef = require('@lm-org/model-defs/account')();
+  module.exports = AccountDef.getModel();   // <-- this IS the compiled Mongoose Model
+
+  lib/errors/index.js:
+  module.exports = {
+      RLE: require('@lm-org/error').models.RLEError,
+      construct: require('./definition'),   // Errors.construct.notFound(), .member.invalidId(), etc.
+      ...
+  };
+  lib/errors/definition.js lazily assembles per-domain error builders from lib/errors/definitions/*.js (e.g. account.js, member.js).
+
+  2. Where Models.Account really comes from
+
+  @lm-org/model-defs/account.js builds a mongoose schema and calls getModel():
+  // node_modules/@lm-org/model-defs/util/get-model.js
+  return connection.models[modelName]
+    ? connection.model(modelName)
+    : connection.model(modelName, schema, pluralize(name.toLowerCase()));
+  That's literally mongoose.model('Account', schema, 'accounts'). So Models.Account is a genuine Mongoose Model — nothing custom.
+
+  3. findOne/lean/select/exec — straight from mongoose (v6.13.6, node_modules/mongoose/lib/query.js)
+
+  - findOne(conditions) (line 2586) — sets this.op = 'findOne', merges your filter into the query, returns this (chainable) if no callback is given.
+  - lean(v) (line 2050) — just sets a flag: this._mongooseOptions.lean = true. Result docs come back as plain JS objects, skipping Mongoose document hydration/getters/virtuals — faster, but no .save(), no
+  virtuals, no change-tracking.
+  - select('-events') (line 1094) — builds a projection object. A leading - means exclude that field (so this query returns the whole Account minus its events field).
+  - exec() (line 4911) — actually sends the query to MongoDB and returns a Promise (via promiseOrCallback), running any pre/post hooks around it.
+
+  So your line, end to end
+
+  Models.Account.findOne({'members.member': memberId})
+      .lean(true)
+      .select('-events')
+      .exec()
+      .then(...)
+
+  reads as: on the accounts collection, find one document where members.member === memberId, return it as a plain object (not a hydrated Mongoose document), omit the events field, execute against MongoDB, and
+  handle the result as a Promise — matching exactly what happens in account.js:40-61 (findAccountByMemberId).
+
+  To trace further yourself: run npm install in /home/agadili/Documents/RCX_CORE/rle-api to materialize the node_modules/rle symlink and pull in @lm-org/model-defs/mongoose, or just work from the
+  already-installed sibling copy at /home/agadili/rcx/rle-api.
+

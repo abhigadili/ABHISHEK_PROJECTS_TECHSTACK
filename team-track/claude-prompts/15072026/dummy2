@@ -1,0 +1,128 @@
+{"status": "success", "activityId": "6a58059b20112247e4d74263"}
+
+[{"id":"37d92395-ad56-4299-aabe-2730f67d8a45","tenant_id":"6fb2a1c39d4f2b0018e4a6a0","type":"webhook","topics":["activity.created"],"config":{"url":"http://172.21.0.1:9043/api/v1/hooks/create-activity-hook"},"credentials":{"secret":"whsec_f621b92471f43613d6528f428b8d5ccc6614b5c3bc0ff24544d4a8a9e2a2010a"},"created_at":"2026-07-15T22:11:39.778Z","updated_at":"2026-07-15T22:11:39.778Z","disabled_at":null,"target":"http://172.21.0.1:9043/api/v1/hooks/create-activity-hook"}]
+
+
+
+
+
+$ curl -sS http://localhost:3333/api/v1/tenants/6fb2a1c39d4f2b0018e4a6a0/destinations -H "Authorization: Bearer rcx-local-dev-api-key-2026"
+[{"id":"37d92395-ad56-4299-aabe-2730f67d8a45","tenant_id":"6fb2a1c39d4f2b0018e4a6a0","type":"webhook","topics":["activity.created"],"config":{"url":"http://172.21.0.1:9043/api/v1/hooks/create-activity-hook"},"credentials":{"secret":"whsec_f621b92471f43613d6528f428b8d5ccc6614b5c3bc0ff24544d4a8a9e2a2010a"},"created_at":"2026-07-15T22:11:39.778Z","updated_at":"2026-07-15T22:11:39.778Z","disabled_at":null,"target":"http://172.21.0.1:9043/api/v1/hooks/create-activity-hook"},{"id":"c52bed57-44fe-4de6-a5fd-922e4cfc4b6d","tenant_id":"6fb2a1c39d4f2b0018e4a6a0","type":"webhook","topics":["activity.updated"],"config":{"url":"http://172.21.0.1:9043/api/v1/hooks/update-activity-hook"},"credentials":{"secret":"whsec_17c31c623a22413b7cefa6bcc4fa647c32663956693048f53af6ad9577c4f495"},"created_at":"2026-07-15T22:27:24.146Z","updated_at":"2026-07-15T22:27:24.146Z","disabled_at":null,"target":"http://172.21.0.1:9043/api/v1/hooks/update-activity-hook"}]
+
+
+
+
+
+
+[
+    {
+        "id": "37d92395-ad56-4299-aabe-2730f67d8a45",
+        "tenant_id": "6fb2a1c39d4f2b0018e4a6a0",
+        "type": "webhook",
+        "topics": [
+            "activity.created"
+        ],
+        "config": {
+            "url": "http://172.21.0.1:9043/api/v1/hooks/create-activity-hook"
+        },
+        "credentials": {
+            "secret": "whsec_f621b92471f43613d6528f428b8d5ccc6614b5c3bc0ff24544d4a8a9e2a2010a"
+        },
+        "created_at": "2026-07-15T22:11:39.778Z",
+        "updated_at": "2026-07-15T22:11:39.778Z",
+        "disabled_at": null,
+        "target": "http://172.21.0.1:9043/api/v1/hooks/create-activity-hook"
+    },
+    {
+        "id": "c52bed57-44fe-4de6-a5fd-922e4cfc4b6d",
+        "tenant_id": "6fb2a1c39d4f2b0018e4a6a0",
+        "type": "webhook",
+        "topics": [
+            "activity.updated"
+        ],
+        "config": {
+            "url": "http://172.21.0.1:9043/api/v1/hooks/update-activity-hook"
+        },
+        "credentials": {
+            "secret": "whsec_17c31c623a22413b7cefa6bcc4fa647c32663956693048f53af6ad9577c4f495"
+        },
+        "created_at": "2026-07-15T22:27:24.146Z",
+        "updated_at": "2026-07-15T22:27:24.146Z",
+        "disabled_at": null,
+        "target": "http://172.21.0.1:9043/api/v1/hooks/update-activity-hook"
+    }
+]
+
+
+
+
+
+
+
+curl -sS -w "\nHTTP_STATUS:%{http_code}\n" -X PATCH http://localhost:9091/api/v1/activities/6a58059b20112247e4d74263 \
+    -H "Content-Type: application/json" \
+    -H "Authorization: Bearer $AHR_DEMO_TOKEN" \
+    -d '{"status":"REDEEMED"}'
+    
+    
+    
+    
+    
+    
+    
+    export UPDATE_DEST_ID="c52bed57-44fe-4de6-a5fd-922e4cfc4b6d"
+    
+    
+    
+curl -sS -X PATCH http://localhost:3333/api/v1/tenants/6fb2a1c39d4f2b0018e4a6a0/destinations/$UPDATE_DEST_ID -H "Content-Type: application/json" -H "Authorization: Bearer rcx-local-dev-api-key-2026" -d '{"config":{"url":"http://host-does-not-exist.invalid:9999/hook"}}'
+
+
+curl -sS -w "\nHTTP_STATUS:%{http_code}\n" -X PATCH http://localhost:9091/api/v1/activities/6a58059b20112247e4d74263 -H "Content-Type: application/json" -H "Authorization: Bearer $AHR_DEMO_TOKEN" -d '{"status":"RETRY_DEMO"}'
+
+
+
+
+curl -sS -w "\nHTTP_STATUS:%{http_code}\n" -X PATCH http://localhost:9091/api/v1/activities/6a58059b20112247e4d74263 -H "Content-Type: application/json" -H "Authorization: Bearer $AHR_DEMO_TOKEN" -d '{"status":"RETRY_DEMO"}'
+
+
+
+
+2a2f5937-851a-41b7-855c-8fa1e469f6f7
+
+e12b004c-bf34-4b1f-8452-7ddeb087571c
+
+
+e12b004c-bf34-4b1f-8452-7ddeb087571c
+
+
+
+
+curl -sS -X PATCH http://localhost:3333/api/v1/tenants/6fb2a1c39d4f2b0018e4a6a0/destinations/$UPDATE_DEST_ID -H "Content-Type: application/json" -H "Authorization: Bearer rcx-local-dev-api-key-2026" -d '{"config":{"url":"http://172.21.0.1:9043/api/v1/hooks/update-activity-hook"}}'
+
+
+
+curl -sS -X POST http://localhost:3333/api/v1/retry -H "Content-Type: application/json" -H "Authorization: Bearer rcx-local-dev-api-key-2026" -d '{"event_id":"'"$EVENT_ID"'","destination_id":"'"$UPDATE_DEST_ID"'"}'
+
+
+
+
+export CREATE_ACTIVITY_HOOK_SECRET="whsec_f621b92471f43613d6528f428b8d5ccc6614b5c3bc0ff24544d4a8a9e2a2010a"
+export UPDATE_ACTIVITY_HOOK_SECRET="whsec_17c31c623a22413b7cefa6bcc4fa647c32663956693048f53af6ad9577c4f495"
+
+
+
+curl -sS -w "\nHTTP_STATUS:%{http_code}\n" -X PATCH http://localhost:9091/api/v1/activities/6a58059b20112247e4d74263 -H "Content-Type: application/json" -H "Authorization: Bearer $AHR_DEMO_TOKEN" -d '{"status":"SIG_CHECK"}'
+
+
+
+whsec_f621b92471f43613d6528f428b8d5ccc6614b5c3bc0ff24544d4a8a9e2a2010a
+
+whsec_17c31c623a22413b7cefa6bcc4fa647c32663956693048f53af6ad9577c4f495
+
+
+
+
+curl -sS -w "\nHTTP_STATUS:%{http_code}\n" -X DELETE http://localhost:9091/api/v1/activities/6a58059b20112247e4d74263 -H "Authorization: Bearer $AHR_DEMO_TOKEN"
+
+
+curl -sS -w "\nHTTP_STATUS:%{http_code}\n" -X POST http://localhost:9043/api/v1/hooks/update-activity-hook -H "Content-Type: application/json" -H "X-Acme-Topic: activity.updated" -H "X-Acme-Event-Id: tamper-check-1" -H "X-Acme-Signature: v0=0000000000000000000000000000000000000000000000000000000000000000" -d '{"activityId":"tamper-check","status":"HACKED"}'

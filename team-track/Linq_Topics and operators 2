@@ -1,0 +1,52 @@
+Let's assume we have below employee data. keep below data in mind.
+
+var employees = new List<Employee>
+{
+    new Employee { EmpID = 1, EmpName = "Ravi Kumar", Address = "Hyderabad", Salary = 50000, Age = 28, Designation = "Software Engineer" },
+    new Employee { EmpID = 2, EmpName = "Anjali Sharma", Address = "Bangalore", Salary = 65000, Age = 32, Designation = "Senior Developer" },
+    new Employee { EmpID = 3, EmpName = "Vikram Singh", Address = "Chennai", Salary = 45000, Age = 26, Designation = "Junior Developer" },
+    new Employee { EmpID = 4, EmpName = "Priya Reddy", Address = "Hyderabad", Salary = 70000, Age = 35, Designation = "Team Lead" },
+    new Employee { EmpID = 5, EmpName = "Arjun Patel", Address = "Mumbai", Salary = 55000, Age = 29, Designation = "Software Engineer" },
+    new Employee { EmpID = 6, EmpName = "Sneha Iyer", Address = "Chennai", Salary = 80000, Age = 38, Designation = "Project Manager" },
+    new Employee { EmpID = 7, EmpName = "Kiran Rao", Address = "Bangalore", Salary = 48000, Age = 27, Designation = "QA Engineer" },
+    new Employee { EmpID = 8, EmpName = "Meena Das", Address = "Kolkata", Salary = 52000, Age = 30, Designation = "Business Analyst" },
+    new Employee { EmpID = 9, EmpName = "Rahul Verma", Address = "Delhi", Salary = 60000, Age = 31, Designation = "DevOps Engineer" },
+    new Employee { EmpID = 10, EmpName = "Pooja Nair", Address = "Pune", Salary = 75000, Age = 34, Designation = "Architect" },
+    new Employee { EmpID = 1, EmpName = "Ravi Kumar", Address = "Hyderabad", Salary = 50000, Age = 28, Designation = "Software Engineer" },
+    new Employee { EmpID = 11, EmpName = "Ravi Kumar", Address = "Bangalore", Salary = 52000, Age = 29, Designation = "Software Engineer" },
+    new Employee { EmpID = 12, EmpName = "Deepak Yadav", Address = "Hyderabad", Salary = 47000, Age = 25, Designation = "Support Engineer" },
+    new Employee { EmpID = 13, EmpName = "Neha Kapoor", Address = "Mumbai", Salary = 55000, Age = 28, Designation = "QA Engineer" },
+    new Employee { EmpID = 14, EmpName = "Suresh Babu", Address = "Chennai", Salary = 46000, Age = 27, Designation = "Junior Developer" },
+    new Employee { EmpID = 15, EmpName = "Anjali Sharma", Address = "Bangalore", Salary = 65000, Age = 32, Designation = "Senior Developer" }
+};
+
+Now find Find duplicate employees by ID, Remove duplicates (by EmpID), Group employees by Address and share few more scenarios.
+
+
+Now based on the above request employee, share examples of for below ops and with clear explanation with output.
+
+Where,OfType,Select,SelectMany,OrderBy,OrderByDescending,ThenBy,ThenByDescending,Reverse,GroupBy
+
+
+
+Now based on the above request employee, share examples of for below ops and with clear explanation with output.
+
+ToLookup,Join,GroupJoin,Take,TakeWhile,Skip,SkipWhile,First,FirstOrDefault,Last,LastOrDefault
+
+
+Now based on the above request employee, share examples of for below ops and with clear explanation with output.
+
+Single,SingleOrDefault,ElementAt,ElementAtOrDefault,Count,LongCount,Sum,Min,Max,Average
+
+
+
+Now based on the above request employee, share examples of for below ops and with clear explanation with output.
+
+Aggregate,Distinct,DistinctBy,Union,UnionBy,Intersect,IntersectBy,Except,ExceptBy,Any,All,Contains
+
+
+Now based on the above request employee, share examples of for below ops and with clear explanation with output.
+
+ToList,ToArray,ToDictionary,ToLookup,Cast,AsEnumerable,AsQueryable,Range,Repeat,Empty,SequenceEqual,Concat,Append (.NET Core),Prepend (.NET Core),Zip,Chunk,DefaultIfEmpty
+
+

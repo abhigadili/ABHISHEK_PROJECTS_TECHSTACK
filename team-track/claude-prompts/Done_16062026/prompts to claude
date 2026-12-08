@@ -1,0 +1,217 @@
+/home/agadili/Documents/All_FILES_After_06042026/All-md-files
+
+
+Generate claude code prompt for below ask.
+Generate a documentations of two PDFs for Node.Js and Express.JS. Note I am beginner to these.
+Please remember these should be useful to learn and understand, do not miss any concepts, provide better code snippets too. I want to be expert in this, and it should be useful when I am attending to interviews if any.
+
+
+Documents/All_FILES_After_06042026/All-md-files/NodeJS
+
+
+claude-prompts/nodejs.md
+claude-prompts/expressjs.md
+
+
+CLAUDE_CODE_MAX_OUTPUT_TOKENS
+
+echo $CLAUDE_CODE_MAX_OUTPUT_TOKENS
+
+
+Read a prompt from the file 'claude-prompts/expressjs.md' and execute as per request/prompt. 
+Generate Express.js documentation in 3 or 4 pdf files.
+Gnerate a folder ExpressJS in Documents/All_FILES_After_06042026/All-md-files folder.
+Create all files directly in the target folder 'ExpressJS'.
+Do not generate a single large document.
+Split topics into separate files and write them to disk.
+
+
+
+
+Generate claude code prompt for below ask.
+
+Generate a PDF documentation in the folder 'Documents/All_FILES_After_06042026/All-md-files' for MongoDB.  Please note that I am beginner to these.
+
+Please remember these should be useful to learn and understand, do not miss any concepts, provide better code snippets too if any. I want to be expert in this, and it should be useful when I am attending to interviews if any. If there are any concepts, then we need more details about that like what is that, how/where/when to use etc. Example is Sharding/replica sets etc, I need what is Sharding in more descriptive, how to create, what are the uses, when to use and how to use etc.
+
+
+
+
+
+
+
+
+
+Generate claude code prompt for below ask.
+
+Generate a PDF documentation in the folder 'Documents/All_FILES_After_06042026/All-md-files' for ReactJS.  Please note that I am beginner to these.
+
+Please remember these should be useful to learn and understand, do not miss any concepts, provide better code snippets too. I want to be expert in this, and it should be useful when I am attending to interviews if any.
+
+
+
+
+
+
+
+
+Read a prompt from the file 'claude-prompts/reactjs.md' and execute as per request/prompt. 
+Generate ReactJS documentation in 3 or 4 pdf files.
+Gnerate a folder ReactJS in Documents/All_FILES_After_06042026/All-md-files folder.
+Create all files directly in the target folder 'ReactJS'.
+Do not generate a single large document.
+Split topics into separate files and write them to disk.
+
+
+
+Read a prompt from the file 'claude-prompts/nextjs.md' and execute as per request/prompt. 
+Generate Next.js documentation in 3 or 4 pdf files.
+Gnerate a folder NextJS in Documents/All_FILES_After_06042026/All-md-files folder.
+Create all files directly in the target folder 'NextJS'.
+Do not generate a single large document.
+Split topics into separate files and write them to disk.
+
+
+
+Read a prompt from the file 'claude-prompts/angular.md' and execute as per request/prompt. 
+Generate Angular documentation in 3 or 4 pdf files.
+Gnerate a folder Angular in Documents/All_FILES_After_06042026/All-md-files folder.
+Create all files directly in the target folder 'Angular'.
+Do not generate a single large document.
+Split topics into separate files and write them to disk.
+Please ensure this should cover Angular below 13 version and angular latest version <=22
+
+
+
+Read a prompt from the file 'claude-prompts/mongodb.md' and execute as per request/prompt. 
+Generate MongoDB documentation in 3 or 4 pdf files.
+Gnerate a folder MongoDB in Documents/All_FILES_After_06042026/All-md-files folder.
+Create all files directly in the target folder 'MongoDB'.
+Do not generate a single large document.
+Split topics into separate files and write them to disk.
+Run the parts one by one as I am seeing lot of internal errors if you run parts parallel and it is wasting more tokens unnecessarily. Please ensure no token are wasted due to any of your internal errors.
+
+
+
+
+
+Read a prompt from the file 'claude-prompts/sql.md' and execute as per request/prompt. 
+Generate SQL documentation in 4 to 5 pdf files.
+Gnerate a folder SQL in Documents/All_FILES_After_06042026/All-md-files folder.
+Create all files directly in the target folder 'SQL'.
+Do not generate a single large document.
+Split topics into separate files and write them to disk.
+Run the parts one by one as I am seeing lot of internal errors if you run parts parallel and it is wasting more tokens unnecessarily. Please ensure no token are wasted due to any of your internal errors.
+
+
+
+Read a prompt from the file 'claude-prompts/c#.md' and execute as per request/prompt. 
+Generate C# documentation in 4 to 5 pdf files.
+Gnerate a folder C# in Documents/All_FILES_After_06042026/All-md-files folder.
+Create all files directly in the target folder 'C#'.
+Do not generate a single large document.
+Split topics into separate files and write them to disk.
+Run the parts one by one as I am seeing lot of internal errors if you run parts parallel and it is wasting more tokens unnecessarily. Please ensure no token are wasted due to any of your internal errors.
+
+
+Read a prompt from the file 'claude-prompts/asp.netcore.md' and execute as per request/prompt. 
+Generate the documentation in 4 to 5 pdf files.
+Gnerate a folder ASP.NET CORE in Documents/All_FILES_After_06042026/All-md-files folder.
+Create all files directly in the target folder 'ASP.NET CORE'.
+Do not generate a single large document.
+Split topics into separate files and write them to disk.
+Run the parts one by one as I am seeing lot of internal errors if you run parts parallel and it is wasting more tokens unnecessarily. Please ensure no token are wasted due to any of your internal errors.
+
+
+
+
+
+Read a prompt from the file 'claude-prompts/prompt-doc.md' and execute as per request/prompt
+Gnerate a folder Documentation in Documents/All_FILES_After_06042026/All-md-files folder.
+Create all files directly in the target folder 'Documentation'.
+Do not generate a single large document.
+Split topics into separate files and write them to disk as requested in the prompt.
+Run the parts one by one as I am seeing lot of internal errors if you run parts parallel and it is wasting more tokens unnecessarily. Please ensure no token are wasted due to any of your internal errors.
+Please ensure all topics fully covered without missing any topics as well as need proper description of each topic.
+
+
+
+
+
+
+Generate claude code prompt for below ask.
+
+Generate a PDF documentation in the folder 'Documents/All_FILES_After_06042026/All-md-files' for C# not ASP.NET related, only C# along with LINQ .  Please note that I am beginner to these.
+
+Please remember these should be useful to learn and understand, do not miss any concepts, provide better code snippets too if any. I want to be expert in this, and it should be useful when I am attending to interviews if any. If there are any concepts, then we need more details about that like what is that, how/where/when to use etc. Examples are Class, Objects, OOPs, Interfaces, Abstract Class, Exception Handling, Collections, All C# versions upto 14 with theier new additions etc etc, I need in more descriptive with examples, how to create, what are the uses, when to use and how to use etc.
+
+
+
+
+
+
+
+
+Generate claude code prompt for below ask.
+
+Generate a PDF documentation in the folder 'Documents/All_FILES_After_06042026/All-md-files' for ADO.NET, ASP.NET MVC, ASP.NET CORE, ASP.NET WebAPI, Entity Framework with Approaches, Micro Services in ASP.NET CORE, Kafka in ASP.NET CORE, Azure Services in ASP.NET CORE.  Please note that I am beginner to these.
+
+Please remember these should be useful to learn and understand, do not miss any concepts, provide better code snippets too if any. I want to be expert in this, and it should be useful when I am attending to interviews if any. If there are any concepts, then we need more details about that like what is that, how/where/when to use etc. Examples are WebAPI request arguments, EF approaches like code first, DB first and Model first with examples, CQRS, Unit Of Work etc etc, I need in more descriptive with examples, how to create, what are the uses, when to use and how to use etc.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Generate claude code prompt for below ask.
+
+Generate a PDF documentation in the folder 'Documents/All_FILES_After_06062026/All-md-files' for Spring Boot 3+, JPA/Hibernate, REST APIs, Microservices, Kafka & RabbitMQ, Security (JWT/OAuth2), Docker/Kubernetes, Azure and Azure with Java, Observability (Grafana/Kibana/Prometheus) with more explanation and examples with code snippets.  Please note that I am beginner to these.
+
+Please remember these should be useful to learn and understand, do not miss any concepts, provide better code snippets too if any. I want to be expert in this, and it should be useful when I am attending to interviews if any. If there are any concepts, then we need more details about that like what is that, how/where/when to use etc. Examples are Spring Boot, How to connect SQL Objects like Tables, Procedures, Triggers, cursors, functions, rest apis, microservices, kafka, RabbitMQ etc etc, cover all topics.
+what is Repository pattern in more descriptive, how to create, what are the uses, when to use and how to use etc.
+Explain the concepts in more details with understandable.
+We have to list all interview questions for each topic at end of the document or last of the file.
+
+
+
+
+
+
+
+
+
+
+Read a prompt from the file 'claude-prompts/CoreJava.md' and execute as per request/prompt
+Gnerate a folder Core Java in Documents/All_FILES_After_06062026/All-md-files folder.
+Create all files directly in the target folder 'Core Java'.
+Do not generate a single large document.
+Split topics into separate files and write them to disk as requested in the prompt.
+Run the parts one by one as I am seeing lot of internal errors if you run parts parallel and it is wasting more tokens unnecessarily. Please ensure no tokens are wasted due to any of your internal errors.
+Please ensure all topics fully covered without missing any topics as well as need proper description of each topic.
+
+
+
+
+Read a prompt from the file 'claude-prompts/AdvancedJava.md' and execute as per request/prompt
+Gnerate a folder Advanced Java in Documents/All_FILES_After_06062026/All-md-files folder.
+Create all files directly in the target folder 'Advanced Java'.
+Do not generate a single large document.
+Split topics into separate files and write them to disk as requested in the prompt.
+Run the parts one by one as I am seeing lot of internal errors if you run parts parallel and it is wasting more tokens unnecessarily. Please ensure no tokens are wasted due to any of your internal errors.
+Please ensure all topics fully covered without missing any topics as well as need proper description of each topic.
+you are skipping answers for most of the questions in the previous responses, you should not repeat that. I need all in-detail answers along with examples if any for all questions even though if it is a repeated question.
+
+
+
+Rythmos India Private Limited Company Profile

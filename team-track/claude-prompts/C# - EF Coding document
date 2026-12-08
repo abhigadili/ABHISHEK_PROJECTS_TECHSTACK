@@ -1,0 +1,1023 @@
+using System;
+using System.Data.Entity.Infrastructure.Interception;
+
+namespace DBFirstApproach
+{
+    public class EntityFrameworkCommandInterceptor : IDbCommandInterceptor
+    {
+        public void NonQueryExecuted(System.Data.Common.DbCommand command, DbCommandInterceptionContext<int> interceptionContext)
+        {
+            string commandInfo = $" IsAsync: {interceptionContext.IsAsync}, Command Text: {command.CommandText}";
+            LogInfo("NonQueryExecuted", commandInfo);
+        }
+
+        public void NonQueryExecuting(System.Data.Common.DbCommand command, DbCommandInterceptionContext<int> interceptionContext)
+        {
+            string commandInfo = $" IsAsync: {interceptionContext.IsAsync}, Command Text: {command.CommandText}";
+            LogInfo("NonQueryExecuting", commandInfo);
+        }
+
+        public void ReaderExecuted(System.Data.Common.DbCommand command, DbCommandInterceptionContext<System.Data.Common.DbDataReader> interceptionContext)
+        {
+            string commandInfo = $" IsAsync: {interceptionContext.IsAsync}, Command Text: {command.CommandText}";
+            LogInfo("ReaderExecuted", commandInfo);
+        }
+
+        public void ReaderExecuting(System.Data.Common.DbCommand command, DbCommandInterceptionContext<System.Data.Common.DbDataReader> interceptionContext)
+        {
+            string commandInfo = $" IsAsync: {interceptionContext.IsAsync}, Command Text: {command.CommandText}";
+            LogInfo("ReaderExecuting", commandInfo);
+        }
+
+        public void ScalarExecuted(System.Data.Common.DbCommand command, DbCommandInterceptionContext<object> interceptionContext)
+        {
+            string commandInfo = $" IsAsync: {interceptionContext.IsAsync}, Command Text: {command.CommandText}";
+            LogInfo("ScalarExecuted", commandInfo);
+        }
+
+        public void ScalarExecuting(System.Data.Common.DbCommand command, DbCommandInterceptionContext<object> interceptionContext)
+        {
+            string commandInfo = $" IsAsync: {interceptionContext.IsAsync}, Command Text: {command.CommandText}";
+            LogInfo("ScalarExecuting", commandInfo);
+        }
+
+        private void LogInfo(string command, string commandInfo)
+        {
+            Console.WriteLine($"\nIntercepted on: {command} :- {commandInfo} ");
+        }
+    }
+}
+
+
+
+
+
+
+
+
+
+using System;
+namespace DBFirstApproach
+{
+    class Program
+    {
+        static void Main(string[] args)
+        {
+            using (EF_Demo_DBEntities context = new EF_Demo_DBEntities())
+            {
+                //Log the Generated SQL in the custom DBLogger.DBLog Method
+                context.Database.Log = DBLogger.DBLog;
+
+                //Fetch the Student whose Id is 1
+                var student = context.Students.Find(1);
+
+                //Update the First Name
+                student.FirstName = "FirstName Updated";
+
+                //Call the SaveChanges method to save the updated information in the database
+                context.SaveChanges();
+            }
+
+            Console.Read();
+        }
+    }
+
+    public class DBLogger
+    {
+        //Method taking one string parameter and returning void
+        public static void DBLog(string message)
+        {
+            //Here, you can log the message in a text file, in the database, or you can send the message to email
+            Console.WriteLine($"Entity Framework Database Activities: {message} ");
+        }
+    }
+}
+
+
+
+
+
+
+
+
+
+
+public virtual int spUpdateStudent(Nullable<int> studentId, Nullable<int> standardId, string firstName, string lastName)
+{
+    var studentIdParameter = studentId.HasValue ?
+        new ObjectParameter("StudentId", studentId) :
+        new ObjectParameter("StudentId", typeof(int));
+
+    var standardIdParameter = standardId.HasValue ?
+        new ObjectParameter("StandardId", standardId) :
+        new ObjectParameter("StandardId", typeof(int));
+
+    var firstNameParameter = firstName != null ?
+        new ObjectParameter("FirstName", firstName) :
+        new ObjectParameter("FirstName", typeof(string));
+
+    var lastNameParameter = lastName != null ?
+        new ObjectParameter("LastName", lastName) :
+        new ObjectParameter("LastName", typeof(string));
+
+    return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction("spUpdateStudent", studentIdParameter, standardIdParameter, firstNameParameter, lastNameParameter);
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+C# Entity Classes
+       ↓
+DbContext Configuration
+       ↓
+EF Core Migration
+       ↓
+Database + Tables Created
+       ↓
+Create Stored Procedures
+       ↓
+Execute SP using EF Core
+       ↓
+Map Results to Entity / DTO
+
+
+
+
+
+public class Employee
+{
+    public int Id { get; set; }
+
+    public string Name { get; set; }
+
+    public string Department { get; set; }
+
+    public decimal Salary { get; set; }
+}
+
+
+
+
+using Microsoft.EntityFrameworkCore;
+
+public class AppDbContext : DbContext
+{
+    public AppDbContext(
+        DbContextOptions<AppDbContext> options)
+        : base(options)
+    {
+    }
+
+    public DbSet<Employee> Employees { get; set; }
+}
+
+
+
+
+
+
+
+in appsettings.json file, 
+
+{
+  "ConnectionStrings": {
+    "DefaultConnection":
+      "Server=localhost;Database=EmployeeDb;Trusted_Connection=True;TrustServerCertificate=True;"
+  }
+}
+
+
+{
+  "ConnectionStrings": {
+    "DefaultConnection":
+      "Server=localhost;Database=EmployeeDb;User=root;Password=password;"
+  }
+}
+
+
+
+
+
+
+
+
+
+builder.Services.AddDbContext<AppDbContext>(options =>
+    options.UseSqlServer(
+        builder.Configuration.GetConnectionString("DefaultConnection")
+    ));
+    
+    
+    
+
+
+builder.Services.AddDbContext<AppDbContext>(options =>
+{
+    var connectionString =
+        builder.Configuration.GetConnectionString("DefaultConnection");
+
+    options.UseMySql(
+        connectionString,
+        ServerVersion.AutoDetect(connectionString)
+    );
+});
+
+
+
+
+
+
+
+dotnet ef migrations add InitialCreate
+
+
+migrationBuilder.CreateTable(
+    name: "Employees",
+    columns: table => new
+    {
+        Id = table.Column<int>(nullable: false)
+            .Annotation(
+                "SqlServer:Identity",
+                "1, 1"
+            ),
+
+        Name = table.Column<string>(nullable: false),
+
+        Department = table.Column<string>(nullable: false),
+
+        Salary = table.Column<decimal>(
+            nullable: false
+        )
+    },
+    constraints: table =>
+    {
+        table.PrimaryKey(
+            "PK_Employees",
+            x => x.Id
+        );
+    });
+    
+    
+ dotnet ef database update   
+
+
+
+
+GetEmployeesByDepartment
+
+dotnet ef migrations add AddEmployeeStoredProcedures
+
+
+using Microsoft.EntityFrameworkCore.Migrations;
+
+public partial class AddEmployeeStoredProcedures : Migration
+{
+    protected override void Up(MigrationBuilder migrationBuilder)
+    {
+        migrationBuilder.Sql(@"
+            CREATE PROCEDURE GetEmployeesByDepartment
+                @Department NVARCHAR(100)
+            AS
+            BEGIN
+                SELECT Id, Name, Department, Salary
+                FROM Employees
+                WHERE Department = @Department;
+            END
+        ");
+    }
+
+    protected override void Down(MigrationBuilder migrationBuilder)
+    {
+        migrationBuilder.Sql(@"
+            DROP PROCEDURE IF EXISTS GetEmployeesByDepartment
+        ");
+    }
+}
+
+
+dotnet ef database update
+
+
+
+protected override void Up(MigrationBuilder migrationBuilder)
+{
+    migrationBuilder.Sql(@"
+        CREATE PROCEDURE GetEmployeesByDepartment(
+            IN p_Department VARCHAR(100)
+        )
+        BEGIN
+            SELECT Id, Name, Department, Salary
+            FROM Employees
+            WHERE Department = p_Department;
+        END
+    ");
+}
+
+
+
+
+protected override void Down(MigrationBuilder migrationBuilder)
+{
+    migrationBuilder.Sql(@"
+        DROP PROCEDURE IF EXISTS GetEmployeesByDepartment;
+    ");
+}
+
+
+
+dotnet ef database update
+
+
+
+
+var department = "IT";
+
+var employees = await context.Employees
+    .FromSqlInterpolated(
+        $"EXEC GetEmployeesByDepartment {department}"
+    )
+    .ToListAsync();
+    
+    
+    
+
+EF Core
+   ↓
+EXEC GetEmployeesByDepartment 'IT'
+   ↓
+Stored Procedure
+   ↓
+Returns Employee rows
+   ↓
+Mapped to List<Employee>
+
+
+
+
+
+
+var department = "IT";
+
+var employees = await context.Employees
+    .FromSqlInterpolated(
+        $"EXEC GetEmployeesByDepartment {department}"
+    )
+    .ToListAsync();
+    
+    
+    
+
+
+var parameter = new SqlParameter(
+    "@Department",
+    "IT"
+);
+
+var employees = await context.Employees
+    .FromSqlRaw(
+        "EXEC GetEmployeesByDepartment @Department",
+        parameter
+    )
+    .ToListAsync();
+    
+    
+    
+
+
+
+
+11. Stored Procedure Returning Custom Data
+
+
+
+public class DepartmentEmployeeSummary
+{
+    public string Department { get; set; }
+
+    public int TotalEmployees { get; set; }
+
+    public decimal AverageSalary { get; set; }
+}
+
+
+
+//In EF Core, configure it as a keyless entity:
+
+public class AppDbContext : DbContext
+{
+    public DbSet<Employee> Employees { get; set; }
+
+    public DbSet<DepartmentEmployeeSummary>
+        DepartmentEmployeeSummaries { get; set; }
+
+    protected override void OnModelCreating(
+        ModelBuilder modelBuilder)
+    {
+        modelBuilder.Entity<DepartmentEmployeeSummary>()
+            .HasNoKey();
+    }
+}
+
+
+
+
+CREATE PROCEDURE GetDepartmentSummary
+AS
+BEGIN
+    SELECT
+        Department,
+        COUNT(*) AS TotalEmployees,
+        AVG(Salary) AS AverageSalary
+    FROM Employees
+    GROUP BY Department;
+END
+
+
+
+
+
+
+
+
+
+
+CREATE PROCEDURE AddEmployee
+    @Name NVARCHAR(100),
+    @Department NVARCHAR(100),
+    @Salary DECIMAL(18,2)
+AS
+BEGIN
+    INSERT INTO Employees
+    (
+        Name,
+        Department,
+        Salary
+    )
+    VALUES
+    (
+        @Name,
+        @Department,
+        @Salary
+    );
+END
+
+
+
+
+
+
+
+await context.Database.ExecuteSqlInterpolatedAsync(
+    $"EXEC AddEmployee {"John"} {"IT"} {50000}"
+);
+
+
+
+
+
+
+
+
+Complete Project Structure
+
+
+MyProject
+│
+├── Models
+│   └── Employee.cs
+│
+├── DTOs
+│   └── DepartmentEmployeeSummary.cs
+│
+├── Data
+│   └── AppDbContext.cs
+│
+├── Migrations
+│   ├── InitialCreate.cs
+│   └── AddEmployeeStoredProcedures.cs
+│
+├── Repositories
+│   └── EmployeeRepository.cs
+│
+├── Services
+│   └── EmployeeService.cs
+│
+└── Controllers
+    └── EmployeeController.cs
+    
+    
+    
+    
+
+16. Repository Example
+
+public class EmployeeRepository
+{
+    private readonly AppDbContext _context;
+
+    public EmployeeRepository(AppDbContext context)
+    {
+        _context = context;
+    }
+
+    public async Task<List<Employee>>
+        GetByDepartment(string department)
+    {
+        return await _context.Employees
+            .FromSqlInterpolated(
+                $"EXEC GetEmployeesByDepartment {department}"
+            )
+            .ToListAsync();
+    }
+
+    public async Task AddEmployee(
+        string name,
+        string department,
+        decimal salary)
+    {
+        await _context.Database
+            .ExecuteSqlInterpolatedAsync(
+                $"EXEC AddEmployee {name} {department} {salary}"
+            );
+    }
+}
+
+
+
+
+
+//Then your service can use:
+
+
+public class EmployeeService
+{
+    private readonly EmployeeRepository _repository;
+
+    public EmployeeService(
+        EmployeeRepository repository)
+    {
+        _repository = repository;
+    }
+
+    public async Task<List<Employee>>
+        GetEmployees(string department)
+    {
+        return await _repository
+            .GetByDepartment(department);
+    }
+}
+
+
+
+
+
+
+
+
+
+
+17. A More Important Question: Where Should Stored Procedure SQL Live?
+
+There are several approaches.
+
+Approach 1: Inside EF Core Migrations
+
+
+
+Migration
+   ↓
+migrationBuilder.Sql()
+   ↓
+CREATE PROCEDURE
+
+
+
+Example:
+
+migrationBuilder.Sql(@"
+    CREATE PROCEDURE ...
+");
+
+//This approach is useful because the stored procedure is version-controlled along with your database schema.
+
+
+
+Approach 2: Separate .sql Files
+
+
+Database
+│
+├── Migrations
+│
+└── StoredProcedures
+    ├── GetEmployees.sql
+    ├── AddEmployee.sql
+    ├── UpdateEmployee.sql
+    └── DeleteEmployee.sql
+    
+    
+
+How Does EF Know Whether the Stored Procedure Was Already Created?
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+when to use Include and when to use thenInclude with examples in c# ef
+
+
+
+In Entity Framework (EF) Core, Include and ThenInclude are used for eager loading to fetch related data from the database in a single query
+	.Use Include to load a first-level relationship directly connected to the main entity you are querying
+	.Use ThenInclude to drill down into second-level (or deeper) nested relationships, continuing from the property you just included.
+	
+
+The Data Model ExampleTo 
+	see how they work, assume you have a database tracking Companies, Employees, and employee Laptops:
+	
+public class Company 
+{
+    public int Id { get; set; }
+    public string Name { get; set; }
+    public List<Employee> Employees { get; set; } // 1st-level relationship
+}
+
+public class Employee 
+{
+    public int Id { get; set; }
+    public string Name { get; set; }
+    public Laptop WorkLaptop { get; set; }        // 2nd-level relationship
+}
+
+public class Laptop 
+{
+    public int Id { get; set; }
+    public string Model { get; set; }
+}
+
+
+
+
+1. When to use Include (Single Level)
+	Use Include when you only need data directly attached to the main entity.
+	
+	Example: Get all Companies and their Employees.
+
+	var companies = context.Companies
+	    .Include(c => c.Employees) // Pulls in the first level
+	    .ToList();
+	    
+2. When to use ThenInclude (Multi-Level / Nested)
+	Use ThenInclude when you need to "jump" from a related entity to its own related entity. 
+	You must call Include first before you can chain a ThenInclude.
+	
+	Example: Get all Companies, their Employees, and the Laptop assigned to each employee.
+
+	var companies = context.Companies
+	    .Include(c => c.Employees)            // 1st level: Company -> Employees
+	    .ThenInclude(e => e.WorkLaptop)       // 2nd level: Employee -> WorkLaptop
+	    .ToList();
+
+
+
+🗺️ Advanced Scenarios
+
+Chaining multiple ThenInclude calls
+
+You can chain ThenInclude multiple times to go as deep into the database relationships as necessary.
+
+var query = context.Companies
+    .Include(c => c.Employees)
+        .ThenInclude(e => e.WorkLaptop)
+            .ThenInclude(l => l.Warranty) // 3rd level: Laptop -> Warranty
+    .ToList();
+
+
+
+Including multiple branches (Combining Both)
+
+If you need to fetch multiple independent branches of data, restart the chain by calling Include again from the root entity.
+
+Example: Fetch a company's Employees (and their laptops), and also fetch the company's Office Locations.
+
+var companies = context.Companies
+    // Branch 1: Employee info
+    .Include(c => c.Employees)
+        .ThenInclude(e => e.WorkLaptop)
+    
+    // Branch 2: Restart from Company to get Locations
+    .Include(c => c.Locations) 
+    .ToList();
+
+
+
+💡 Performance Tip
+Loading too many levels with Include and ThenInclude can dramatically slow down your database by creating a massive SQL LEFT JOIN that multiplies the rows returned. If your query gets slow, consider appending .AsSplitQuery() to instruct EF Core to execute separate, optimized SQL queries instead of a single giant join.
+
+If you are facing performance bottlenecks or want to optimize your queries, let me know! I can show you how to use .AsNoTracking() or select specific properties into a DTO to minimize database load.
+
+
+
+
+
+
+
+
+
+suppose I have employee table -> inside it, we have profile -> addresses table -> inside it we have states -> countries. Now tell me the above
+
+
+To load this deep, linear relationship chain (Employee → Profile → Addresses → State → Country), you start with a single Include for the first level and chain ThenInclude for every subsequent level.
+
+Here is exactly how to write the query and how the model properties connect.
+
+var employees = context.Employees
+    .Include(e => e.Profile)                      // Level 1: Employee -> Profile
+        .ThenInclude(p => p.Addresses)            // Level 2: Profile -> Addresses
+            .ThenInclude(a => a.State)            // Level 3: Address -> State
+                .ThenInclude(s => s.Country)      // Level 4: State -> Country
+    .ToList();
+
+
+
+
+🔍 How it Works (Step-by-Step)
+
+.Include(e => e.Profile)Starts at the root (Employee).
+	It tells EF Core to look inside the Employee class and pull in the Profile property.
+	
+.ThenInclude(p => p.Addresses)
+	Shifts the focus to the Profile entity. It looks inside the Profile class and pulls in its Addresses collection.
+
+.ThenInclude(a => a.State)
+	Shifts the focus to the Address entity. Even if Addresses is a list/collection, EF Core is smart enough to know you want the State property inside an individual Address.
+
+.ThenInclude(s => s.Country)
+	Shifts the focus to the State entity to grab the final Country property.
+	
+	
+	
+
+
+⚠️ Performance Warning for Deep Chains
+
+Because this chain goes four levels deep, EF Core will generate a complex SQL query with multiple LEFT JOIN statements.
+
+If your Addresses table contains many records per profile, this can cause a performance issue known as cartesian explosion (duplicate data sent over the network).
+To fix this, simply add .AsSplitQuery() right before .ToList():
+
+var employees = context.Employees
+    .Include(e => e.Profile)
+        .ThenInclude(p => p.Addresses)
+            .ThenInclude(a => a.State)
+                .ThenInclude(s => s.Country)
+    .AsSplitQuery() // Splits the giant JOIN into smaller, faster queries
+    .ToList();
+
+
+
+If you want to see how to filter the data (like only loading active addresses) or if you want to map this to a clean JSON/DTO object, let me know how you want to handle the output!
+
+
+
+
+
+
+
+
+
+
+
+PYTHON
+
+from abc import ABC, abstractmethod
+class Employee(ABC):
+    def __init__(self, name, salary):
+        self.name = name
+        self.salary = salary
+    def display_details(self):
+        print("Name:", self.name)
+        print("Salary:", self.salary)
+    @abstractmethod
+    def work(self):
+        pass
+class Developer(Employee):
+    def __init__(self, name, salary, programming_language):
+        super().__init__(name, salary)
+        self.programming_language = programming_language
+    def display_details(self):
+        super().display_details()
+        print("Programming Language:", self.programming_language)
+    def write_code(self):
+        print(f"{self.name} is writing code in {self.programming_language}.")
+    def work(self):
+        print(f"{self.name} is developing software.")
+class Manager(Employee):
+    def __init__(self, name, salary, team_size):
+        super().__init__(name, salary)
+        self.team_size = team_size
+    def manage_team(self):
+        print(f"{self.name} is managing a team of {self.team_size} members.")
+    def work(self):
+        print(f"{self.name} is managing the team.")
+class Tester(Employee):
+    def __init__(self, name, salary, testing_tool):
+        super().__init__(name, salary)
+        self.testing_tool = testing_tool
+    def display_details(self):
+        super().display_details()
+        print("Testing Tool:", self.testing_tool)
+    def work(self):
+        print(f"{self.name} is testing software using {self.testing_tool}.")
+
+
+
+class EmployeeManagement:
+    def __init__(self):
+        self.employees = []
+    
+    def add_employee(self, employee):
+        self.employees.append(employee)
+    
+    def display_all_employees(self):
+        print("Employee Details:")
+
+        for employee in self.employees:
+            employee.display_details()
+            print("-----------------------")
+        
+    def search_employee(self, employee_name):
+        return next((employee for employee in self.employees if employee.name == employee_name), None)
+    
+    def delete_employee(self, employee_name):
+        employee_to_delete = self.search_employee(employee_name)
+        if employee_to_delete:
+            self.employees.remove(employee_to_delete)
+            print(f"Employee {employee_name} has been deleted.")
+        else:
+            print(f"Employee {employee_name} not found.")
+
+    def update_salary(self, employee_name, new_salary):
+        try:
+            new_salary = int(new_salary)
+
+            if new_salary <= 0:
+                print("Error: Salary must be greater than zero.")
+                return
+
+        except ValueError:
+            print("Error: Invalid salary input. Please enter a valid number.")
+            return
+
+        employee_to_update = self.search_employee(employee_name)
+
+        if employee_to_update:
+            employee_to_update.salary = new_salary
+            print(
+                f"Salary of {employee_name} has been updated to {new_salary}."
+            )
+        else:
+            print(f"Employee {employee_name} not found.")
+
+management = EmployeeManagement()
+
+while True:
+    print("\n====== Employee Management System ======")
+    print("1. Add Employee")
+    print("2. Display All Employees")
+    print("3. Search Employee")
+    print("4. Update Salary")
+    print("5. Delete Employee")
+    print("6. Make Employee Work")
+    print("7. Exit")
+
+    employee_operations = input("Enter your choice: ")
+
+    if employee_operations == "1":
+        try:
+            salary = int(input("Enter employee salary: "))
+            name = input("Enter employee name: ")
+            role = input("Enter employee role (Developer/Manager/Tester): ")
+        except ValueError:
+            print("Error: Invalid input for salary. Please enter a valid number.")
+            continue
+
+        if role.lower() == "developer":
+            programming_language = input("Enter programming language: ")
+            new_employee = Developer(name, int(salary), programming_language)
+        elif role.lower() == "manager":
+            try:
+                team_size = int(input("Enter team size: "))
+                if team_size <= 0
+                    print("Team size must be greater than zero")
+                    continue
+            except ValueError:
+                print("Error: Invalid input for team size. Please enter a valid number.")
+                continue
+            new_employee = Manager(name, int(salary), team_size)
+        elif role.lower() == "tester":
+            testing_tool = input("Enter testing tool: ")
+            new_employee = Tester(name, int(salary), testing_tool)
+        else:
+            print("Invalid role. Employee not added.")
+            continue
+
+        management.add_employee(new_employee)
+        print(f"Employee {name} added successfully.")
+        
+    elif employee_operations == "2":
+        management.display_all_employees()
+
+    elif employee_operations == "3":
+        search_name = input("Enter the name of the employee to search: ")
+        found_employee = management.search_employee(search_name)
+        if found_employee:
+            print(f"Employee {search_name} found:")
+            found_employee.display_details()
+        else:
+            print(f"Employee {search_name} not found.")
+
+    elif employee_operations == "4":
+        update_name = input("Enter the name of the employee to update salary: ")
+        new_salary = int(input("Enter the new salary: "))
+        management.update_salary(update_name, new_salary)
+
+    elif employee_operations == "5":
+        delete_name = input("Enter the name of the employee to delete: ")
+        management.delete_employee(delete_name)
+
+    elif employee_operations == "6":
+        work_name = input("Enter the name of the employee to make work: ")
+        employee_to_work = management.search_employee(work_name)
+        if employee_to_work:
+            employee_to_work.work()
+        else:
+            print(f"Employee {work_name} not found.")
+    elif employee_operations == "7":
+        print("Exiting the program.")
+        break
+
+    else:
+        print("Invalid choice. Please enter a number between 1 and 7.")
+
+ 

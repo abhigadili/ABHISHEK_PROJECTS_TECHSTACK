@@ -1,0 +1,119 @@
+| Operator | Name               | Example    |   Result |
+| -------- | ------------------ | ---------- | -------: |
+| `+`      | Addition           | `10 + 3`   |     `13` |
+| `-`      | Subtraction        | `10 - 3`   |      `7` |
+| `*`      | Multiplication     | `10 * 3`   |     `30` |
+| `/`      | Division           | `10 / 3`   | `3.3333` |
+| `DIV`    | Integer Division   | `10 DIV 3` |      `3` |
+| `%`      | Modulo / Remainder | `10 % 3`   |      `1` |
+| `MOD`    | Modulo / Remainder | `10 MOD 3` |      `1` |
+| `-`      | Unary Minus        | `-10`      |    `-10` |
+| `+`      | Unary Plus         | `+10`      |     `10` |
+
+
+| Operator              | Name                        | Example                   | Result |
+| --------------------- | --------------------------- | ------------------------- | ------ |
+| `=`                   | Equal to                    | `10 = 10`                 | `1`    |
+| `<>`                  | Not equal to                | `10 <> 5`                 | `1`    |
+| `!=`                  | Not equal to                | `10 != 5`                 | `1`    |
+| `>`                   | Greater than                | `10 > 5`                  | `1`    |
+| `<`                   | Less than                   | `10 < 5`                  | `0`    |
+| `>=`                  | Greater than or equal       | `10 >= 10`                | `1`    |
+| `<=`                  | Less than or equal          | `10 <= 5`                 | `0`    |
+| `<=>`                 | NULL-safe equal             | `NULL <=> NULL`           | `1`    |
+| `BETWEEN ... AND`     | Range comparison            | `10 BETWEEN 5 AND 15`     | `1`    |
+| `NOT BETWEEN ... AND` | Outside range               | `20 NOT BETWEEN 5 AND 15` | `1`    |
+| `IN`                  | Matches any value in list   | `10 IN (5,10,15)`         | `1`    |
+| `NOT IN`              | Does not match list         | `10 NOT IN (5,15)`        | `1`    |
+| `LIKE`                | Pattern matching            | `'John' LIKE 'J%'`        | `1`    |
+| `NOT LIKE`            | Negative pattern matching   | `'John' NOT LIKE 'A%'`    | `1`    |
+| `REGEXP`              | Regular expression matching | `'John' REGEXP '^J'`      | `1`    |
+| `RLIKE`               | Alias for `REGEXP`          | `'John' RLIKE '^J'`       | `1`    |
+| `NOT REGEXP`          | Negative regex matching     | `'John' NOT REGEXP '^A'`  | `1`    |
+| `IS NULL`             | Tests for NULL              | `NULL IS NULL`            | `1`    |
+| `IS NOT NULL`         | Tests for non-NULL          | `10 IS NOT NULL`          | `1`    |
+| `IS TRUE`             | Tests for TRUE              | `1 IS TRUE`               | `1`    |
+| `IS NOT TRUE`         | Tests for not TRUE          | `0 IS NOT TRUE`           | `1`    |
+| `IS FALSE`            | Tests for FALSE             | `0 IS FALSE`              | `1`    |
+| `IS NOT FALSE`        | Tests for not FALSE         | `1 IS NOT FALSE`          | `1`    |
+| `IS UNKNOWN`          | Tests for UNKNOWN/NULL      | `NULL IS UNKNOWN`         | `1`    |
+| `IS NOT UNKNOWN`      | Tests for not UNKNOWN       | `1 IS NOT UNKNOWN`        | `1`    |
+
+| Operator       | Name                                   | Example                                        |
+| -------------- | -------------------------------------- | ---------------------------------------------- |
+| `IN`           | Matches value against subquery results | `salary IN (SELECT salary FROM employees)`     |
+| `NOT IN`       | Does not match subquery results        | `salary NOT IN (SELECT salary FROM employees)` |
+| `ANY` / `SOME` | Comparison with any subquery value     | `salary > ANY (SELECT salary FROM employees)`  |
+| `ALL`          | Comparison with every subquery value   | `salary > ALL (SELECT salary FROM employees)`  |
+| `EXISTS`       | Tests whether subquery returns rows    | `EXISTS (SELECT 1 FROM employees)`             |
+| `NOT EXISTS`   | Tests whether subquery returns no rows | `NOT EXISTS (SELECT 1 FROM employees)`         |
+
+
+
+| Operator | Name        | Example           |      Result |        |   |        |     |
+| -------- | ----------- | ----------------- | ----------: | ------ | - | ------ | --- |
+| `AND`    | Logical AND | `1 = 1 AND 2 = 2` |         `1` |        |   |        |     |
+| `&&`     | Logical AND | `1 = 1 && 2 = 2`  |         `1` |        |   |        |     |
+| `OR`     | Logical OR  | `1 = 1 OR 2 = 5`  |         `1` |        |   |        |     |
+| `        |             | `                 | Logical OR* | `1 = 1 |   | 2 = 5` | `1` |
+| `NOT`    | Logical NOT | `NOT (1 = 1)`     |         `0` |        |   |        |     |
+| `!`      | Logical NOT | `!(1 = 1)`        |         `0` |        |   |        |     |
+| `XOR`    | Logical XOR | `1 = 1 XOR 2 = 2` |         `0` |        |   |        |     |
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SELECT 'IN' AS Operator, 60000 IN (SELECT salary FROM employees) AS Value
+
+UNION ALL
+
+SELECT 'NOT IN' AS Operator, 50000 NOT IN (SELECT salary FROM employees) AS Value
+
+UNION ALL
+
+SELECT 'EXISTS' AS Operator,
+       EXISTS (
+           SELECT 1 FROM employees WHERE salary > 70000
+       ) AS Value
+
+UNION ALL
+
+SELECT 'NOT EXISTS' AS Operator,
+       NOT EXISTS (
+           SELECT 1  FROM employees WHERE salary > 100000
+       ) AS Value
+
+UNION ALL
+
+SELECT 'ANY' AS Operator,
+       60000 > ANY (
+           SELECT salary FROM employees
+       ) AS Value
+
+UNION ALL
+
+SELECT 'SOME' AS Operator,
+       60000 > SOME (
+           SELECT salary FROM employees
+       ) AS Value
+
+UNION ALL
+
+SELECT 'ALL' AS Operator,
+       80000 > ALL (
+           SELECT salary FROM employees
+       ) AS Value;

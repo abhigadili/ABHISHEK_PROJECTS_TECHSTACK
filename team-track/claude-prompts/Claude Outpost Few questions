@@ -1,0 +1,123 @@
+share what are steps to up the ports 3333 and 9091                                                                                                                                                               
+
+● Here are the steps that brought up ports 3333 (Outpost) and 9091 (AHR):
+
+  Port 3333 — Outpost stack
+  cd /home/agadili/rcx/rcx-outpost/examples/docker-compose
+  docker compose -f compose.yml -f compose-rabbitmq.yml -f compose-postgres.yml up -d
+  This starts the Outpost api, delivery, log, migrate, postgres, redis, and rabbitmq (mapped to 5673/15673, no conflict with your other RabbitMQ on 5672) containers. Verify with:
+  curl http://localhost:3333/api/v1/healthz
+
+  Port 9091 — AHR (rcx-activity-history-rest)
+  1. Build the jar:
+  cd /home/agadili/rcx/rcx-activity-history-rest && mvn -o -q package -DskipTests
+  2. Copy the config repo to a writable scratch dir (~/rcx-demo-scratch/ahr-config-scratch).
+  3. Run the container:
+  docker rm -f ahr-live-demo
+  docker run -d --name ahr-live-demo \
+    --network docker_default -p 9091:9091 \
+    -v /home/agadili/rcx/rcx-activity-history-rest:/home/rcx/rcx-activity-history-rest \
+    -v ~/rcx-demo-scratch/ahr-config-scratch:/home/rcx/rcx-activity-history-config \
+    -v /home/agadili/rcx/rcx-devops/docker/build/ssl_create/ssl:/certs:ro \
+    -e PROFILE=local -e ACTIVITY_HISTORY_REST_PORT=9091 \
+    -e RCX_ACTIVITY_OUTPOST_ENABLED=true -e RCX_ACTIVITY_OUTPOST_BASEURL=http://api:3333 \
+    -e RCX_ACTIVITY_OUTPOST_APIKEY=rcx-local-dev-api-key-2026 \
+    ... (Mongo/Kafka/RabbitMQ env vars) \
+    rcx-activity-history-rest:latest
+  docker network connect outpost-example_default ahr-live-demo
+  4. Verify with:
+  curl http://admin:admin@localhost:9091/actuator/health
+
+  Both of these are already done and confirmed healthy just now — you can re-verify:
+
+● Bash(curl -sS http://localhost:3333/api/v1/healthz; echo; curl -sS http://admin:admin@localhost:9091/actuator/health; echo)
+  ⎿  {
+       "status": "healthy",
+       "timestamp": "2026-07-20T06:42:10.42663771Z",
+     … +12 lines (ctrl+o to expand)
+
+● Both confirmed: {"status":"healthy",...} on 3333, {"status":"UP"} on 9091.
+
+  The only remaining one, port 9043 (bp-middleware), is designed to run in the foreground in its own terminal (mvn spring-boot:run) so you can watch live hook hits — I shouldn't background it silently. Want me
+  to:
+
+● User answered Claude's questions:
+  ⎿  · How do you want to bring up port 9043 (bp-middleware)? → Skip it for now
+
+
+
+
+
+● Ports 3333 and 9091 are up and confirmed healthy. Steps documented in Documents/Hookdeck_15072026/202607201212_enable-outpost-ahr-bpmiddleware-services.md. Port 9043 (bp-middleware) is left for you to start
+  yourself with run-bp-middleware.sh in its own terminal, as requested.
+
+✻ Cooked for 48s
+
+❯ In the above example, where did we create tenant based on program Id 6fb2a1c39d4f2b0018e4a6a0                                                                                                                    
+
+  Searched for 2 patterns, read 2 files (ctrl+o to expand)
+
+● The tenant isn't created by any explicit "create tenant" API call — it's auto-provisioned as a side effect of POST /api/v1/activities (Step 4 of the walkthrough), driven by the programId field in the request
+  body.
+
+  The chain, in rcx-activity-history-rest:
+
+  1. createActivity (RcxActivityRestEndpoint.java:212-214) builds the Activity from the request, setting program = new ObjectId(activityCreateRequest.getProgramId()) — this is where your programId: 
+  "6fb2a1c39d4f2b0018e4a6a0" from the curl body gets stored on the activity.
+  2. After saving, it calls forwardActivityMutationToOutpostIfConfigured(...) (RcxActivityRestEndpoint.java:225).
+  3. Inside that method (RcxActivityRestEndpoint.java:322):
+  String tenantId = activity.getProgram() != null ? activity.getProgram().toHexString() : "default";
+  3. The Outpost tenant ID is literally the AHR program ID — that's why 6fb2a1c39d4f2b0018e4a6a0 shows up as the tenant in every Outpost API call in the walkthrough.
+  4. Line 327 then calls outpostTenantProvisioningService.ensureProvisioned(tenantId, ...), which lands in OutpostTenantProvisioningService.ensureProvisioned (OutpostTenantProvisioningService.java:71) →
+  ensureTenant(tenantId) (line 77) → does a PUT /api/v1/tenants/{tenantId} against Outpost (line 131-151), i.e. an upsert. That PUT is the actual tenant-creation call to Outpost — but it's fired automatically by
+  AHR, not something you call yourself.
+
+  So: Step 4's POST /activities call is where the tenant gets created, because its programId is reused directly as the Outpost tenant ID and AHR auto-upserts it before publishing the event. That's also why Step
+  2 (delete tenant + restart AHR) is necessary to get a genuine "first-time" provisioning demo — AHR caches provisionedTenantTopics in memory (line 53), so without the restart it would just skip re-provisioning
+  and think it's already done.
+
+✻ Worked for 25s
+
+❯ where did we create destinatio url 9043 like http://172.21.0.1:9043/api/v1/hooks/create-activity-hook when create activity                                                                                       
+
+  Searched for 1 pattern, read 2 files (ctrl+o to expand)
+
+● The URL is a hardcoded config default in OutpostProperties.java:35, not something computed dynamically:
+
+  private String createActivityHookUrl = "http://172.21.0.1:9043/api/v1/hooks/create-activity-hook";
+
+  The comment right above it (OutpostProperties.java:29-34) explains the 172.21.0.1: that's the gateway IP of the outpost-example_default Docker bridge network — it's how Outpost's delivery container (running
+  inside Docker) can reach rcx-bp-middleware, which runs bare on the host via mvn spring-boot:run on port 9043 (not containerized). localhost wouldn't work from inside the container, so the bridge gateway IP is
+  used instead.
+
+  How it gets used during create-activity:
+
+  1. In forwardActivityMutationToOutpostIfConfigured (RcxActivityRestEndpoint.java:328):
+  outpostTenantProvisioningService.ensureProvisioned(tenantId,
+      outpostProperties.getDefaultDestinationType(), topic, hookUrlForTopic(topic));
+  2. hookUrlForTopic(topic) (RcxActivityRestEndpoint.java:341-352) is a simple switch on the topic name:
+  private String hookUrlForTopic(String topic) {
+    if (topic.equals(outpostProperties.getActivityCreatedTopic())) {
+      return outpostProperties.getCreateActivityHookUrl();   // ← picks the 9043/create-activity-hook URL
+    }
+    if (topic.equals(outpostProperties.getActivityUpdatedTopic())) {
+      return outpostProperties.getUpdateActivityHookUrl();
+    }
+    if (topic.equals(outpostProperties.getActivityRemovedTopic())) {
+      return outpostProperties.getDeleteActivityHookUrl();
+    }
+    return outpostProperties.getDefaultDestinationUrl();
+  }
+  2. Since create-activity's topic is activity.created, this returns http://172.21.0.1:9043/api/v1/hooks/create-activity-hook.
+  3. That URL is then passed into ensureProvisioned (OutpostTenantProvisioningService.java:71), which — if no existing destination already matches this type+url — calls registerDestination(tenantId, 
+  destinationType, [topic], url) (line 92-93), which does the actual POST /api/v1/tenants/{tenantId}/destinations to Outpost (OutpostTenantProvisioningService.java:153-187) with that URL in config.url.
+
+  So the flow is: hardcoded property → hookUrlForTopic() picks the right one per topic → passed to Outpost's destination-registration POST. It's not derived from network introspection at runtime — it's a fixed
+  value tuned specifically for "bp-middleware running on the host, Outpost running in Docker" setup, one per CRUD topic (create/update/delete each get their own destination, per the comment at line 29-30 and the
+  Example 6 note in OutpostTenantProvisioningService.java:46-52).
+
+
+
+
+
+

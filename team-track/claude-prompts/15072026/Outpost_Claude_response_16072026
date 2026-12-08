@@ -1,0 +1,661 @@
+  Read 1 file, listed 1 directory (ctrl+o to expand)
+
+● That script is a bespoke content-authoring tool, not a generic converter. Let me find the actual generic MD-to-PDF approach referenced in my notes.
+
+  Searched for 1 pattern (ctrl+o to expand)
+
+● Bash(python3 -c "import markdown; print('markdown module OK')" 2>&1
+      which google-chrome chromium chromium-browser 2>&1)
+  ⎿  Error: Exit code 1
+     markdown module OK
+     /usr/bin/google-chrome
+
+  Made 1 scratchpad edit +63 (ctrl+o to expand)
+
+● Bash(python3 /tmp/claude-1000/-home-agadili/1a7a1827-09fb-4104-b224-e9ebccd70f2d/scratchpad/md_to_pdf.py \
+        /home/agadili/Documents/Hookdeck_15072026/202607160529_i…)
+  ⎿  HTML written: /tmp/claude-1000/-home-agadili/1a7a1827-09fb-4104-b224-e9ebccd70f2d/scratchpad/walkthrough.html
+     166693 bytes written to file /home/agadili/Documents/Hookdeck_15072026/202607160529_interactive-walkthrough-all-topics.pdf
+     -rw-rw-r-- 1 agadili agadili 166693 Jul 16 05:32 /home/agadili/Documents/Hookdeck_15072026/202607160529_interactive-walkthrough-all-topics.pdf
+
+  Read 1 file (ctrl+o to expand)
+
+● Both files are ready:
+
+  - 202607160529_interactive-walkthrough-all-topics.md
+  - 202607160529_interactive-walkthrough-all-topics.pdf
+
+  Both in Documents/Hookdeck_15072026/. The doc contains the full corrected 19-step walkthrough with:
+  - $ACTIVITY_ID captured dynamically from your own CREATE response (grep/cut, no python indentation risk) and reused in every later step — never hardcoded.
+  - All single-line, copy-paste-safe commands (no multi-line snippets that break on paste).
+  - Portal opened right after Step 4 (once the tenant exists), kept open throughout.
+  - The AHR-cache-vs-tenant-deletion gotcha, the secret-resync-after-reprovisioning gotcha, and the "why isn't this in the portal" clarifications (tamper test bypasses Outpost; true duplicates don't get a second
+  entry) all captured as explicit notes.
+  - All 8 topics covered end to end, cross-referenced in the closing summary table.
+
+✻ Worked for 6m 58s
+
+❯ What are things I need to ensure if my system is restarted or all the dockers things are down, springboot projs are down? and one more question is what is token related thing you handled even though the       
+  authentication part is not exists in AHR? and how that token is valid for bp-middleware too?                                                                                                                     
+  
+● Good questions — let me verify the persistence details before answering, then clarify the token question directly (I think there's a mix-up worth untangling).
+
+● Bash(grep -A5 "postgres:" /home/agadili/rcx/rcx-outpost/examples/docker-compose/compose-postgres.yml 2>/dev/null | head -15
+      echo "---volumes for outpost postgres---"…)
+  ⎿    postgres:
+         image: postgres:16-alpine
+         environment:
+     … +33 lines (ctrl+o to expand)
+
+● Question 1: What to check/do after a system restart or all containers going down
+
+  Good news first: your actual demo data survives a restart — Outpost's Postgres (tenants, destinations, and their secrets) is bind-mounted to disk at rcx-outpost/examples/docker-compose/data/postgres, and
+  Mongo's data is similarly bind-mounted. A restart doesn't wipe any of that — only an explicit docker compose down -v or deleting those folders would.
+
+  Here's the checklist, in order:
+
+  1. Bring the whole Docker stack + AHR back up — one command handles Mongo, RabbitMQ, Outpost, the webhook receiver, and the AHR container:
+  source /home/agadili/Documents/Hookdeck_15072026/setup-ahr-demo.sh
+  This is idempotent — safe to run even if some things are already up.
+
+  2. Start bp-middleware in its own terminal:
+  /home/agadili/Documents/Hookdeck_15072026/run-bp-middleware.sh
+
+  3. The one thing that does NOT survive a restart: bp-middleware's signature-verification secrets. Those are exported as env vars in your terminal (CREATE_ACTIVITY_HOOK_SECRET etc.) — a fresh terminal has none
+  of that. But since the destinations themselves still exist with their original secrets (not new ones — that only happens if you delete the tenant), you just need to re-fetch and re-export the same secrets:
+  curl -sS http://localhost:3333/api/v1/tenants/6fb2a1c39d4f2b0018e4a6a0/destinations -H "Authorization: Bearer rcx-local-dev-api-key-2026" | python3 -m json.tool
+  Copy the secrets, export them, restart bp-middleware — same as Step 15 in the walkthrough. You do not need to delete/reset the tenant or re-run Create/Update/Delete unless you specifically want a fresh demo
+  run.
+
+  4. $AHR_DEMO_TOKEN also doesn't survive (just a shell variable) — regenerate with source refresh-ahr-token.sh.
+
+  5. Only if you ever wipe volumes (docker compose down -v, deleting the data/ folders, docker system prune --volumes) would you need the full from-scratch flow: reset tenant, restart AHR (clears its in-memory
+  cache), re-run Create/Update/Delete, re-sync secrets.
+
+  ---
+  Question 2: The token — clearing up a mix-up
+
+  I think the premise is inverted, so let me be precise about which project has what:
+
+  - AHR (rcx-activity-history-rest) DOES have real authentication — RestJwtSecurityConfig enforces JWT on /api/v1/activities/**. That's exactly why $AHR_DEMO_TOKEN exists: it's a real JWT (AES-encrypted subject
+  claim + HMAC-SHA256 signature) that I had to reverse-engineer from the code since there's no login endpoint. Every Create/Update/Delete call needs Authorization: Bearer $AHR_DEMO_TOKEN.
+  - bp-middleware has NO authentication at all — I confirmed this directly (no Spring Security dependency, no filter chain, nothing) when building the hook controller. Its /api/v1/hooks/* endpoints are wide
+  open.
+
+  So the token is not, and never was, sent to bp-middleware anywhere. Check back through any of the curl commands to localhost:9043 — none of them carry Authorization: Bearer $AHR_DEMO_TOKEN. What bp-middleware
+  verifies instead is a completely different, unrelated mechanism: the X-Acme-Signature header (HMAC-SHA256, keyed by each destination's own whsec_... secret) — that proves Outpost is the one calling, not AHR's 
+  client calling. Two separate concerns:
+
+  ┌──────────────────┬───────────────────────────────────────────────┬────────────────────────────────────┬─────────────────────────────────────────────────────────────┐
+  │                  │                    Proves                     │             Mechanism              │                         Used where                          │
+  ├──────────────────┼───────────────────────────────────────────────┼────────────────────────────────────┼─────────────────────────────────────────────────────────────┤
+  │ $AHR_DEMO_TOKEN  │ You're an authorized caller of AHR's REST API │ JWT Bearer token                   │ Only on curl calls to AHR (localhost:9091)                  │
+  ├──────────────────┼───────────────────────────────────────────────┼────────────────────────────────────┼─────────────────────────────────────────────────────────────┤
+  │ X-Acme-Signature │ This webhook genuinely came from Outpost      │ HMAC-SHA256 per destination secret │ Only on Outpost → bp-middleware deliveries (localhost:9043) │
+  └──────────────────┴───────────────────────────────────────────────┴────────────────────────────────────┴─────────────────────────────────────────────────────────────┘
+
+  They never overlap — the token doesn't need to be "valid for bp-middleware" because bp-middleware never checks it.
+
+✻ Churned for 58s
+
+❯ Can you share the flow what actually happening code level in the new md file for all the 19 steps. Suppose, if createActivity endpoint is being hit, then what and where all the code changes the flow from      
+  where to where, which file to which file and what change that in detail.                                                                                                                                         
+  
+● Let me re-read the current state of all the relevant files to get exact, accurate line numbers before writing this trace document.
+
+  Read 4 files (ctrl+o to expand)
+
+● Now let's re-read bp-middleware's two files.
+
+  Read 1 file (ctrl+o to expand)
+
+● Bash(date +%Y%m%d%H%M)
+  ⎿  202607160544
+
+● Now let me write the comprehensive code-level trace document.
+
+● Write(~/Documents/Hookdeck_15072026/202607160544_code-level-flow-trace-all-19-steps.md)
+  ⎿  Wrote 257 lines to ../../../Documents/Hookdeck_15072026/202607160544_code-level-flow-trace-all-19-steps.md
+       2 # Code-Level Flow Trace — All 19 Walkthrough Steps
+       3 This traces exactly which file calls which file, at which line, for every one of the 19 steps in the interactive walkthrough. The **Create Activity** flow (Step 4) is covered in the most detail a
+         s the flagship example, per request — Update and Delete follow the identical path with only the differences called out.
+       4
+       5 ## The complete file inventory for this feature
+       6
+       7 Only these files were touched to build the whole thing:
+       8
+       9 **`rcx-activity-history-rest` (AHR):**
+      10 | File | Role |
+     … +285 lines (ctrl+o to expand)
+
+● Created: Documents/Hookdeck_15072026/202607160544_code-level-flow-trace-all-19-steps.md
+
+  Summary of what's in it:
+
+  - File inventory — the complete, short list of every file touched by this feature (5 in AHR, 3 in bp-middleware), so you know the full blast radius at a glance.
+  - The Create flow (Step 4), traced hop-by-hop — 7 hops from HTTP request to bp-middleware's response, each with the exact file, line numbers, and real code excerpts: RcxActivityRestEndpoint.createActivity() →
+  forwardActivityMutationToOutpostIfConfigured() → hookUrlForTopic() → OutpostTenantProvisioningService.ensureProvisioned() (which itself calls ensureTenant() → listDestinations() → registerDestination(), each a
+  real HTTP call to Outpost) → OutpostPublisherService.publish() → Outpost's own routing/signing (black box, clearly marked as such) → OutpostHooksController.handleHook() → verifySignature().
+  - Update and Delete — a table showing they're the identical 7 hops, with only 3 concrete differences (which method, which topic constant, which eligibleForRetry value) pinpointed by file:line.
+  - The other 16 steps — each mapped to either "this is Outpost's own API, no our-code involved" (clearly labeled) or the exact line where our code participates — including the subtle ones like why Step 2 needs
+  an AHR restart (OutpostTenantProvisioningService.java:53, a plain in-memory Set) and why Step 15's secret sync is necessary (the secret Outpost returns at registerDestination line 174-182 is received and then
+  discarded — never stored in AHR).
+
+✻ Cooked for 2m 43s
+
+❯ Explain about rcx-outpost folder from rcx folder in md file                                                                                                                                                      
+
+● Explore(Research rcx-outpost folder structure and purpose)
+  ⎿  Backgrounded agent (↓ to manage · ctrl+o to expand)
+
+● I've kicked off research into the rcx-outpost folder structure and purpose. I'll write up the explainer doc once it reports back.
+
+✻ Waiting for 1 background agent to finish
+
+● Agent "Research rcx-outpost folder structure and purpose" finished · 2m 21s
+
+● Bash(date +%Y%m%d%H%M)
+  ⎿  202607160845
+
+● Write(~/Documents/Hookdeck_15072026/202607160845_rcx-outpost-folder-explained.md)
+  ⎿  Wrote 110 lines to ../../../Documents/Hookdeck_15072026/202607160845_rcx-outpost-folder-explained.md
+      2 # What is `rcx-outpost`? — A Guide to the Folder
+      3 `/home/agadili/rcx/rcx-outpost` is a checkout of **Outpost** (upstream project: `hookdeck/outpost`) — an open-source, self-hostable "outbound webhooks and event destinations" infrastructure servic
+        t:3333`.not something built in-house for RCX; it's the third-party dependency this whole session's demo work (Activity CRUD → Outpost → bp-middleware) has been running against, at `http://localhos
+      4 
+      6 Written in Go, Apache-2.0 licensed, distributed as a binary or Docker image.
+      7 ## What it does, in one paragraph
+      9 Outpost is a piece of infrastructure you drop between "my backend has something to tell other systems about" and "those other systems." Instead of every service hand-rolling its own webhook sender
+         (with its own retry logic, signing, logging, and admin UI), you register **tenants** and their **destinations** with Outpost, **publish** events to it, and Outpost handles routing, signing, deliv
+        sion: AHR publishes `activity.created`/`updated`/`removed`, and Outpost delivered those to bp-middleware's hook endpoints, handled the retry when one was temporarily broken, and signed every paylo
+        ad.
+     … +129 lines (ctrl+o to expand)
+
+● Created: Documents/Hookdeck_15072026/202607160845_rcx-outpost-folder-explained.md
+
+  Covers:
+  - What it is — a self-hostable, open-source webhook/event-delivery infrastructure (hookdeck/outpost), not something built for RCX — it's the third-party engine everything this session has run on.
+  - Folder structure — every top-level directory (cmd/, internal/, docs/, examples/, sdks/, etc.) with what's in each.
+  - The 3 services (API/Delivery/Log) and what each needs to run (Redis, a message queue, Postgres/ClickHouse).
+  - Core domain model — Tenant/Destination/Event/Attempt/Topics, straight from internal/models/entities.go.
+  - REST API surface grouped by concern, matching what we've actually called all session.
+  - Destination types it supports beyond webhook (SQS, S3, Kinesis, Kafka, RabbitMQ, etc.) — and a note that a true multi-destination fan-out (the "Multiple Destinations" checklist item) would just be
+  registering a 4th destination with a different type, no code changes needed.
+  - What each examples/docker-compose/*.yml overlay file is actually for — clearing up which are real required infra (Postgres, RabbitMQ) vs. which are just local AWS stand-ins (compose-awssqs.yml,
+  compose-awss3.yml) vs. an unrelated demo (compose-publish-queues.yml).
+  - A closing table mapping every abstract Outpost concept directly to what it was in our actual demo (tenant = programId, destinations = the 3 hooks, etc.).
+
+✻ Crunched for 3m 49s
+
+❯ Share all Predefined Endpoints we have in Outpost Hook                                                                                                                                                           
+
+● Let me get the complete, detailed endpoint list directly from Outpost's OpenAPI spec.
+
+  Searched for 2 patterns (ctrl+o to expand)
+
+● Bash(sed -n '4764,4820p' /home/agadili/rcx/rcx-outpost/docs/apis/openapi.yaml)
+  ⎿    /publish:
+         post:
+           tags: [Publish]
+     … +54 lines (ctrl+o to expand)
+
+● Bash(python3 -c "import yaml; print('pyyaml OK')" 2>&1)
+  ⎿  pyyaml OK
+
+  Made 1 scratchpad edit +20 (ctrl+o to expand)
+
+● Bash(python3 /tmp/claude-1000/-home-agadili/1a7a1827-09fb-4104-b224-e9ebccd70f2d/scratchpad/extract_endpoints.py)
+  ⎿  GET|/healthz|Health Check|Health check endpoint that reports the status of all workers.|public
+     GET|/config|Get Managed Configuration|Returns managed Outpost configuration values.|none/inherited
+     PATCH|/config|Update Managed Configuration|Updates one or more managed Outpost configuration values. Null values clear the configuration and reverts to Outpost default behavior.|none/inherited
+     … +26 lines (ctrl+o to expand)
+
+● Bash(python3 -c "
+      import yaml…)
+  ⎿  top-level security: [{'AdminApiKey': []}, {'TenantJwt': []}]
+     securitySchemes: ['AdminApiKey', 'TenantJwt']
+     AdminApiKey -> {'type': 'http', 'scheme': 'bearer', 'description': 'Admin API Key configured via API_KEY environment variable.'}
+     … +4 lines (ctrl+o to expand)
+
+● That clarifies it — the default auth is "AdminApiKey OR TenantJwt" unless stated otherwise (matches exactly what we've used: Bearer rcx-local-dev-api-key-2026). Now let me write the complete reference doc.
+
+● Bash(date +%Y%m%d%H%M)
+  ⎿  202607160851
+
+● Write(~/Documents/Hookdeck_15072026/202607160851_outpost-predefined-endpoints-reference.md)
+  ⎿  Wrote 116 lines to ../../../Documents/Hookdeck_15072026/202607160851_outpost-predefined-endpoints-reference.md
+      2 # Outpost's Predefined API Endpoints — Full Reference
+      3 This is the complete, exact list of every REST endpoint Outpost itself exposes, extracted directly from its own OpenAPI spec at `/home/agadili/rcx/rcx-outpost/docs/apis/openapi.yaml` — not a summa
+        ry, the real thing (30 endpoints total). Base URL in this environment: `http://localhost:3333/api/v1`.
+      4 
+      5 These are **predefined by Outpost** — nothing here is code we wrote. Compare against `create-activity-hook`/`update-activity-hook`/`delete-activity-hook`, which are the opposite: custom endpoints 
+        *we* built in bp-middleware that Outpost calls *into*.
+      6 
+      7 ## Authentication, first
+      8
+      9 Every endpoint below defaults to accepting **either** of these (`Authorization: Bearer <token>`), unless a row explicitly says otherwise:
+     … +119 lines (ctrl+o to expand)
+
+● Created: Documents/Hookdeck_15072026/202607160851_outpost-predefined-endpoints-reference.md
+
+  All 30 predefined Outpost endpoints, extracted directly from its actual OpenAPI spec (not summarized from memory), grouped into 8 categories:
+
+  - Health & Config (3) — /healthz, /config (GET/PATCH)
+  - Tenants (4) — list, upsert, get, delete
+  - Portal & Tenant Auth (2) — both require AdminApiKey specifically, not just any tenant JWT
+  - Destinations (7) — list, create, get, update, delete, enable, disable
+  - Events (2)
+  - Attempts / delivery logs (4) — tenant-wide and destination-scoped variants
+  - Publish & Retry (2) — /publish requires AdminApiKey only; noted the idempotency behavior (409 on same id + different body) precisely
+  - Destination Types & Topics (3) — schema introspection endpoints
+  - Metrics (2)
+
+  Each row has method, path, summary, a real one-line description pulled from the spec, and the actual auth requirement (clarifying that everything defaults to "AdminApiKey OR TenantJwt" unless a row says
+  otherwise). Closed with a tally table showing exactly which of the 30 we've exercised this session vs. which remain untouched (GET /tenants list-all, /metrics/*, /destination-types, etc.) — useful if you want
+  to extend the demo further.
+
+✻ Baked for 1m 43s
+
+❯ share in the chat                                                                                                                                                                                                
+
+● Outpost's Predefined API Endpoints — Full Reference
+
+  Extracted directly from Outpost's own OpenAPI spec at /home/agadili/rcx/rcx-outpost/docs/apis/openapi.yaml (30 endpoints total). Base URL in this environment: http://localhost:3333/api/v1.
+
+  These are predefined by Outpost — nothing here is code we wrote. Compare against create-activity-hook/update-activity-hook/delete-activity-hook, which are the opposite: custom endpoints we built in
+  bp-middleware that Outpost calls into.
+
+  Authentication, first
+
+  Every endpoint below defaults to accepting either of these (Authorization: Bearer <token>), unless a row explicitly says otherwise:
+
+  ┌─────────────┬──────────────────────────────────────────────────────────────────────────────────────────┬───────────────────────────────────────────────────────────────────────────────────────────────────┐
+  │   Scheme    │                                        What it is                                        │                                     Example from this session                                     │
+  ├─────────────┼──────────────────────────────────────────────────────────────────────────────────────────┼───────────────────────────────────────────────────────────────────────────────────────────────────┤
+  │ AdminApiKey │ A single static bearer token, configured via the API_KEY env var on the Outpost server   │ Bearer rcx-local-dev-api-key-2026 — what every one of our curl commands has used                  │
+  │             │ itself                                                                                   │                                                                                                   │
+  ├─────────────┼──────────────────────────────────────────────────────────────────────────────────────────┼───────────────────────────────────────────────────────────────────────────────────────────────────┤
+  │ TenantJwt   │ A per-tenant JWT, HS256-signed, valid 24 hours, claims iss:"outpost", sub:<tenant_id>,   │ The token embedded in the portal redirect_url we generated — decode it and you'll see exactly     │
+  │             │ iat, exp                                                                                 │ this shape                                                                                        │
+  └─────────────┴──────────────────────────────────────────────────────────────────────────────────────────┴───────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+  A few endpoints (marked below) require AdminApiKey specifically — a tenant's own JWT isn't enough for those.
+
+  ---
+  Health & Config
+
+  ┌────────┬──────────┬──────────────────────────────┬────────────────────────────────────────────────────────────────────────────────┬─────────────────┐
+  │ Method │   Path   │           Summary            │                                  What it does                                  │      Auth       │
+  ├────────┼──────────┼──────────────────────────────┼────────────────────────────────────────────────────────────────────────────────┼─────────────────┤
+  │ GET    │ /healthz │ Health Check                 │ Reports the status of all workers (http-server, retrymq-consumer, etc.)        │ public, no auth │
+  ├────────┼──────────┼──────────────────────────────┼────────────────────────────────────────────────────────────────────────────────┼─────────────────┤
+  │ GET    │ /config  │ Get Managed Configuration    │ Returns managed Outpost configuration values                                   │ default         │
+  ├────────┼──────────┼──────────────────────────────┼────────────────────────────────────────────────────────────────────────────────┼─────────────────┤
+  │ PATCH  │ /config  │ Update Managed Configuration │ Updates config values; setting a value to null reverts it to Outpost's default │ default         │
+  └────────┴──────────┴──────────────────────────────┴────────────────────────────────────────────────────────────────────────────────┴─────────────────┘
+
+  Tenants
+
+  ┌────────┬──────────────────────┬───────────────────┬──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┬─────────┐
+  │ Method │         Path         │      Summary      │                                                                 What it does                                                                 │  Auth   │
+  ├────────┼──────────────────────┼───────────────────┼──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┼─────────┤
+  │ GET    │ /tenants             │ List Tenants      │ Cursor-paginated list of all tenants                                                                                                         │ default │
+  ├────────┼──────────────────────┼───────────────────┼──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┼─────────┤
+  │ PUT    │ /tenants/{tenant_id} │ Create or Update  │ Idempotent upsert — creates the tenant if new, no-ops if it already exists. Required before any destination can be attached. This is what    │ default │
+  │        │                      │ Tenant            │ OutpostTenantProvisioningService.ensureTenant() calls.                                                                                       │         │
+  ├────────┼──────────────────────┼───────────────────┼──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┼─────────┤
+  │ GET    │ /tenants/{tenant_id} │ Get Tenant        │ Fetch one tenant's details (destinations_count, topics, timestamps) — what we used repeatedly to prove the "before" 404 state                │ default │
+  ├────────┼──────────────────────┼───────────────────┼──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┼─────────┤
+  │ DELETE │ /tenants/{tenant_id} │ Delete Tenant     │ Deletes the tenant and all its destinations in one call — what we used to reset for a clean demo run                                         │ default │
+  └────────┴──────────────────────┴───────────────────┴──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┴─────────┘
+
+  Portal & Tenant Auth
+
+  ┌────────┬─────────────────────────────┬─────────────────────────┬────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┬──────────────────┐
+  │ Method │            Path             │         Summary         │                                                      What it does                                                      │       Auth       │
+  ├────────┼─────────────────────────────┼─────────────────────────┼────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┼──────────────────┤
+  │ GET    │ /tenants/{tenant_id}/portal │ Get Portal Redirect URL │ Returns a URL containing a fresh TenantJwt, for handing a customer a self-service dashboard link                       │ AdminApiKey only │
+  ├────────┼─────────────────────────────┼─────────────────────────┼────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┼──────────────────┤
+  │ GET    │ /tenants/{tenant_id}/token  │ Get Tenant JWT Token    │ Returns a raw TenantJwt for that tenant, for making authenticated calls from a browser/frontend on the tenant's behalf │ AdminApiKey only │
+  └────────┴─────────────────────────────┴─────────────────────────┴────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┴──────────────────┘
+
+  Destinations
+
+  ┌────────┬────────────────────────────────────────────────────────────┬────────────────┬───────────────────────────────────────────────────────────────────────────────────────────────────────────┬─────────┐
+  │ Method │                            Path                            │    Summary     │                                               What it does                                                │  Auth   │
+  ├────────┼────────────────────────────────────────────────────────────┼────────────────┼───────────────────────────────────────────────────────────────────────────────────────────────────────────┼─────────┤
+  │ GET    │ /tenants/{tenant_id}/destinations                          │ List           │ All destinations for a tenant — not paginated (returns everything at once)                                │ default │
+  │        │                                                            │ Destinations   │                                                                                                           │         │
+  ├────────┼────────────────────────────────────────────────────────────┼────────────────┼───────────────────────────────────────────────────────────────────────────────────────────────────────────┼─────────┤
+  │        │                                                            │ Create         │ Registers a new destination; request body shape depends on type (webhook needs config.url, SQS needs      │         │
+  │ POST   │ /tenants/{tenant_id}/destinations                          │ Destination    │ queue ARN, etc.). Response includes the generated id and credentials.secret — this is the one and only    │ default │
+  │        │                                                            │                │ time the secret is returned.                                                                              │         │
+  ├────────┼────────────────────────────────────────────────────────────┼────────────────┼───────────────────────────────────────────────────────────────────────────────────────────────────────────┼─────────┤
+  │ GET    │ /tenants/{tenant_id}/destinations/{destination_id}         │ Get            │ Fetch one destination's full details, including its secret                                                │ default │
+  │        │                                                            │ Destination    │                                                                                                           │         │
+  ├────────┼────────────────────────────────────────────────────────────┼────────────────┼───────────────────────────────────────────────────────────────────────────────────────────────────────────┼─────────┤
+  │ PATCH  │ /tenants/{tenant_id}/destinations/{destination_id}         │ Update         │ Partial update (we used this to break/fix the URL for the retry demo). type itself can never be changed.  │ default │
+  │        │                                                            │ Destination    │                                                                                                           │         │
+  ├────────┼────────────────────────────────────────────────────────────┼────────────────┼───────────────────────────────────────────────────────────────────────────────────────────────────────────┼─────────┤
+  │ DELETE │ /tenants/{tenant_id}/destinations/{destination_id}         │ Delete         │ Removes a single destination                                                                              │ default │
+  │        │                                                            │ Destination    │                                                                                                           │         │
+  ├────────┼────────────────────────────────────────────────────────────┼────────────────┼───────────────────────────────────────────────────────────────────────────────────────────────────────────┼─────────┤
+  │ PUT    │ /tenants/{tenant_id}/destinations/{destination_id}/enable  │ Enable         │ Re-activates a disabled destination                                                                       │ default │
+  │        │                                                            │ Destination    │                                                                                                           │         │
+  ├────────┼────────────────────────────────────────────────────────────┼────────────────┼───────────────────────────────────────────────────────────────────────────────────────────────────────────┼─────────┤
+  │ PUT    │ /tenants/{tenant_id}/destinations/{destination_id}/disable │ Disable        │ Pauses delivery to a destination without deleting its config/secret                                       │ default │
+  │        │                                                            │ Destination    │                                                                                                           │         │
+  └────────┴────────────────────────────────────────────────────────────┴────────────────┴───────────────────────────────────────────────────────────────────────────────────────────────────────────┴─────────┘
+
+  Events
+
+  ┌────────┬────────────────────┬─────────────┬───────────────────────────────────────────────────────────────────────────────────┬─────────┐
+  │ Method │        Path        │   Summary   │                                   What it does                                    │  Auth   │
+  ├────────┼────────────────────┼─────────────┼───────────────────────────────────────────────────────────────────────────────────┼─────────┤
+  │ GET    │ /events            │ List Events │ List published events across a tenant                                             │ default │
+  ├────────┼────────────────────┼─────────────┼───────────────────────────────────────────────────────────────────────────────────┼─────────┤
+  │ GET    │ /events/{event_id} │ Get Event   │ Fetch one event's details (topic, data, eligible_for_retry, matched destinations) │ default │
+  └────────┴────────────────────┴─────────────┴───────────────────────────────────────────────────────────────────────────────────┴─────────┘
+
+  Attempts (delivery logs)
+
+  ┌────────┬──────────────────────────────────────────────────────────────────────────┬───────────────────────────┬──────────────────────────────────────────────────────────────────────────────────┬─────────┐
+  │ Method │                                   Path                                   │          Summary          │                                   What it does                                   │  Auth   │
+  ├────────┼──────────────────────────────────────────────────────────────────────────┼───────────────────────────┼──────────────────────────────────────────────────────────────────────────────────┼─────────┤
+  │ GET    │ /attempts                                                                │ List Attempts             │ Paginated list of delivery attempts, tenant-wide                                 │ default │
+  ├────────┼──────────────────────────────────────────────────────────────────────────┼───────────────────────────┼──────────────────────────────────────────────────────────────────────────────────┼─────────┤
+  │ GET    │ /attempts/{attempt_id}                                                   │ Get Attempt               │ One attempt's full detail                                                        │ default │
+  ├────────┼──────────────────────────────────────────────────────────────────────────┼───────────────────────────┼──────────────────────────────────────────────────────────────────────────────────┼─────────┤
+  │ GET    │ /tenants/{tenant_id}/destinations/{destination_id}/attempts              │ List Destination Attempts │ Attempts scoped to one destination — what we used to prove retry failure/success │ default │
+  ├────────┼──────────────────────────────────────────────────────────────────────────┼───────────────────────────┼──────────────────────────────────────────────────────────────────────────────────┼─────────┤
+  │ GET    │ /tenants/{tenant_id}/destinations/{destination_id}/attempts/{attempt_id} │ Get Destination Attempt   │ One attempt, scoped to a specific destination                                    │ default │
+  └────────┴──────────────────────────────────────────────────────────────────────────┴───────────────────────────┴──────────────────────────────────────────────────────────────────────────────────┴─────────┘
+
+  Publish & Retry — the two write-heavy endpoints we used most
+
+  ┌────────┬──────────┬──────────────┬─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┬───────────────┐
+  │ Method │   Path   │   Summary    │                                                                      What it does                                                                       │     Auth      │
+  ├────────┼──────────┼──────────────┼─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┼───────────────┤
+  │        │          │ Publish      │ Publishes an event to a topic; Outpost matches it against every destination subscribed to that topic and queues delivery to each. Returns 202 with {id, │ AdminApiKey   │
+  │ POST   │ /publish │ Event        │  duplicate, destination_ids}. Pass your own id for idempotency — same id twice → second call returns duplicate:true and is not redelivered (409 if you  │ only          │
+  │        │          │              │ re-POST a different body under the same id).                                                                                                            │               │
+  ├────────┼──────────┼──────────────┼─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┼───────────────┤
+  │        │          │ Retry Event  │ Forces an immediate redelivery attempt of a specific event to a specific destination, bypassing the automatic backoff schedule. The event must exist    │               │
+  │ POST   │ /retry   │ Delivery     │ and the destination must be enabled and subscribed to that event's topic. With a TenantJwt, only that tenant's own events can be retried; AdminApiKey   │ default       │
+  │        │          │              │ can retry across any tenant.                                                                                                                            │               │
+  └────────┴──────────┴──────────────┴─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┴───────────────┘
+
+  Destination Types & Topics (metadata/introspection)
+
+  ┌────────┬───────────────────────────┬───────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┬─────────┐
+  │ Method │           Path            │        Summary        │                                                            What it does                                                             │  Auth   │
+  ├────────┼───────────────────────────┼───────────────────────┼─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┼─────────┤
+  │ GET    │ /destination-types        │ List Destination Type │ JSON-schema for every supported destination type's config shape (webhook, aws_sqs, aws_s3, kafka, etc.) — useful for building a     │ default │
+  │        │                           │  Schemas              │ dynamic "add destination" form                                                                                                      │         │
+  ├────────┼───────────────────────────┼───────────────────────┼─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┼─────────┤
+  │ GET    │ /destination-types/{type} │ Get Destination Type  │ Same, for one specific type                                                                                                         │ default │
+  │        │                           │ Schema                │                                                                                                                                     │         │
+  ├────────┼───────────────────────────┼───────────────────────┼─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┼─────────┤
+  │ GET    │ /topics                   │ List Available Topics │ The full list of topics this Outpost instance is configured with (the TOPICS env var) — this is where                               │ default │
+  │        │                           │                       │ activity.created/activity.updated/activity.removed show up alongside fastlink.*, member.*, etc.                                     │         │
+  └────────┴───────────────────────────┴───────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┴─────────┘
+
+  Metrics
+
+  ├────────┼──────────────────────┼───────────────────┼──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┼─────────┤
+  │ DELETE │ /tenants/{tenant_id} │ Delete Tenant     │ Deletes the tenant and all its destinations in one call — what we used to reset for a clean demo run                                         │ default │
+  └────────┴──────────────────────┴───────────────────┴──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┴─────────┘
+
+  Portal & Tenant Auth
+
+  ┌────────┬─────────────────────────────┬─────────────────────────┬────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┬──────────────────┐
+  │ Method │            Path             │         Summary         │                                                      What it does                                                      │       Auth       │
+  ├────────┼─────────────────────────────┼─────────────────────────┼────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┼──────────────────┤
+  │ GET    │ /tenants/{tenant_id}/portal │ Get Portal Redirect URL │ Returns a URL containing a fresh TenantJwt, for handing a customer a self-service dashboard link                       │ AdminApiKey only │
+  ├────────┼─────────────────────────────┼─────────────────────────┼────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┼──────────────────┤
+  │ GET    │ /tenants/{tenant_id}/token  │ Get Tenant JWT Token    │ Returns a raw TenantJwt for that tenant, for making authenticated calls from a browser/frontend on the tenant's behalf │ AdminApiKey only │
+  └────────┴─────────────────────────────┴─────────────────────────┴────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┴──────────────────┘
+
+  Destinations
+
+  ┌────────┬────────────────────────────────────────────────────────────┬────────────────┬───────────────────────────────────────────────────────────────────────────────────────────────────────────┬─────────┐
+  │ Method │                            Path                            │    Summary     │                                               What it does                                                │  Auth   │
+  ├────────┼────────────────────────────────────────────────────────────┼────────────────┼───────────────────────────────────────────────────────────────────────────────────────────────────────────┼─────────┤
+  │ GET    │ /tenants/{tenant_id}/destinations                          │ List           │ All destinations for a tenant — not paginated (returns everything at once)                                │ default │
+  │        │                                                            │ Destinations   │                                                                                                           │         │
+  ├────────┼────────────────────────────────────────────────────────────┼────────────────┼───────────────────────────────────────────────────────────────────────────────────────────────────────────┼─────────┤
+  │        │                                                            │ Create         │ Registers a new destination; request body shape depends on type (webhook needs config.url, SQS needs      │         │
+  │ POST   │ /tenants/{tenant_id}/destinations                          │ Destination    │ queue ARN, etc.). Response includes the generated id and credentials.secret — this is the one and only    │ default │
+  │        │                                                            │                │ time the secret is returned.                                                                              │         │
+  ├────────┼────────────────────────────────────────────────────────────┼────────────────┼───────────────────────────────────────────────────────────────────────────────────────────────────────────┼─────────┤
+  │ GET    │ /tenants/{tenant_id}/destinations/{destination_id}         │ Get            │ Fetch one destination's full details, including its secret                                                │ default │
+  │        │                                                            │ Destination    │                                                                                                           │         │
+  ├────────┼────────────────────────────────────────────────────────────┼────────────────┼───────────────────────────────────────────────────────────────────────────────────────────────────────────┼─────────┤
+  │ PATCH  │ /tenants/{tenant_id}/destinations/{destination_id}         │ Update         │ Partial update (we used this to break/fix the URL for the retry demo). type itself can never be changed.  │ default │
+  │        │                                                            │ Destination    │                                                                                                           │         │
+  ├────────┼────────────────────────────────────────────────────────────┼────────────────┼───────────────────────────────────────────────────────────────────────────────────────────────────────────┼─────────┤
+  │ DELETE │ /tenants/{tenant_id}/destinations/{destination_id}         │ Delete         │ Removes a single destination                                                                              │ default │
+  │        │                                                            │ Destination    │                                                                                                           │         │
+  ├────────┼────────────────────────────────────────────────────────────┼────────────────┼───────────────────────────────────────────────────────────────────────────────────────────────────────────┼─────────┤
+  │ PUT    │ /tenants/{tenant_id}/destinations/{destination_id}/enable  │ Enable         │ Re-activates a disabled destination                                                                       │ default │
+  │        │                                                            │ Destination    │                                                                                                           │         │
+  ├────────┼────────────────────────────────────────────────────────────┼────────────────┼───────────────────────────────────────────────────────────────────────────────────────────────────────────┼─────────┤
+  │ PUT    │ /tenants/{tenant_id}/destinations/{destination_id}/disable │ Disable        │ Pauses delivery to a destination without deleting its config/secret                                       │ default │
+  │        │                                                            │ Destination    │                                                                                                           │         │
+  └────────┴────────────────────────────────────────────────────────────┴────────────────┴───────────────────────────────────────────────────────────────────────────────────────────────────────────┴─────────┘
+
+  Events
+
+  ┌────────┬────────────────────┬─────────────┬───────────────────────────────────────────────────────────────────────────────────┬─────────┐
+  │ Method │        Path        │   Summary   │                                   What it does                                    │  Auth   │
+  ├────────┼────────────────────┼─────────────┼───────────────────────────────────────────────────────────────────────────────────┼─────────┤
+  │ GET    │ /events            │ List Events │ List published events across a tenant                                             │ default │
+  ├────────┼────────────────────┼─────────────┼───────────────────────────────────────────────────────────────────────────────────┼─────────┤
+  │ GET    │ /events/{event_id} │ Get Event   │ Fetch one event's details (topic, data, eligible_for_retry, matched destinations) │ default │
+  └────────┴────────────────────┴─────────────┴───────────────────────────────────────────────────────────────────────────────────┴─────────┘
+
+  Attempts (delivery logs)
+
+  ┌────────┬──────────────────────────────────────────────────────────────────────────┬───────────────────────────┬──────────────────────────────────────────────────────────────────────────────────┬─────────┐
+  │ Method │                                   Path                                   │          Summary          │                                   What it does                                   │  Auth   │
+  ├────────┼──────────────────────────────────────────────────────────────────────────┼───────────────────────────┼──────────────────────────────────────────────────────────────────────────────────┼─────────┤
+  │ GET    │ /attempts                                                                │ List Attempts             │ Paginated list of delivery attempts, tenant-wide                                 │ default │
+  ├────────┼──────────────────────────────────────────────────────────────────────────┼───────────────────────────┼──────────────────────────────────────────────────────────────────────────────────┼─────────┤
+  │ GET    │ /attempts/{attempt_id}                                                   │ Get Attempt               │ One attempt's full detail                                                        │ default │
+  ├────────┼──────────────────────────────────────────────────────────────────────────┼───────────────────────────┼──────────────────────────────────────────────────────────────────────────────────┼─────────┤
+  │ GET    │ /tenants/{tenant_id}/destinations/{destination_id}/attempts              │ List Destination Attempts │ Attempts scoped to one destination — what we used to prove retry failure/success │ default │
+  ├────────┼──────────────────────────────────────────────────────────────────────────┼───────────────────────────┼──────────────────────────────────────────────────────────────────────────────────┼─────────┤
+  │ GET    │ /tenants/{tenant_id}/destinations/{destination_id}/attempts/{attempt_id} │ Get Destination Attempt   │ One attempt, scoped to a specific destination                                    │ default │
+  └────────┴──────────────────────────────────────────────────────────────────────────┴───────────────────────────┴──────────────────────────────────────────────────────────────────────────────────┴─────────┘
+
+  Publish & Retry — the two write-heavy endpoints we used most
+
+  ┌────────┬──────────┬──────────────┬─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┬───────────────┐
+  │ Method │   Path   │   Summary    │                                                                      What it does                                                                       │     Auth      │
+  ├────────┼──────────┼──────────────┼─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┼───────────────┤
+  │        │          │ Publish      │ Publishes an event to a topic; Outpost matches it against every destination subscribed to that topic and queues delivery to each. Returns 202 with {id, │ AdminApiKey   │
+  │ POST   │ /publish │ Event        │  duplicate, destination_ids}. Pass your own id for idempotency — same id twice → second call returns duplicate:true and is not redelivered (409 if you  │ only          │
+  │        │          │              │ re-POST a different body under the same id).                                                                                                            │               │
+  ├────────┼──────────┼──────────────┼─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┼───────────────┤
+  │        │          │ Retry Event  │ Forces an immediate redelivery attempt of a specific event to a specific destination, bypassing the automatic backoff schedule. The event must exist    │               │
+  │ POST   │ /retry   │ Delivery     │ and the destination must be enabled and subscribed to that event's topic. With a TenantJwt, only that tenant's own events can be retried; AdminApiKey   │ default       │
+  │        │          │              │ can retry across any tenant.                                                                                                                            │               │
+  └────────┴──────────┴──────────────┴─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┴───────────────┘
+
+  Destination Types & Topics (metadata/introspection)
+
+  ┌────────┬───────────────────────────┬───────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┬─────────┐
+  │ Method │           Path            │        Summary        │                                                            What it does                                                             │  Auth   │
+  ├────────┼───────────────────────────┼───────────────────────┼─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┼─────────┤
+  │ GET    │ /destination-types        │ List Destination Type │ JSON-schema for every supported destination type's config shape (webhook, aws_sqs, aws_s3, kafka, etc.) — useful for building a     │ default │
+  │        │                           │  Schemas              │ dynamic "add destination" form                                                                                                      │         │
+  ├────────┼───────────────────────────┼───────────────────────┼─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┼─────────┤
+  │ GET    │ /destination-types/{type} │ Get Destination Type  │ Same, for one specific type                                                                                                         │ default │
+  │        │                           │ Schema                │                                                                                                                                     │         │
+  ├────────┼───────────────────────────┼───────────────────────┼─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┼─────────┤
+  │ GET    │ /topics                   │ List Available Topics │ The full list of topics this Outpost instance is configured with (the TOPICS env var) — this is where                               │ default │
+  │        │                           │                       │ activity.created/activity.updated/activity.removed show up alongside fastlink.*, member.*, etc.                                     │         │
+  └────────┴───────────────────────────┴───────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┴─────────┘
+
+  Metrics
+
+  ┌────────┬───────────────────┬─────────────────────┬──────────────────────────────────────────────────────────────────────┬─────────┐
+  │ Method │       Path        │       Summary       │                             What it does                             │  Auth   │
+  ├────────┼───────────────────┼─────────────────────┼──────────────────────────────────────────────────────────────────────┼─────────┤
+  │ GET    │ /metrics/events   │ Get Event Metrics   │ Aggregated publish counts, with time-bucketing (granularity param)   │ default │
+  ├────────┼───────────────────┼─────────────────────┼──────────────────────────────────────────────────────────────────────┼─────────┤
+  │ GET    │ /metrics/attempts │ Get Attempt Metrics │ Aggregated delivery-attempt counts/success-rate, with time-bucketing │ default │
+  └────────┴───────────────────┴─────────────────────┴──────────────────────────────────────────────────────────────────────┴─────────┘
+
+  ---
+  Quick tally
+
+  30 endpoints total across 8 groups: Health/Config (3), Tenants (4), Portal/Auth (2), Destinations (7), Events (2), Attempts (4), Publish/Retry (2), Destination Types/Topics (3), Metrics (2).
+
+  What we've actually exercised this session, vs. what's still untouched
+
+  ┌──────────────────────────────────────────────────────────────────────────┬────────────────────────────────────────────────────────────────────────────────────────────┐
+  │                                   Used                                   │                                        Not yet used                                        │
+  ├──────────────────────────────────────────────────────────────────────────┼────────────────────────────────────────────────────────────────────────────────────────────┤
+  │ PUT /tenants/{id} (via ensureTenant)                                     │ GET /tenants (list-all)                                                                    │
+  ├──────────────────────────────────────────────────────────────────────────┼────────────────────────────────────────────────────────────────────────────────────────────┤
+  │ GET /tenants/{id}                                                        │ PATCH /config, GET /config                                                                 │
+  ├──────────────────────────────────────────────────────────────────────────┼────────────────────────────────────────────────────────────────────────────────────────────┤
+  │ DELETE /tenants/{id}                                                     │ GET /events, GET /events/{id}                                                              │
+  ├──────────────────────────────────────────────────────────────────────────┼────────────────────────────────────────────────────────────────────────────────────────────┤
+  │ GET /tenants/{id}/destinations                                           │ GET /attempts (tenant-wide, non-destination-scoped)                                        │
+  ├──────────────────────────────────────────────────────────────────────────┼────────────────────────────────────────────────────────────────────────────────────────────┤
+  │ POST /tenants/{id}/destinations (via registerDestination)                │ GET /attempts/{id}                                                                         │
+  ├──────────────────────────────────────────────────────────────────────────┼────────────────────────────────────────────────────────────────────────────────────────────┤
+  │ GET /tenants/{id}/destinations/{id}                                      │ PUT .../enable, PUT .../disable (demoed only in yesterday's earlier session, not this one) │
+  ├──────────────────────────────────────────────────────────────────────────┼────────────────────────────────────────────────────────────────────────────────────────────┤
+  │ PATCH /tenants/{id}/destinations/{id}                                    │ DELETE /tenants/{id}/destinations/{id}                                                     │
+  ├──────────────────────────────────────────────────────────────────────────┼────────────────────────────────────────────────────────────────────────────────────────────┤
+  │ GET /tenants/{id}/destinations/{id}/attempts                             │ GET /destination-types, GET /destination-types/{type}                                      │
+  ├──────────────────────────────────────────────────────────────────────────┼────────────────────────────────────────────────────────────────────────────────────────────┤
+  │ POST /publish                                                            │ GET /metrics/events, GET /metrics/attempts                                                 │
+  ├──────────────────────────────────────────────────────────────────────────┼────────────────────────────────────────────────────────────────────────────────────────────┤
+  │ POST /retry                                                              │                                                                                            │
+  ├──────────────────────────────────────────────────────────────────────────┼────────────────────────────────────────────────────────────────────────────────────────────┤
+  │ GET /tenants/{id}/portal                                                 │                                                                                            │
+  ├──────────────────────────────────────────────────────────────────────────┼────────────────────────────────────────────────────────────────────────────────────────────┤
+  │ GET /healthz                                                             │                                                                                            │
+  ├──────────────────────────────────────────────────────────────────────────┼────────────────────────────────────────────────────────────────────────────────────────────┤
+  │ GET /topics (implicitly, via the AHR/bp-middleware TOPICS env var setup) │                                                                                            │
+  └──────────────────────────────────────────────────────────────────────────┴────────────────────────────────────────────────────────────────────────────────────────────┘
+
+  (Same content is also saved as a file: Documents/Hookdeck_15072026/202607160851_outpost-predefined-endpoints-reference.md)
+
+✻ Cooked for 30s
+
+❯ do we need .env from rcx/rcx-outpost/examples/docker-compose/.env file topics for this CreateActivity/UpdateActivity/DeleteActivity 19 steps demo?                                                               
+
+● Let me verify exactly how that .env file's TOPICS variable is wired into Outpost before answering precisely.
+
+  Searched for 1 pattern (ctrl+o to expand)
+
+● Bash(grep -n "env_file\|\.env" /home/agadili/rcx/rcx-outpost/examples/docker-compose/compose.yml
+      echo "--- actual running api container env ---"…)
+  ⎿  6:    env_file: .env
+     14:    env_file: .env
+     29:    env_file: .env
+     … +2 lines (ctrl+o to expand)
+
+● Let me check what Outpost actually reports as configured right now (the real source of truth), since the running containers might predate this .env file's current content.
+
+● Bash(curl -sS http://localhost:3333/api/v1/topics -H "Authorization: Bearer rcx-local-dev-api-key-2026"; echo)
+  ⎿  [
+       "member.created",
+       "member.updated",
+     … +11 lines (ctrl+o to expand)
+
+● Yes — required, and it's already correctly set.
+
+  Here's the full picture:
+
+  Why it's needed: Outpost validates every destination's topic subscription and every published event's topic against a platform-level allow-list (internal/models/entities.go's Topics.Validate()). If a topic
+  isn't on that list, both of these calls fail with 422 {"message":"validation error","data":["topic is invalid"]}:
+  - POST /tenants/{id}/destinations (AHR's registerDestination() — Hop 4 in the create-hook doc) — would fail to register create-activity-hook/update-activity-hook/delete-activity-hook
+  - POST /publish (AHR's OutpostPublisherService.publish() — Hop 5) — would fail to publish activity.created/updated/removed
+
+  So without activity.created,activity.updated,activity.removed present in that list, every one of the 19 steps involving Create/Update/Delete would break at exactly this validation point.
+
+  Current state — confirmed live, not just from the file:
+  curl -sS http://localhost:3333/api/v1/topics -H "Authorization: Bearer rcx-local-dev-api-key-2026"
+  ["member.created","member.updated","activity.recorded","redemption.recorded","member.merged","activity.created","activity.updated","activity.removed","fastlink.viewed","fastlink.created","fastlink.updated","fa
+  stlink.removed"]
+  All three are already there. You don't need to change anything for the demo to keep working as-is.
+
+  One operational nuance worth knowing, though: compose.yml loads this file via env_file: .env for the api/delivery/log/migrate services — but that's read only at container creation, not on every docker restart.
+  I confirmed this by checking docker exec outpost-example-api-1 env — TOPICS isn't actually in the live container's environment variable list at all, even though the /topics API correctly reflects it. That
+  tells me the topics were loaded once (probably at initial container creation, or seeded into Postgres via the migrate/seed step) and have simply persisted in the database since — not that they're being freshly
+  read from .env on every restart.
+
+  Practical implication: if you ever add a new topic to .env (say, for a future 4th hook), a plain docker restart of the Outpost containers won't pick it up — you'd need docker compose -f compose.yml -f
+  compose-rabbitmq.yml -f compose-postgres.yml up -d (recreate) from that directory for the new value to actually take effect.
+
+✻ Baked for 1m 1s
+
+❯ where we are using in our example?                                                                                                                                                                               
+
+● Let's trace the exact three topic strings (activity.created/.updated/.removed) through every file that touches them.
+
+  Searched for 2 patterns (ctrl+o to expand)
+
+● Where these 3 topics actually appear, file by file
+
+  1. OutpostProperties.java:20-22 (AHR) — the source of truth. Plain Java field defaults, not overridden anywhere in application.yml:
+  private String activityCreatedTopic = "activity.created";
+  private String activityUpdatedTopic = "activity.updated";
+  private String activityRemovedTopic = "activity.removed";
+
+  2. RcxActivityRestEndpoint.java — 3 call sites, one per CRUD operation. This is where the actual string gets chosen per request:
+  // line 225, inside createActivity()
+  forwardActivityMutationToOutpostIfConfigured(outpostProperties.getActivityCreatedTopic(), savedActivity, true);
+
+  // line 262, inside updateActivity()
+  forwardActivityMutationToOutpostIfConfigured(outpostProperties.getActivityUpdatedTopic(), savedActivity, true);
+
+  // line 289, inside deleteActivity()
+  forwardActivityMutationToOutpostIfConfigured(outpostProperties.getActivityRemovedTopic(), existingActivity.get(), false);
+
+  3. RcxActivityRestEndpoint.java:341-352 — hookUrlForTopic() — the same string gets compared right back against those same 3 properties, to pick which of the 3 hook URLs to use:
+  if (topic.equals(outpostProperties.getActivityCreatedTopic())) { return outpostProperties.getCreateActivityHookUrl(); }
+  if (topic.equals(outpostProperties.getActivityUpdatedTopic())) { return outpostProperties.getUpdateActivityHookUrl(); }
+  if (topic.equals(outpostProperties.getActivityRemovedTopic())) { return outpostProperties.getDeleteActivityHookUrl(); }
+
+  4. OutpostTenantProvisioningService.registerDestination() (line 153-187) — the topic gets wrapped in a single-element list and sent as the actual JSON field Outpost stores against the destination:
+  body.put("topics", topics);   // e.g. ["activity.created"] — this is what shows up in GET /destinations
+
+  5. OutpostPublisherService.publish() (line ~32-38 area) — same string, sent as the event's own topic field:
+  body.put("topic", topic);     // "activity.created" — the field Outpost matches against destinations' subscriptions
+
+  6. Outpost's own validation (rcx-outpost/examples/docker-compose/.env's TOPICS var) — the allow-list these 3 strings must appear on, or steps 3-5 above all fail with 422. Covered in my last answer.
+
+  7. bp-middleware's OutpostHooksController.java:59,64,88 — the last stop. The string comes back as the X-Acme-Topic HTTP header on delivery, gets logged, and echoed into the ack response — but not used for any 
+  branching logic there, since which endpoint gets hit (create- vs update- vs delete-activity-hook) already determined which topic it must be.
+
+  So the string travels: AHR's config → chosen at the CRUD call site → compared to pick a URL → sent to Outpost twice (once to register, once to publish) → validated by Outpost against .env's allow-list → comes 
+  back as a header → logged by bp-middleware. Nowhere does bp-middleware itself hold or check these topic strings against anything — it's purely an AHR + Outpost concern.
+
+✻ Baked for 40s
+
+❯ but these are directly referring from java code right not from the rcx-outpost project.                                                                                                                          
+
+● Correct — good catch, and worth being precise about this distinction.
+
+  The Java code owns these string values. They're plain hardcoded field defaults in OutpostProperties.java:20-22 — no import, no dependency, no code-level reference to anything in rcx-outpost at all. AHR is a
+  completely separate Maven project; it doesn't compile against, link to, or read any file from the rcx-outpost Go codebase.
+
+  rcx-outpost is a separate running service we only talk to over HTTP. Its own copy of these same three strings lives independently in its .env's TOPICS variable (which Outpost loaded into its own
+  Postgres-backed config at container creation, per the retention behavior I found last time).
+
+  There is no synchronization mechanism between the two. They just happen to need the same literal string values for things to work — the same way a REST client and server need to agree on a JSON field name
+  without importing each other's code. It's an implicit contract, kept in sync purely by us (or whoever wrote both sides) typing the same string in two unrelated places:
+  - OutpostProperties.java:20 → "activity.created"
+  - rcx-outpost/.../. env's TOPICS → ...,activity.created,...
+
+  Proof this is a real, breakable contract and not some hidden coupling: if you changed OutpostProperties.java:20 to "activity.was.made" and rebuilt AHR, without touching Outpost's .env/config at all, every
+  Create call would immediately start failing with Outpost's 422 {"data":["topic is invalid"]} — because Outpost has never heard of that string and has no way to know AHR renamed it. That's the tell that
+  confirms there's no shared reference — just two independently-configured systems that must be kept manually consistent.
+

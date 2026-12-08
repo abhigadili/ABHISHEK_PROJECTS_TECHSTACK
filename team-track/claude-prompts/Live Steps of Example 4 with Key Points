@@ -1,0 +1,500 @@
+docker ps --filter name=rcx-webhook-receiver --format "{{.Names}}\t{{.Status}}"
+or
+docker ps
+docker logs rcx-webhook-receiver --tail 40
+
+ docker ps --format "table {{.ID}}\t{{.Names}}\t{{.Status}}"
+ 
+ 
+ 
+● Step 1 First we need to compile the project
+
+	cd /home/agadili/rcx/rcx-activity-history-rest
+
+	mvn -o -q compile
+
+
+● Step 2 of 16 — We need to bring up the local outpost techstack
+
+	cd /home/agadili/rcx/rcx-outpost/examples/docker-compose
+  	docker compose -f compose.yml -f compose-rabbitmq.yml -f compose-postgres.yml up -d
+  	docker start rcx-webhook-receiver
+  
+    
+● Step 3 of 16 — Verify Outpost is healthy and topics are loaded
+
+  What it proves: Outpost's web server and retry worker are both alive, and the three new topics we need (activity.created, activity.updated, activity.removed) are actually registered — not just assumed.
+
+  curl -sS http://localhost:3333/api/v1/healthz
+
+  curl -sS http://localhost:3333/api/v1/topics -H "Authorization: Bearer rcx-local-dev-api-key-2026"
+
+  Expect:
+  {"status":"healthy","workers":{"http-server":{"status":"healthy"},"retrymq-consumer":{"status":"healthy"}}}
+  ["member.created","member.updated","activity.recorded","redemption.recorded","member.merged","activity.created","activity.updated","activity.removed"]
+  
+  
+  
+
+● Step 4 of 16 — One-time setup: register the tenant (program) and destination
+
+  What it proves: Outpost now knows who to notify (the program) and where (a webhook URL) for the three activity topics.
+  
+  PROGRAM_ID="6fb2a1c39d4f2b0018e4a208"
+
+  curl -sS --request PUT "http://localhost:3333/api/v1/tenants/$PROGRAM_ID" -H "Authorization: Bearer rcx-local-dev-api-key-2026"
+
+  curl -sS "http://localhost:3333/api/v1/tenants/$PROGRAM_ID/destinations" \
+    -H "Content-Type: application/json" -H "Authorization: Bearer rcx-local-dev-api-key-2026" \
+    -d '{"type":"webhook","topics":["activity.created","activity.updated","activity.removed"],"config":{"url":"http://rcx-webhook-receiver:8000/from-activity-crud"}}' | python3 -m json.tool
+
+
+*** We need to store the above Destination ID and credentials.secret which we need in Step 9 and 13.
+
+
+
+● Step 5 of 16 — Run the full automated test suite (now against a real, running Outpost)
+
+	cd /home/agadili/rcx/rcx-activity-history-rest
+  	mvn -o test
+
+
+
+● Step 6 of 16 — Confirm real delivery: the receiver's side
+
+  What it proves: the three LIVE tests from Step 5 didn't just "pass" in an abstract sense — a real webhook, with a real signature, actually arrived for each of Create/Update/Delete.
+
+  docker logs rcx-webhook-receiver --tail 40 
+  
+  (or)
+  
+  docker logs rcx-webhook-receiver 2>&1 | grep "X-Acme-Topic:" | sort | uniq -c
+  
+Expect: three === Webhook received === blocks, with X-Acme-Topic showing activity.created, activity.updated, and activity.removed respectively, each with a X-Acme-Signature header and a JSON body matching what the endpoint built (activityId, memberId, type, status, value, currencyCode). we can Outpost topics here.
+
+
+
+
+● Step 7 of 16 — Confirm delivery via Outpost's own records (a second, independent source of truth)
+
+What it proves: it's not just the receiver claiming it got something — Outpost's own event and delivery-attempt logs agree independently.
+
+
+	PROGRAM_ID="6fb2a1c39d4f2b0018e4a208"
+	DEST_ID="<the destination id you saved in Step 4>"
+
+	curl -sS "http://localhost:3333/api/v1/tenants/$PROGRAM_ID/destinations/$DEST_ID/attempts" \
+	-H "Authorization: Bearer rcx-local-dev-api-key-2026"
+
+Expect: a models array with entries showing "status":"success","code":"200","attempt_number":1,"manual":false — one per delivered event.
+
+
+
+● Step 8 of 16 — Prove the off-by-default safety switch - *** We can ignore This 
+
+  What it proves: with Outpost disabled (the default in every real environment unless someone explicitly turns it on), the endpoints behave exactly as before — no crash, no hang, no webhook — because
+  outpostPublisherService.publish(...) is never even called.
+  
+  This one's already proven by the test suite itself — no new command needed. Open the test file and look at these two (of the 7 new tests):
+
+  grep -A3 "when Outpost is disabled" src/test/groovy/com/rcx/activity/rest/endpoint/RcxActivityRestEndpointSpec.groovy
+
+  Expect: you'll see assertions like 0 * outpostPublisherService.publish(*_) for createActivity, updateActivity, and deleteActivity — and these all passed as part of the 33/33 in Step 5. This is the "point to the code" moment in your demo: the safety property isn't a comment, it's an enforced test assertion.
+  
+  
+  
+
+● Step 9 of 16 — Demonstrate automatic retry: cause a real delivery failure
+
+  What it proves: if a destination is unreachable, Outpost retries the delivery on its own — no RCX code involved at all.
+
+  PROGRAM_ID="6fb2a1c39d4f2b0018e4a208"
+
+  # 1. Create a second destination pointing at a host that doesn't exist
+  
+  curl -sS "http://localhost:3333/api/v1/tenants/$PROGRAM_ID/destinations" \
+    -H "Content-Type: application/json" -H "Authorization: Bearer rcx-local-dev-api-key-2026" \
+    -d '{"type":"webhook","topics":["activity.updated"],"config":{"url":"http://host-does-not-exist.invalid:9999/nope"}}'
+  
+  Save this destination's id as FAIL_DEST_ID. 
+  *** FAIL_DEST_ID="a4f7846d-1960-4bcd-bcc8-04927b334f10"
+
+  # 2. Publish an activity.updated event (it'll match both your good destination and this broken one)
+  
+  curl -sS "http://localhost:3333/api/v1/publish" \
+    -H "Content-Type: application/json" -H "Authorization: Bearer rcx-local-dev-api-key-2026" \
+    -d '{"tenant_id":"'"$PROGRAM_ID"'","topic":"activity.updated","data":{"activityId":"retry-demo","status":"REDEEMED"}}'
+    
+  Save the returned id as EVENT_ID.
+  *** EVENT_ID="18971988-3eaa-4e74-9f65-84750cafd85d"
+
+  # 3. Wait ~10s (Outpost batches log writes), then check the failing destination's attempts
+  
+  curl -sS "http://localhost:3333/api/v1/tenants/$PROGRAM_ID/destinations/FAIL_DEST_ID/attempts" \
+    -H "Authorization: Bearer rcx-local-dev-api-key-2026"
+
+  Expect: "status":"failed","code":"network_error","attempt_number":1,"manual":false
+  
+  
+
+● Step 10 of 16 — Demonstrate manual retry (the feature specifically requested for this example)
+
+What it proves: after fixing a broken destination, you can force Outpost to retry that specific failed event right now — instead of waiting for the automatic backoff schedule.
+
+  PROGRAM_ID="6fb2a1c39d4f2b0018e4a208"
+  FAIL_DEST_ID="<the real destination id from Step 9>"
+  EVENT_ID="<the real event id from Step 9>"
+
+  # 1. Fix the destination's URL
+  curl -sS --request PATCH "http://localhost:3333/api/v1/tenants/$PROGRAM_ID/destinations/$FAIL_DEST_ID" \
+    -H "Content-Type: application/json" -H "Authorization: Bearer rcx-local-dev-api-key-2026" \
+    -d '{"config":{"url":"http://rcx-webhook-receiver:8000/from-activity-crud-recovered"}}'
+
+  # 2. Force an immediate manual retry — this is the key call
+  curl -sS "http://localhost:3333/api/v1/retry" \
+    -H "Content-Type: application/json" -H "Authorization: Bearer rcx-local-dev-api-key-2026" \
+    -d '{"event_id":"'"$EVENT_ID"'","destination_id":"'"$FAIL_DEST_ID"'"}'
+
+  # 3. Check the attempts log again
+  curl -sS "http://localhost:3333/api/v1/tenants/$PROGRAM_ID/destinations/$FAIL_DEST_ID/attempts" \
+    -H "Authorization: Bearer rcx-local-dev-api-key-2026"
+
+  Expect: the retry call returns {"success":true}, and the attempts log now shows two entries for the same event — the original attempt_number:1, status:failed, manual:false, and a new attempt_number:2, 
+  status:success, manual:true.
+  
+  
+  We may see  — Attempts 1–6 (manual:false, all network_error) are Outpost's automatic retry kicking in on its own, with growing gaps between them — 18:35:42 → 18:36:14 (32s later) → 18:37:16 (62s) → 18:39:18 (~2 min) →
+  18:43:20 (~4 min) → 18:51:22 (~8 min). That's classic exponential backoff — Outpost kept trying on a widening schedule the whole time we were talking through Steps 9–10 (confirming, asking questions, pasting
+  output back and forth took real minutes), and every one of those automatic attempts still failed because the destination was still pointed at the broken URL.
+
+  Attempt 7 (manual:true, status:success) is the one you triggered — right after you PATCHed the destination to the working URL and called /api/v1/retry, it succeeded immediately.
+
+  So this single event actually demonstrated both retry mechanisms back to back, for free: 6 automatic retries (all correctly failing against a still-broken URL) followed by your one manual retry (correctly
+  succeeding right after the fix)
+  
+  
+  
+
+
+● Step 11 of 16 — Demonstrate idempotent publish
+
+  What it proves: publishing the same event id twice is recognized as one event, not delivered twice.
+
+  PROGRAM_ID="6fb2a1c39d4f2b0018e4a208"
+
+  curl -sS "http://localhost:3333/api/v1/publish" \
+    -H "Content-Type: application/json" -H "Authorization: Bearer rcx-local-dev-api-key-2026" \
+    -d '{"id":"activity-crud-idempotency-demo","tenant_id":"'"$PROGRAM_ID"'","topic":"activity.created","data":{"activityId":"dup-test"}}'
+
+  # run the exact same command again
+  curl -sS "http://localhost:3333/api/v1/publish" \
+    -H "Content-Type: application/json" -H "Authorization: Bearer rcx-local-dev-api-key-2026" \
+    -d '{"id":"activity-crud-idempotency-demo","tenant_id":"'"$PROGRAM_ID"'","topic":"activity.created","data":{"activityId":"dup-test"}}'
+
+  Expect: first call returns "duplicate":false; the second, identical call returns "duplicate":true and doesn't re-deliver.
+
+
+
+  
+● Step 12 of 16 — Demonstrate disabling and re-enabling a destination
+
+  What it proves: you can pause delivery to one destination without deleting its config — publishing still succeeds, it just delivers to zero destinations while paused.
+
+  PROGRAM_ID="6fb2a1c39d4f2b0018e4a208"
+  GOOD_DEST_ID="<the destination id from Step 4>"
+
+  # 1. Disable it (note: Outpost rejects a FUTURE timestamp here — use current/past time)
+  curl -sS --request PATCH "http://localhost:3333/api/v1/tenants/$PROGRAM_ID/destinations/$GOOD_DEST_ID" \
+    -H "Content-Type: application/json" -H "Authorization: Bearer rcx-local-dev-api-key-2026" \
+    -d '{"disabled_at":"'"$(date -u +%Y-%m-%dT%H:%M:%SZ)"'"}'
+
+  # 2. Publish while disabled
+  curl -sS "http://localhost:3333/api/v1/publish" \
+    -H "Content-Type: application/json" -H "Authorization: Bearer rcx-local-dev-api-key-2026" \
+    -d '{"tenant_id":"'"$PROGRAM_ID"'","topic":"activity.created","data":{"activityId":"while-disabled-test"}}'
+
+  # 3. Re-enable it
+  curl -sS --request PATCH "http://localhost:3333/api/v1/tenants/$PROGRAM_ID/destinations/$GOOD_DEST_ID" \
+    -H "Content-Type: application/json" -H "Authorization: Bearer rcx-local-dev-api-key-2026" \
+    -d '{"disabled_at":null}'
+
+  Expect: step 2's publish returns 202 with "destination_ids":[] (accepted, delivered nowhere) — then after re-enabling, publishing the same way again shows the destination populated in destination_ids once
+  more.
+  
+  
+  
+
+If we see Destintion ids in the array, we can do below 
+
+
+● That's not a bug — it means your tenant has more than one destination subscribed to activity.created, and you only disabled one of them. The publish's response shows delivery went to
+  4b643211-59bb-4f10-a482-dfe600021547 — that's a different destination (the original one from Step 4, still active), not the 6d305839-... one you disabled. As long as even one other subscribed destination is
+  still enabled, destination_ids won't be empty.
+
+  Let's confirm and clean this up:
+
+  PROGRAM_ID="6fb2a1c39d4f2b0018e4a208"
+
+  curl -sS "http://localhost:3333/api/v1/tenants/$PROGRAM_ID/destinations" \
+    -H "Authorization: Bearer rcx-local-dev-api-key-2026"
+
+  This lists every destination on the tenant. Find every id whose topics array includes activity.created and is not already disabled_at. For a clean single-destination demo, disable all but one — or just re-run
+  the disable/publish/re-enable cycle using 4b643211-59bb-4f10-a482-dfe600021547 specifically, since that's the one actually receiving deliveries:
+
+  curl -sS --request PATCH "http://localhost:3333/api/v1/tenants/$PROGRAM_ID/destinations/4b643211-59bb-4f10-a482-dfe600021547" \
+    -H "Content-Type: application/json" -H "Authorization: Bearer rcx-local-dev-api-key-2026" \
+    -d '{"disabled_at":"'"$(date -u +%Y-%m-%dT%H:%M:%SZ)"'"}'
+
+  curl -sS "http://localhost:3333/api/v1/publish" \
+    -H "Content-Type: application/json" -H "Authorization: Bearer rcx-local-dev-api-key-2026" \
+    -d '{"tenant_id":"'"$PROGRAM_ID"'","topic":"activity.created","data":{"activityId":"while-disabled-retest"}}'
+
+  Expect: now with both activity.created destinations disabled, destination_ids should come back [].
+  
+  
+  
+  
+
+
+
+
+Step 13 of 16 — Verify the webhook signature independently
+
+  What it proves: the delivered webhook really came from this Outpost instance and wasn't forged — by recomputing the HMAC ourselves from the destination's secret and matching it against the X-Acme-Signature
+  header.
+
+  # Use a secret + body pair you actually have from your own receiver logs (docker logs rcx-webhook-receiver)
+  SECRET="<the whsec_... secret for destination 4b643211-... from Step 4>"
+  BODY='<paste the exact raw JSON body from one webhook you received>'
+
+  printf '%s' "$BODY" | openssl dgst -sha256 -hmac "$SECRET" | awk '{print $2}'
+
+  Expect: the hex digest this produces matches the v0=... value in that same webhook's X-Acme-Signature header, character for character.
+  
+  
+  
+
+HOW TO TEST THE STEP 13
+-------------------------------------------
+
+Step-by-step to get a matched pair:
+
+1. Get one delivery from your receiver logs:
+
+	docker logs rcx-webhook-receiver --tail 20
+
+	Find a block that looks like this (pick any recent one, e.g. an activity.created delivery):
+	
+	=== Webhook received ===
+	Path: /from-activity-crud
+	Header: X-Acme-Signature: v0=<some-hex-string>
+	Header: X-Acme-Topic: activity.created
+	Body (raw): {"activityId":"...","type":"accrual", ...}
+	
+	Copy the exact string after v0= (call it SIG), and copy the exact string after Body (raw):  (that's your BODY — copy it byte-for-byte, don't reformat/pretty-print it).
+
+2. Get the secret for whichever destination delivered it. Since we've been using destination 4b643211-59bb-4f10-a482-dfe600021547 throughout, fetch its current secret fresh (safest, in case it changed):
+
+	curl -sS "http://localhost:3333/api/v1/tenants/6fb2a1c39d4f2b0018e4a208/destinations/4b643211-59bb-4f10-a482-dfe600021547" \
+	-H "Authorization: Bearer rcx-local-dev-api-key-2026"
+
+	Copy the credentials.secret value (starts whsec_...) — that's your SECRET.
+
+3. Now run:
+	
+	printf '%s' "$BODY" | openssl dgst -sha256 -hmac "$SECRET" | awk '{print $2}'
+	
+	Compare the output to SIG from step 1 — they should be identical.
+
+
+
+● Step 14 of 16 — Generate a tenant self-service portal link
+
+  What it proves: a partner/program owner can be handed a pre-authenticated link to manage their own destinations — no custom RCX admin UI needed.
+
+  curl -sS "http://localhost:3333/api/v1/tenants/6fb2a1c39d4f2b0018e4a208/portal" \
+    -H "Authorization: Bearer rcx-local-dev-api-key-2026"
+
+  Expect: a JSON response with a redirect_url containing a JWT token — you can literally paste that URL into a browser to see the portal.
+  
+  
+  
+
+● Step 15 of 16 — Negative-case checks
+
+  What it proves: Outpost's error behavior for common misconfigurations is predictable — some things reject outright, some silently accept and just don't deliver.
+
+  # 1. Wrong API key
+  curl -sS -w "\nHTTP_STATUS:%{http_code}\n" "http://localhost:3333/api/v1/tenants/6fb2a1c39d4f2b0018e4a208" \
+    -H "Authorization: Bearer wrong-key"
+
+  # 2. Publish to a tenant that was never created
+  curl -sS -w "\nHTTP_STATUS:%{http_code}\n" "http://localhost:3333/api/v1/publish" \
+    -H "Content-Type: application/json" -H "Authorization: Bearer rcx-local-dev-api-key-2026" \
+    -d '{"tenant_id":"does-not-exist","topic":"activity.created","data":{"x":1}}'
+
+  # 3. Publish an unregistered topic
+  curl -sS -w "\nHTTP_STATUS:%{http_code}\n" "http://localhost:3333/api/v1/publish" \
+    -H "Content-Type: application/json" -H "Authorization: Bearer rcx-local-dev-api-key-2026" \
+    -d '{"tenant_id":"6fb2a1c39d4f2b0018e4a208","topic":"not.a.real.topic","data":{"x":1}}'
+
+  Expect:
+  1. 401, empty body
+  2. 202, "destination_ids":[] — accepted, delivered nowhere (Outpost never validates tenant existence)
+  3. 422 {"message":"validation error","data":["topic is invalid"]}
+  
+  
+  
+● Step 16 of 16 — Teardown (optional — only if you're done for now)
+
+  What it does: stops the local Outpost stack and receiver cleanly, so nothing keeps running unnecessarily in the background.
+
+  cd /home/agadili/rcx/rcx-outpost/examples/docker-compose
+  docker compose -f compose.yml -f compose-rabbitmq.yml -f compose-postgres.yml down
+  docker stop rcx-webhook-receiver
+
+  ▎ If you'd rather leave it running (e.g., you're about to demo this live to others in a few minutes), skip this step entirely — nothing about it is required for the demo to be considered complete.
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+
+
+Few Points
+-------------
+
+
+● config is the provider-specific settings blob — its shape depends on type. For type: "webhook", the only field the webhook provider needs is url; other destination types (SQS, RabbitMQ, etc.) would need
+  different keys (queue ARN, host, credentials, etc.) instead. So this field is literally: "when an event matching this destination's topics gets published, send an HTTP POST to this exact URL."
+
+  Breaking down http://rcx-webhook-receiver:8000/from-activity-crud:
+
+  rcx-webhook-receiver (the hostname) — this is not localhost. It's the container name of the separate rcx-webhook-receiver container you started in Step 2 (docker start rcx-webhook-receiver). Outpost's delivery
+  container makes the actual outbound HTTP call from inside Docker's network, and Docker's embedded DNS resolves service/container names to their internal IPs for any container on the same network — the exact
+  same mechanism Outpost's own compose file relies on for redis:6379, postgres:5432, etc. If you'd written localhost:8000 here instead, it would resolve to the delivery container itself (which has nothing
+  listening on 8000), not to the receiver — a common gotcha.
+
+  :8000 — matches the port webhook_receiver.py binds to (http.server.HTTPServer(("0.0.0.0", 8000), Handler)), which I just checked in examples/docker-compose/webhook_receiver.py.
+
+  /from-activity-crud — this is purely cosmetic/for-your-own-bookkeeping. I read the receiver script's do_POST handler and it does not branch on path at all — it accepts a POST on any path and always returns 200
+  {"received":true}. It just prints self.path to its logs. The path string only exists so that when you docker logs rcx-webhook-receiver, you can visually tell which destination/config a given delivery came
+  from — this becomes relevant in Step 10, where the recovered destination is repointed to /from-activity-crud-recovered specifically so its deliveries are distinguishable in the log stream from the original
+  /from-activity-crud ones.
+
+  So end-to-end: config.url is the real delivery target Outpost's delivery service dials whenever a matching event fires — everything before the path is "how to physically reach the container," and the path is
+  just a human-readable label with no server-side meaning to the receiver itself.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+● What this endpoint is for
+
+  GET /api/v1/tenants/$PROGRAM_ID/destinations/$DEST_ID/attempts returns the delivery attempt log for one specific destination — every time Outpost tried (or retried, manually or automatically) to deliver an
+  event to that destination, in order (newest first by default). It's Outpost's own independent record of what happened, which is exactly why Step 7 uses it as a second source of truth alongside the receiver's
+  own logs in Step 6 — the receiver claims it got the webhook, and this endpoint confirms Outpost's side agrees.
+
+  I confirmed this against the handler (internal/apirouter/log_handlers.go:213 ListDestinationAttempts → listAttemptsInternal, backed by internal/models/entities.go:128 Attempt).
+
+  Response shape
+
+  {
+    "models": [ { ...Attempt... }, ... ],
+    "pagination": { "next": "...", "prev": "..." }
+  }
+  models is the array of attempt records (default limit=100, max 1000, sorted by time desc); pagination gives cursors for paging beyond the limit.
+
+  Why you see 3 records here
+
+  Recall from Step 5: the Maven suite has 3 "LIVE -" tests, one each for create, update, and delete activity — each of those makes a real POST /publish call, on activity.created / activity.updated /
+  activity.removed respectively, all of which this destination is subscribed to. Each publish → each matching destination gets exactly one attempt for attempt_number: 1 (assuming it succeeds first try). 3 tests
+  × 1 delivery each to this destination = 3 attempt records. If you rerun the test suite again without resetting, this list would grow (old attempts aren't deleted), so seeing exactly 3 tells you this is a fresh
+  run since the reset we just did.
+
+  Field-by-field, using your sample record
+
+  {
+    "id": "98d875ac-b26f-47a7-87b9-2448b3ef44af",
+    "tenant_id": "6fb2a1c39d4f2b0018e4a208",
+    "status": "success",
+    "time": "2026-07-14T03:28:35.570936Z",
+    "code": "200",
+    "attempt_number": 1,
+    "manual": false,
+    "destination_type": "webhook",
+    "event_id": "1416bd18-2d70-4f17-9227-976d2cfd8b8d",
+    "destination_id": "5e2e8ca4-94f0-472e-8368-1811ad303070"
+  }
+
+  ┌──────────────────┬──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┐
+  │      Field       │                                                                                         Meaning                                                                                          │
+  ├──────────────────┼──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤
+  │ id               │ Unique ID of this attempt itself — not the event, not the destination. Every individual delivery try (including retries) gets its own attempt ID.                                        │
+  ├──────────────────┼──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤
+  │ tenant_id        │ Which tenant (program) this attempt belongs to — your $PROGRAM_ID.                                                                                                                       │
+  ├──────────────────┼──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤
+  │ status           │ success or failed — the outcome of this specific try. Only two values (AttemptStatusSuccess/AttemptStatusFailed in the code).                                                            │
+  ├──────────────────┼──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤
+  │ time             │ UTC timestamp of when this attempt fired.                                                                                                                                                │
+  ├──────────────────┼──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤
+  │ code             │ A string status code from the target. "200" here = the webhook receiver replied HTTP 200. On a failure you'd see things like "network_error" instead (as in Step 9's unreachable-host    │
+  │                  │ demo).                                                                                                                                                                                   │
+  ├──────────────────┼──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤
+  │ attempt_number   │ Which try this was, 1-indexed, for this event+destination pair — 1 means it succeeded on the first try, no retry needed. This is what climbed to 7 in Step 10's automatic-backoff        │
+  │                  │ sequence.                                                                                                                                                                                │
+  ├──────────────────┼──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤
+  │ manual           │ false = this happened as part of Outpost's normal delivery flow. true = someone explicitly forced it via POST /api/v1/retry (Step 10).                                                   │
+  ├──────────────────┼──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤
+  │ destination_type │ Which provider handled it — "webhook" here, matching this destination's type.                                                                                                            │
+  ├──────────────────┼──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤
+  │ event_id         │ The ID of the underlying published event (from /publish) that this attempt was trying to deliver. One event can have several attempt records (one per retry, and one per matching        │
+  │                  │ destination if it fans out to more than one).                                                                                                                                            │
+  ├──────────────────┼──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤
+  │ destination_id   │ Which destination this attempt targeted — ties back to the $DEST_ID you put in the URL.                                                                                                  │
+  └──────────────────┴──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+  Note: the model also has a response_data field (full response body/headers from the target) that just isn't populated/shown in your paste — useful when debugging a failed attempt.
+

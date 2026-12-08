@@ -1,0 +1,18 @@
+<svg data-testid="redesigned-shopping-bag-icon-desktop" fill="#FFFFFF" height="27" stroke="#FFFFFF"
+    viewBox="0 0 20 27" width="20" xmlns="http://www.w3.org/2000/svg" class="sitewide-0 e1tor1s40">
+    <g id="Bag - OFF">
+        <g id="Bag Icon">
+            <g id="Bag">
+                <path clip-rule="evenodd"
+                    d="M15.5 18.521V33.5455H30.5V18.521H15.5ZM15 17.0664C14.4477 17.0664 14 17.5006 14 18.0361V34.0304C14 34.5659 14.4477 35.0001 15 35.0001H31C31.5523 35.0001 32 34.5659 32 34.0304V18.0361C32 17.5006 31.5523 17.0664 31 17.0664H15Z"
+                    data-testid="redesigned-shopping-bag-icon-desktop-bag-path" fill-rule="inherit"
+                    id="Rectangle 3 (Stroke)" stroke-width="0" transform="translate(-13,-10)"></path>
+                <path clip-rule="evenodd"
+                    d="M17.4473 16.2107C17.4473 13.3071 19.9602 11 22.9997 11C26.0391 11 28.5521 13.3071 28.5521 16.2107V20.6941C28.5521 21.0958 28.2163 21.4214 27.8021 21.4214C27.3879 21.4214 27.0521 21.0958 27.0521 20.6941V16.2107C27.0521 14.162 25.2648 12.4545 22.9997 12.4545C20.7345 12.4545 18.9473 14.162 18.9473 16.2107V20.6941C18.9473 21.0958 18.6115 21.4214 18.1973 21.4214C17.7831 21.4214 17.4473 21.0958 17.4473 20.6941V16.2107Z"
+                    data-testid="redesigned-shopping-bag-icon-desktop-handle-path"
+                    fill-rule="evenodd" id="Path (Stroke)" stroke-width="0"
+                    transform="translate(-13,-10)"></path>
+            </g>
+        </g>
+    </g>
+</svg>

@@ -1,0 +1,231 @@
+what are we have endpoints in Rcx Bp Middleware project, and explain about ChangeFastLink endpoints, uses, how to test them?                                                                                     
+
+● I'll look for the Rcx Bp Middleware project on the filesystem to see what's there.
+
+  Searched for 1 pattern, listed 1 directory (ctrl+o to expand)
+
+● Found it. Now let me explore the project structure and search for endpoints, especially anything related to ChangeFastLink.
+
+● Explore(Explore RCX BP Middleware endpoints)
+  ⎿  Backgrounded agent (↓ to manage · ctrl+o to expand)
+
+● I've kicked off a thorough exploration of the RCX BP Middleware project to map all endpoints and dig into ChangeFastLink specifically. I'll report back once it completes.
+
+✻ Waiting for 1 background agent to finish
+
+● Agent "Explore RCX BP Middleware endpoints" finished · 5m 16s
+
+● RCX BP Middleware — Endpoints & ChangeFastLink Deep Dive
+
+  Project: /home/agadili/rcx/middleware/rcx-bp-middleware (config in rcx-bp-middleware-config). No context-path is set, so paths are served directly off http://<host>:<port>/.... Default port 9042. Swagger UI at
+  /swagger, OpenAPI JSON at /api-docs.
+
+  Full endpoint inventory
+
+  External API (ExtApiController) — base api/v1/extapi
+
+  ┌────────┬───────────────────────────────────┬───────────────────────────────────────────────────────────────────────┐
+  │ Method │               Path                │                                Purpose                                │
+  ├────────┼───────────────────────────────────┼───────────────────────────────────────────────────────────────────────┤
+  │ POST   │ /loyaltyids/changefastlink        │ Change which loyaltyId is the "primary" (FastLink) owner of a card    │
+  ├────────┼───────────────────────────────────┼───────────────────────────────────────────────────────────────────────┤
+  │ POST   │ /loyaltyids/removefastlink        │ Remove FastLink relationship (only if card is linked to >1 member)    │
+  ├────────┼───────────────────────────────────┼───────────────────────────────────────────────────────────────────────┤
+  │ POST   │ /loyaltyids/removelinkedCC        │ Delete a loyaltyId from a card under a member                         │
+  ├────────┼───────────────────────────────────┼───────────────────────────────────────────────────────────────────────┤
+  │ POST   │ /offer                            │ Submit "Add Offer" activity, resolving card # → fast-linked loyaltyId │
+  ├────────┼───────────────────────────────────┼───────────────────────────────────────────────────────────────────────┤
+  │ GET    │ /member/{memberId}/rewardscatalog │ Rewards catalog for a member (optional txnDate)                       │
+  └────────┴───────────────────────────────────┴───────────────────────────────────────────────────────────────────────┘
+
+  Salesforce (SalesforceEventController)
+  | POST | /api/v1/extapi/salesforce/member | Update member info from a Salesforce event |
+
+  FastLink lookups (FastlinkController) — base api/v1/fastlink
+  | GET | /loyaltyid/{lid} | Fetch a FastLinkCard by loyaltyId (needs Authorization header) |
+  | POST | /loyaltyid | Fetch FastLinkCards for a list of loyaltyIds (no auth needed) |
+  | POST | /loyInstr | Fetch a FastLinkCard by loyInstr (needs Authorization header) |
+
+  CRUD pass-through (CrudPassThroughInterceptingController) — base api/v1
+  | POST | /members/enroll | Member enrollment |
+  | POST | /loyaltyids | Add card / link loyaltyId |
+  | GET | /loyaltyids | Query loyaltyIds |
+
+  Outpost admin (OutpostAdminController) — base api/v1/outpost (operates the webhook/event-publishing side-channel, not the FastLink flow itself)
+  Config, event-filtering toggle, tenant destinations (CRUD, enable/disable, rotate-secret), event retry/status, delivery attempts, tenant portal link, DLQ list/replay — 17 endpoints total.
+
+  Ops/util (MiddlewareOperationsController)
+  | GET | /env/phase | Current buffering-migration phase (OFF/BUFFER/PARALLEL/FINAL) |
+  | GET | /env/kroger/{lid} | Health check against Kroger loyalty host |
+
+  POS (ConexxusPosHttpController)
+  | POST | /pos | HTTP entry point for Conexxus POS (parallel to TCP listener on 9998/9999) |
+
+  ChangeFastLink — what it does
+
+  POST /api/v1/extapi/loyaltyids/changefastlink, request body {"loyaltyId": "<id>"}.
+
+  Logic: it looks up the loyaltyId in RCX to get its loyInstr (the card instrument identifier). If RCX has no loyInstr for that loyaltyId → 400, Card with loyaltyId {id} does not exist (code 6302). Otherwise it
+  upserts a FastLinkCard Mongo document keyed by loyInstr, setting that loyaltyId as the card's owner — literally "change which loyaltyId is fast-linked to this card." On success it fires an Outpost event
+  (fastlinkCreated if new, fastlinkUpdated if it already existed) and returns the FastLinkCardDto (id, loyInstr, loyaltyId, timestamps).
+
+  Every call — success or failure — also gets mirrored onto a comp-topic Kafka channel (bp-comp-topic by default) for audit/replay purposes.
+
+  There's a header check for x-sfid (Salesforce ID) that only applies when the middleware's "buffering phase" is BUFFER. Checking the config repo, no environment is currently in BUFFER phase (most are FINAL,
+  ffprod is PARALLEL) — so that validation isn't actually reachable today in any live environment, but it's good practice to send x-sfid anyway for forward compatibility.
+
+  No auth/API key is required on this endpoint (confirmed by the Bruno collection's auth: none and no @PreAuthorize in code).
+
+  How to test it
+
+  The project ships a Bruno collection (not Postman) at:
+  rcx-bp-middleware/api-collections/BP-MW-REST-API-Bruno-Collection/External APIs/changefastlink.bru
+
+  Environments defined there give you the base URLs:
+
+  ┌─────────┬───────────────────────────────────────────┐
+  │   Env   │                  MW_HOST                  │
+  ├─────────┼───────────────────────────────────────────┤
+  │ local   │ http://localhost:9042                     │
+  ├─────────┼───────────────────────────────────────────┤
+  │ dev     │ https://rcx-bpmw.dev.rcx-bp.lmvi.net      │
+  ├─────────┼───────────────────────────────────────────┤
+  │ test    │ https://rcx-bpmw.test.rcx-bp.lmvi.net     │
+  ├─────────┼───────────────────────────────────────────┤
+  │ staging │ https://rcx-bpmw.staging.rcx-bp.lmvi.net  │
+  ├─────────┼───────────────────────────────────────────┤
+  │ perf    │ https://rcx-bpmw.perf.rcx-bpperf.lmvi.net │
+  └─────────┴───────────────────────────────────────────┘
+
+  Quickest path: open the Bruno collection, pick an environment, run the changefastlink request as-is (it already has a sample loyaltyId in the body).
+
+  Or via curl locally:
+  curl -X POST http://localhost:9042/api/v1/extapi/loyaltyids/changefastlink \
+    -H "Content-Type: application/json" \
+    -d '{"loyaltyId":"801899333333000470101"}'
+
+  Expect 200 with a FastLinkCardDto body if the loyaltyId resolves to a real card in RCX, or 400 with an ErrorResponse (code 6302) if it doesn't.
+
+  For automated testing, the only existing test is at the transformer layer (no controller-level MockMvc test exists): src/test/groovy/.../ExtApiLoyaltyIdsChangeFastLinkTransformerTest.groovy — covers the
+  not-found case, new-card creation, existing-card update, and RCX-exception handling. That's a good template if you want to add a controller-level test.
+
+  One gap worth flagging: Outpost event publishing (fastlinkCreated/fastlinkUpdated) is disabled by default (outpost.enabled: false) and there's no override in any environment config in the config repo — so
+  unless it's being set via an out-of-repo env var/secret, those events currently aren't firing anywhere.
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+what are we have endpoints in RCX rcx-activity-history-rest project, and are there any crud kind of endpoints?                                                                                                   
+
+● I'll explore the rcx-activity-history-rest project to map its endpoints.
+  
+● Explore(Explore rcx-activity-history-rest endpoints)
+  ⎿  Backgrounded agent (↓ to manage · ctrl+o to expand)
+
+● Exploring rcx-activity-history-rest now — I'll report back with the full endpoint list and CRUD classification once it's done.
+
+✻ Waiting for 1 background agent to finish
+
+  ⎿  Tip: You're exploring multiple Java projects in your codebase — the Atlassian MCP your team uses could let you query Jira directly if these projects have linked issues or documentation there, rather than e 
+     → /mcp
+
+● Agent "Explore rcx-activity-history-rest endpoints" finished · 1m 48s
+
+● rcx-activity-history-rest — Endpoints & CRUD Classification
+
+  Base config: no context-path, port 9091 (ACTIVITY_HISTORY_REST_PORT env var). Config comes from Spring Cloud Config (companion rcx-activity-history-config repo), not a local application.yml. Both /api/**
+  (REST) and /graphql** require JWT auth; GraphiQL UI at /graphiql** is unauthenticated.
+
+  All endpoints
+
+  REST (RcxActivityRestEndpoint.java) — base /api/v1
+
+  ┌────────┬─────────────────────────────────────────┬──────────────────────────────────────────────────┐
+  │ Method │                  Path                   │                   Description                    │
+  ├────────┼─────────────────────────────────────────┼──────────────────────────────────────────────────┤
+  │ POST   │ /activities                             │ Create a new Activity                            │
+  ├────────┼─────────────────────────────────────────┼──────────────────────────────────────────────────┤
+  │ PATCH  │ /activities/{activityId}                │ Update Activity status/value (404 if missing)    │
+  ├────────┼─────────────────────────────────────────┼──────────────────────────────────────────────────┤
+  │ DELETE │ /activities/{activityId}                │ Delete Activity by id (404 if missing)           │
+  ├────────┼─────────────────────────────────────────┼──────────────────────────────────────────────────┤
+  │ POST   │ /activities/{survivor}/merge/{victim}   │ Merge one member's activity history into another │
+  ├────────┼─────────────────────────────────────────┼──────────────────────────────────────────────────┤
+  │ POST   │ /activities/{survivor}/unmerge/{victim} │ Reverse a prior merge                            │
+  ├────────┼─────────────────────────────────────────┼──────────────────────────────────────────────────┤
+  │ GET    │ /memberstatus/{memberId}                │ Diagnostic merge/member status                   │
+  └────────┴─────────────────────────────────────────┴──────────────────────────────────────────────────┘
+
+  REST (RcxProgramOutpostOnboardingEndpoint.java)
+  | POST | /api/v1/programs/{programId}/outpost-onboarding | Ops endpoint: registers a program as an Outpost tenant/webhook destination |
+
+  GraphQL (/graphql) — Query.java / Mutation.java
+  - Queries (read-only): activityById, accrualById, redemptionById, activitiesByQuery, accrualsByQuery, redemptionsByQuery (paginated dynamic Mongo queries)
+  - Mutations: accrualPatch (update Accrual — or publishes to Kafka instead of writing directly, if activityhistory.publishToKafka=true), activityDpc (PII-scrub for compliance)
+
+  Companion repo rcx-activity-history-stream: GET /api/v1/kafka/lag — ops endpoint for consumer-group lag.
+
+  Are there CRUD endpoints? Yes, but partial (CUD, not CRUD)
+
+  The /api/v1/activities family is genuine resource-CRUD, backed by a real Spring Data ActivityHistoryRepository extends CrudRepository<Activity, ObjectId>:
+
+  - Create — POST /api/v1/activities (ActivityCreateRequest: memberId, programId, type, value, currencyCode, status) → repo.save(), returns 201.
+  - Update — PATCH /api/v1/activities/{activityId} (ActivityUpdateRequest: status, value) → 404 if not found.
+  - Delete — DELETE /api/v1/activities/{activityId} → 404 if not found.
+
+  Notably missing: a plain REST "Read". There's no GET /api/v1/activities or GET /api/v1/activities/{id}. Reads on Activities are only exposed via GraphQL (activityById, activitiesByQuery) — not REST. So the
+  REST surface is really CUD, with the "R" delegated to GraphQL.
+
+  Everything else is not CRUD:
+  - merge/unmerge — multi-record business orchestration, not single-resource operations
+  - memberstatus — read-only diagnostic projection
+  - outpost-onboarding — admin/provisioning, explicitly separated from the CRUD controller by a code comment
+  - GraphQL queries/mutations for Accrual/Redemption — query-DSL reads and patch/DPC mutations, some of which branch into Kafka event publishing instead of direct writes (event-driven, not synchronous CRUD)
+
+  No Swagger/OpenAPI, Postman, or Bruno collection exists in this project (unlike rcx-bp-middleware) — the closest things to API docs are README.md, docs/graphql-schema.md (has example GraphQL request/response
+  JSON), and the Groovy test specs, which double as executable documentation of expected behavior.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+● I'll wait for this polling loop to notify me when the app finishes starting (or fails).
+
+● I'll wait for the background polling command to notify me when the app finishes starting up or fails.
+
+✻ Baked for 13m 8s · 1 shell still running
+
+❯ /btw is it still in-progress? It's taking longer than expected.                                                                                                                                                  
+
+  /btw is it still in-progress? It's taking longer than expected.
+  
+    Yes, it's still in progress. Here's where things stand: I have a container (ahr-live-demo) running the real Spring Boot app for rcx-activity-history-rest, wired to local Mongo (connected fine over TLS),
+    local RabbitMQ, and the local Outpost stack. I disabled Spring Cloud Bus/Kafka since that was blocking startup with an unrelated SSL cert-chain error and isn't needed for the Activity CRUD → Outpost feature
+    we're demoing.
+
+    The last command I ran was a polling loop waiting for the app to either log "Started ActivityHistoryRestApplication" (success) or a startup-failure message, checking every 3 seconds. It hasn't reported back
+    yet, which just means Spring context initialization (Mongo repositories, GraphQL, security config, etc.) is still working through startup — Spring Boot apps with this much wiring can take a bit to fully come
+    up, especially the first time in a fresh container.
+
+    I'll get a notification the moment that loop detects success or failure, and I'll report the real curl-based demo results as soon as the server is confirmed up. No action needed from you right now — just
+    flagging that this is a genuine live app boot, not a hang I can shortcut.
+

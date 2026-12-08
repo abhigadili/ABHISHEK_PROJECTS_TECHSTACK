@@ -1,0 +1,3 @@
+I am dissappointed with the way you have provided response for 'Total Interview Questions Guide', you have provided single line description answer without providing more details with code snippets or examples if any. And you just have mentioned topics instead of questions and answers, this is highly dissappointed response. Please provide all questions and answers as requesting above. And it is okay to provide response in multiple parts.
+
+And for others, why you were only focusing on code snippets, why not on description and explanation? example, the important topic is Dependency Injection, this is worst part in your response, you have not explained it either.

@@ -1,0 +1,80 @@
+Generate a claude code prompt for below.
+
+Generate a high level PDF documentation in the path 'Documents/All_FILES_After_06062026/react' for topics which are mentioned in the pdf from path 'Documents/All_FILES_After_06062026/ReactJS topics list.pdf'.
+Start with 'Basics' topic onwards.
+For each topic and sub-topic has minimum of 8+lines of explanation(without counting example content length) and maximumm of <=100(without counting example content length).
+For each topic and sub-topic, if supports provide better examples/code snippets with explaination and output.
+For each topic and sub-topic, if there are any options/properties inside that, we need to explain them, list down with examples and examples explanations.
+Mention few more topics like 'tsx with explanation', 'Routing - Browser back concepts, history concepts', 'prof drilling with example and explanation', 'Interceptors kind of concept in react with example with code snippets', 'Fetch and Axios apis options and props with examples', 'Hooks - add this concept when you are listing Hooks concept which are  UseLayoutEffect, useNavigate, useSelector, useId, useTransition, useFormStatus etc'
+React All release versions, what are new concepts in each release, explanation with examples, mention what is the current latest version with stable.
+Do not miss any topic to mention in the PDF.
+Do not generate all the content in one pdf, it is okay to generate in multiple pdfs. ultimately the goal is we need proper explanation, example with explanation, options/properties and example & explanations etc. It is okay to have <= 6(6 or more) pdfs/parts.
+If it is a description(excluding example and code snippets content), as said, we need atleast 8+ lines of description.
+React With Other tools concepts in the pdf section should have examples and proper explanation.
+Proper documentation of React Query/Tanstack Query, Zustand and Redux with more examples and explanations.
+*** Important - mention all edge case or scenario based topics/examples related to Hooks useCallback, useContext, useEffect, useMemo, useReducer, useRef, useState. Provide super explanation for each example and Do not miss any example.
+Better if you provide previous and current outputs for all example.
+
+
+
+
+
+
+
+
+
+
+● Both workflows are actively running — agents are writing the documentation files. These are large files being generated with high effort, so they'll take some time. I'll receive a notification when each
+  completes.
+
+  Status:
+  - Workflow 1 (wf_61915774): Parts 1 + 2 — both agents running
+  - Workflow 2 (wf_d3f8600c): Parts 3 + 4 + 5 — all 3 agents running
+
+  Once notified, I'll immediately run the PDF conversion script for all 5 files.
+
+
+
+
+still you are missing the standards/rules set in prompt, you are giving again 2 or 3 lines of description/explanation for topics. I know you will not follow the standards.
+
+
+
+
+useCallback
+useContext
+useEffect
+useId
+useLayoutEffect
+useMemo
+useReducer
+useRef
+useState
+useTransition
+useFormStatus
+
+
+
+
+
+
+
+useActionState
+useCallback
+useContext
+useDebugValue
+useDeferredValue
+useEffect
+useEffectEvent
+useId
+useImperativeHandle
+useInsertionEffect
+useLayoutEffect
+useMemo
+useOptimistic
+useReducer
+useRef
+useState
+useSyncExternalStore
+useTransition
+useFormStatus

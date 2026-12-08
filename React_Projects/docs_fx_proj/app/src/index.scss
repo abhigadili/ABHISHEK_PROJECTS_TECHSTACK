@@ -1,0 +1,538 @@
+@import url('https://fonts.googleapis.com/icon?family=Material+Icons');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* globals.css or styles.css */
+
+@layer base {
+    html {
+      @apply font-lato;
+    }
+  }
+body{
+  margin: 0px !important;
+}
+
+/* Custom checkbox styling */
+.custom-checkbox .MuiCheckbox-root .MuiSvgIcon-root {
+  width: 18px;
+  height: 18px;
+  border-radius: 4px;
+}
+
+.custom-checkbox .MuiCheckbox-root:not(.Mui-checked):not(.MuiCheckbox-indeterminate) .MuiSvgIcon-root {
+  color: #d4d5d9 !important;
+  border: 1px solid !important;
+}
+
+.custom-checkbox .MuiCheckbox-root.Mui-checked .MuiSvgIcon-root,
+.custom-checkbox .MuiCheckbox-root.MuiCheckbox-indeterminate .MuiSvgIcon-root {
+  border: 1px solid #0f61b3 !important;
+  background-color: #d3e7fb !important;
+  color: #0f61b3 !important;
+}
+
+.custom-checkbox .MuiTouchRipple-root {
+  display: none !important;
+}
+
+/* Custom checkbox styling */
+.custom-checkbox .MuiCheckbox-root .MuiSvgIcon-root {
+  @apply w-[18px] h-[18px] rounded;
+}
+
+.custom-checkbox .MuiCheckbox-root:not(.Mui-checked):not(.MuiCheckbox-indeterminate) .MuiSvgIcon-root {
+  @apply border-2 border-gray-400 rounded;
+}
+
+.custom-checkbox .MuiCheckbox-root.Mui-checked .MuiSvgIcon-root,
+.custom-checkbox .MuiCheckbox-root.MuiCheckbox-indeterminate .MuiSvgIcon-root {
+  @apply border border-blue-600 bg-blue-100 text-blue-600;
+}
+
+.responsive-table {
+  @apply flex flex-col;
+}
+
+.header-title {
+  @apply bg-gray-100 py-4 px-6 mb-4;
+}
+
+.title {
+  @apply text-lg font-bold;
+}
+
+.theme-button {
+  @apply bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded;
+}
+
+.active-btn {
+  @apply cursor-pointer;
+}
+
+.icon-small {
+  @apply w-4 h-4;
+}
+
+.one-third-box {
+  width: 66.6% !important;
+}
+
+.mat-tree-view {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background-color: white;
+}
+
+.mat-tree-node {
+  list-style-type: none;
+}
+
+.mat-tree-node-label {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.status {
+  height: 25px !important;
+  border-radius: 5px !important;
+  // font-size: 14px;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 2px 4px !important;
+  font-size: 12px !important;
+  font-weight: 500 !important;
+  width: max-content;
+  &-revision {
+    border: 1px solid #f79009 !important;
+    color: #7a2e0e !important;
+  }
+  &-publishpending {
+    border: 1px solid #f79009 !important;
+    color: #7a2e0e !important;
+  }
+  &-paused {
+    border: 1px solid #1278DF !important;
+    color: #062646 !important;
+  }
+  &-published {
+    border: 1px solid #12b76a !important;
+    color: #054F31 !important;
+  }
+  &-failed {
+    border: 1px solid #f79009 !important;
+    color: #7a2e0e !important;
+  }
+  &-publishfailed {
+    border: 1px solid #f79009 !important;
+    color: #7a2e0e !important;
+  }
+  &-succeeded {
+    border: 1px solid #12B76A !important;
+    color: #054f31 !important;
+  }
+  &-processing {
+    border: 1px solid #1278DF !important;
+    color: #062646 !important;
+  }
+}
+
+// Table.scss common css for table component
+.responsive-table {
+  width: 100%;
+  overflow: auto;
+  &.vertical-scroll {
+    height: 316px;
+    overflow: auto;
+  }
+  .custom-table {
+    .mat-mdc-row .mat-mdc-cell {
+      border-bottom: solid 1px #EAECF0 !important;
+    }
+   
+    .mdc-data-table__header-cell {
+      border-bottom-color: #EAECF0 !important;
+    }
+    .mdc-data-table__header-row {
+      height: 48px !important;
+      background-color: #f9fafb;
+      border-top: 1px solid #eaecf0;
+      border-bottom: 1px solid #eaecf0;
+    }
+    .mdc-data-table__row {
+      height: auto;
+    }
+    .mat-mdc-row .mat-mdc-cell {
+      padding: 14px 14px;
+    }
+    .one-row-icon {
+      // width: 130px;
+      &.one-icon {
+        width: 30px;
+      }
+      .mat-mdc-icon-button {
+        padding: 0px 8px !important;
+        height: auto !important;
+        width: auto !important;
+        top: 2px;
+      }
+    }
+    .text-icon {
+      display: flex;
+      width: 170px;
+      margin-top: 5px;
+      font-weight: 400;
+      .icon-size {
+        height: 14px;
+        width: 14px;
+        margin-right: 3px;
+        position: relative;
+        top: 1px;
+      }
+    }
+    .name-color {
+      cursor: pointer;
+      color: #0b4a87 !important;
+      .hosting-subtext {
+        font-size: 12px;
+        color: #475467;
+      }
+      .copy-icon {
+        margin-left: 8px;
+        .mat-icon {
+          width: 16px;
+          height: 16px;
+          position: relative;
+          top: 2px;
+        }
+      }
+    }
+    .table-header {
+      font-size: 14px;
+      font-weight: 600;
+      color: #1d2939;
+      &.w-180 {
+        width: 180px;
+      }
+    }
+    .table-row {
+      font-size: 14px;
+      font-weight: 500;
+      color: #1d2939;
+      &.active-row {
+        border-left: 4px solid #0f61b3;
+      }
+      .download-icon {
+        height: 16px;
+        width: 16px;
+        padding-left: 5px;
+      }
+    }
+  }
+}
+// Table.scss common css for table component
+
+// Search Box
+.search-box {
+  .mat-mdc-form-field-icon-prefix {
+    padding: 0px;
+    .mat-icon {
+      padding: 9px 7px 9px 12px !important;
+      color: #98a2b3;
+    }
+  }
+  .mat-mdc-form-field-bottom-align::before {
+    height: 0px;
+    display: block;
+  }
+  &.width-370 {
+    width: 370px;
+    max-width: 370px;
+  }
+}
+
+.custom-tooltip .mdc-tooltip__surface {
+  max-width: 300px !important;
+  max-height: 100em !important;
+}
+
+.modal-buttons .right-elements button.primary-btn {
+  min-width: 85px;
+  font-weight: 500;
+  font-size: 12px;
+}
+
+.right-elements {
+  .btn {
+    min-width: 85px;
+    font-size: 12px;
+  }
+}
+
+.modal-title {
+  font-weight: 500;
+  font-size: 20px;
+  line-height: 32px;
+  color: #1d2939;
+  margin-top: 10px;
+  display: flex;
+  justify-content: space-between;
+  padding: 14px 0px 0px 0px;
+  .title{
+    width: 344px;
+  }
+  .close-icon {
+    margin-left: 155px;
+    cursor: pointer;
+    .mat-icon {
+      width: 16px;
+    }
+  }
+}
+.delete-container {
+  padding: 18px 20px;
+  margin-bottom: 20px;
+  border: 1px solid #EAECF0;
+  border-top: none;
+  background: #ffffff;
+  border-radius: 0px 0px 4px 4px;
+}
+
+.date-range-picker:focus, .select-pagination:focus, .input-muselect-checkbox:focus, .input-muselect-checkbox:active, .input-muselect-checkbox:checked {
+  outline: none !important;
+  outline-offset: 0 !important;
+  --tw-ring-color: none !important;
+  --tw-ring-offset-color: none !important;
+  --tw-ring-offset-width: none !important;
+  --tw-ring-offset-shadow: none !important;
+}
+
+.select-pagination {
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  background: transparent;
+}
+
+.select-pagination:focus{
+  border-color: lightgray;
+}
+.input-muselect-checkbox:focus, .input-muselect-checkbox:active, .input-muselect-checkbox:checked{
+  background-color: #d3e7fb !important;
+  border: 1px solid #0f61b3 !important;
+}
+.input-muselect-checkbox:disabled{
+  background-color: #9e9e9e !important;
+  border: 1px solid #d1d5db !important; 
+}
+.input-muselect-checkbox{
+  border: 2px solid #00000060 !important;
+}
+// .search-muselect-text::placeholder{
+//   color: black !important;
+// }
+
+/* RunHistoryDialog.css */
+.integration-modal {
+  padding: 0px 32px;
+  box-shadow: 0px 1px 2px rgba(0, 0, 0, 0.05);
+  border: 1px solid #eaecf0;
+  background-color: white;
+  border-radius: 8px;
+  max-width: 600px;
+  width: 100%;
+}
+
+.modal-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 24px 0;
+  border-bottom: 1px solid #eaecf0;
+}
+
+.modal-title .title {
+  font-weight: 600;
+  font-size: 18px;
+  color: #1d2939;
+}
+
+.close-icon {
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+}
+
+.mat-icon {
+  width: 24px;
+  height: 24px;
+}
+
+.modal-content {
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 24px;
+  color: #1d2939;
+  max-height: 60vh;
+  overflow-y: auto;
+  padding: 10px 0;
+}
+
+.integrationcontainer-wrap {
+  margin-top: 24px;
+}
+
+.one-line {
+  display: flex;
+  width: 100%;
+  margin-bottom: 8px;
+}
+
+.left-box {
+  width: 83%;
+}
+
+.label-container {
+  color: var(--gray-500, #667085);
+  font-family: Inter, sans-serif;
+  font-size: 14px;
+  font-style: normal;
+  font-weight: 600;
+  line-height: 20px;
+  margin-bottom: 3px;
+}
+
+.input-value {
+  color: var(--gray-800, #1d2939);
+  font-family: Inter, sans-serif;
+  font-size: 16px;
+  font-style: normal;
+  font-weight: 500;
+  line-height: 24px;
+  display: block;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  white-space: nowrap;
+  max-width: 100%;
+}
+
+.right-box {
+  width: 15%;
+  display: flex;
+  align-items: center;
+}
+
+.mat-icon-button {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 8px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.mat-icon-button:hover {
+  background-color: rgba(0, 0, 0, 0.05);
+}
+
+.cursor-pointer {
+  cursor: pointer;
+}
+
+.active-action.disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+.modal-buttons {
+  display: flex;
+  justify-content: flex-end;
+  padding: 10px 0px 24px 0px;
+  border-top: 1px solid #eaecf0;
+}
+
+.right-elements {
+  display: flex;
+}
+
+.btn {
+  padding: 8px 12px;
+  border-radius: 4px;
+  font-weight: 500;
+  font-size: 12px;
+  line-height: 20px;
+  height: 40px;
+  width: 85px;
+  cursor: pointer;
+}
+
+.primary-btn {
+  background-color: #0b4a87;
+  color: #ffffff;
+  border: 1px solid #0b4a87;
+}
+
+.primary-btn:focus-visible {
+  outline: none !important;
+}
+
+.outline-btn {
+  background-color: #ffffff;
+  color: #344054;
+  border: 1px solid #d0d5dd;
+  margin-right: 12px;
+}
+
+.outline-btn.icon {
+  display: flex;
+  align-items: center;
+}
+
+.outline-btn:focus-visible {
+  outline: none !important;
+}
+
+.outline-btn .mat-icon {
+  margin-right: 10px;
+  width: 24px;
+  height: 24px;
+}
+
+.dynamic-form-new .drppdown-search-selected{
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+}
+.react-datepicker-wrapper {
+  width: 100% !important;
+}

@@ -1,0 +1,19 @@
+{
+  "types": [
+    { "type": "feat", "section": "✨ Features" },
+    { "type": "fix", "section": "🐛 Bug Fixes" },
+    { "type": "perf", "section": "⚡ Performance Improvements" },
+    { "type": "refactor", "section": "♻️ Code Refactoring" },
+    { "type": "docs", "section": "📚 Documentation" },
+    { "type": "style", "section": "💄 Styles", "hidden": false },
+    { "type": "test", "section": "✅ Tests", "hidden": false },
+    { "type": "build", "section": "🏗️ Build System", "hidden": false },
+    { "type": "ci", "section": "👷 CI/CD", "hidden": false },
+    { "type": "chore", "section": "🔧 Chores", "hidden": true }
+  ],
+  "header": "# Changelog\n\nAll notable changes to the ReactorCX Design System (RDS) will be documented in this file.\n\nThe format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),\nand this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).\n\n## Commit Message Format\n\nThis project uses [Conventional Commits](https://www.conventionalcommits.org/) for automated changelog generation.\n\nFormat: `<type>(<scope>): <subject>`\n\nTypes: `feat`, `fix`, `docs`, `style`, `refactor`, `perf`, `test`, `build`, `ci`, `chore`\n",
+  "releaseCommitMessageFormat": "chore(release): {{currentTag}}",
+  "skip": {
+    "tag": false
+  }
+}

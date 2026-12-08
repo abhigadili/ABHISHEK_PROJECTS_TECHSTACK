@@ -1,0 +1,10 @@
+Random Access	O(1)	O(n)	O(1)
+Insert/Delete at Beginning	O(n)	O(1)	O(n)
+Insert/Delete at End	O(1) (amortized)	O(1)	O(1) (amortized)
+
+
+
+
+-> Table scan on Students  (cost=1.5 rows=5) (actual time=9.68..9.68 rows=5 loops=1)
+
+Table scan on Students  (cost=1.5 rows=5) (actual time=9.68..9.68 rows=5 loops=1)

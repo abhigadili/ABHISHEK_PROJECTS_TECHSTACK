@@ -1,0 +1,75 @@
+The output will be:
+
+```
+['Meena']['Meena', 'John']['Meena', 'John', 'David']
+```
+
+### **Why does this happen?**
+
+The issue is with the **mutable default argument** in Python.
+
+```
+def add_employee(employee, employees=[]):
+```
+
+When Python defines this function, the default list `employees=[]` is created **only once**, not every time the function is called.
+
+Therefore, all three function calls share the same list.
+
+### **Step-by-step execution**
+
+**1. First call**
+
+```
+add_employee("Meena")
+```
+
+- Default list is created: `[]`
+- Append `"Meena"`
+- Returns `['Meena']`
+
+**2. Second call**
+
+```
+add_employee("John")
+```
+
+- Reuses the existing list: `['Meena']`
+- Append `"John"`
+- Returns `['Meena', 'John']`
+
+**3. Third call**
+
+```
+add_employee("David")
+```
+
+- Reuses the existing list: `['Meena', 'John']`
+- Append `"David"`
+- Returns `['Meena', 'John', 'David']`
+
+### **How to fix this?**
+
+Use `None` as the default argument.
+
+```
+def add_employee(employee, employees=None):    if employees is None:        employees = []    employees.append(employee)    return employeesprint(add_employee("Meena"))print(add_employee("John"))print(add_employee("David"))
+```
+
+**Output:**
+
+```
+['Meena']['John']['David']
+```
+
+### **Key interview point**
+
+| Concept                     | Explanation                                                    |
+| --------------------------- | -------------------------------------------------------------- |
+| Mutable objects             | Lists, dictionaries, sets                                      |
+| Immutable objects           | Integers, strings, tuples                                      |
+| Default argument evaluation | Happens once when the function is defined                      |
+| Problem                     | Mutable default arguments retain changes across function calls |
+| Recommended solution        | Use `None` and initialize the object inside the function       |
+
+**Remember:** Avoid using mutable objects (`[]`, `{}`, `set()`) as default function arguments in Python unless sharing the same object across calls is intentional.

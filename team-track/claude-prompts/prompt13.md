@@ -1,0 +1,3 @@
+Read the content from Documents/All_FILES_After_06062026/Hookdeck_Outpost folder, and you need to provide a markup and pdf documenation for Example 4 which you already created it from the scratch.
+Before writing document, I need what is Outpost Hook, Hookdeck outpost, what is it different from existing what we have?, do we really need outpost? , what are all we can achieve from outpost than existing?
+what are all setup we needed for this outpost before using it? how to setup docker for this? what are all advantages of oupost hook than others, and then share all the example 4 commands with description to demo.

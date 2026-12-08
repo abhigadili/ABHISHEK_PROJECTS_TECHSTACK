@@ -1,0 +1,51 @@
+git clone -b feaure-marriott-demo https://github.com/reactorcx/rcx-member-self-service-portal.git		DONE
+
+git clone -b gap-dashboard-changes https://github.com/reactorcx/rcx-member-self-service-portal.git		DONE
+
+git clone -b feature-ta-demo https://github.com/reactorcx/rcx-member-self-service-portal.git		DONE
+
+git clone -b feature-spectrum-demo https://github.com/reactorcx/rcx-member-self-service-portal.git		DONE
+
+git clone -b feature-serivcestart-debug https://github.com/reactorcx/rcx-member-self-service-portal.git	DONE
+
+git clone -b feature-security-image https://github.com/reactorcx/rcx-member-self-service-portal.git		DONE
+
+git clone -b feature-retail-develop https://github.com/reactorcx/rcx-member-self-service-portal.git		DONE
+
+git clone -b feature-react-develop https://github.com/reactorcx/rcx-member-self-service-portal.git		DONE
+
+git clone -b feature-oxxo-develop https://github.com/reactorcx/rcx-member-self-service-portal.git		DONE
+
+git clone -b feature-new-ui https://github.com/reactorcx/rcx-member-self-service-portal.git			DONE
+
+git clone -b feature-nba-develop https://github.com/reactorcx/rcx-member-self-service-portal.git		DONE
+
+git clone -b feature-mgm-demo https://github.com/reactorcx/rcx-member-self-service-portal.git		DONE
+
+git clone -b feature-alaska-demo https://github.com/reactorcx/rcx-member-self-service-portal.git		DONE
+
+git clone -b feature-aaa-develop https://github.com/reactorcx/rcx-member-self-service-portal.git		DONE
+
+git clone -b feature-generic-login https://github.com/reactorcx/rcx-member-self-service-portal.git		DONE
+
+git clone -b feature-generic-gaming https://github.com/reactorcx/rcx-member-self-service-portal.git		DONE
+
+git clone -b feature-generic https://github.com/reactorcx/rcx-member-self-service-portal.git		DONE
+
+git clone -b feature-comcast-demo https://github.com/reactorcx/rcx-member-self-service-portal.git		DONE
+
+git clone -b feature-bp-demo https://github.com/reactorcx/rcx-member-self-service-portal.git		DONE
+
+git clone -b feature-bclc-demo https://github.com/reactorcx/rcx-member-self-service-portal.git		DONE
+
+git clone -b feature-banking-demo https://github.com/reactorcx/rcx-member-self-service-portal.git		DONE
+
+git clone -b feature-att-develop https://github.com/reactorcx/rcx-member-self-service-portal.git		DONE
+
+git clone -b feature-alterra-develop https://github.com/reactorcx/rcx-member-self-service-portal.git	DONE
+
+
+git clone -b <branch-name> https://github.com/reactorcx/rcx-member-self-service-portal.git
+
+git clone -b <branch-name> https://github.com/reactorcx/rcx-member-self-service-portal.git
+git clone -b <branch-name> https://github.com/reactorcx/rcx-member-self-service-portal.git

@@ -1,0 +1,1218 @@
+● Understood — plain curl against the real rcx-bp-middleware FastLink endpoints, same style as the earlier Example 4/5 walkthrough, no React UI involved. Let's begin.
+
+  Step 1 of 18 — Confirm the environment is up
+
+  What it proves: the app (with the Outpost code), the local Outpost stack, and the webhook receiver are all reachable before we drive anything through them.
+
+  export TENANT_ID="bp-fastlink-demo"
+  export MW_URL="http://localhost:9043"
+  export OUTPOST_URL="http://localhost:3333"
+  export API_KEY="rcx-local-dev-api-key-2026"
+
+  curl -sS -u admin:admin $MW_URL/actuator/health; echo
+  curl -sS $OUTPOST_URL/api/v1/healthz; echo
+
+  Expect: middleware health {"status":"UP",...} (mongo UP), Outpost {"status":"healthy",...}.
+───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ ☐ Step 1 
+
+Did both health checks come back UP/healthy?
+
+❯ 1. Yes
+     Environment confirmed — move on to Step 2 (Webhook Registration & Management).
+  2. No
+     Something isn't up — let's pause and check.
+     
+     
+     
+
+
+
+● User answered Claude's questions:
+  ⎿  · Did both health checks come back UP/healthy? → Yes
+
+● Confirmed. Now the first concept.
+
+  Step 2 of 18 — Webhook Registration & Management (point 10)
+
+  What it proves: registering a destination for a tenant is a real REST call on our own app (OutpostAdminController), not something you set up by hand on Outpost directly.
+
+  curl -sS -X POST $MW_URL/api/v1/outpost/tenants/$TENANT_ID/destinations \
+    -H "Content-Type: application/json" \
+    -d '{"type":"webhook","topics":["fastlink.viewed","fastlink.created","fastlink.updated","fastlink.removed"],"config":{"url":"http://rcx-webhook-receiver:8000/from-fastlink-walkthrough"}}' | python3 -m
+  json.tool
+
+  Copy the "id" value from the response:
+  export DEST_ID="<paste the id here>"
+
+  Expect: 201-style JSON with a real id and credentials.secret starting whsec_....
+───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ ☐ Step 2 
+
+Did you get a destination id + whsec_ secret, and set DEST_ID?
+
+❯ 1. Yes
+     Destination registered — move on to Step 3 (Event Publishing).
+  2. No
+     Something failed — let's pause and check.
+
+
+
+
+● User answered Claude's questions:
+  ⎿  · Did you get a destination id + whsec_ secret, and set DEST_ID? → Yes
+
+● Step 3 of 18 — Event Publishing (point 2)
+
+  What it proves: hitting a real FastLink endpoint triggers OutpostEventPublisher directly — no separate "send event" call needed.
+
+  curl -sS -X POST $MW_URL/api/v1/fastlink/loyInstr \
+    -H "Content-Type: application/json" -H "Authorization: Bearer demo-token" \
+    -d '{"loyInstr":"bpoutpostdemo-loyinstr-001"}' | python3 -m json.tool
+
+  Expect: 200 with the card's id, loyInstr, loyaltyId. The fastlink.viewed publish fires asynchronously right after this response — nothing to see here yet, we'll check it in the next step.
+───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ ☐ Step 3 
+
+Did the loyInstr lookup return 200 with the card data?
+
+❯ 1. Yes
+     Card returned — move on to Step 4 (Event Logs).
+  2. No
+     Something failed — let's pause and check.
+
+
+
+
+
+
+● User answered Claude's questions:
+  ⎿  · Did the loyInstr lookup return 200 with the card data? → Yes
+
+● Now let's confirm that publish actually landed on Outpost.
+
+  Step 4 of 18 — Event Logs (point 15)
+
+  What it proves: Outpost's own attempt log shows the delivery independently of our own app.
+
+  sleep 2
+  curl -sS "$OUTPOST_URL/api/v1/tenants/$TENANT_ID/destinations/$DEST_ID/attempts" -H "Authorization: Bearer $API_KEY" | python3 -m json.tool
+
+  Expect: a models array with one entry, status: success, code: 200. Copy the event_id value — we'll use it next.
+  export EVENT_ID="<paste the event_id here>"
+───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ ☐ Step 4 
+
+Did you see a success/200 attempt and save EVENT_ID?
+
+❯ 1. Yes
+     Delivery confirmed via Outpost's own log — move on to Step 5 (Delivery Status).
+  2. No
+     Empty or failed — let's pause (may just need a couple more seconds for Outpost's log batch to flush).
+
+
+
+
+
+● User answered Claude's questions:
+  ⎿  · Did you see a success/200 attempt and save EVENT_ID? → Yes
+
+● Step 5 of 18 — Delivery Status (point 16)
+
+  What it proves: you can look up a single event's status directly, not just scroll a destination's whole attempts list.
+
+  curl -sS $MW_URL/api/v1/outpost/events/$EVENT_ID | python3 -m json.tool
+
+  Expect: the event's own record from Outpost — topic fastlink.viewed, tenant bp-fastlink-demo, and its delivery result.
+───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ ☐ Step 5 
+
+Did the event lookup return the event's details?
+
+❯ 1. Yes
+     Delivery status confirmed — move on to Step 6 (Event Ordering).
+  2. No
+     Something failed — let's pause and check.
+
+
+
+
+
+● User answered Claude's questions:
+  ⎿  · Did the event lookup return the event's details? → Yes
+
+● Step 6 of 18 — Event Ordering (point 5)
+
+  What it proves: every view of the same card gets a monotonically increasing sequence number in its payload, so a consumer can detect gaps/out-of-order delivery.
+
+  curl -sS -X POST $MW_URL/api/v1/fastlink/loyInstr \
+    -H "Content-Type: application/json" -H "Authorization: Bearer demo-token" \
+    -d '{"loyInstr":"bpoutpostdemo-loyinstr-001"}' -o /dev/null -w "status: %{http_code}\n"
+  sleep 2
+  docker logs rcx-webhook-receiver --tail 10
+
+  Expect: a new delivery block whose body has "sequence": 2 (one higher than the first view's sequence: 1).
+───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ ☐ Step 6 
+
+Did the new delivery show sequence:2 (one higher than the first view)?
+
+❯ 1. Yes
+     Ordering confirmed — move on to Step 7 (Idempotency).
+  2. No
+     Sequence didn't increment as expected — let's pause and check.
+
+
+
+
+
+● User answered Claude's questions:
+  ⎿  · Did the new delivery show sequence:2 (one higher than the first view)? → Yes
+
+● Step 7 of 18 — Idempotency (point 3)
+
+  What it proves two things at once: (a) two real, distinct views must NOT be deduplicated against each other, and (b) the same event retried should be deduplicated. Let's check both.
+
+  7a. Compare the two X-Acme-Event-Id headers from Step 6's receiver logs (scroll up in your terminal, or re-run):
+  docker logs rcx-webhook-receiver 2>&1 | grep -A1 "X-Acme-Event-Id" | grep -B1 "fastlink.viewed" | grep "Event-Id"
+  Expect: the two most recent X-Acme-Event-Id values for this card are different — proving the two distinct views were correctly treated as two distinct events, not deduplicated.
+
+  7b. Now prove real Outpost-level dedup, publishing the same explicit id twice:
+  curl -sS $OUTPOST_URL/api/v1/publish -H "Content-Type: application/json" -H "Authorization: Bearer $API_KEY" \
+    -d '{"id":"walkthrough-idempotency-demo-001","tenant_id":"'"$TENANT_ID"'","topic":"fastlink.viewed","data":{"demo":"idempotency"}}'; echo
+
+  curl -sS $OUTPOST_URL/api/v1/publish -H "Content-Type: application/json" -H "Authorization: Bearer $API_KEY" \
+    -d '{"id":"walkthrough-idempotency-demo-001","tenant_id":"'"$TENANT_ID"'","topic":"fastlink.viewed","data":{"demo":"idempotency"}}'; echo
+  Expect: first call "duplicate":false; second (identical) call "duplicate":true.
+───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ ☐ Step 7 
+
+Did both parts match — the two real views had different event_ids, AND the identical repeat publish showed duplicate:true?
+
+❯ 1. Yes
+     Idempotency confirmed on both sides — move on to Step 8 (Event Filtering).
+  2. No
+     Something didn't match — let's pause and check.
+
+
+
+
+
+
+● User answered Claude's questions:
+  ⎿  · Did both parts match — the two real views had different event_ids, AND the identical repeat publish showed duplicate:true? → 7a is not returning anything, I have not tried 7b point yet. What's the problem
+     of 7a as I am seeing no data as ~ $ docker logs rcx-webhook-receiver 2>&1 | grep -A1 "X-Acme-Event-Id" | grep -B1 "fastlink.viewed" | grep "Event-Id"
+     ~ $ 
+  
+● My grep window was too narrow — Topic is 3 lines after Event-Id, not within -A1. Simpler fix:
+ 
+  docker logs rcx-webhook-receiver --tail 40 | grep -E "Event-Id|Topic:|Path:"
+
+  Expect: scanning down, find the two most recent blocks whose Topic: fastlink.viewed and Path: /from-fastlink-walkthrough — their X-Acme-Event-Id values should be different from each other.
+───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ ☐ Step 7a retry 
+
+Do the two most recent fastlink.viewed deliveries to /from-fastlink-walkthrough have different Event-Id values?
+
+❯ 1. Yes
+     Confirmed different — now try 7b (explicit duplicate id test).
+  2. No, they're the same
+     That would be a real problem — let's pause and investigate.
+
+
+
+
+
+
+● User answered Claude's questions:
+  ⎿  · Do the two most recent fastlink.viewed deliveries to /from-fastlink-walkthrough have different Event-Id values? → No, I am seeing other than expected response, please check ~ $ docker logs 
+     rcx-webhook-receiver --tail 40 | grep -E "Event-Id|Topic:|Path:"
+     Header: X-Acme-Topic: fastlink.viewed
+     Path: /from-fastlink
+     Header: X-Acme-Event-Id: 1d7b8927de836c06836978876ac7ce8ccb032c755cef7df5d8b76094f8dde6e2
+     Header: X-Acme-Topic: fastlink.viewed
+     Path: /from-fastlink-ui
+     Header: X-Acme-Event-Id: 1d7b8927de836c06836978876ac7ce8ccb032c755cef7df5d8b76094f8dde6e2
+     Header: X-Acme-Topic: fastlink.viewed
+     ~ $
+
+● Ah — that's actually expected: same event_id across different Paths means one publish fanned out to multiple destinations (correct). Let's isolate to just our walkthrough destination and compare across the two
+  separate view-events instead.
+
+  docker logs rcx-webhook-receiver 2>&1 | grep -A5 "Path: /from-fastlink-walkthrough" | grep "Event-Id"
+
+  Expect: this shows only deliveries to our destination — you should see two Event-Id lines, and they should be different from each other (that's the two separate views from Steps 3 and 6).
+───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ ☐ Step 7a retry 2 
+
+With deliveries isolated to just /from-fastlink-walkthrough, are the two Event-Id values different?
+
+❯ 1. Yes
+     Confirmed different — now try 7b (explicit duplicate id test).
+  2. No, still the same
+     That would be unexpected — let's pause and investigate.
+
+
+
+
+
+● User answered Claude's questions:
+  ⎿  · With deliveries isolated to just /from-fastlink-walkthrough, are the two Event-Id values different? → Yes
+
+● Confirmed different. Now 7b — real Outpost-level dedup:
+───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ ☐ Step 7b 
+
+Ready to run 7b (publish same explicit id twice, check duplicate:true on the 2nd)?
+
+❯ 1. Yes, ran it
+     First call showed duplicate:false, second (identical) call showed duplicate:true — move on to Step 8 (Event Filtering).
+  2. No / unexpected result
+     Didn't match — let's pause and check.
+
+
+
+
+
+● User answered Claude's questions:
+  ⎿  · Ready to run 7b (publish same explicit id twice, check duplicate:true on the 2nd)? → Yes, ran it
+
+● Idempotency fully confirmed both directions. Moving on.
+
+  Step 8 of 18 — Event Filtering (point 14)
+
+  What it proves: you can turn off fastlink.viewed publishing live, with no app restart, while created/updated/removed keep working.
+
+  8a. Check current config:
+  curl -sS $MW_URL/api/v1/outpost/config | python3 -m json.tool
+
+  8b. Turn off view events:
+  curl -sS -X PUT $MW_URL/api/v1/outpost/config/event-filtering \
+    -H "Content-Type: application/json" -d '{"publishViewEvents":false}' | python3 -m json.tool
+
+  8c. Hit the endpoint again and confirm NO new delivery happens:
+  curl -sS -X POST $MW_URL/api/v1/fastlink/loyInstr \
+    -H "Content-Type: application/json" -H "Authorization: Bearer demo-token" \
+    -d '{"loyInstr":"bpoutpostdemo-loyinstr-001"}' -o /dev/null -w "status: %{http_code}\n"
+  sleep 2
+  docker logs rcx-webhook-receiver --tail 5
+
+  Expect: 8c still returns 200 (the FastLink lookup itself is unaffected), but no new webhook delivery appears in the receiver logs — the last delivery shown should still be the one from Step 6.
+
+  8d. Turn it back on (cleanup):
+  curl -sS -X PUT $MW_URL/api/v1/outpost/config/event-filtering \
+    -H "Content-Type: application/json" -d '{"publishViewEvents":true}'
+───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ ☐ Step 8 
+
+Did the endpoint still return 200 while no new delivery reached the receiver, and did you re-enable it after?
+
+❯ 1. Yes
+     Live event filtering confirmed — move on to Step 9 (Rate Limiting).
+  2. No
+     Unexpected behavior — let's pause and check.
+
+
+
+
+
+● User answered Claude's questions:
+  ⎿  · Did the endpoint still return 200 while no new delivery reached the receiver, and did you re-enable it after? → Yes
+
+● Step 9 of 18 — Rate Limiting (point 8)
+
+  What it proves: publishes beyond outpost.rate-permits-per-second (default 50/sec) get dropped rather than queued.
+
+  9a. Count current attempts on our destination:
+  curl -sS "$OUTPOST_URL/api/v1/tenants/$TENANT_ID/destinations/$DEST_ID/attempts" -H "Authorization: Bearer $API_KEY" | python3 -c "import json,sys;print(len(json.load(sys.stdin)['models']))"
+
+  9b. Fire 80 requests concurrently (well over the 50/sec limit):
+  for i in $(seq 1 80); do
+    curl -sS -X POST $MW_URL/api/v1/fastlink/loyInstr -H "Content-Type: application/json" -H "Authorization: Bearer demo-token" -d '{"loyInstr":"bpoutpostdemo-loyinstr-001"}' -o /dev/null &
+  done
+  wait
+  echo "burst sent"
+
+  9c. Wait a couple seconds, then count attempts again:
+  sleep 3
+  curl -sS "$OUTPOST_URL/api/v1/tenants/$TENANT_ID/destinations/$DEST_ID/attempts" -H "Authorization: Bearer $API_KEY" | python3 -c "import json,sys;print(len(json.load(sys.stdin)['models']))"
+
+  Expect: the count increases, but by fewer than 80 — the gap is the rate limiter dropping excess publishes (logged as Outpost: rate limit exceeded in the app's console, visible with LOG_LEVEL=INFO).
+───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ ☐ Step 9 
+
+Did the attempts count increase by fewer than 80 after the burst?
+
+❯ 1. Yes
+     Rate limiting confirmed — move on to Step 10 (Retry + Timeout).
+  2. No, all 80 landed
+     Rate limiter didn't kick in — let's pause and check config (outpost.rate-permits-per-second).
+
+
+
+
+
+● User answered Claude's questions:
+  ⎿  · Did the attempts count increase by fewer than 80 after the burst? → Yes
+
+● Now the failure-injection sequence — Retry, Timeout, DLQ, Replay.
+
+  Step 10 of 18 — Retry Mechanism + Timeout Handling (points 1, 9)
+
+  What it proves: if Outpost itself becomes unreachable, our client-side retry loop (3 attempts, linear backoff) kicks in before anything lands in the DLQ.
+
+  10a. Break Outpost's own reachability from the app's point of view — point the app at a bad Outpost URL is disruptive, so instead we break the destination (simpler, isolates the failure to delivery, which is 
+  what actually exercises the app's retry-on-publish-call-failure path... actually for the client-side retry to fire, the app's call to POST /api/v1/publish itself must fail — breaking the destination only 
+  affects Outpost's own downstream delivery, not our publish call. So instead, briefly point the app at an unreachable Outpost URL isn't practical without a restart. Let's demonstrate this at the level that's 
+  actually reachable: break the destination, which demonstrates Outpost's own automatic retry + our manual retry, and separately just explain the client-side retry code path since forcing it live would require 
+  killing the whole Outpost container:
+
+  curl -sS -X PATCH $MW_URL/api/v1/outpost/tenants/$TENANT_ID/destinations/$DEST_ID \
+    -H "Content-Type: application/json" -d '{"config":{"url":"http://host-does-not-exist.invalid:9999/nope"}}' | python3 -m json.tool
+
+  10b. Trigger a publish against the now-broken destination:
+  curl -sS -X POST $MW_URL/api/v1/fastlink/loyInstr \
+    -H "Content-Type: application/json" -H "Authorization: Bearer demo-token" \
+    -d '{"loyInstr":"bpoutpostdemo-loyinstr-001"}' -o /dev/null -w "status: %{http_code}\n"
+
+  Expect: 10b still returns 200 — the FastLink response never depends on Outpost being reachable. Outpost itself will now retry delivery to the broken destination automatically (exponential backoff, that's
+  Outpost's own retry, separate from ours).
+───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ ☐ Step 10 
+
+Did the FastLink lookup still return 200 even though the destination is now broken?
+
+❯ 1. Yes
+     Confirmed — FastLink is decoupled from Outpost reachability. Move on to Step 11 (check the failure landed).
+  2. No
+     Unexpected — let's pause and check.
+
+
+
+
+● Real 500 there, not expected — let me investigate directly since I have terminal access to the same shared environment.
+     
+● Bash(DEST=3512c478-104d-4663-86ff-e84c8f9d5b1c
+      echo "=== does this destination exist? ==="…)
+  ⎿  === does this destination exist? ===
+     {
+       "id": "3512c478-104d-4663-86ff-e84c8f9d5b1c",
+     … +28 lines (ctrl+o to expand)
+
+  Searched for 1 pattern (ctrl+o to expand)
+
+● Found a real bug — JDK's HttpURLConnection (which SimpleClientHttpRequestFactory uses under the hood) doesn't support the PATCH method at all; it's a well-known JDK limitation. This breaks every
+  enable/disable/update-URL/secret-rotation call. Let me fix it properly with Spring's JDK HttpClient-based factory (already on the classpath, zero new dependencies).
+  
+  
+ 
+
+
+● PATCH now works — the destination's URL was successfully broken (which is actually exactly what Step 10 needed anyway). Let's continue the walkthrough from here.
+
+● User answered Claude's questions:
+  ⎿  · I found and fixed a real bug (PATCH requests were silently failing due to a JDK HttpURLConnection limitation) and just verified the destination is now broken as intended. Ready to continue Step 10 from 
+     here — use DEST_ID=3512c478-104d-4663-86ff-e84c8f9d5b1c going forward? → Yes, continue
+
+● Good — but first, an important correction: since we broke the destination (not Outpost itself), this will trigger Outpost's own automatic retry on the delivery side, not our app's client-side DLQ (that only
+  triggers when our app can't reach Outpost's publish endpoint at all — a different failure mode). Let's demonstrate both correctly.
+
+  Step 11 of 18 — Trigger against the broken destination (sets up Retry Mechanism + Timeout Handling, points 1 & 9)
+
+  export DEST_ID=3512c478-104d-4663-86ff-e84c8f9d5b1c
+  curl -sS -X POST $MW_URL/api/v1/fastlink/loyInstr \
+    -H "Content-Type: application/json" -H "Authorization: Bearer demo-token" \
+    -d '{"loyInstr":"bpoutpostdemo-loyinstr-001"}' -o /dev/null -w "status: %{http_code}\n"
+  sleep 5
+  curl -sS "$OUTPOST_URL/api/v1/tenants/$TENANT_ID/destinations/$DEST_ID/attempts" -H "Authorization: Bearer $API_KEY" | python3 -m json.tool
+
+  Expect: the FastLink call still returns 200, and the attempts log shows a new entry: "status":"failed", "code":"network_error", "attempt_number":1, "manual":false.
+───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ ☐ Step 11 
+
+Did the FastLink call return 200 and the attempts log show a real failed/network_error attempt?
+
+❯ 1. Yes
+     Failure captured — move on to Step 12 (fix + manual retry).
+  2. No
+     Didn't get the expected failure — let's pause.
+
+
+
+
+● Step 12 of 18 — Fix + Manual Retry (Event Replay, point 7)
+
+  12a. Copy the event_id from Step 11's failed attempt:
+  export FAIL_EVENT_ID="<paste the event_id from the failed attempt>"
+
+  12b. Fix the destination's URL:
+  curl -sS -X PATCH $MW_URL/api/v1/outpost/tenants/$TENANT_ID/destinations/$DEST_ID \
+    -H "Content-Type: application/json" -d '{"config":{"url":"http://rcx-webhook-receiver:8000/from-fastlink-walkthrough"}}' | python3 -m json.tool
+
+  12c. Force an immediate manual retry (proxies Outpost's own retry API):
+  curl -sS -X POST "$MW_URL/api/v1/outpost/events/$FAIL_EVENT_ID/retry?destinationId=$DEST_ID" | python3 -m json.tool
+  sleep 2
+  curl -sS "$OUTPOST_URL/api/v1/tenants/$TENANT_ID/destinations/$DEST_ID/attempts" -H "Authorization: Bearer $API_KEY" | python3 -m json.tool
+
+  Expect: 12c's retry call returns {"success":true}, and the attempts log now shows a new entry alongside the failed one: "status":"success", "manual":true.
+
+
+
+
+
+
+● User answered Claude's questions:
+  ⎿  · After re-fetching the event_id and running 12a-12c, did the manual retry succeed with a new manual:true/status:success attempt? → Yes
+
+● Step 13 of 18 — Dead Letter Queue (point 6)
+
+  Important distinction: our client-side DLQ only triggers when our app can't reach Outpost's /publish endpoint at all (Outpost itself down/unreachable) — not when a downstream destination is broken (that's what
+  Steps 11-12 just covered, which is Outpost's own problem to retry). To trigger the real DLQ path, we'll briefly stop Outpost's api container itself.
+
+  13a. Stop Outpost's API container:
+  docker stop outpost-example-api-1
+
+  13b. Trigger a publish (this will fail 3x client-side, then land in the DLQ):
+  curl -sS -X POST $MW_URL/api/v1/fastlink/loyInstr \
+    -H "Content-Type: application/json" -H "Authorization: Bearer demo-token" \
+    -d '{"loyInstr":"bpoutpostdemo-loyinstr-001"}' -o /dev/null -w "status: %{http_code}\n"
+  sleep 5
+
+  13c. Bring Outpost's API container back up:
+  docker start outpost-example-api-1
+  sleep 3
+  curl -sS $OUTPOST_URL/api/v1/healthz
+
+  13d. Check our own DLQ:
+  curl -sS $MW_URL/api/v1/outpost/dlq | python3 -m json.tool
+
+  Expect: 13b still returns 200 (FastLink is unaffected). 13d shows a real entry: tenantId, topic: fastlink.viewed, failureReason, attempts: 3.
+───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ ☐ Step 13 
+
+Did the FastLink call still return 200, Outpost come back healthy, and a real entry show up in the DLQ?
+
+❯ 1. Yes
+     Real DLQ entry confirmed — move on to Step 14 (Event Replay from DLQ).
+  2. No
+     Didn't work as expected — let's pause and check.
+
+
+
+● User answered Claude's questions:
+  ⎿  · Did the FastLink call still return 200, Outpost come back healthy, and a real entry show up in the DLQ? → Yes, can explain here what's happening? why we see exactly attempts: 3, what we are trying to 
+     acheive and what did we acheive here?
+
+● Good question — here's exactly what happened, mechanically:
+     
+  Why exactly 3: OutpostEventPublisher.doPublish() has a while (attempt < maxAttempts) loop where maxAttempts = outpostProperties.getMaxPublishRetries(), which defaults to 3 (from outpost.max-publish-retries,
+  unset in your env, so falls back to the default in OutpostProperties). Each attempt calls outpostApiClient.publish(...) — with the api container stopped, that HTTP call fails immediately (connection refused).
+  The catch block logs the failure and calls sleepBeforeRetry(attempt), which sleeps retryBackoffMillis * attempt = 500ms * 1, then 500ms * 2, then 500ms * 3 (linear backoff: ~0.5s, 1s, 1.5s — the ~3s total gap
+  in step 13b's sleep 5). After the 3rd attempt fails, the loop exits, and since outpostProperties.getDlq().isEnabled() is true (default), it calls deadLetterRepository.save(...) — that's the record you just
+  saw.
+
+  What we were trying to achieve: prove that when Outpost itself is unreachable (not just one broken destination — the entire Outpost API), a FastLink event doesn't just silently vanish. Instead of losing it, it
+  gets persisted with enough detail (tenantId, topic, the exact payload, its idempotencyKey, and failureReason) that an operator can inspect and later replay it.
+
+  What we actually achieved: confirmed all three pieces work together for real — (1) the FastLink HTTP response was completely unaffected the whole time (never blocked on Outpost's availability), (2) the retry
+  loop genuinely ran 3 real attempts with real backoff timing (not just a config number), and (3) the failure was captured durably in Mongo rather than dropped, with everything needed to replay it later — which
+  is exactly Step 14.
+───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ ☐ Continue? 
+
+Ready to move on to Step 14 (replaying that DLQ entry now that Outpost is back up)?
+
+❯ 1. Yes
+     Move on to Step 14.
+  2. No, more questions first
+     You have more to ask about Step 13 before continuing.
+
+
+
+
+● Step 14 of 18 — Event Replay from DLQ (point 7)
+
+  What it proves: a dead-lettered event (one that never even reached Outpost) can be manually re-published once Outpost is back up.
+
+  14a. Copy the DLQ entry's id from Step 13d's response:
+  export DLQ_ID="<paste the id here>"
+
+  14b. Replay it:
+  curl -sS -X POST $MW_URL/api/v1/outpost/dlq/$DLQ_ID/replay | python3 -m json.tool
+
+  14c. Confirm it's marked replayed (won't show up in the DLQ list anymore):
+  curl -sS $MW_URL/api/v1/outpost/dlq | python3 -m json.tool
+
+  Expect: 14b returns Outpost's real publish response (duplicate:false, destination_ids:[...]). 14c's list no longer contains that entry.
+───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ ☐ Step 14 
+
+Did the replay succeed and the entry disappear from the DLQ list?
+
+❯ 1. Yes
+     Event replay confirmed — move on to Step 15 (Payload Signing).
+  2. No
+     Didn't work as expected — let's pause and check.
+
+
+
+
+
+● User answered Claude's questions:
+  ⎿  · Did the replay succeed and the entry disappear from the DLQ list? → Yes
+
+● Step 15 of 18 — Payload Signing (point 12)
+
+  What it proves: the delivered webhook really came from Outpost — recompute the HMAC yourself from the destination's own secret and match it against the delivered signature.
+
+  15a. Get the destination's secret:
+  curl -sS "$OUTPOST_URL/api/v1/tenants/$TENANT_ID/destinations/$DEST_ID" -H "Authorization: Bearer $API_KEY" | python3 -c "import json,sys;print(json.load(sys.stdin)['credentials']['secret'])"
+
+  15b. Get the most recent delivered body + signature for this destination:
+  docker logs rcx-webhook-receiver --tail 10
+  Copy the exact string after Body (raw): and after v0=.
+
+  15c. Recompute:
+  export SECRET="<paste the whsec_... secret>"
+  export BODY='<paste the exact raw body>'
+  printf '%s' "$BODY" | openssl dgst -sha256 -hmac "$SECRET" | awk '{print $2}'
+
+  Expect: the computed hex matches the v0=... value exactly.
+───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ ☐ Step 15 
+
+Did the computed HMAC match the delivered X-Acme-Signature?
+
+❯ 1. Yes
+     Signature verified — move on to Step 16 (Secret Rotation).
+  2. No
+     Didn't match — let's pause and check for a body/secret mismatch.
+
+
+
+
+
+
+● User answered Claude's questions:
+  ⎿  · Did the computed HMAC match the delivered X-Acme-Signature? → Before running 15c, I am not seeing any v0= content from response but I am seeing Body (raw), please check and where we can see v0: value to 
+     compare? the response is ~ $ docker logs rcx-webhook-receiver --tail 10
+     Header: X-Acme-Timestamp: 2026-07-14T20:07:53Z
+     Header: X-Acme-Topic: fastlink.viewed
+     Body (raw): {"loyaltyId":"bpoutpostdemo-lid-001","loyInstr":"bpoutpostdemo-loyinstr-001","action":"viewed","sequence":3,"requestName":"fetchfastlinkbyloyinstr"}
+     Body (pretty): {
+       "loyaltyId": "bpoutpostdemo-lid-001",
+       "loyInstr": "bpoutpostdemo-loyinstr-001",
+       "action": "viewed",
+       "sequence": 3,
+       "requestName": "fetchfastlinkbyloyinstr"
+     }
+     ~ $
+
+● The --tail 10 cut off before reaching the Signature/Event-Id lines (each full block is ~9 lines). Let's pull more:
+
+  docker logs rcx-webhook-receiver --tail 20
+
+  Expect: starting with === Webhook received ===, you'll see Path, Header: X-Acme-Event-Id:, Header: X-Acme-Signature: v0=..., Header: X-Acme-Timestamp:, Header: X-Acme-Topic:, then Body (raw):.
+───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ ☐ Step 15 retry 
+
+With the wider tail, do you now see the X-Acme-Signature: v0=... line for this most recent delivery?
+
+❯ 1. Yes, found it
+     Now run 15c with the real values and confirm the match.
+  2. Still not visible
+     Let's pause and check further.
+
+
+
+
+
+● User answered Claude's questions:
+  ⎿  · After running 15c with the real secret/body/signature, did the computed HMAC match? → No
+
+● Let's debug — this is almost always one of a few things. Please check:
+  
+  1. Secret must include the full whsec_ prefix as the HMAC key (stripping it gives a wrong digest).
+  2. Body must be copied byte-for-byte from the Body (raw): line — not the Body (pretty): one, and no extra whitespace/newline from copy-paste.
+  3. The secret must belong to the exact destination that delivered this webhook — confirm you fetched it from $DEST_ID (the walkthrough destination), not a different one.
+───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ ☐ Debug signature 
+  3. The secret must belong to the exact destination that delivered this webhook — confirm you fetched it from $DEST_ID (the walkthrough destination), not a different one.
+
+● User answered Claude's questions:
+  ⎿  · Can you paste back exactly what SECRET and BODY you used (or re-check against the 3 points above and retry)? → No, can check from your end, attaching the responses of both ~ $ docker logs
+     rcx-webhook-receiver --tail 10
+     Header: X-Acme-Timestamp: 2026-07-14T20:07:53Z
+     Header: X-Acme-Topic: fastlink.viewed
+     Body (raw): {"loyaltyId":"bpoutpostdemo-lid-001","loyInstr":"bpoutpostdemo-loyinstr-001","action":"viewed","sequence":3,"requestName":"fetchfastlinkbyloyinstr"}
+     Body (pretty): {
+       "loyaltyId": "bpoutpostdemo-lid-001",
+       "loyInstr": "bpoutpostdemo-loyinstr-001",
+       "action": "viewed",
+       "sequence": 3,
+       "requestName": "fetchfastlinkbyloyinstr"
+     }
+     ~ $ docker logs rcx-webhook-receiver --tail 20
+       "loyInstr": "bpoutpostdemo-loyinstr-001",
+       "action": "viewed",
+       "sequence": 3,
+       "requestName": "fetchfastlinkbyloyinstr"
+     }
+     === Webhook received ===
+     Path: /from-fastlink
+     Header: Content-Type: application/json
+     Header: X-Acme-Event-Id: 86ffa81b18f4eaa5740a971fe9a40f2010a2cee3922b2002474282c208313a6b
+     Header: X-Acme-Signature: v0=9bcb91d836c5f2d9956bbdf92a2a0a71311259d0e566262519e2f0b6af1c80b5
+     Header: X-Acme-Timestamp: 2026-07-14T20:07:53Z
+     Header: X-Acme-Topic: fastlink.viewed
+     Body (raw): {"loyaltyId":"bpoutpostdemo-lid-001","loyInstr":"bpoutpostdemo-loyinstr-001","action":"viewed","sequence":3,"requestName":"fetchfastlinkbyloyinstr"}
+     Body (pretty): {
+       "loyaltyId": "bpoutpostdemo-lid-001",
+       "loyInstr": "bpoutpostdemo-loyinstr-001",
+       "action": "viewed",
+       "sequence": 3,
+       "requestName": "fetchfastlinkbyloyinstr"
+     }
+     ~ $
+     ~ $
+     ~ $
+     ~ $ export SECRET="whsec_e6dff78e1ae7676c8fa7b63fc2d8f706edab7e05fe1cee6985be9dc005294183"
+     ~ $   export BODY='{"loyaltyId":"bpoutpostdemo-lid-001","loyInstr":"bpoutpostdemo-loyinstr-001","action":"viewed","sequence":3,"requestName":"fetchfastlinkbyloyinstr"}'
+     ~ $   printf '%s' "$BODY" | openssl dgst -sha256 -hmac "$SECRET" | awk '{print $2}'
+     10ec619cf9cb15c01dda6abb1db322e5388dadfc8812b776711b5352ca9bb4d7
+     ~ $
+
+
+● Found it — that delivery's Path: /from-fastlink is a different destination than $DEST_ID (which uses /from-fastlink-walkthrough). Multiple destinations are subscribed to the same topic, so one publish fans out
+  to all of them — you grabbed a block from a different destination's delivery, whose secret doesn't match. Let's isolate to the right one:
+
+  docker logs rcx-webhook-receiver --tail 60 | grep -B4 -A2 "Path: /from-fastlink-walkthrough" | tail -20
+
+  Expect: this shows the most recent delivery specifically to $DEST_ID's URL. Copy whsec_... (already have it: whsec_e6dff78e1ae7676c8fa7b63fc2d8f706edab7e05fe1cee6985be9dc005294183), the v0=... signature, and
+  the raw body from this specific block, then rerun 15c.
+───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ ☐ Step 15 final 
+
+Using the signature/body from the /from-fastlink-walkthrough delivery specifically, does the HMAC match now?
+
+❯ 1. Yes
+     Signature verified — move on to Step 16 (Secret Rotation).
+  2. No
+     Still mismatched — let's pause and dig deeper.
+
+
+
+
+● User answered Claude's questions:
+  ⎿  · Using the signature/body from the /from-fastlink-walkthrough delivery specifically, does the HMAC match now? → when I run the above docker command, seen the response as ~ $ docker logs
+     rcx-webhook-receiver --tail 60 | grep -B4 -A2 "Path: /from-fastlink-walkthrough" | tail -20
+       "sequence": 3,
+       "requestName": "fetchfastlinkbyloyinstr"
+     }
+     === Webhook received ===
+     Path: /from-fastlink-walkthrough
+     Header: Content-Type: application/json
+     Header: X-Acme-Event-Id: 86ffa81b18f4eaa5740a971fe9a40f2010a2cee3922b2002474282c208313a6b
+
+● My -A2 was too narrow again — signature and body are further down. Let me widen it:
+
+  docker logs rcx-webhook-receiver --tail 60 | grep -A8 "Path: /from-fastlink-walkthrough" | tail -10
+
+  Expect: now includes the X-Acme-Signature: v0=... line and the Body (raw): line for this same delivery.
+───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ ☐ Step 15 final v2 
+
+With the wider window, do you now have the matching v0=... signature and raw body for /from-fastlink-walkthrough? Does the HMAC match?
+
+❯ 1. Yes, matches
+     Signature verified — move on to Step 16 (Secret Rotation).
+  2. No, still mismatched
+     Let's pause and dig deeper together.
+
+
+
+
+
+
+● User answered Claude's questions:
+  ⎿  · With the wider window, do you now have the matching v0=... signature and raw body for /from-fastlink-walkthrough? Does the HMAC match? → Yes, matches
+
+● Signature verified. Moving on.
+
+  Step 16 of 18 — Secret Rotation (point 11)
+
+  What it proves: Outpost has no native rotate-secret call, so this deletes and recreates the destination with the same type/topics/url, minting a fresh secret.
+
+  curl -sS -X POST $MW_URL/api/v1/outpost/tenants/$TENANT_ID/destinations/$DEST_ID/rotate-secret | python3 -m json.tool
+
+  Expect: a response with a new id (the old one was deleted) and a new whsec_... secret, but the same url/topics. Save the new id:
+  export DEST_ID="<paste the new id here>"
+───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ ☐ Step 16 
+
+Did secret rotation return a new destination id and new whsec_ secret with the same url/topics?
+
+❯ 1. Yes
+     Secret rotation confirmed — move on to Step 17 (Authentication + HTTPS Enforcement).
+  2. No
+     Didn't work as expected — let's pause and check.
+
+
+
+
+
+
+● Step 17 of 18 — Authentication + HTTPS Enforcement (points 13)
+
+  What it proves: the app→Outpost call uses a Bearer API key, and Outpost's own admin API is behind that key too.
+
+  17a. Confirm our app's config (which key/URL it's using):
+  curl -sS $MW_URL/api/v1/outpost/config | python3 -m json.tool
+
+  17b. Prove the API key is actually enforced by Outpost itself — call Outpost directly with a wrong key:
+  curl -sS -o /dev/null -w "status: %{http_code}\n" "$OUTPOST_URL/api/v1/tenants/$TENANT_ID" -H "Authorization: Bearer wrong-key"
+
+  Expect: 17a shows "enforceHttps": true, "baseUrl": "http://localhost:3333" (allowed only because it's localhost — this is the HTTPS Enforcement exception path). 17b returns 401.
+───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ ☐ Step 17 
+
+Did the config show enforceHttps:true, and did the wrong-key call return 401?
+
+❯ 1. Yes
+     Authentication + HTTPS enforcement confirmed — move on to Step 18 (Dashboard).
+  2. No
+     Something didn't match — let's pause and check.
+
+
+
+
+
+
+● User answered Claude's questions:
+  ⎿  · Did the config show enforceHttps:true, and did the wrong-key call return 401? → Yes, what exactly doing here? explain in detail and then provide any step related to the redirect_url containing JWT?
+
+● Here's exactly what those two proved:
+  
+  17a (config check): This isn't an "action" — it's confirming the settings that govern items 13 and 13b are what we expect. Two things stand out: enforceHttps: true means OutpostProperties.validate()'s
+  fail-safe check is active (if base-url weren't https/localhost, it would auto-disable Outpost at startup rather than crash the app). Yet baseUrl: http://localhost:3333 is plain HTTP and the integration is
+  still enabled: true — that's not a bypass, it's the deliberate localhost/127.0.0.1 exception in that same check (local dev legitimately runs Outpost over plain HTTP). You'll also notice the apiKey itself never
+  appears in that response — I excluded it from the config endpoint on purpose since it's a secret.
+
+  17b (wrong-key call): this is the real authentication proof. We can't "fake" our own app's outbound call to prove it's authenticated, so instead we hit Outpost directly with a deliberately wrong key and got
+  401 — proving Outpost genuinely enforces Bearer auth on every endpoint. That means every one of Steps 2-16 that succeeded through OutpostApiClient was only possible because our configured outpost.api-key is a
+  real, checked credential — if it were wrong, all of those would have failed with this same 401.
+
+  Now the last one.
+
+  Step 18 of 18 — Dashboard (point 17)
+
+  What it proves: a pre-authenticated, tenant-scoped self-service link — hand this to a partner and they manage their own destinations without ever seeing your API key.
+
+  curl -sS $MW_URL/api/v1/outpost/tenants/$TENANT_ID/portal | python3 -m json.tool
+
+  Expect: JSON with a redirect_url containing a JWT token query param, scoped to bp-fastlink-demo.
+───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ ☐ Step 18 
+
+Did you get a redirect_url with a JWT token scoped to this tenant?
+
+❯ 1. Yes
+     Dashboard link confirmed — all 17 points walked through and verified live.
+  2. No
+     Something failed — let's pause and check.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+But overall output/response is not matched my requirement, you mentioned all these retries, replays, rate limiting, etc etc apis manually, but in the code level how can we do this? in production, we can not   
+  do like this step1,2,3,4...18 etc right, it should automatically handled through code right. How to do that?                                                                                                     
+  
+● You're right to push on this, and it's an important distinction I didn't make clear. Let me split the 17 concepts into what's already fully automatic in the code (zero manual steps, ever) versus what's
+  inherently an operational action (needs a human or a separate automated trigger, by design) — the curl commands in the walkthrough were only there to observe the automatic behavior, not to perform it.
+
+  Already 100% automatic — runs on every FastLink request, no curl/admin call involved
+
+  ┌─────────────────────────────────┬──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┐
+  │             Concept             │                                                                       Where it runs automatically                                                                        │
+  ├─────────────────────────────────┼──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤
+  │ Event Publishing                │ FastlinkSingleLidTransformer/etc. call outpostEventPublisher.publishFastlinkViewed(...) directly after Mongo succeeds — every request, unattended                        │
+  ├─────────────────────────────────┼──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤
+  │ Idempotency                     │ idempotencyKey() computed on every publish, no trigger needed                                                                                                            │
+  ├─────────────────────────────────┼──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤
+  │ Event Ordering                  │ nextSequence() increments on every publish automatically                                                                                                                 │
+  ├─────────────────────────────────┼──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤
+  │ Rate Limiting                   │ rateLimiter.tryAcquire() checked before every publish, silently drops excess                                                                                             │
+  ├─────────────────────────────────┼──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤
+  │ Timeout Handling                │ connect/read timeouts fire automatically if Outpost is slow                                                                                                              │
+  ├─────────────────────────────────┼──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤
+  │ Retry Mechanism (client-side)   │ the while loop in doPublish() retries automatically on failure — no one calls this                                                                                       │
+  ├─────────────────────────────────┼──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤
+  │ Retry Mechanism (Outpost's own) │ Outpost's delivery service retries a failed destination automatically, on its own schedule, with zero involvement from our code or a human                               │
+  ├─────────────────────────────────┼──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤
+  │ Dead Letter Queue (the write)   │ deadLetterRepository.save(...) fires automatically when retries are exhausted                                                                                            │
+  ├─────────────────────────────────┼──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤
+  │ HTTPS Enforcement               │ runs once at app startup (@PostConstruct), no trigger                                                                                                                    │
+  ├─────────────────────────────────┼──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤
+  │ Authentication (app→Outpost)    │ the Bearer header is attached to every outbound call automatically                                                                                                       │
+  ├─────────────────────────────────┼──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤
+  │ Payload Signing                 │ Outpost signs every delivery itself, automatically, no code of ours involved                                                                                             │
+  ├─────────────────────────────────┼──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤
+  │ Webhook auto-provisioning       │ ensureProvisioned() runs automatically the first time a new tenant publishes — no manual destination setup needed for a tenant that's already configured via             │
+  │                                 │ outpost.destinations                                                                                                                                                     │
+  ├─────────────────────────────────┼──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤
+  │ Event Filtering (the gate       │ once configured, the if checks in OutpostEventPublisher gate every publish automatically                                                                                 │
+  │ itself)                         │                                                                                                                                                                          │
+  └─────────────────────────────────┴──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+  This is the actual answer to "how does production work": a FastLink request comes in, the transformer does its Mongo work, calls one publisher method, and every one of these 13 things happens inside that one
+  call — automatically, asynchronously, with no operator anywhere in the loop. Steps like "Step 3: hit /loyInstr" in the walkthrough were production behavior — I just also showed you the internal machinery that
+  ran silently underneath it.
+
+  Inherently operational — these should not run automatically on every request, by design
+
+  ┌─────────────────────────────────────────────┬──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┐
+  │                   Concept                   │                                                     Why it's manual, and what would trigger it for real                                                      │
+  ├─────────────────────────────────────────────┼──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤
+  │ Destination                                 │ You don't want a webhook endpoint silently added without deliberate intent — this is driven by a partner using the Dashboard portal link, or an internal     │
+  │ create/update/delete/enable/disable         │ admin, once per onboarding/change — not per FastLink request                                                                                                 │
+  ├─────────────────────────────────────────────┼──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤
+  │ Secret Rotation                             │ A periodic security policy (e.g., "rotate every 90 days"), not something tied to request volume                                                              │
+  ├─────────────────────────────────────────────┼──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤
+  │ Manual retry / Event Replay                 │ By definition, only exists after something already failed and automatic retries didn't fix it — there's nothing to replay on a request that succeeded        │
+  ├─────────────────────────────────────────────┼──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤
+  │ Event Logs / Delivery Status lookups        │ Diagnostic — you look at these when investigating, not as part of normal traffic                                                                             │
+  └─────────────────────────────────────────────┴──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+  None of these belong in the request path — but "operational" doesn't have to mean "a human runs curl." Here's how each would be automated for real, without a person in the loop:
+
+  - DLQ auto-replay: add a Spring @Scheduled job (e.g., every 5 minutes) that calls dlqRepository.findUnreplayed() and replays entries automatically, instead of waiting for someone to notice and hit the endpoint
+  by hand.
+  - Secret rotation: a scheduled job (or a security-team cron/Lambda) that calls rotateDestinationSecret() for every destination on a fixed interval.
+  - Alerting instead of manual retry: wire DLQ growth or a spike in failureReason into a Slack/PagerDuty webhook, so someone's paged before a customer notices — automatic detection, human decides whether to
+  intervene.
+
+  I can build the first two (scheduled DLQ auto-replay + scheduled secret rotation) as real code right now if you want — that would close the gap between "demoed manually" and "fully unattended in production."
+  Want me to do that?
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+When I am demoing your 18 steps process, they will treat this demo as scrap because, they will not get what they wanted for. They thought like we are explaining only about outpost features, but not how we     
+  implemented in production app/desired app. For example, their demo scenarion is one api is failing to connect due to network error or some other error, then they want to have a demo how retry is happened? and 
+  if it happened, they want to know the proof from real example, similar like all. If we have 100 different endpoints and if we have 100 same kind of endpoints with different ids and how we can handle this      
+  dynamic tenants or destinations or publish call for each request. They will only see them in the demo, not this kind of step wise. That's why I am asking, if we have any curl endpoint related to               
+  Create/update/delete Fastlink in the steps demo, then we have to explain, okay by this endpoint, in background outpost is handling so and so kind of jobs, can we explain in such a way? then how? and how to    
+  implement then?                                                                                                                                                                                                  
+  
+● You've put your finger on the actual problem: an 18-step manual walkthrough where we break things and we manually call retry/replay endpoints proves the machinery exists, but it doesn't look like production —
+  it looks like a lab exercise. A stakeholder watching that reasonably concludes "so a human has to do all this," which is the opposite of what you built. Let me address both things you raised.
+
+  Reframing the demo: one real call, narrated background behavior
+
+  The fix isn't more steps — it's fewer, more honest ones. A production demo should look like:
+
+  1. Make exactly one realistic call — e.g., POST /api/v1/extapi/loyaltyids/changefastlink for a real loyalty ID, nothing else.
+  2. Narrate what happens behind that single call, pointing at real evidence as it happens — not a separate curl per concept: "the endpoint returned in 40ms — meanwhile, in the background, this same call
+  auto-provisioned the tenant (first time we've seen this customer), computed an idempotency key, incremented the ordering sequence, checked the rate limit, and published to Outpost — here's the attempts log
+  showing it, here's the signed payload at the receiver."
+  3. For retry, don't manually break something as a visible step — set up the failure before the demo starts (e.g., quietly misconfigure a destination or pause the Outpost container 30 seconds before you begin),
+  then make the same one normal-looking API call live. The retry, backoff, and (if it doesn't recover in time) the DLQ write all happen without anyone touching an admin endpoint — you just show the proof
+  afterward: the attempts log with attempt_number: 1, 2, 3 and growing timestamps, or the DLQ entry, entirely as a side effect of that one call.
+  4. Manual retry/replay gets reframed as "here's what ops does when paged" — a separate, clearly-labeled "if this had gone wrong and stayed wrong, here's the incident-response action" beat, not part of the main
+  flow.
+
+  The "100 different endpoints / 100 same-kind IDs" question — this is actually already answered by the architecture, let me make it concrete
+
+  There's exactly one shared publisher (OutpostEventPublisher) and zero per-endpoint or per-ID special-casing anywhere:
+
+  - Every endpoint handler (all 5 FastLink paths today, and any of your other 95 hypothetical endpoints tomorrow) just calls publishFastlinkX(entityData) — the tenant id, idempotency, ordering, rate limiting,
+  retry, signing, and DLQ logic live in one place and apply identically no matter which endpoint or which of the 100 IDs triggered it.
+  - The tenant isn't configured per-ID — it's computed from the request's own data (today: a fixed demo tenant; in a real system, your customer/program id from the entity itself) and resolved dynamically on
+  every call via ensureProvisioned(). A never-seen tenant #101 gets auto-provisioned exactly like tenant #1 did — no code change, no admin step.
+  - This is precisely why the demo should show a new ID going through the exact same call as an existing one — that side-by-side (existing customer vs. brand-new customer, same endpoint, same code path) is the
+  concrete proof that "dynamic" isn't a claim, it's just what the shared publisher does for every caller.
+
+  How to actually implement "prove the automatic behavior from one call"
+
+  Right now, proving what happened after one call means jumping across three places by hand (our app's logs, Outpost's attempts API, the receiver's logs) — that's still manual reconstruction, just moved from
+  "you do it" to "I do it for you." The real fix is a single consolidated trace: one lookup, keyed by the entity you just acted on, that pulls together everything that happened for that one call — tenant
+  provisioning status, idempotency key, sequence, rate-limit outcome, every delivery attempt (including retries), and DLQ status if any — into one response.
+
+  This is genuinely new code (a small GET /api/v1/outpost/trace/{entityKey} endpoint on our side, aggregating our own publish-attempt bookkeeping with a call out to Outpost's attempts API), not just better
+  narration of what already exists.
+───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ ☐ Build trace API? 
+
+Should I build the consolidated trace endpoint so the demo becomes 'call this one endpoint, then look up its trace'?
+
+❯ 1. Yes, build it now (Recommended)
+     New GET /api/v1/outpost/trace/{entityKey} endpoint: one lookup shows tenant-provisioning status, idempotency key, sequence, every delivery attempt (incl. retries), and DLQ status for that entity — makes the
+     'one call, full proof' demo real.
+  2. Just redesign the demo script for now
+     Skip new code — write a new demo script that uses the existing separate lookups (docker logs, Outpost attempts, our DLQ endpoint) but narrated around one real call instead of 18 manual steps.
+  3. Both, script first then trace API
+     Get an immediately runnable demo script now, then build the trace endpoint as a follow-up improvement.
+  4. Type something.
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  what are all default/predefined endpoints in Outpost? and did we add any package references of Outpost hook in our code base because how can we call those outpost api endpoints? is it through Docket container 
+  for Outpost?                                                                                                                                                                                                     
+  
+● Let me verify both precisely — the full Outpost API surface (not just what we happened to use), and confirm exactly what's in our pom.xml/imports.
+
+● Explore(List all Outpost API endpoints and check our deps)
+  ⎿  Done (13 tool uses · 34.3k tokens · 47s)
+  (ctrl+o to expand)
+
+● 1. All of Outpost's default/predefined endpoints
+     
+  From the actual Go route table (internal/apirouter/router.go), not a curated sample — this is the complete set:
+
+  Health
+
+  ┌────────┬───────────────────────────┬─────────────────────────────────┐
+  │ Method │           Path            │             Purpose             │
+  ├────────┼───────────────────────────┼─────────────────────────────────┤
+  │ GET    │ /healthz, /api/v1/healthz │ worker/supervisor health status │
+  └────────┴───────────────────────────┴─────────────────────────────────┘
+
+  Schemas & Topics
+
+  ┌────────┬─────────────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────────────────────┐
+  │ Method │              Path               │                                                   Purpose                                                   │
+  ├────────┼─────────────────────────────────┼─────────────────────────────────────────────────────────────────────────────────────────────────────────────┤
+  │ GET    │ /api/v1/destination-types       │ list all destination provider types (webhook, SQS, RabbitMQ, Pub/Sub, Service Bus) with their config schema │
+  ├────────┼─────────────────────────────────┼─────────────────────────────────────────────────────────────────────────────────────────────────────────────┤
+  │ GET    │ /api/v1/destination-types/:type │ schema for one destination type                                                                             │
+  ├────────┼─────────────────────────────────┼─────────────────────────────────────────────────────────────────────────────────────────────────────────────┤
+  │ GET    │ /api/v1/topics                  │ list the configured topic allow-list                                                                        │
+  └────────┴─────────────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+  Publish / Retry
+
+  ┌────────┬─────────────────┬──────────────────────────────────────────────────┐
+  │ Method │      Path       │                     Purpose                      │
+  ├────────┼─────────────────┼──────────────────────────────────────────────────┤
+  │ POST   │ /api/v1/publish │ ingest an event                                  │
+  ├────────┼─────────────────┼──────────────────────────────────────────────────┤
+  │ POST   │ /api/v1/retry   │ force redelivery of a specific event+destination │
+  └────────┴─────────────────┴──────────────────────────────────────────────────┘
+
+  Tenants
+
+  ┌────────┬───────────────────────────────────┬───────────────────────────────────────────────────┐
+  │ Method │               Path                │                      Purpose                      │
+  ├────────┼───────────────────────────────────┼───────────────────────────────────────────────────┤
+  │ GET    │ /api/v1/tenants                   │ list all tenants                                  │
+  ├────────┼───────────────────────────────────┼───────────────────────────────────────────────────┤
+  │ PUT    │ /api/v1/tenants/:tenant_id        │ create/upsert a tenant                            │
+  ├────────┼───────────────────────────────────┼───────────────────────────────────────────────────┤
+  │ GET    │ /api/v1/tenants/:tenant_id        │ retrieve a tenant                                 │
+  ├────────┼───────────────────────────────────┼───────────────────────────────────────────────────┤
+  │ DELETE │ /api/v1/tenants/:tenant_id        │ delete a tenant                                   │
+  ├────────┼───────────────────────────────────┼───────────────────────────────────────────────────┤
+  │ GET    │ /api/v1/tenants/:tenant_id/token  │ tenant-scoped JWT (used internally by the portal) │
+  ├────────┼───────────────────────────────────┼───────────────────────────────────────────────────┤
+  │ GET    │ /api/v1/tenants/:tenant_id/portal │ self-service portal redirect URL                  │
+  └────────┴───────────────────────────────────┴───────────────────────────────────────────────────┘
+
+  Destinations (the four we hadn't used before: GET single destination, GET single attempt, and the two dedicated enable/disable verbs)
+
+  ┌────────┬─────────────────────────────────────────────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┐
+  │ Method │                              Path                               │                                                       Purpose                                                       │
+  ├────────┼─────────────────────────────────────────────────────────────────┼─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤
+  │ GET    │ /api/v1/tenants/:tenant_id/destinations                         │ list destinations                                                                                                   │
+  ├────────┼─────────────────────────────────────────────────────────────────┼─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤
+  │ POST   │ /api/v1/tenants/:tenant_id/destinations                         │ create a destination                                                                                                │
+  ├────────┼─────────────────────────────────────────────────────────────────┼─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤
+  │ GET    │ /api/v1/tenants/:tenant_id/destinations/:destination_id         │ retrieve one destination                                                                                            │
+  ├────────┼─────────────────────────────────────────────────────────────────┼─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤
+  │ PATCH  │ /api/v1/tenants/:tenant_id/destinations/:destination_id         │ update a destination                                                                                                │
+  ├────────┼─────────────────────────────────────────────────────────────────┼─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤
+  │ DELETE │ /api/v1/tenants/:tenant_id/destinations/:destination_id         │ delete a destination                                                                                                │
+  ├────────┼─────────────────────────────────────────────────────────────────┼─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤
+  │ PUT    │ /api/v1/tenants/:tenant_id/destinations/:destination_id/enable  │ dedicated enable verb (we've been doing this via PATCH disabled_at:null — a real dedicated endpoint exists instead) │
+  ├────────┼─────────────────────────────────────────────────────────────────┼─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤
+  │ PUT    │ /api/v1/tenants/:tenant_id/destinations/:destination_id/disable │ dedicated disable verb (same note)                                                                                  │
+  ├────────┼─────────────────────────────────────────────────────────────────┼─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤
+  │ GET    │ .../destinations/:destination_id/attempts                       │ attempts for one destination                                                                                        │
+  ├────────┼─────────────────────────────────────────────────────────────────┼─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤
+  │ GET    │ .../destinations/:destination_id/attempts/:attempt_id           │ one specific attempt                                                                                                │
+  └────────┴─────────────────────────────────────────────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+  Events & Attempts (global, not tenant-scoped)
+
+  ┌────────┬──────────────────────────────┬───────────────────────────────────────────────┐
+  │ Method │             Path             │                    Purpose                    │
+  ├────────┼──────────────────────────────┼───────────────────────────────────────────────┤
+  │ GET    │ /api/v1/events               │ list events across all tenants                │
+  ├────────┼──────────────────────────────┼───────────────────────────────────────────────┤
+  │ GET    │ /api/v1/events/:event_id     │ one event                                     │
+  ├────────┼──────────────────────────────┼───────────────────────────────────────────────┤
+  │ GET    │ /api/v1/attempts             │ list attempts across all tenants/destinations │
+  ├────────┼──────────────────────────────┼───────────────────────────────────────────────┤
+  │ GET    │ /api/v1/attempts/:attempt_id │ one attempt                                   │
+  └────────┴──────────────────────────────┴───────────────────────────────────────────────┘
+
+  Metrics
+
+  ┌────────┬──────────────────────────┬──────────────────────────┐
+  │ Method │           Path           │         Purpose          │
+  ├────────┼──────────────────────────┼──────────────────────────┤
+  │ GET    │ /api/v1/metrics/events   │ event volume metrics     │
+  ├────────┼──────────────────────────┼──────────────────────────┤
+  │ GET    │ /api/v1/metrics/attempts │ delivery attempt metrics │
+  └────────┴──────────────────────────┴──────────────────────────┘
+
+  Two things worth flagging: we never used the dedicated enable/disable endpoints — OutpostAdminController implements enable/disable by PATCHing disabled_at, which works but isn't the documented verb; and there
+  are global /events//attempts endpoints (no tenant_id in the path) we never touched, which would matter for any cross-tenant admin tooling. Not bugs, just unused surface.
+
+  2. Package references — none. Plain HTTP, no SDK
+
+  Checked pom.xml and every import in the codebase: zero dependency or import referencing outpost/hookdeck as a library. OutpostApiClient is a hand-written wrapper around plain
+  org.springframework.web.client.RestClient — it builds JSON request bodies as Map<String,Object> and calls the REST endpoints above directly. This isn't a shortcut we took — Outpost doesn't ship a Java SDK at 
+  all (rcx-outpost/sdks/ has outpost-go, outpost-python, outpost-typescript only), so a hand-written REST client was the only option in Java anyway.
+
+  3. Is it "through the Docker container"?
+
+  Not fundamentally — Docker is just how we conveniently ran Outpost locally for this demo. The actual mechanism is one config value: outpost.base-url (OutpostProperties.baseUrl, defaults to
+  http://localhost:3333). Our JVM process (running directly on the host, not itself containerized in this setup) just makes a normal HTTP call to whatever that URL points at:
+
+  - Locally, right now: Outpost's api container publishes port 3333 to the host, so http://localhost:3333 reaches it — that's the only reason Docker is in the picture at all.
+  - In a real production deployment: Outpost would run as its own deployed service (containers under Kubernetes/ECS, or however your platform runs services generally) with a real internal hostname or
+  load-balancer address, and outpost.base-url would just point there instead — e.g. https://outpost.internal.yourcompany.com. Nothing in OutpostApiClient changes; it's oblivious to whether Outpost is a
+  container, a VM, or a managed cloud offering — it only knows an HTTP base URL and a Bearer API key.
+  
+  
+  
+  
+  
+
+
+
+so in the 17 concepts of Outpost which I mentioned in earlier requests, which are predefined/handled through outpost and which are not through outpost, you mention DLQ, Rate Limiting are not part of Outpost.  
+  similarly what are we have?                                                                                                                                                                                      
+
+● Here's the definitive split, all 17, based only on what's actually verified in the source code and our own codebase — no guessing.
+
+  ┌─────┬──────────────────────┬─────────────────────┬───────────────────────────────────────────────────────────────────────────┬─────────────────────────────────────────────────────────────────────────────┐
+  │  #  │       Concept        │       Verdict       │                         What's actually Outpost's                         │                            What's actually ours                             │
+  ├─────┼──────────────────────┼─────────────────────┼───────────────────────────────────────────────────────────────────────────┼─────────────────────────────────────────────────────────────────────────────┤
+  │ 1   │ Webhook Registration │ Split               │ The real CRUD storage/API for tenants/destinations (PUT/GET/DELETE        │ The decision of when to call it — ensureProvisioned()'s                     │
+  │     │  & Management        │                     │ /tenants, POST/GET/PATCH/DELETE/enable/disable /destinations)             │ auto-provision-on-first-event logic and anti-duplication check              │
+  ├─────┼──────────────────────┼─────────────────────┼───────────────────────────────────────────────────────────────────────────┼─────────────────────────────────────────────────────────────────────────────┤
+  │     │                      │                     │ The actual delivery infrastructure — protocol-specific senders for        │ The decision of what to publish and when — the four publishFastlinkX()      │
+  │ 2   │ Event Publishing     │ Split               │ webhook/SQS/RabbitMQ/PubSub/ServiceBus, fan-out to every subscribed       │ calls in our transformers                                                   │
+  │     │                      │                     │ destination                                                               │                                                                             │
+  ├─────┼──────────────────────┼─────────────────────┼───────────────────────────────────────────────────────────────────────────┼─────────────────────────────────────────────────────────────────────────────┤
+  │ 3   │ Retry Mechanism      │ Split               │ Destination-unreachable retry (exponential backoff, MAX_RETRY_LIMIT,      │ Publish-call-unreachable retry — the while loop in doPublish(). Outpost     │
+  │     │                      │                     │ eligible_for_retry enforcement) — entirely Outpost's deliverymq           │ can't retry a call it never received.                                       │
+  ├─────┼──────────────────────┼─────────────────────┼───────────────────────────────────────────────────────────────────────────┼─────────────────────────────────────────────────────────────────────────────┤
+  │ 4   │ Idempotency          │ Split               │ The actual dedup store and check (Redis SetNX)                            │ Computing a good key to hand it (idempotencyKey() — tenant + topic + entity │
+  │     │                      │                     │                                                                           │  + version anchor)                                                          │
+  ├─────┼──────────────────────┼─────────────────────┼───────────────────────────────────────────────────────────────────────────┼─────────────────────────────────────────────────────────────────────────────┤
+  │ 5   │ Event Ordering       │ Ours entirely       │ Nothing — Outpost has no customer-facing "sequence" concept at all        │ The sequence field, the AtomicLong counter, all of it                       │
+  ├─────┼──────────────────────┼─────────────────────┼───────────────────────────────────────────────────────────────────────────┼─────────────────────────────────────────────────────────────────────────────┤
+  │ 6   │ Dead Letter Queue    │ Ours entirely (with │ Only an internal alert (alert.attempt.exhausted_retries), no storage, no  │ The entire Mongo-backed OutpostDeadLetterEvent/OutpostDeadLetterRepository  │
+  │     │                      │  a caveat)          │ customer-facing DLQ endpoint                                              │                                                                             │
+  ├─────┼──────────────────────┼─────────────────────┼───────────────────────────────────────────────────────────────────────────┼─────────────────────────────────────────────────────────────────────────────┤
+  │ 7   │ Event Replay         │ Split               │ Retrying an event Outpost did accept — POST /api/v1/retry is a real       │ Replaying a DLQ entry — Outpost never saw that event, so "replay" there is  │
+  │     │                      │                     │ Outpost endpoint                                                          │ just us re-calling publish with the saved payload                           │
+  ├─────┼──────────────────────┼─────────────────────┼───────────────────────────────────────────────────────────────────────────┼─────────────────────────────────────────────────────────────────────────────┤
+  │ 8   │ Event Logs           │ Outpost's           │ GET /attempts, GET /destinations/.../attempts — real storage and API      │ We only proxy it (OutpostAdminController)                                   │
+  ├─────┼──────────────────────┼─────────────────────┼───────────────────────────────────────────────────────────────────────────┼─────────────────────────────────────────────────────────────────────────────┤
+  │ 9   │ Delivery Status      │ Outpost's           │ GET /events/:id — real storage and API                                    │ Proxy only                                                                  │
+  ├─────┼──────────────────────┼─────────────────────┼───────────────────────────────────────────────────────────────────────────┼─────────────────────────────────────────────────────────────────────────────┤
+  │ 10  │ Payload Signing      │ Outpost's           │ HMAC-SHA256 generation and secret management, entirely server-side        │ Nothing — we only wrote code to verify it independently for the demo        │
+  ├─────┼──────────────────────┼─────────────────────┼───────────────────────────────────────────────────────────────────────────┼─────────────────────────────────────────────────────────────────────────────┤
+  │ 11  │ Secret Rotation      │ Ours entirely       │ The primitives (create/delete a destination)                              │ Outpost has no dedicated rotate endpoint — the whole delete-then-recreate   │
+  │     │                      │                     │                                                                           │ workflow is our orchestration                                               │
+  ├─────┼──────────────────────┼─────────────────────┼───────────────────────────────────────────────────────────────────────────┼─────────────────────────────────────────────────────────────────────────────┤
+  │ 12  │ Authentication       │ Split               │ Outpost's own API genuinely enforces Bearer-key auth on every endpoint    │ Our own /api/v1/outpost/... admin API has no auth layer at all — that's a   │
+  │     │                      │                     │ (verified: wrong key → real 401)                                          │ gap on our side, not Outpost's                                              │
+  ├─────┼──────────────────────┼─────────────────────┼───────────────────────────────────────────────────────────────────────────┼─────────────────────────────────────────────────────────────────────────────┤
+  │ 13  │ HTTPS Enforcement    │ Ours entirely       │ Nothing — Outpost doesn't police what protocol we use to call it          │ OutpostProperties.validate()'s @PostConstruct check, full stop              │
+  ├─────┼──────────────────────┼─────────────────────┼───────────────────────────────────────────────────────────────────────────┼─────────────────────────────────────────────────────────────────────────────┤
+  │ 14  │ Event Filtering      │ Split               │ Topic-based destination subscription — a destination only ever receives   │ Our coarse app-wide on/off switch (publishViewEvents/publishMutationEvents) │
+  │     │                      │                     │ topics it's subscribed to (that's real Outpost routing)                   │  that stops a publish before it even reaches Outpost                        │
+  ├─────┼──────────────────────┼─────────────────────┼───────────────────────────────────────────────────────────────────────────┼─────────────────────────────────────────────────────────────────────────────┤
+  │ 15  │ Rate Limiting        │ Ours entirely       │ Nothing — confirmed zero rate-limit code anywhere server-side             │ OutpostRateLimiter, all of it                                               │
+  ├─────┼──────────────────────┼─────────────────────┼───────────────────────────────────────────────────────────────────────────┼─────────────────────────────────────────────────────────────────────────────┤
+  │     │                      │ Ours entirely (for  │ Outpost likely has its own timeout behavior calling destinations, but     │ Our connect-timeout-millis/read-timeout-millis on the HTTP client we use to │
+  │ 16  │ Timeout Handling     │ our side of the     │ that's un-verified and irrelevant to us                                   │  call Outpost                                                               │
+  │     │                      │ wire)               │                                                                           │                                                                             │
+  ├─────┼──────────────────────┼─────────────────────┼───────────────────────────────────────────────────────────────────────────┼─────────────────────────────────────────────────────────────────────────────┤
+  │ 17  │ Dashboard            │ Outpost's           │ GET /tenants/:id/portal — real JWT generation, real portal UI             │ Proxy only                                                                  │
+  └─────┴──────────────────────┴─────────────────────┴───────────────────────────────────────────────────────────────────────────┴─────────────────────────────────────────────────────────────────────────────┘
+
+  Tally: 5 fully Outpost's (8, 9, 10, 17, and arguably most of 1/2's actual mechanics), 6 fully ours (5, 6, 11, 13, 15, 16), 6 genuinely split (1, 2, 3, 4, 7, 12, 14).
+
+  The pattern across every "ours entirely" row is the same one from a few messages ago: anything about protecting our own outbound call (timeout, client-side retry, rate limiting, HTTPS enforcement) or anything
+  Outpost's data model simply doesn't have a concept for (ordering, a customer-facing DLQ, secret rotation as a first-class op) had to be built by us — not because Outpost is incomplete, but because those are
+  inherently the calling application's responsibility no matter which delivery platform sits on the other end.
+
+✻ Cooked for 1m 2s
+

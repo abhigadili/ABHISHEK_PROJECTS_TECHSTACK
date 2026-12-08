@@ -1,0 +1,16 @@
+| Key           | Purpose                                            | Duplicate Allowed         | NULL Allowed                             |
+| ------------- | -------------------------------------------------- | ------------------------- | ---------------------------------------- |
+| Primary Key   | Uniquely identifies each row                       | ❌ No                      | ❌ No                                     |
+| Foreign Key   | Creates relationship between tables                | ✅ Yes                     | ✅ Yes (unless restricted)                |
+| Unique Key    | Ensures unique values                              | ❌ No                      | ✅ Yes (typically one NULL in SQL Server) |
+| Composite Key | Combination of two or more columns                 | ❌ No                      | Depends on definition                    |
+| Candidate Key | Any column(s) that can uniquely identify a row     | ❌ No                      | ❌ No                                     |
+| Alternate Key | Candidate key not chosen as the primary key        | ❌ No                      | Depends on constraint                    |
+| Super Key     | Any set of columns that uniquely identifies a row  | May include extra columns | Depends                                  |
+| Surrogate Key | System-generated identifier (IDENTITY, GUID, etc.) | ❌ No                      | ❌ No                                     |
+| Natural Key   | Real-world business value used as a key            | Usually ❌                 | Usually ❌                                |
+
+
+
+
+Primary Key, Foreign Key, Unique Key, Composite Key, Candidate Key, Alternate Key, Super Key, Surrogate Key, Natural Key

@@ -1,0 +1,382 @@
+Let's walk through this one step at a time — I'll give you the command + a one-line explanation for each, you run it in your own terminal, then confirm before I give you the next one.
+
+  Step 1 of 12 — Go to the project directory
+
+  cd /home/agadili/rcx/rcx-outpost/examples/docker-compose
+
+  What this does: this is where Outpost's Docker Compose files live — every command in this demo runs from here (or references this path).
+───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ ☐ Step 1 
+
+Did you run Step 1 (cd into the docker-compose folder)?
+
+❯ 1. Yes
+     Command ran, ready for Step 2
+  2. No
+     Haven't run it yet, or hit an issue
+
+
+User answered Claude's questions:
+  ⎿  · Did you run Step 1 (cd into the docker-compose folder)? → Yes
+
+
+
+
+
+
+● Step 2 of 12 — Start the Outpost stack
+
+  docker compose -f compose.yml -f compose-rabbitmq.yml -f compose-postgres.yml up -d
+
+  What this does: starts all 6 containers Outpost needs — its API, Delivery, and Log services, plus Redis, RabbitMQ, and PostgreSQL. Note: this may already be running from earlier sessions — that's fine, Docker
+  will just say the containers are already up-to-date/started.
+
+  Say to your audience: "This spins up Outpost's infrastructure — a completely separate system from RCX."
+───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ ☐ Step 2 
+
+Did you run Step 2 (docker compose up -d)?
+
+❯ 1. Yes
+     Containers are starting/started, ready for Step 3
+  2. No
+     Haven't run it yet, or hit an issue
+
+
+
+User answered Claude's questions:
+  ⎿  · Did you run Step 2 (docker compose up -d)? → Yes
+
+
+
+
+
+● Step 3 of 12 — Confirm everything is healthy
+
+  docker compose -f compose.yml -f compose-rabbitmq.yml -f compose-postgres.yml ps
+  curl -s http://localhost:3333/api/v1/healthz
+
+  What this does: the first command lists the 6 containers and their status — look for Up/healthy on all of them. The second command pings Outpost's own health-check endpoint directly.
+
+  Expected output from the curl:
+  {"status":"healthy","timestamp":"...","workers":{"http-server":{"status":"healthy"},"retrymq-consumer":{"status":"healthy"}}}
+
+  Say to your audience: "This proves Outpost itself is alive and correctly configured before we do anything else."
+───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ ☐ Step 3 
+
+Did you run Step 3 (docker compose ps + curl healthz), and did it show healthy?
+
+❯ 1. Yes
+     Saw "status":"healthy" and containers Up, ready for Step 4
+  2. No
+     Haven't run it yet, or output didn't look healthy
+     
+     
+     
+User answered Claude's questions:
+  ⎿  · Did you run Step 3 (docker compose ps + curl healthz), and did it show healthy? → Yes
+
+
+
+● Bash(docker ps --filter name=rcx-webhook-receiver --format "{{.Names}}\t{{.Status}}")
+  ⎿  rcx-webhook-receiver       Up 4 hours
+
+● It's already running from our earlier testing, so you can skip starting a new one — just confirm it below.
+
+
+
+
+  Step 4 of 12 — Confirm the fake "partner server" is running
+
+  docker ps --filter name=rcx-webhook-receiver --format "{{.Names}}\t{{.Status}}"
+
+  What this does: checks for the stand-in "partner server" container — it's already running from earlier testing (Up), so no need to start a new one. (If it ever shows nothing, the start command is: docker run 
+  -d --name rcx-webhook-receiver --network outpost-example_default -v "$(pwd)/webhook_receiver.py:/app/receiver.py:ro" -p 8000:8000 python:3-alpine python /app/receiver.py)
+
+  Say to your audience: "This container just prints whatever it receives — it's playing the role of a partner's real server out on the internet."
+───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ ☐ Step 4 
+
+Did you confirm rcx-webhook-receiver shows as "Up"?
+
+❯ 1. Yes
+     Confirmed it's running, ready for Step 5
+  2. No
+     It wasn't running, or hit an issue
+
+
+
+
+
+User answered Claude's questions:
+  ⎿  · Did you confirm rcx-webhook-receiver shows as "Up"? → Yes
+
+● Step 5 of 12 — Reset and register the tenant
+
+  curl -s -X DELETE http://localhost:3333/api/v1/tenants/6fb10a5184cb040047da9101 \
+    -H "Authorization: Bearer rcx-local-dev-api-key-2026"
+
+  curl -s -w "\n%{http_code}\n" -X PUT http://localhost:3333/api/v1/tenants/6fb10a5184cb040047da9101 \
+    -H "Authorization: Bearer rcx-local-dev-api-key-2026"
+
+  What this does: the first call resets any leftover tenant from earlier testing (safe to ignore its output — it just clears the slate). The second call creates the tenant fresh. In this example, the survivor 
+  member's ID doubles as the Outpost "tenant" — a simplification specific to this example.
+
+  Expected output from the second call:
+  {"id":"6fb10a5184cb040047da9101","destinations_count":0,"topics":[],"created_at":"...","updated_at":"..."}
+  201
+
+  Say to your audience: "This is the one-time step where RCX registers who owns this set of subscriptions."
+───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ ☐ Step 5 
+
+Did you run Step 5 (reset + create tenant), and did you see 201 with the tenant id?
+
+❯ 1. Yes
+     Tenant created, ready for Step 6
+  2. No
+     Haven't run it yet, or got a different status code
+
+
+
+
+
+User answered Claude's questions:
+  ⎿  · Did you run Step 5 (reset + create tenant), and did you see 201 with the tenant id? → Yes
+
+● Step 6 of 12 — Register the destination (where events get delivered)
+
+  curl -s -w "\n%{http_code}\n" http://localhost:3333/api/v1/tenants/6fb10a5184cb040047da9101/destinations \
+    -H "Content-Type: application/json" \
+    -H "Authorization: Bearer rcx-local-dev-api-key-2026" \
+    -d '{"type":"webhook","topics":["member.merged"],"config":{"url":"http://rcx-webhook-receiver:8000/demo/merge"}}'
+
+  What this does: tells Outpost "for this tenant, when a member.merged event happens, deliver it to this URL" (our fake partner server from Step 4).
+
+  Expected output:
+  {"id":"<destination-id>","tenant_id":"6fb10a5184cb040047da9101","type":"webhook","topics":["member.merged"],"config":{"url":"http://rcx-webhook-receiver:8000/demo/merge"},"credentials":{"secret":"whsec_..."},
+  ...}
+  201
+
+  Important: copy the id value from this response — you'll need it in Step 10 as DEST_ID.
+
+  Say to your audience: "In the real product, the partner could do this themselves via a self-service portal — no RCX engineering involved."
+───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ ☐ Step 6 
+
+Did you run Step 6 (register destination), get 201, and save the destination id?
+
+❯ 1. Yes
+     Destination created and id saved, ready for Step 7
+  2. No
+     Haven't run it yet, or hit an issue
+
+
+
+
+Response Sample like - below
+
+{"id":"abb86da4-5195-41d8-b5bb-95336e59de6b","tenant_id":"6fb10a5184cb040047da9101","type":"webhook","topics":["member.merged"],"config":{"url":"http://rcx-webhook-receiver:8000/demo/merge"},"credentials":{"secret":"whsec_eb0b5f436c166e6029d164e124953abc615bba11fe5ab167fa692e253f010cf0"},"created_at":"2026-07-09T10:26:10.442368003Z","updated_at":"2026-07-09T10:26:10.442368003Z","disabled_at":null,"target":"http://rcx-webhook-receiver:8000/demo/merge"}
+
+
+
+
+
+
+● Step 7 of 12 — (Already done) One-time compile setup
+
+  cd /home/agadili/rcx/rcx-activity-history-rest
+  mvn -o -q compile
+  mvn -o -q dependency:build-classpath -Dmdep.outputFile=/home/agadili/rcx/rcx-outpost/examples/docker-compose/demo-scripts/classpath-activity-history-rest.txt
+  cd /home/agadili/rcx/rcx-outpost/examples/docker-compose/demo-scripts
+  CP="/home/agadili/rcx/rcx-activity-history-rest/target/classes:$(cat classpath-activity-history-rest.txt)"
+  javac -proc:none -cp "$CP" DemoMerge.java -d .
+
+  What this does: compiles RCX's real code and a small driver class (DemoMerge.java) that calls it directly — done once, ahead of time, so nothing needs compiling live during your actual demo/KT.
+
+  Say to your audience (when explaining, not running): "This step was done before the demo — during the actual session, we only ever run one pre-built command."
+
+User answered Claude's questions:
+  ⎿  · For Step 7 — since DemoMerge.class already exists from earlier testing, do you want to re-run the compile anyway, or skip straight to Step 8? → Skip to Step 8 (Recommended)
+
+
+
+
+
+
+
+● Step 8 of 12 — Run the demo trigger (this is the actual moment)
+
+  /home/agadili/rcx/rcx-outpost/examples/docker-compose/demo-scripts/simulate-member-merge.sh
+
+  What this does: calls RCX's real mergeRequest(...) controller method — the exact same code a real POST /api/v1/activities/{survivor}/merge/{victim} request would run — which, after doing the merge, makes the
+  new call to Outpost.
+
+  Expected output:
+  >>> Simulating: POST /api/v1/activities/6fb10a5184cb040047da9101/merge/6fb10a5184cb040047da9102
+  >>> RCX responded: 200 OK {"status": "success"}
+  >>> Done — check the receiver logs now.
+  (You may also see some harmless WARNING:/OpenJDK startup lines above this — ignore those.)
+
+  Say to your audience: "This is the real production code path — the only things faked here are RCX's other internal collaborators this endpoint also talks to. Outpost itself is the real, running thing."
+───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ ☐ Step 8 
+
+Did you run Step 8 (the demo trigger script), and did you see "RCX responded: 200 OK"?
+
+❯ 1. Yes
+     Trigger ran successfully, ready for Step 9
+  2. No
+     Haven't run it yet, or hit an error
+
+
+
+
+
+
+
+User answered Claude's questions:
+  ⎿  · Did you run Step 8 (the demo trigger script), and did you see "RCX responded: 200 OK"? → Yes
+
+● Step 9 of 12 — Prove the partner's server got it
+
+  docker logs rcx-webhook-receiver --tail 10
+
+  What this does: shows the fake partner server's own logs — this is the strongest visual moment in the demo, so this is a great one to have on-screen for your audience.
+
+  Expected output:
+  === Webhook received ===
+  Path: /demo/merge
+  Header: Content-Type: application/json
+  Header: X-Acme-Event-Id: <some-uuid>
+  Header: X-Acme-Signature: v0=<hex string>
+  Header: X-Acme-Timestamp: <ISO 8601 timestamp>
+  Header: X-Acme-Topic: member.merged 
+  Body (raw): {"mergeId":"6fb10a5184cb040047da9103","survivorId":"6fb10a5184cb040047da9101","txnDate":<epoch millis>,"victimId":"6fb10a5184cb040047da9102"}
+
+  Say to your audience: "There's the signed webhook, delivered to the partner's server, with the merge details — RCX never wrote a single line of delivery/signing code for this."
+───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ ☐ Step 9 
+
+Did you run Step 9 (docker logs rcx-webhook-receiver), and did you see the webhook body?
+
+❯ 1. Yes
+     Saw the webhook received, ready for Step 10
+  2. No
+     Haven't run it yet, or saw no new entry
+
+
+
+
+
+● User answered Claude's questions:
+  ⎿  · Did you run Step 9 (docker logs rcx-webhook-receiver), and did you see the webhook body? → Yes
+
+● Step 10 of 12 — Confirm Outpost's own record agrees (a second, independent proof)
+
+  DEST_ID=<paste-the-id-you-saved-in-step-6>
+  curl -s http://localhost:3333/api/v1/tenants/6fb10a5184cb040047da9101/destinations/$DEST_ID/attempts \
+    -H "Authorization: Bearer rcx-local-dev-api-key-2026"
+
+  What this does: looks up Outpost's own internal delivery log — independent of the receiver's logs. This is important for KT because it shows you can audit delivery even without access to the partner's system.
+
+  Expected output:
+  {"models":[{"status":"success","code":"200","attempt_number":1,"destination_type":"webhook", ...}], "pagination":{...}}
+  Look specifically for "status":"success","code":"200".
+
+  Say to your audience: "Two independent sources — the receiver and Outpost's own audit log — both agree the delivery succeeded."
+───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ ☐ Step 10 
+
+Did you run Step 10 (destination attempts lookup), and did you see "status":"success"?
+
+❯ 1. Yes
+     Confirmed success, ready for Step 11 (optional bonus)
+  2. No
+     Haven't run it yet, or saw a different status
+
+
+
+
+The response would be below
+
+
+{"models":[{"id":"ea720f5e-7b00-422e-ad6c-96f38b02be3f","tenant_id":"6fb10a5184cb040047da9101","status":"success","time":"2026-07-09T10:31:58.647105Z","code":"200","attempt_number":1,"manual":false,"destination_type":"webhook","event_id":"6b2432de-2b46-4d9f-8be5-7dde95d82c45","destination_id":"abb86da4-5195-41d8-b5bb-95336e59de6b"}],"pagination":{"order_by":"time","dir":"desc","limit":100,"next":null,"prev":null}}
+
+
+
+
+
+
+User answered Claude's questions:
+  ⎿  · Did you run Step 10 (destination attempts lookup), and did you see "status":"success"? → Yes
+
+● All 3 confirmations (RCX's response, the receiver, Outpost's own log) now line up — that's the whole chain proven. Two optional/wrap-up steps left.
+
+  Step 11 of 12 — (Optional) Show the "off by default" safety switch
+
+  cd /home/agadili/rcx/rcx-activity-history-rest
+  mvn -o -q test -Dtest="RcxActivityRestEndpointSpec#mergeRequest: when Outpost is disabled (the default), nothing is sent to it"
+
+  What this does: runs the test proving that with the feature left at its default (off), the merge still completes exactly as before, and zero calls are made to Outpost. Good for addressing "does this risk
+  breaking anything for everyone else?"
+
+  Expected output: BUILD SUCCESS, Tests run: 1, Failures: 0.
+
+  Say to your audience: "Nothing changes for anyone unless this is explicitly turned on — this test proves it, not just claims it."
+───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ ☐ Step 11 
+
+Do you want to run Step 11 (the optional "disabled by default" safety test) now?
+
+❯ 1. Yes, ran it
+     Saw BUILD SUCCESS, ready for cleanup
+  2. Skip it
+     Not needed for my demo, go straight to cleanup
+
+
+
+
+
+
+
+User answered Claude's questions:
+  ⎿  · Do you want to run Step 11 (the optional "disabled by default" safety test) now? → Yes, ran it
+
+● Nice — that's the whole demo. Last step is cleanup, and I'd suggest not running it until after your actual KT/demo session is done.
+
+  Step 12 of 12 — Cleanup (run this only after your real demo/KT is finished)
+
+  cd /home/agadili/rcx/rcx-outpost/examples/docker-compose
+  docker compose -f compose.yml -f compose-rabbitmq.yml -f compose-postgres.yml down
+  docker rm -f rcx-webhook-receiver
+
+  What this does: stops and removes the Outpost stack and the fake partner server. Do not run this yet if you still plan to do the real walkthrough for others — leave everything running so you can go straight
+  into it.
+───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ ☐ Step 12 
+
+Do you want to run the cleanup now, or leave everything running for your actual demo/KT session?
+
+❯ 1. Leave it running (Recommended)
+     Keep the stack up so it's ready for the real demo/KT
+  2. Run cleanup now
+     Done for today, tear everything down
+
+
+
+
+
+Go ahead and run the cleanup commands shown above in your terminal.
+───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ ☐ Step 12 
+
+Did you run Step 12 (docker compose down + remove rcx-webhook-receiver)?
+
+❯ 1. Yes
+     Cleanup complete, everything stopped
+  2. No
+     Haven't run it yet, or hit an issue
+
+

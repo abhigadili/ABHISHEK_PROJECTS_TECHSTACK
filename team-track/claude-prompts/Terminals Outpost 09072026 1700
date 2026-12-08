@@ -1,0 +1,148 @@
+~ $  cd /home/agadili/rcx/rcx-outpost/examples/docker-compose
+docker-compose (main) $ docker compose -f compose.yml -f compose-rabbitmq.yml -f compose-postgres.yml up -d
+[+] Running 7/7
+ ✔ Container outpost-example-postgres-1  Healthy                                                                                                                                                              1.2s 
+ ✔ Container outpost-example-redis-1     Running                                                                                                                                                              0.0s 
+ ✔ Container outpost-example-rabbitmq-1  Healthy                                                                                                                                                              1.2s 
+ ✔ Container outpost-example-migrate-1   Exited                                                                                                                                                               1.2s 
+ ✔ Container outpost-example-log-1       Running                                                                                                                                                              0.0s 
+ ✔ Container outpost-example-delivery-1  Running                                                                                                                                                              0.0s 
+ ✔ Container outpost-example-api-1       Running                                                                                                                                                              0.0s 
+docker-compose (main) $ docker compose -f compose.yml -f compose-rabbitmq.yml -f compose-postgres.yml ps
+NAME                         IMAGE                     COMMAND                  SERVICE    CREATED        STATUS                 PORTS
+outpost-example-api-1        hookdeck/outpost:v1.0.7   "/bin/sh /usr/local/…"   api        2 hours ago    Up 2 hours             0.0.0.0:3333->3333/tcp, [::]:3333->3333/tcp
+outpost-example-delivery-1   hookdeck/outpost:v1.0.7   "/bin/sh /usr/local/…"   delivery   2 hours ago    Up 2 hours             
+outpost-example-log-1        hookdeck/outpost:v1.0.7   "/bin/sh /usr/local/…"   log        2 hours ago    Up 2 hours             
+outpost-example-postgres-1   postgres:16-alpine        "docker-entrypoint.s…"   postgres   23 hours ago   Up 4 hours (healthy)   0.0.0.0:5433->5432/tcp, [::]:5433->5432/tcp
+outpost-example-rabbitmq-1   rabbitmq:3-management     "docker-entrypoint.s…"   rabbitmq   23 hours ago   Up 4 hours (healthy)   4369/tcp, 5671/tcp, 15671/tcp, 15691-15692/tcp, 25672/tcp, 0.0.0.0:5673->5672/tcp, [::]:5673->5672/tcp, 0.0.0.0:15673->15672/tcp, [::]:15673->15672/tcp
+outpost-example-redis-1      redis:7.4-alpine          "docker-entrypoint.s…"   redis      23 hours ago   Up 4 hours             0.0.0.0:6379->6379/tcp, [::]:6379->6379/tcp
+docker-compose (main) $ curl -s http://localhost:3333/api/v1/healthz
+{"status":"healthy","timestamp":"2026-07-09T10:18:05.494272332Z","workers":{"http-server":{"status":"healthy"},"retrymq-consumer":{"status":"healthy"}}}docker-compose (main) $ ^C
+docker-compose (main) $ docker ps --filter name=rcx-webhook-receiver --format "{{.Names}}\t{{.Status}}"
+rcx-webhook-receiver	Up 4 hours
+docker-compose (main) $ curl -s -X DELETE http://localhost:3333/api/v1/tenants/6fb10a5184cb040047da9101 \
+>     -H "Authorization: Bearer rcx-local-dev-api-key-2026"
+{"success":true}docker-compose (main) $ curl -s -w "\n%{http_code}\n" -X PUT http://localhost:3333/api/v1/tenants/6fb10a5184cb040047da9101 \
+>     -H "Authorization: Bearer rcx-local-dev-api-key-2026"
+{"id":"6fb10a5184cb040047da9101","destinations_count":0,"topics":[],"created_at":"2026-07-09T10:23:20.700652908Z","updated_at":"2026-07-09T10:23:20.700652908Z"}
+201
+docker-compose (main) $ curl -s -w "\n%{http_code}\n" http://localhost:3333/api/v1/tenants/6fb10a5184cb040047da9101/destinations \
+>     -H "Content-Type: application/json" \
+>     -H "Authorization: Bearer rcx-local-dev-api-key-2026" \
+>     -d '{"type":"webhook","topics":["member.merged"],"config":{"url":"http://rcx-webhook-receiver:8000/demo/merge"}}'
+{"id":"abb86da4-5195-41d8-b5bb-95336e59de6b","tenant_id":"6fb10a5184cb040047da9101","type":"webhook","topics":["member.merged"],"config":{"url":"http://rcx-webhook-receiver:8000/demo/merge"},"credentials":{"secret":"whsec_eb0b5f436c166e6029d164e124953abc615bba11fe5ab167fa692e253f010cf0"},"created_at":"2026-07-09T10:26:10.442368003Z","updated_at":"2026-07-09T10:26:10.442368003Z","disabled_at":null,"target":"http://rcx-webhook-receiver:8000/demo/merge"}
+201
+docker-compose (main) $ 
+
+
+
+
+
+
+
+
+
+
+
+
+docker-compose (main) $ /home/agadili/rcx/rcx-outpost/examples/docker-compose/demo-scripts/simulate-member-merge.sh
+WARNING: A Java agent has been loaded dynamically (/home/agadili/.m2/repository/net/bytebuddy/byte-buddy-agent/1.14.16/byte-buddy-agent-1.14.16.jar)
+WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+WARNING: Dynamic loading of agents will be disallowed by default in a future release
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+>>> Simulating: POST /api/v1/activities/6fb10a5184cb040047da9101/merge/6fb10a5184cb040047da9102
+>>> RCX responded: 200 OK {"status": "success"}
+>>> Done — check the receiver logs now.
+docker-compose (main) $ docker logs rcx-webhook-receiver --tail 10
+Header: X-Acme-Signature: v0=d76630b48123c86d16971c313dbbb138486081562b0494a76885925d602a005b
+Header: X-Acme-Timestamp: 2026-07-09T10:31:58Z
+Header: X-Acme-Topic: member.merged
+Body (raw): {"mergeId":"6fb10a5184cb040047da9103","survivorId":"6fb10a5184cb040047da9101","txnDate":1783593118517,"victimId":"6fb10a5184cb040047da9102"}
+Body (pretty): {
+  "mergeId": "6fb10a5184cb040047da9103",
+  "survivorId": "6fb10a5184cb040047da9101",
+  "txnDate": 1783593118517,
+  "victimId": "6fb10a5184cb040047da9102"
+}
+docker-compose (main) $ DEST_ID=<paste-the-id-you-saved-in-step-6>
+bash: syntax error near unexpected token `newline'
+docker-compose (main) $   curl -s http://localhost:3333/api/v1/tenants/6fb10a5184cb040047da9101/destinations/$DEST_ID/attempts \
+>     -H "Authorization: Bearer rcx-local-dev-api-key-2026"
+{"models":[{"id":"ea720f5e-7b00-422e-ad6c-96f38b02be3f","tenant_id":"6fb10a5184cb040047da9101","status":"success","time":"2026-07-09T10:31:58.647105Z","code":"200","attempt_number":1,"manual":false,"destination_type":"webhook","event_id":"6b2432de-2b46-4d9f-8be5-7dde95d82c45","destination_id":"abb86da4-5195-41d8-b5bb-95336e59de6b"},{"id":"a05e8e50-721d-454d-9a1d-4ff49a12b141","tenant_id":"6fb10a5184cb040047da9101","status":"success","time":"2026-07-09T10:05:39.260799Z","code":"200","attempt_number":1,"manual":false,"destination_type":"webhook","event_id":"a39dd2e5-81d5-4d7b-a0be-c69176b07a0d","destination_id":"cc3079b1-e84e-41fe-adbd-543d84a82ccf"},{"id":"1cbff14e-5ba4-4d33-a760-f259a83d0f9d","tenant_id":"6fb10a5184cb040047da9101","status":"success","time":"2026-07-09T10:05:17.951996Z","code":"200","attempt_number":1,"manual":false,"destination_type":"webhook","event_id":"b23780f6-3953-43bd-a66a-b11ffd0ed54e","destination_id":"cc3079b1-e84e-41fe-adbd-543d84a82ccf"},{"id":"40b91b83-7b94-40ec-aeb7-1a229316984a","tenant_id":"6fb10a5184cb040047da9101","status":"success","time":"2026-07-09T08:51:57.370344Z","code":"200","attempt_number":1,"manual":false,"destination_type":"webhook","event_id":"380fc460-e567-4e59-95ef-f19da1c81995","destination_id":"88cde3fe-96cc-4360-96ff-1e68cbdb507b"},{"id":"2490956c-8d03-4455-8dae-54c91a8fb031","tenant_id":"6fb10a5184cb040047da9101","status":"success","time":"2026-07-09T08:47:41.76436Z","code":"200","attempt_number":1,"manual":false,"destination_type":"webhook","event_id":"864a60af-8907-49ec-945c-cf01498239c6","destination_id":"88cde3fe-96cc-4360-96ff-1e68cbdb507b"},{"id":"395910bf-871c-4f83-98e8-a610b1c277b8","tenant_id":"6fb10a5184cb040047da9101","status":"success","time":"2026-07-09T08:47:16.279827Z","code":"200","attempt_number":1,"manual":false,"destination_type":"webhook","event_id":"45aae051-ddf3-41f3-993f-84a3b2b93240","destination_id":"88cde3fe-96cc-4360-96ff-1e68cbdb507b"}],"pagination":{"order_by":"time","dir":"desc","limit":100,"next":null,"prev":null}}docker-compose (main) $ DEST_ID=abb86da4-5195-41d8-b5bb-95336e59de6b
+docker-compose (main) $   curl -s http://localhost:3333/api/v1/tenants/6fb10a5184cb040047da9101/destinations/$DEST_ID/attempts \
+>     -H "Authorization: Bearer rcx-local-dev-api-key-2026"
+{"models":[{"id":"ea720f5e-7b00-422e-ad6c-96f38b02be3f","tenant_id":"6fb10a5184cb040047da9101","status":"success","time":"2026-07-09T10:31:58.647105Z","code":"200","attempt_number":1,"manual":false,"destination_type":"webhook","event_id":"6b2432de-2b46-4d9f-8be5-7dde95d82c45","destination_id":"abb86da4-5195-41d8-b5bb-95336e59de6b"}],"pagination":{"order_by":"time","dir":"desc","limit":100,"next":null,"prev":null}}docker-compose (main) $ 
+docker-compose (main) $ cd /home/agadili/rcx/rcx-activity-history-rest
+rcx-activity-history-rest (develop) $ mvn -o -q test -Dtest="RcxActivityRestEndpointSpec#mergeRequest: when Outpost is disabled (the default), nothing is sent to it"
+rcx-activity-history-rest (develop) $ cd /home/agadili/rcx/rcx-outpost/examples/docker-compose
+docker-compose (main) $ docker compose -f compose.yml -f compose-rabbitmq.yml -f compose-postgres.yml down
+[+] Running 8/8
+ ✔ Container outpost-example-delivery-1  Removed                                                                                                                                                              0.3s 
+ ✔ Container outpost-example-log-1       Removed                                                                                                                                                              0.4s 
+ ✔ Container outpost-example-api-1       Removed                                                                                                                                                              0.4s 
+ ✔ Container outpost-example-migrate-1   Removed                                                                                                                                                              0.0s 
+ ✔ Container outpost-example-rabbitmq-1  Removed                                                                                                                                                              1.3s 
+ ✔ Container outpost-example-postgres-1  Removed                                                                                                                                                              0.4s 
+ ✔ Container outpost-example-redis-1     Removed                                                                                                                                                              0.4s 
+ ! Network outpost-example_default       Resource is still in use                                                                                                                                             0.0s 
+docker-compose (main) $ docker rm -f rcx-webhook-receiver
+rcx-webhook-receiver
+docker-compose (main) $ docker ps --format "table {{.ID}}\t{{.Names}}\t{{.Status}}"
+CONTAINER ID   NAMES                              STATUS
+28046a80dafd   rcx-webhook-receiver               Up About a minute
+850b8dda7b55   outpost-example-delivery-1         Up 2 minutes
+8f31f6127928   outpost-example-api-1              Up 2 minutes
+362cc6254111   outpost-example-log-1              Up 2 minutes
+cf57c2e2e78e   outpost-example-rabbitmq-1         Up 2 minutes (healthy)
+47797647c661   outpost-example-postgres-1         Up 2 minutes (healthy)
+93335ae22258   outpost-example-redis-1            Up 2 minutes
+1d53a259f8c2   rcx-ahr-live                       Up 8 minutes
+b8eaebb3f61b   studentmgmt-student-service        Up 5 hours (healthy)
+ee32e309bb49   studentmgmt-course-service         Up 5 hours (healthy)
+fd832978353e   studentmgmt-enrollment-service     Up 5 hours (healthy)
+b2541c74528c   studentmgmt-notification-service   Up 5 hours (healthy)
+9625eeaa9fd9   studentmgmt-kafka                  Up 5 hours (healthy)
+0de1c2395a3b   studentmgmt-zookeeper              Up 5 hours (healthy)
+3696834f79f1   studentmgmt-mysql                  Up 5 hours (healthy)
+7648858a535d   docker-rabbitmq-1                  Up 5 hours
+7d10dd56b89d   docker-kafka-1                     Up 5 hours
+101a4e455e5d   docker-zk-1                        Up 5 hours
+1d341e562b17   docker-crud-1                      Up 5 hours
+7f31d5c3f332   rcx-mongo                          Up 5 hours
+af926ad0ddff   af926ad0ddff_mongors1n1            Up 5 hours
+d1962d2ba872   d1962d2ba872_mongors2n1            Up 5 hours
+docker-compose (main) $ docker stop \
+> studentmgmt-student-service \
+> studentmgmt-course-service \
+> studentmgmt-enrollment-service \
+> studentmgmt-notification-service \
+> studentmgmt-kafka \
+> studentmgmt-zookeeper \
+> studentmgmt-mysql
+studentmgmt-student-service
+studentmgmt-course-service
+studentmgmt-enrollment-service
+studentmgmt-notification-service
+studentmgmt-kafka
+studentmgmt-zookeeper
+studentmgmt-mysql
+docker-compose (main) $ docker ps --format "table {{.ID}}\t{{.Names}}\t{{.Status}}"
+CONTAINER ID   NAMES                        STATUS
+f1291ccdd0b8   rcx-ahr-live                 Up 6 minutes
+28046a80dafd   rcx-webhook-receiver         Up 11 minutes
+850b8dda7b55   outpost-example-delivery-1   Up 11 minutes
+8f31f6127928   outpost-example-api-1        Up 11 minutes
+362cc6254111   outpost-example-log-1        Up 11 minutes
+cf57c2e2e78e   outpost-example-rabbitmq-1   Up 11 minutes (unhealthy)
+47797647c661   outpost-example-postgres-1   Up 11 minutes (healthy)
+93335ae22258   outpost-example-redis-1      Up 11 minutes
+7648858a535d   docker-rabbitmq-1            Up 5 hours
+7d10dd56b89d   docker-kafka-1               Up 5 hours
+101a4e455e5d   docker-zk-1                  Up 5 hours
+1d341e562b17   docker-crud-1                Up 5 hours
+7f31d5c3f332   rcx-mongo                    Up 5 hours
+af926ad0ddff   af926ad0ddff_mongors1n1      Up 5 hours
+d1962d2ba872   d1962d2ba872_mongors2n1      Up 5 hours
+docker-compose (main) $ 
+

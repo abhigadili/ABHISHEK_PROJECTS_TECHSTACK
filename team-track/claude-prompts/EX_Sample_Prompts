@@ -1,0 +1,38 @@
+Identity & Access Management (Authentication & Authorization)
+
+2. Core Employee Directory (The Data Hub)
+3. Attendance & Leave Management
+
+
+
+
+
+!  mysql -h127.0.0.1 -P3306 -uabhig -p'Pass@123' -e "select current_user(); show grants;"
+
+
+
+
+
+
+generate  a claude code prompt for below.
+
+Create a sample project 'Employee management system' using Angular Technology. 
+This should have all Angular Features which are Components, services, dependency injection, RxJS, Signals, reactive forms, guards, routings, activatedroute, ngrx etc.
+You can think what are all basic components/features we need of that sample application like login, authentication, employee crud, profile, attendance, leave management, Job & Org details, Dynamic Org Chart etc.. 
+
+For this we should have backend folder of express.js for all apis for this requirement. use existing mysql credentials details, and create a new database for this, no sql scripts.
+
+
+
+
+
+
+
+
+generate  a claude code prompt for below.
+
+Create a Express.js application in Documents/NodeJS_Projects folder for 'Employee management system'. Mention Project Name as 'EMS-ExpressJS'.
+
+You can think what are all basic components/features we need of that sample application like login, authentication, employee crud, profile, attendance, leave management, Job & Org details, Dynamic Org Chart etc.. 
+
+use existing mysql credentials details, and create a new database for this. And post completion of this requirement, mention all the SQL scripts in new folder in this project.

@@ -1,0 +1,21 @@
+export enum URLENUM {
+    CAPTCHA = 'login/captcha',
+    LOGIN = 'user-login',
+    RESET_PASSWORD = 'reset-password',
+    SEND_USER_ID = 'send-userid',
+    INFO = '',
+    LOGOUT = 'logout',
+    MY_ACCOUNT = 'myaccount',
+    PROGRAMS = 'programs',
+    RULES = 'rules',
+    RULEFOLDERS = 'rulefolders',
+    NAMED_LISTS = 'namedlists',
+    SEGMENTS = 'segments',
+    LOCATIONS = 'locations',
+    PRODUCTS = 'products',
+    ENUMS ='enums',
+    REWARD_POLICIES = 'rewardpolicies',
+    PURSE_POLICIES = 'pursepolicies',
+    TIER_POLICIES = 'tierpolicies',
+    API_URL = import.meta.env.VITE_API_URL || 'http://localhost:3002'
+}

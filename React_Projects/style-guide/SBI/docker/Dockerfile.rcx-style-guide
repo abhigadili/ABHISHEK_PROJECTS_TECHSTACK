@@ -1,0 +1,22 @@
+# Stage 1: Use Nginx official image
+FROM nginx:alpine
+
+# Set working directory
+#WORKDIR /home/rcx/rcx-style-guide
+
+# Remove default nginx static files
+RUN rm -rf /usr/share/nginx/html/*
+
+# Copy your Vite-built dist folder into Nginx public directory
+COPY dist/ /usr/share/nginx/html/
+
+
+# Copy custom nginx config (optional, see below)
+COPY ./SBI/docker/nginx.conf /etc/nginx/conf.d/nginx.conf
+
+# Expose port
+EXPOSE 4200
+
+# Start nginx
+CMD ["nginx", "-g", "daemon off;"]
+

@@ -1,0 +1,46 @@
+Here is the extracted and organized content from the image.
+
+Core Java
+	When to use which collections?
+	ConcurrentModificationException and how to resolve it?
+	When to use equals() and hashCode() in POJO class?
+	Write a custom exception class.
+	Try-with-resources.
+	Return integer in try and finally block → output?
+	Code example on OutOfMemory and StackOverflow exception (sample program).
+	
+Advanced Java / Spring Boot
+	@SpringBootApplication consists of which 3 annotations?
+	@Configuration
+	@EnableAutoConfiguration
+	@ComponentScan
+	What is the use of @EnableAutoConfiguration?
+	Remove inbuilt Tomcat and add another server in Spring Boot pom.xml.
+	Spring cache code?
+	Circular dependency.
+	@RestController?
+	
+Java 8
+	Java 8 features.
+	Optional / Nullable.
+	Functional Interface.
+	Difference between collection forEach() vs stream().forEach().
+	flatMap().
+	
+REST API
+	Query param vs Request param.
+	What is the difference between 4xx and 5xx HTTP status codes?
+	
+General Development / Team Process
+	What kind of PR reviews?
+	What kind of Sonar issues?
+	What kind of performance issues?
+Git
+	Cherry-pick.
+	Rollback a PR.
+
+
+
+https://medium.com/@veenaraofr/java8-stream-api-commonly-asked-questions-about-employee-highest-salary-99c21cec4d98
+
+https://www.geeksforgeeks.org/java/collectors-groupingby-method-in-java-with-examples/

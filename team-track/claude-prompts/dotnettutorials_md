@@ -1,0 +1,40 @@
+if(document.getElementById('ezmob-wrapper') !== null){
+	document.getElementById('ezmob-wrapper').remove();
+}
+ 
+var elems = document.querySelectorAll('[id*="ezoic-pub-ad-placeholder-"]');
+if(elems != null){
+	for (var idx=0;idx<elems.length; idx++){
+    		elems[idx].remove();
+	}
+}
+
+var ezfoundElems = document.getElementsByClassName('ezfound');
+ if(ezfoundElems != null){
+	for (var idxx=0;idxx<ezfoundElems.length; idxx++){
+    		ezfoundElems[idxx].remove();
+	}
+}
+
+var ezAdSidebarElems = document.getElementsByClassName('ez-sidebar-wall-ad');
+ if(ezAdSidebarElems != null){
+	for (var idxxx=0;idxxx<ezAdSidebarElems.length; idxxx++){
+    		ezAdSidebarElems[idxxx].remove();
+	}
+}
+
+
+var tagInsElems = document.getElementsByTagName('ins');
+ if(tagInsElems != null){
+	for (var idxxxx=0;idxxxx<tagInsElems.length; idxxxx++){
+    		tagInsElems[idxxxx].remove();
+	}
+}
+
+
+var rawCodes = document.getElementsByClassName('enlighter-btn enlighter-btn-raw');
+if(rawCodes != null && rawCodes.length > 0){
+	for (var idxR=0;idxR<rawCodes.length; idxR++){
+    		rawCodes[idxR].click();
+	}
+}

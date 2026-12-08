@@ -1,0 +1,161 @@
+● What is Outpost
+
+  Outpost (hookdeck/outpost) is an open-source, self-hostable outbound webhook and event-delivery infrastructure service. Written in Go, Apache-2.0 licensed, distributed as a binary or Docker image. Maintained
+  by Hookdeck, who also sell a managed version running the identical codebase.
+
+  In one sentence: instead of your app hand-rolling HTTP calls to every customer's webhook URL (with your own retry logic, signing, and admin UI), your app publishes an event to Outpost once, and Outpost
+  reliably fans it out to every registered destination — HTTP webhooks, AWS SQS/S3/Kinesis, GCP Pub/Sub, Azure Service Bus, RabbitMQ, Kafka, or Hookdeck Event Gateway.
+
+  Core concepts
+
+  - Tenant — one customer/org in your system (you supply the ID; e.g. RCX's programId)
+  - Destination — a configured delivery target for a tenant (type + topics + config + auto-generated signing secret)
+  - Event — something that happened (activity.created, user.updated, etc.)
+  - Publish — your app tells Outpost "this event happened" (POST /publish)
+  - Delivery — Outpost POSTs the event to each matching destination, with automatic retries
+  - Attempt — one delivery try, logged with status/response for auditing
+  - Portal — a self-service UI Outpost generates per tenant so customers can manage their own destinations and debug failed deliveries
+
+  Architecture (3 services)
+
+  ┌───────────────────────────────────────────────────────────────────────────────────┬─────────────────────────────────────────────────────────────────┬────────────────────────────────────────────────┐
+  │                                      Service                                      │                               Job                               │                   Depends on                   │
+  ├───────────────────────────────────────────────────────────────────────────────────┼─────────────────────────────────────────────────────────────────┼────────────────────────────────────────────────┤
+  │ api                                                                               │ Public REST API — tenants, destinations, publish, retry, portal │ Redis                                          │
+  ├───────────────────────────────────────────────────────────────────────────────────┼─────────────────────────────────────────────────────────────────┼────────────────────────────────────────────────┤
+  │ delivery                                                                          │ Delivers events to each destination, runs retries               │ Redis + a message queue (RabbitMQ/SQS/Pub-Sub) │
+  ├───────────────────────────────────────────────────────────────────────────────────┼─────────────────────────────────────────────────────────────────┼────────────────────────────────────────────────┤
+  │ log                                                                               │ Stores/serves event & attempt history for the portal            │ Postgres or ClickHouse                         │
+  ├───────────────────────────────────────────────────────────────────────────────────┼─────────────────────────────────────────────────────────────────┼────────────────────────────────────────────────┤
+  │ Plus a one-shot migrate container that applies DB schema before the others start. │                                                                 │                                                │
+  └───────────────────────────────────────────────────────────────────────────────────┴─────────────────────────────────────────────────────────────────┴────────────────────────────────────────────────┘
+
+  Setup (what RCX actually runs)
+
+  The real checkout is /home/agadili/rcx/rcx-outpost, and the compose set RCX uses is examples/docker-compose/ (project name outpost-example), not the build/dev/ sandbox:
+
+  cd /home/agadili/rcx/rcx-outpost/examples/docker-compose
+  docker compose -f compose.yml -f compose-rabbitmq.yml -f compose-postgres.yml up -d
+
+  This starts: api (3333), delivery, log, migrate, redis, postgres (host 5433), and rabbitmq (host 5673/15673 — deliberately offset so it doesn't collide with the shared RabbitMQ RCX already runs on 5672 for
+  Kafka/Mongo/other infra).
+
+  Prerequisites:
+  - Docker + docker compose
+  - .env file (copy .env.example) with API_KEY set — this is the bearer token every API call needs
+  - Ports free: 3333 (api), 5433 (postgres), 5673/15673 (rabbitmq), plus Redis's port
+  - Shared RCX infra reachable if wiring in AHR/bp-middleware: Mongo replica set (27017-27019), Kafka (9092), shared RabbitMQ (5672) — these are separate from Outpost's own containers
+  - For AHR integration: RCX_ACTIVITY_OUTPOST_ENABLED=true, RCX_ACTIVITY_OUTPOST_BASEURL, RCX_ACTIVITY_OUTPOST_APIKEY env vars on the AHR container, plus AHR and Outpost sharing a Docker network
+
+  Why RCX needs it
+
+  In the demo work you've been running, AHR (rcx-activity-history-rest) publishes activity.created/updated/removed events to Outpost, and Outpost delivers them to bp-middleware's webhook endpoints — handling
+  retries when bp-middleware is temporarily down, and signing every payload so bp-middleware can verify authenticity. This replaces what would otherwise be hand-rolled webhook-sending code inside AHR (retry
+  logic, signing, delivery logging, per-customer destination management) — RCX gets that infrastructure for free, plus tenant isolation and a self-service portal, without writing it.
+
+  Uses / what it's good for
+
+  - Adding outbound webhooks to a platform for the first time, or replacing a homegrown/burdensome one
+  - Multi-tenant isolation with a customer-facing self-service portal out of the box
+  - Offering customers more than plain HTTP callbacks — queues/brokers (SQS, RabbitMQ, Kafka, Pub/Sub)
+  - Event fanout — one published event can be delivered to multiple destination types simultaneously (e.g. the same activity.created event to a webhook and an SQS queue) with zero code changes in the publishing
+  app
+  - At-least-once delivery guarantees, automatic + manual retries, delivery failure alerts
+  - Full control over infra/data since it's self-hosted (vs. relying on a third-party SaaS)
+
+
+
+
+
+
+
+● Here's the full container list for the Outpost dev stack (project name outpost), assembled from build/dev/compose.yml + build/dev/deps/compose.yml, driven by build/dev/dev.sh:
+
+  ┌───────────┬───────────────────────────────────────────┬──────────────────────────────────────────┬───────────────────────────────────────────────────────────────────┐
+  │ Container │                   Image                   │                Host ports                │                               Notes                               │
+  ├───────────┼───────────────────────────────────────────┼──────────────────────────────────────────┼───────────────────────────────────────────────────────────────────┤
+  │ migrate   │ outpost (built from build/dev/Dockerfile) │ —                                        │ Runs go run ./cmd/outpost migrate apply --yes once, restart: "no" │
+  ├───────────┼───────────────────────────────────────────┼──────────────────────────────────────────┼───────────────────────────────────────────────────────────────────┤
+  │ api       │ outpost                                   │ 3333:3333                                │ SERVICE: api, healthcheck on /api/v1/healthz, waits on migrate    │
+  ├───────────┼───────────────────────────────────────────┼──────────────────────────────────────────┼───────────────────────────────────────────────────────────────────┤
+  │ delivery  │ outpost                                   │ —                                        │ SERVICE: delivery, waits on api healthy                           │
+  ├───────────┼───────────────────────────────────────────┼──────────────────────────────────────────┼───────────────────────────────────────────────────────────────────┤
+  │ log       │ outpost                                   │ —                                        │ SERVICE: log, waits on api healthy                                │
+  ├───────────┼───────────────────────────────────────────┼──────────────────────────────────────────┼───────────────────────────────────────────────────────────────────┤
+  │ postgres  │ postgres:16-alpine                        │ 25432:5432                               │ profile postgres, enabled via LOCAL_DEV_POSTGRES=1                │
+  ├───────────┼───────────────────────────────────────────┼──────────────────────────────────────────┼───────────────────────────────────────────────────────────────────┤
+  │ redis     │ redis/redis-stack-server:latest           │ 26379:6379                               │ profile redis (default cache)                                     │
+  ├───────────┼───────────────────────────────────────────┼──────────────────────────────────────────┼───────────────────────────────────────────────────────────────────┤
+  │ rabbitmq  │ rabbitmq:3-management                     │ 25672:5672 (AMQP), 25673:15672 (mgmt UI) │ profile rabbitmq, enabled via LOCAL_DEV_RABBITMQ=1                │
+  └───────────┴───────────────────────────────────────────┴──────────────────────────────────────────┴───────────────────────────────────────────────────────────────────┘
+
+  Note on rabbitmq ports: it's currently mapped to 25672:5672 / 25673:15672 in build/dev/deps/compose.yml:88-100 — not 5673/15673. That existing mapping already avoids a 5672 conflict, but it's not the specific
+  ports you mentioned.
+  
+  
+  
+  
+
+● Here's why each container exists in Outpost's architecture (a webhook/event-delivery system):
+
+  Core services (build/dev/compose.yml, always on):
+  - migrate — one-shot job that applies DB schema migrations before anything else starts; other services wait on it to complete.
+  - api — the public-facing service: REST API for managing tenants, destinations, and publishing events into the system.
+  - delivery — worker that pulls queued events and actually delivers them to configured destinations (webhooks, SQS, RabbitMQ, etc.), with retries/backoff.
+  - log — worker that persists delivery attempt history/logs (to Postgres or ClickHouse) so users can audit what was delivered, when, and whether it succeeded.
+
+  Dependencies (build/dev/deps/compose.yml, opt-in via profiles):
+  - redis — shared cache + coordination store: rate limiting, dedup, locking, and as the backing queue implementation between api → delivery → log workers.
+  - postgres (or clickhouse) — the "log store": durable storage for event/delivery-attempt history and tenant/destination config. Postgres is the default; ClickHouse is an alternative for high-volume log
+  querying.
+  - rabbitmq (or localstack/gcp pubsub) — this is a destination type being emulated locally, not internal plumbing. Outpost delivers events to RabbitMQ/SQS/GCP Pub-Sub as one of its supported destination types,
+  so this container exists purely so you can test "deliver to RabbitMQ" locally without a real broker.
+
+  So the shape is: api accepts events → hands off via redis-backed queue → delivery fans out to destinations (one of which can be the local rabbitmq) → log records the outcome in postgres/clickhouse. migrate
+  just guarantees the schema exists first.
+
+
+
+
+
+
+
+
+
+
+One quick question, if we provide destination urls of Outpost are webhooks from other organization or projects, how the authentication of destination webhook endpoint works if it is REST API endpoints like    
+  Token validation/security/authorization etc? 
+  
+  
+
+
+● Two separate mechanisms are involved here — outbound (Outpost authenticating to your secured endpoint) and inbound (your endpoint verifying the call really came from Outpost):
+
+  1. Outpost → your endpoint (satisfying your API's auth requirement)
+
+  There's no built-in "auth type" concept (no Bearer/Basic/OAuth dropdown). Instead, a webhook destination has a custom_headers config field — a JSON map of arbitrary headers Outpost attaches to every delivery
+  to that destination:
+
+  { "type": "webhook", "config": { "url": "https://your-api.com/hooks", "custom_headers": "{\"Authorization\": \"Bearer <your-token>\", \"x-api-key\": \"secret123\"}" } }
+
+  So if your REST endpoint requires Authorization: Bearer ... or an API-key header, you compute that value yourself and set it as a custom header on the destination — Outpost just replays it on every request.
+  It's disabled by default in the self-serve tenant portal (there's a flag to enable it) and a handful of header names are reserved (content-type, content-length, host, connection, user-agent — can't be
+  overridden this way).
+
+  There's also a proxyURL config for egress-proxy scenarios that can embed Basic-auth credentials — that's proxy auth, not your endpoint's auth, don't confuse the two.
+
+  2. Your endpoint → verifying it's really Outpost (signature validation)
+
+  Every delivery is HMAC-signed so you can reject forged/tampered requests, independent of #1:
+
+  - Default mode: x-outpost-signature: v0=<hex HMAC-SHA256(secret, body)>, plus x-outpost-event-id, x-outpost-topic, x-outpost-timestamp headers.
+  - Standard Webhooks mode (opt-in, DESTINATIONS_WEBHOOK_MODE=standard): follows the standardwebhooks.com spec — webhook-signature: v1,<base64 HMAC-SHA256(secret, "id.timestamp.body")>, webhook-id,
+  webhook-timestamp headers.
+  - The signing secret is the whsec_... value Outpost generates when the destination is created (Destination.Credentials.secret), which is what your bp-middleware-style receiver already uses to verify
+  signatures.
+  - Rotation is supported natively: a previous_secret + previous_secret_invalid_at timestamp let Outpost sign with both old and new secrets during a rotation window, so you can swap secrets without a
+  delivery-failure gap.
+
+  Net effect for a "third-party org's REST endpoint" destination: you'd set custom_headers with whatever token/key their API demands (outbound auth, #1), and they'd independently verify the
+  x-outpost-signature/webhook-signature header against the secret you gave them (inbound auth, #2) — the two are orthogonal and both configurable per-destination.
+

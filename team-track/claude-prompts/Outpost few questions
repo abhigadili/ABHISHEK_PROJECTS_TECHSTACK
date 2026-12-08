@@ -1,0 +1,121 @@
+One question, do we have to call these outpost hooks everytime? how can we handle in realtime scenarios? you have provided example 4 demo right, do we have to run these steps always in realtime or production?
+
+
+  Searched for 1 pattern (ctrl+o to expand)
+
+● No — the demo's curl commands are what you run to verify the integration works; almost none of it is what happens per-request in real production. Let me break down which parts are one-time setup, which are
+  ops/support tools, and what genuinely fires automatically on every real Create/Update/Delete.
+
+  What actually happens automatically, every single time
+
+  I checked the real OutpostPublisherService.java implementation. The publish call is:
+
+  CompletableFuture<HttpResponse<String>> future =
+      httpClient.sendAsync(request, HttpResponse.BodyHandlers.ofString());
+
+  future.whenComplete((response, ex) -> {
+    if (ex != null) {
+      log.warn("Outpost publish failed for tenant={} topic={}: {}", tenantId, topic, ex.getMessage());
+    } ...
+  });
+
+  This is fire-and-forget, async, non-blocking:
+  - When a real user hits POST /activities in production, createActivity saves to Mongo, then calls the hook — which fires httpClient.sendAsync(...) and returns immediately. The HTTP response (201) goes back to
+  the caller without waiting for Outpost to respond.
+  - If Outpost is slow, down, or unreachable, the only effect is a log.warn(...) line — it's swallowed, never thrown, never affects the caller's response. Your CRUD API stays fast and available even if Outpost
+  has an outage.
+
+  So in real-time: no manual step is needed. Every genuine create/update/delete on an Activity record automatically fires a publish call in the background, forever, as long as OUTPOST_ENABLED=true — that's the
+  entire integration surface.
+
+  Which demo steps are actually one-time setup (not per-event)
+
+  ┌─────────────────────────────────────────────────────────────────┬──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┐
+  │                              Step                               │                                                         When it's really needed                                                          │
+  ├─────────────────────────────────────────────────────────────────┼──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤
+  │ 1 (compile), 5 (test suite), 6-8 (verify                        │                                                                                                                                          │
+  │ delivery/safety-switch), 13 (verify signature), 15 (negative    │ Development/QA only. Never run in production — these prove the code works, once, before shipping.                                        │
+  │ cases)                                                          │                                                                                                                                          │
+  ├─────────────────────────────────────────────────────────────────┼──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤
+  │ 2 (bring up stack), 3 (health check)                            │ Infra lifecycle, not per-request. In production Outpost runs as a persistent service (or you use Hookdeck's managed cloud) — you don't   │
+  │                                                                 │ start it per event, same as you don't restart Postgres per query.                                                                        │
+  ├─────────────────────────────────────────────────────────────────┼──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤
+  │ 4 (register tenant + destination)                               │ Once per program/tenant, done when a new loyalty program or partner is onboarded — same as creating an account, not per event. A given   │
+  │                                                                 │ PROGRAM_ID + destination, once registered, stays registered.                                                                             │
+  ├─────────────────────────────────────────────────────────────────┼──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤
+  │ 9, 11, 12                                                       │ These are deliberately manufactured demo scenarios (a fake broken destination, a hand-crafted duplicate id, manually toggling            │
+  │                                                                 │ disabled_at) to show a feature exists — none of these are things RCX code does per event.                                                │
+  ├─────────────────────────────────────────────────────────────────┼──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤
+  │ 10 (manual retry), 14 (portal link)                             │ Operational/support tools, used occasionally by whoever runs Outpost ops — e.g. "a partner's endpoint was down, they just told us it's   │
+  │                                                                 │ fixed, force a retry now instead of waiting for backoff," or "generate this partner a self-service link." Not automatic, not routine.    │
+  ├─────────────────────────────────────────────────────────────────┼──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤
+  │ 16 (teardown)                                                   │ Local dev cleanup only.                                                                                                                  │
+  └─────────────────────────────────────────────────────────────────┴──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+  Bottom line
+
+  - Setup (bring up Outpost, register a tenant/destination) happens once per environment/program — not per event, not "always."
+  - The actual event publish happens automatically, in the background, non-blocking, on every real create/update/delete — zero manual intervention, zero curl commands in production.
+  - Automatic retry on failure is Outpost's own background job — no RCX/human action.
+  - Manual retry, disable/enable, portal link are on-demand ops actions you'd reach for occasionally, not a routine part of the request flow.
+
+✻ Cooked for 39s
+
+❯ then where we are calling these curl kind of destinatons or tenants api calls in rcx code? how it is handled if these are not mentioned?                                                                         
+
+● Agent(Search RCX codebase for tenant/destination API calls)
+  ⎿  Backgrounded agent (↓ to manage · ctrl+o to expand)
+
+● Good question — let me check whether any RCX code actually calls the tenant/destination management APIs anywhere, since I only confirmed OutpostPublisherService calls /publish. Searching the broader codebase
+  now.
+
+● Bash(echo waiting)
+  ⎿  waiting
+
+● Still waiting on the codebase search agent to confirm where (if anywhere) tenant/destination provisioning is called from — I'll give you the full answer as soon as it reports back.
+ 
+✻ Waiting for 1 background agent to finish
+
+● Agent "Search RCX codebase for tenant/destination API calls" finished · 1m 20s
+
+● Good catch — I dug into this and confirmed something important: no RCX code calls the tenant/destination registration APIs at all, anywhere.
+
+  What I found
+
+  I checked all three copies of OutpostPublisherService.java across the RCX codebase (rcx-activity-history-rest, rcx-activity-history-stream, rcx-event-publisher) — every single one only ever calls POST 
+  /api/v1/publish. None of them call PUT /tenants/{id} or POST /tenants/{id}/destinations. Their config classes (OutpostProperties.java) only hold baseUrl, apiKey, and topic names — there's no admin API key
+  field, no tenant-provisioning logic anywhere.
+
+  I also searched the entire rcx/ tree for any other service that might own this — an onboarding/provisioning service, a script, Terraform, anything — and found nothing. Every other match for /tenants or
+  /destinations in the codebase traces back to either Outpost's own repo (its OpenAPI spec, its own smoke-test scripts) or an unrelated Apache NiFi API that happens to share the word "tenants."
+
+  What this means
+
+  RCX code treats the tenant ID (activity.getProgram(), or a programId/default-tenant-id fallback in the other services) as something that already exists in Outpost — it never creates it, never checks it, just
+  assumes it. The PUT /tenants/{id} and POST /tenants/{id}/destinations calls you've been running are entirely manual, out-of-band setup — I ran them myself via curl for this demo; nothing in RCX's Java code
+  does this today.
+
+  How it's "handled" when it's not set up — it fails silently, not loudly
+
+  Recall Step 15's negative case: publishing to a tenant that was never created still returns 202 with "destination_ids":[] — Outpost never validates tenant existence. So if a real loyalty program's ID was never
+  registered as a tenant (or was registered but has no destination for that topic):
+  - RCX's createActivity/updateActivity/deleteActivity still succeed normally — the async, fire-and-forget publish call (from last question) doesn't throw anything back.
+  - Outpost accepts the event, matches it against zero destinations, and just... doesn't deliver it anywhere. No error, no exception, no log on RCX's side pointing at "tenant not configured."
+  - The only visibility into this is manually checking Outpost's own attempts log or destination_ids in the publish response — which nothing in RCX currently looks at.
+
+  The actual gap, if you want this to be real-time/automatic
+
+  This is a genuine missing piece, not an oversight in the demo script — Outpost is designed to have tenant/destination provisioning driven by your own application's onboarding flow (e.g., "when a new loyalty
+  program is created in RCX, also call PUT /tenants/{programId}"), but that hook doesn't exist anywhere in RCX today. If you wanted every new program to automatically get a tenant + destination the moment it's
+  created (rather than someone running curl commands once per program), that would need to be built — most naturally as a call from wherever RCX programs are actually created (I didn't find that service in this
+  checkout, so I can't point to the exact file), or left as a manual admin step + a partner self-service flow (Step 14's portal link) for destination-level config, since a partner's own webhook URL isn't
+  something RCX would want to auto-generate anyway.
+
+✻ Worked for 2m 4s
+
+✻ Claude resuming /loop wakeup (Jul 14 9:37am)
+
+● The results already came back and I answered in my previous message — to recap the key finding: no RCX code calls the tenant/destination registration APIs anywhere; those curl calls in the demo are manual,
+  out-of-band setup, and if a tenant/destination isn't provisioned, Outpost fails silently (accepts the publish, delivers to zero destinations, no error surfaced to RCX). Let me know if you want me to look into
+  where a program-onboarding hook could actually be added, or if you have a follow-up question.
+

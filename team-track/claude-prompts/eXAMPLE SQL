@@ -1,0 +1,459 @@
+WITH employees AS (
+    SELECT 101 AS employee_id, 'John' AS employee_name, 60000 AS salary
+    UNION ALL
+    SELECT 102, 'David', 45000
+    UNION ALL
+    SELECT 103, 'Mary', 75000
+    UNION ALL
+    SELECT 104, 'Robert', 55000
+    UNION ALL
+    SELECT 105, 'Sarah', NULL
+)
+
+SELECT '=' AS Operator,
+       (SELECT salary FROM employees WHERE employee_id = 101)
+       =
+       (SELECT salary FROM employees WHERE employee_id = 104) AS Value
+
+UNION ALL
+
+SELECT '<>' AS Operator,
+       (SELECT salary FROM employees WHERE employee_id = 101)
+       <>
+       (SELECT salary FROM employees WHERE employee_id = 104)
+
+UNION ALL
+
+SELECT '!=' AS Operator,
+       (SELECT salary FROM employees WHERE employee_id = 101)
+       !=
+       (SELECT salary FROM employees WHERE employee_id = 104)
+
+UNION ALL
+
+SELECT '>' AS Operator,
+       (SELECT salary FROM employees WHERE employee_id = 103)
+       >
+       (SELECT salary FROM employees WHERE employee_id = 101)
+
+UNION ALL
+
+SELECT '<' AS Operator,
+       (SELECT salary FROM employees WHERE employee_id = 102)
+       <
+       (SELECT salary FROM employees WHERE employee_id = 101)
+
+UNION ALL
+
+SELECT '>=' AS Operator,
+       (SELECT salary FROM employees WHERE employee_id = 101)
+       >= 60000
+
+UNION ALL
+
+SELECT '<=' AS Operator,
+       (SELECT salary FROM employees WHERE employee_id = 102)
+       <= 45000
+
+UNION ALL
+
+SELECT '<=>' AS Operator,
+       (SELECT salary FROM employees WHERE employee_id = 105)
+       <=>
+       (SELECT salary FROM employees WHERE employee_id = 105)
+
+UNION ALL
+
+SELECT 'BETWEEN' AS Operator,
+       (SELECT salary FROM employees WHERE employee_id = 101)
+       BETWEEN 50000 AND 70000
+
+UNION ALL
+
+SELECT 'NOT BETWEEN' AS Operator,
+       (SELECT salary FROM employees WHERE employee_id = 103)
+       NOT BETWEEN 50000 AND 70000
+
+UNION ALL
+
+SELECT 'IN' AS Operator,
+       (SELECT employee_id FROM employees WHERE employee_id = 101)
+       IN (101, 103, 105)
+
+UNION ALL
+
+SELECT 'NOT IN' AS Operator,
+       (SELECT employee_id FROM employees WHERE employee_id = 102)
+       NOT IN (101, 103, 105)
+
+UNION ALL
+
+SELECT 'LIKE' AS Operator,
+       (SELECT employee_name FROM employees WHERE employee_id = 101)
+       LIKE 'J%'
+
+UNION ALL
+
+SELECT 'NOT LIKE' AS Operator,
+       (SELECT employee_name FROM employees WHERE employee_id = 102)
+       NOT LIKE 'J%'
+
+UNION ALL
+
+SELECT 'REGEXP' AS Operator,
+       (SELECT employee_name FROM employees WHERE employee_id = 101)
+       REGEXP '^J'
+
+UNION ALL
+
+SELECT 'RLIKE' AS Operator,
+       (SELECT employee_name FROM employees WHERE employee_id = 103)
+       RLIKE 'y$'
+
+UNION ALL
+
+SELECT 'NOT REGEXP' AS Operator,
+       (SELECT employee_name FROM employees WHERE employee_id = 102)
+       NOT REGEXP '^J'
+
+UNION ALL
+
+SELECT 'IS NULL' AS Operator,
+       (SELECT salary FROM employees WHERE employee_id = 105)
+       IS NULL
+
+UNION ALL
+
+SELECT 'IS NOT NULL' AS Operator,
+       (SELECT salary FROM employees WHERE employee_id = 101)
+       IS NOT NULL
+
+UNION ALL
+
+SELECT 'IS TRUE' AS Operator,
+       ((SELECT salary FROM employees WHERE employee_id = 101) > 50000)
+       IS TRUE
+
+UNION ALL
+
+SELECT 'IS NOT TRUE' AS Operator,
+       ((SELECT salary FROM employees WHERE employee_id = 102) > 50000)
+       IS NOT TRUE
+
+UNION ALL
+
+SELECT 'IS FALSE' AS Operator,
+       ((SELECT salary FROM employees WHERE employee_id = 102) > 50000)
+       IS FALSE
+
+UNION ALL
+
+SELECT 'IS NOT FALSE' AS Operator,
+       ((SELECT salary FROM employees WHERE employee_id = 101) > 50000)
+       IS NOT FALSE
+
+UNION ALL
+
+SELECT 'IS UNKNOWN' AS Operator,
+       ((SELECT salary FROM employees WHERE employee_id = 105) > 50000)
+       IS UNKNOWN
+
+UNION ALL
+
+SELECT 'IS NOT UNKNOWN' AS Operator,
+       ((SELECT salary FROM employees WHERE employee_id = 101) > 50000)
+       IS NOT UNKNOWN;
+
+
+
+
+SELECT 1 WHERE ABS(101.6-100)<=2;
+
+SELECT ROUND(5) AS f1, ROUND(4.1) AS f2, ROUND(4.5) AS f3, ROUND(4.8) AS f4, ROUND(-4.9) AS f5, ROUND(-0.5) AS f6, ROUND(0) AS f7;
+
+SELECT ROUND(19.9995, 2) AS M1, ROUND(0.499999, 2) AS M2, ROUND(0.49867999, 4) AS M3, ROUND(-5.9875, 2) AS M4;
+
+SELECT ROUND(2.675, 2) AS float_rounded, ROUND(2.675, 2) AS decimal_rounded;
+
+
+CREATE TABLE raw_prices (id INT PRIMARY KEY, float_rounded FLOAT, decimal_rounded DECIMAL);
+insert into raw_prices values(1, 2.675, 2.675)
+
+
+SELECT id, ROUND(float_rounded, 2) AS float_rounded, ROUND(float_rounded, 2) AS decimal_rounded FROM raw_prices;
+
+
+SELECT TRUNCATE(19.9995, 2) AS M1, TRUNCATE(20.4999, 3) AS M2, TRUNCATE(0.49867999, 4) AS M3, TRUNCATE(-5.9875, 2) AS M4,
+TRUNCATE(5,0) AS M5, TRUNCATE(4.1, 1) AS M6, ROUND(4.5, 2) AS M7, ROUND(4.8, 9) AS M8;
+
+
+SELECT TRUNCATE(19.9995, 0) AS M1, TRUNCATE(20.4999, -1) AS M2, TRUNCATE(0.49867999, -2) AS M3, TRUNCATE(-5.9875, -3) AS M4;
+SELECT TRUNCATE(5,-1) AS M1, TRUNCATE(5,-2) AS M2, TRUNCATE(51,-1) M4, TRUNCATE(51234,-1) M5,  TRUNCATE(51234,-2) M6, TRUNCATE(51234,-3) M7, TRUNCATE(51234,-4) M8, TRUNCATE(51234,-5) M9, TRUNCATE(51234,-6) M10;
+
+SELECT TRUNCATE(5,-1) AS M1, TRUNCATE(5,-2) AS M2, TRUNCATE(51,-1) M3, TRUNCATE(51,-2) M4, TRUNCATE(51234,-1) M5, 
+	TRUNCATE(51234,-2) M6, TRUNCATE(51234,-3) M7, TRUNCATE(51234,-4) M8, TRUNCATE(51234,-5) M9, TRUNCATE(51234,-6) M10;
+
+
+
+
+
+SELECT TRUNCATE(1, 0) AS M1, TRUNCATE(1, 1) AS M2, TRUNCATE(9, 3) AS M3, TRUNCATE(13, 1) AS M4, TRUNCATE(13, 2) AS M5, TRUNCATE(13, 3) AS M6;
+
+SELECT TRUNCATE(-1, 0) AS M1, TRUNCATE(-1, 1) AS M2, TRUNCATE(-9, 3) AS M3, TRUNCATE(-13, 1) AS M4, TRUNCATE(-13, 2) AS M5, TRUNCATE(-13, 3) AS M6;
+
+SELECT TRUNCATE(1.1, 0) AS M1, TRUNCATE(1.34, 1) AS M2, TRUNCATE(9.9, 3) AS M3, TRUNCATE(13.99, 1) AS M4, TRUNCATE(13.88, 2) AS M5, TRUNCATE(13.75, 3) AS M6;
+
+SELECT TRUNCATE(1.1, 0) AS M1, TRUNCATE(1.34, -1) AS M2, TRUNCATE(9.9, -3) AS M3, TRUNCATE(13.99, -1) AS M4, TRUNCATE(13.88, -2) AS M5, TRUNCATE(13.75, -3) AS M6,
+TRUNCATE(51234,-1) M7, TRUNCATE(51234,-2) M8, TRUNCATE(51234,-3) M9, TRUNCATE(51234,-4) M10, TRUNCATE(51234,-5) M11, TRUNCATE(51234,-6) M12;
+
+
+
+
+SELECT TRUNCATE(1, 0) AS M1, TRUNCATE(1, 1) AS M2, TRUNCATE(9, 3) AS M3, TRUNCATE(13, 1) AS M4, TRUNCATE(13, 2) AS M5, TRUNCATE(13, 3) AS M6;
+
+SELECT TRUNCATE(-1, 0) AS M1, TRUNCATE(-1, 1) AS M2, TRUNCATE(-9, 3) AS M3, TRUNCATE(-13, 1) AS M4, TRUNCATE(-13, 2) AS M5, TRUNCATE(-13, 3) AS M6;
+
+SELECT TRUNCATE(1.1, 0) AS M1, TRUNCATE(1.34, 1) AS M2, TRUNCATE(9.9, 3) AS M3, TRUNCATE(13.99, 1) AS M4, TRUNCATE(13.88, 2) AS M5, TRUNCATE(13.75, 3) AS M6;
+
+SELECT TRUNCATE(1.1, 0) AS M1, TRUNCATE(1.34, -1) AS M2, TRUNCATE(9.9, -3) AS M3, TRUNCATE(13.99, -1) AS M4, TRUNCATE(13.88, -2) AS M5, TRUNCATE(13.75, -3) AS M6,
+TRUNCATE(51234,-1) M7, TRUNCATE(51234,-2) M8, TRUNCATE(51234,-3) M9, TRUNCATE(51234,-4) M10, TRUNCATE(51234,-5) M11, TRUNCATE(51234,-6) M12;
+
+
+
+SELECT ROUND(1.1, 0) AS M1, ROUND(1.34, -1) AS M2, ROUND(9.9, -3) AS M3, ROUND(13.99, -1) AS M4, ROUND(13.88, -2) AS M5, ROUND(13.75, -3) AS M6,
+	       ROUND(51234,-1) M7, ROUND(51234,-2) M8, ROUND(51234,-3) M9, ROUND(51234,-4) M10, ROUND(51234,-5) M11, ROUND(51234,-6) M12;
+
+SELECT ROUND(512340,-5) M01, ROUND(512340,-6) M02, TRUNCATE(512340,-5) M11, TRUNCATE(512340,-6) M12;
+
+SELECT MOD(1,2) M1, MOD(2,2) M2, MOD(3,2) M3, MOD(4,2) M4,
+MOD(1,-2) M5, MOD(2,-2) M6, MOD(3,-2) M7, MOD(4,-2) M8,
+MOD(17.1,2) M9, MOD(17.2,2) M10, MOD(17.3,2) M11, MOD(17.9,2) M12,
+MOD(1,1.1) M13, MOD(2,1.2) M14, MOD(3,2.3) M15, MOD(4,2.8) M16,
+MOD(17.1,3.1) M17, MOD(17.2,3.5) M18, MOD(17.3,7.5) M19, MOD(17.9,9) M20
+
+
+
+
+
+
+
+
+
+
+
+
+SELECT TRUNCATE(RAND(),5) M1, TRUNCATE(RAND(47),5) M2, TRUNCATE(RAND(79),4) M3, TRUNCATE(RAND(99),3) M4, TRUNCATE(RAND(47),5) M5, TRUNCATE(RAND(-66),5) M6, TRUNCATE(RAND(-47), 5) M7, TRUNCATE(RAND(0), 5) M8, TRUNCATE(RAND(100),4) M9 ORDER BY RAND();
+
+SELECT TRUNCATE(0.9138265633153045, 5)
+
+
+
+SELECT SQRT(4) M1, SQRT(16) M2, SQRT(-64) M3, SQRT(0) M4, SQRT(POWER(18-2, 2) + POWER(72-6, 2)) M5;
+
+select POWER(18-2, 1);
+
+
+
+SELECT SQRT(NULL), POW(NULL, 0), ABS(NULL), ROUND(NULL), FLOOR(NULL), CEIL(NULL), TRUNCATE(NULL,0), MOD(NULL,1);
+
+
+SELECT RAND(), RAND(47), RAND(79), RAND(99), RAND(47), RAND(-66), RAND(-47), RAND(0), RAND(100) ORDER BY RAND();
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SELECT SIGN(112), SIGN(-99), SIGN(0);
+
+SELECT PI() AS pi_value, ROUND(2 * PI() * 5.0, 2) AS circumference, CAST(PI() AS DECIMAL(20,15)) AS high_precision_pi, 180 * PI() degree_180, PI() = PI() AS always_equal;
+
+
+SELECT EXP(0), EXP(1), EXP(2), EXP(-1), EXP(0.1), EXP(50);
+
+SELECT TRUNCATE(EXP(0), 6), TRUNCATE(EXP(1), 6), TRUNCATE(EXP(2), 6), TRUNCATE(EXP(-1), 6), TRUNCATE(EXP(0.1), 6), TRUNCATE(EXP(50), 6);
+
+SELECT TRUNCATE(EXP(0), 6), TRUNCATE(EXP(1), 6), TRUNCATE(EXP(2), 6), TRUNCATE(EXP(-1), 6), TRUNCATE(EXP(0.1), 6), TRUNCATE(EXP(5), 6);
+
+SELECT LOG(0), LOG(1), LOG(-1), LOG(2.718281828), LOG(2,2), LOG(4,2), LOG(64,4), LOG(4,64),  LOG(10, 10000)
+
+SELECT LOG10(0.1), LOG10(0.15), LOG10(0.01), LOG10(0.001);
+
+SELECT GREATEST(1, 9, 4,8, 12), GREATEST(5000, 8200, 6100, 9400, 0, -1), GREATEST(5000, 8200, 6100, 9400, 0, -1, NULL), GREATEST(-2,-7, -1, -4, -0.9, -1.75);
+
+SELECT LEAST(1, 9, 4,8, 12), LEAST(5000, 8200, 6100, 9400, 0, -1), LEAST(5000, 8200, 6100, 9400, 0, -1, NULL), LEAST(-2,-7, -1, -4, -0.9, -1.75);
+
+SELECT NOW() AS current_datetime, NOW(3) AS with_milliseconds, NOW() = CURRENT_TIMESTAMP() AS are_equivalent;
+
+SELECT NOW() AS full_datetime, CURRENT_DATE AS no_parens, CURRENT_DATE() AS with_parens;
+
+SELECT CURRENT_TIME AS no_parens, CURRENT_TIME() AS with_parens, CURRENT_TIME(2) AS time_2ms, CURRENT_TIME(3) AS time_3ms,  CONCAT(CURRENT_DATE, ' ', CURRENT_TIME) AS reconstructed;
+
+SELECT CURDATE() AS via_curdate, CURRENT_DATE AS via_current_date, CURDATE() = CURRENT_DATE AS are_equal, TIMESTAMPDIFF(YEAR, '1991-05-27', CURDATE()) AS age, 
+YEAR(CURDATE()) AS cur_year, MONTH(CURDATE()) as cur_month, CURDATE() - INTERVAL 30 DAY as prev_30days, CURDATE() + INTERVAL 20 DAY as future_20days, DATEDIFF(CURDATE(), '1991-05-27') days_diff;
+
+
+SELECT CURTIME() AS via_curtime, CURRENT_TIME AS via_current_time, CURTIME() = CURRENT_TIME AS are_equal, CURTIME(4) AS precise_time, 
+TIMEDIFF(CURTIME(), CURTIME() + 10) AS TIMEDIFF1, TIMEDIFF(CURTIME(), '18:00:00') TIMEDIFF2;
+
+
+SELECT SYSDATE() AS via_sysdate, NOW() AS via_now, SYSDATE(3) AS with_millis ;
+
+SELECT
+'Use NOW() for created_at/updated_at columns, batch timestamps, and anything replicated' AS guidance_1,
+'Use SYSDATE() only for genuine real-time instrumentation where per-call precision matters' AS guidance_2;
+
+
+
+	SELECT DATE_ADD('2026-01-15', INTERVAL 14 DAY) AS estimated_delivery,
+	DATE_ADD('2026-01-15', INTERVAL 1 MONTH) AS plus_one_month,
+	DATE_ADD('2026-01-15', INTERVAL 1 YEAR) AS plus_one_year,
+	DATE_ADD('2026-01-15', INTERVAL 6 HOUR) AS plus_six_hours,
+	DATE_ADD('2026-01-15', INTERVAL -7 DAY) AS one_week_earlier,
+	-- DATE_ADD with a compound interval (DAY_HOUR, combining days and hours in one interval): '1 4' DAY_HOUR adds 1 day and 4 hours in a single interval expression
+	DATE_ADD('2026-01-15 00:00:00', INTERVAL '1 4' DAY_HOUR) AS one_day_4hours;
+
+
+
+
+SELECT DATE_SUB('2026-01-15', INTERVAL 14 DAY) AS estimated_delivery,
+	DATE_SUB('2026-01-15', INTERVAL 1 MONTH) AS minus_one_month,
+	DATE_SUB('2026-01-15', INTERVAL 1 YEAR) AS minus_one_year,
+	DATE_SUB('2026-01-15', INTERVAL 6 HOUR) AS minus_six_hours,
+	DATE_SUB('2026-01-15', INTERVAL -7 DAY) AS one_week_after,
+	DATE_SUB('2026-01-15 00:00:00', INTERVAL '1 4' DAY_HOUR) AS one_day_4hours;
+	
+	
+
+
+SELECT DATEDIFF('2026-03-15', '2026-01-01') AS duration_days, 
+	  DATEDIFF('2026-01-01', '2026-03-15') AS reversed,
+	  TIMESTAMPDIFF(HOUR, '2026-07-24 23:59:00', '2026-07-25 00:01:00') AS hours_between, 
+	  DATEDIFF('2026-07-25 00:01:00', '2026-07-24 23:59:00') AS calendar_days_between,
+	  DATEDIFF(CURDATE(), '2020-03-15') AS days_as_customer, 
+	  DATEDIFF(CURDATE(), NULL) as diff1, 
+	  DATEDIFF(NULL, CURDATE()) as diff2, 
+	  DATEDIFF(NULL, NULL) as diff3;
+	  
+	  
+SELECT
+	   TIMESTAMPDIFF(DAY, '2026-01-01 00:00:00', '2026-08-18 17:00:59') AS in_days,
+	   TIMESTAMPDIFF(HOUR, '2026-01-01 00:00:00', '2026-08-18 17:00:59') AS in_hours,
+	   TIMESTAMPDIFF(MONTH, '2026-01-01 00:00:00', '2026-08-18 17:00:59') AS in_months,
+	   TIMESTAMPDIFF(YEAR, '1991-05-27', CURDATE()) AS accurate_age,
+	   TIMESTAMPDIFF(MINUTE, '2026-08-18 17:00:59.000000', '2026-08-18 17:05:59.456789') AS res_minutes,
+	   TIMESTAMPDIFF(SECOND, '2026-08-18 17:00:59.000000', '2026-08-18 17:05:59.456789') AS res_seconds;
+	   
+
+
+SELECT 
+	   TIMESTAMPADD(DAY, 14, '2026-07-01') AS via_timestampadd,
+	   DATE_ADD('2026-07-01', INTERVAL 14 DAY) AS via_date_add,
+	   TIMESTAMPADD(WEEK, -1, '2026-07-01') AS one_week_earlier,
+	   TIMESTAMPADD(QUARTER, 1, '2026-01-01') AS next_quarter,
+	   TIMESTAMPADD(DAY, 14, '2026-07-01') AS shifted,
+	   TIMESTAMPDIFF(DAY, '2026-07-01', TIMESTAMPADD(DAY, 14, '2026-07-01')) AS round_trip_diff;
+	   
+
+SELECT 
+	   LAST_DAY('2026-01-05') AS month_end,
+	   LAST_DAY('2026-02-05') AS m_end2,
+	   LAST_DAY('2027-02-03') AS m_end3,
+	   LAST_DAY('2028-02-03') AS m_end4,
+	   LAST_DAY('2029-02-03') AS m_end5,
+	   LAST_DAY('2030-02-03') AS m_end6,
+	   LAST_DAY('2026-03-03') AS m_end7,
+	   LAST_DAY('2027-07-03') AS m_end8, 
+	   LAST_DAY('2027-08-03') AS m_end9,
+	   LAST_DAY(DATE_ADD('2026-01-31', INTERVAL 1 MONTH)) AS next_m_end,
+	   DATE_ADD(LAST_DAY('2026-07-01'), INTERVAL 1 DAY) AS first_day_next_month
+	   WHERE '2026-12-31' = LAST_DAY('2026-12-01');
+	   
+
+SELECT DAYNAME('2026-01-01') AS weekday, DAYNAME('2026-08-15') AS i_day, 
+	  MONTHNAME('2026-01-01') AS m_name, MONTHNAME('2026-08-15') AS i_month, 
+	  YEAR('2026-01-01') AS y_name, YEAR('2026-08-15') AS i_year,
+	  MONTH('2026-01-01') AS mo, MONTH('2026-08-15') AS i_mo, MONTH(CURDATE()) c_mo,
+	  DAY('2026-01-01') AS d_n1, DAY('2026-08-15') AS d_n2, DAYOFMONTH('2026-08-15') AS via_d_of_m,
+	  HOUR('2026-07-24 08:15:00') AS h_v1, HOUR('2026-08-18 22:02:00') AS h_v2,
+	  MINUTE('2026-07-24 08:15:00') AS m_v1, MINUTE('2026-08-18 22:02:00') AS m_v2,
+	  SECOND('2026-07-24 08:15:01') AS s_v1, SECOND('2026-08-18 22:02:59') AS s_v2
+	WHERE DAYNAME('2026-01-01') IN ('Thursday', 'Saturday', 'Sunday');
+	
+	
+
+
+SELECT 
+	  CASE DAYNAME('2026-08-15')
+	    WHEN 'Saturday' THEN 'Sat'
+	    WHEN 'Sunday' THEN 'Sun'
+	    ELSE 'Weekday'
+	    END AS day_type,
+	  CASE
+	    WHEN MONTH('2026-08-15') IN (1,2,3) THEN 'Q1'
+	    WHEN MONTH('2026-08-15') IN (4,5,6) THEN 'Q2'
+	    WHEN MONTH('2026-08-15') IN (7,8,9) THEN 'Q3'
+	    ELSE 'Q4'
+	    END AS quarter,
+	  DAYNAME(NULL) AS weekday, 
+	  MONTHNAME(NULL) AS m_name, 
+	  YEAR(NULL) AS y_name, 
+	  MONTH(NULL) AS mo, 
+	  DAY(NULL) AS d_n1, DAYOFMONTH(NULL) AS via_d_of_m,
+	  HOUR(NULL) AS h_v1, MINUTE(NULL) AS m_v1,
+	  SECOND(NULL) AS s_v1,
+	  QUARTER(NULL) AS q_v1
+	WHERE DAYNAME('2026-01-01') IN ('Thursday', 'Saturday', 'Sunday');
+	
+
+
+SELECT WEEK('2026-01-04') AS w_1, 
+	   WEEK('2023-01-18') AS w_c_b, 
+	   WEEK('2026-08-15') AS w_2, 
+	   WEEK('2026-10-10') w_r_b , 
+	   WEEK('2026-11-28') w_j_b, 
+	   YEARWEEK('2026-07-22') AS year_week,
+	   YEARWEEK('2026-08-18') AS year_week2,
+	   YEARWEEK(CURDATE()) AS year_week3,
+	   YEARWEEK('2026-08-18') = YEARWEEK(CURDATE()) AS is_same_week;
+	   
+
+
+SELECT DATE_FORMAT('2026-08-01 14:30:00', '%Y-%m-%d') AS iso_style,
+	   DATE_FORMAT('2026-08-01 14:30:00', '%m/%d/%Y') AS us_style,
+	   DATE_FORMAT('2026-08-01 14:30:00', '%d-%m-%Y') AS european_style,
+	   DATE_FORMAT('2026-08-01 14:30:00', '%W, %M %e, %Y at %h:%i %p') AS friendly,
+	   DATE_FORMAT('2026-08-01 14:30:00', '%a %b %d %H:%i:%s %Y') AS log_style,
+	   DATE_FORMAT('2026-08-15', '%Y-%m') AS month_key;
+
+
+
+
+
+SELECT STR_TO_DATE('07/24/2026', '%m/%d/%Y') AS parsed_date, 
+	   STR_TO_DATE('24-Jul-2026 11:38 PM', '%d-%b-%Y %h:%i %p') AS parsed_date2, 
+	   STR_TO_DATE('not-a-real-date', '%m/%d/%Y') AS parsed_date3,
+	   STR_TO_DATE(DATE_FORMAT('2026-08-01 14:30:00', '%d/%m/%Y %H:%i'), '%d/%m/%Y %H:%i') AS round_trip;
+
+
+
+**COUNT(*) vs. COUNT(1) — a common myth debunked**
+
+
+	   
+
+
+	
+
+
+
+

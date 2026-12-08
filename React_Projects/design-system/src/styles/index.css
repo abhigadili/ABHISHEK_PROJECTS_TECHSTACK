@@ -1,0 +1,270 @@
+@import url('https://fonts.googleapis.com/css2?family=Roboto+Flex:wght@100;200;300;400;500;600;700;800;900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Brand Primary Color - Always the same */
+
+    --md-sys-color-primary: #153E6E;
+    --md-sys-color-on-primary: #fff;
+    --md-sys-color-primary-container: #D6E3F3;
+    --md-sys-color-on-primary-container: #001B3A;
+    --md-sys-color-primary-hover: #1E5A9E;
+    --md-sys-color-primary-pressed: #2A7AD1;
+
+    /* Brand Secondary Color - Always the same */
+    --md-sys-color-secondary: #FF8201;
+    --md-sys-color-on-secondary: #fff;
+    --md-sys-color-secondary-container: #FFDCC3;
+    --md-sys-color-on-secondary-container: #2B1700;
+    --md-sys-color-secondary-hover: #E67401;
+    --md-sys-color-secondary-pressed: #CC6601;
+
+    /* M3 System Colors - Light Theme */
+    --md-sys-color-surface: #FFFBFE;
+    --md-sys-color-on-surface: #1C1B1F;
+    --md-sys-color-surface-variant: #E7E0EC;
+    --md-sys-color-on-surface-variant: #49454F;
+    --md-sys-color-surface-container-lowest: #FFFFFF;
+    --md-sys-color-surface-container-low: #F7F2FA;
+    --md-sys-color-surface-container: #F3EDF7;
+    --md-sys-color-surface-container-high: #ECE6F0;
+    --md-sys-color-surface-container-highest: #E6E0E9;
+
+    --md-sys-color-outline: #79747E;
+    --md-sys-color-outline-variant: #CAC4D0;
+
+    /* Success Colors */
+    --md-sys-color-success: #146B3A;
+    --md-sys-color-on-success: #FFFFFF;
+    --md-sys-color-success-container: #D4E9DB;
+    --md-sys-color-on-success-container: #0C3B1F;
+    --md-sys-color-success-hover: #126034;
+    --md-sys-color-success-pressed: #10552E;
+
+    /* Error Colors */
+    --md-sys-color-error: #B3261E;
+    --md-sys-color-on-error: #FFFFFF;
+    --md-sys-color-error-container: #F9DEDC;
+    --md-sys-color-on-error-container: #410E0B;
+    --md-sys-color-error-hover: #A12219;
+    --md-sys-color-error-pressed: #8F1F17;
+
+    /* Info Colors */
+    --md-sys-color-info: #29B6F6;
+    --md-sys-color-on-info: #FFFFFF;
+    --md-sys-color-info-container: #E1F5FE;
+    --md-sys-color-on-info-container: #01579B;
+
+    /* Warning Colors */
+    --md-sys-color-warning: #FFA726;
+    --md-sys-color-on-warning: #FFFFFF;
+    --md-sys-color-warning-container: #FFF3E0;
+    --md-sys-color-on-warning-container: #7A4F00;
+
+    /* Elevation */
+    --md-sys-elevation-1: 0px 1px 3px 1px rgba(0, 0, 0, 0.15), 0px 1px 2px 0px rgba(0, 0, 0, 0.30);
+    --md-sys-elevation-2: 0px 2px 6px 2px rgba(0, 0, 0, 0.15), 0px 1px 2px 0px rgba(0, 0, 0, 0.30);
+    --md-sys-elevation-3: 0px 1px 3px 0px rgba(0, 0, 0, 0.30), 0px 4px 8px 3px rgba(0, 0, 0, 0.15);
+
+    /* Typography */
+    --md-sys-typescale-display-large-font: 'Roboto Flex', sans-serif;
+    --md-sys-typescale-display-large-size: 57px;
+    --md-sys-typescale-display-large-line-height: 64px;
+    --md-sys-typescale-display-large-weight: 400;
+    --md-sys-typescale-display-large-tracking: -0.25px;
+
+    --md-sys-typescale-headline-medium-font: 'Roboto Flex', sans-serif;
+    --md-sys-typescale-headline-medium-size: 28px;
+    --md-sys-typescale-headline-medium-line-height: 36px;
+    --md-sys-typescale-headline-medium-weight: 400;
+    --md-sys-typescale-headline-medium-tracking: 0px;
+
+    --md-sys-typescale-body-large-font: 'Roboto Flex', sans-serif;
+    --md-sys-typescale-body-large-size: 16px;
+    --md-sys-typescale-body-large-line-height: 24px;
+    --md-sys-typescale-body-large-weight: 400;
+    --md-sys-typescale-body-large-tracking: 0.5px;
+
+    /* Spacing */
+    --md-sys-spacing-1: 4px;
+    --md-sys-spacing-2: 8px;
+    --md-sys-spacing-3: 12px;
+    --md-sys-spacing-4: 16px;
+    --md-sys-spacing-5: 20px;
+    --md-sys-spacing-6: 24px;
+    --md-sys-spacing-7: 28px;
+    --md-sys-spacing-8: 32px;
+
+    --color-brand-primary: #FF8201;
+    --color-brand-secondary: #153E6E;
+    --color-brand-accent: #6B21A8;
+  }
+
+  [data-theme="dark"] {
+    /* Brand Primary Color - Always the same */
+    --md-sys-color-primary: #153E6E;
+    --md-sys-color-on-primary: #fff;
+    --md-sys-color-primary-container: #D6E3F3;
+    --md-sys-color-on-primary-container: #001B3A;
+    --md-sys-color-primary-hover: #1E5A9E;
+    --md-sys-color-primary-pressed: #2A7AD1;
+
+
+    /* Brand Secondary Color - Always the same */
+    --md-sys-color-secondary: #FF8201;
+    --md-sys-color-on-secondary: #fff;
+    --md-sys-color-secondary-container: #FFDCC3;
+    --md-sys-color-on-secondary-container: #2B1700;
+    --md-sys-color-secondary-hover: #E67401;
+    --md-sys-color-secondary-pressed: #CC6601;
+
+    /* M3 System Colors - Dark Theme */
+    --md-sys-color-surface: #1C1B1F;
+    --md-sys-color-on-surface: #E6E1E5;
+    --md-sys-color-surface-variant: #49454F;
+    --md-sys-color-on-surface-variant: #CAC4D0;
+    --md-sys-color-surface-container-lowest: #0F0D13;
+    --md-sys-color-surface-container-low: #1D1B20;
+    --md-sys-color-surface-container: #211F26;
+    --md-sys-color-surface-container-high: #2B2930;
+    --md-sys-color-surface-container-highest: #36343B;
+
+    --md-sys-color-outline: #938F99;
+    --md-sys-color-outline-variant: #49454F;
+
+    /* Success Colors */
+    --md-sys-color-success: #8FD9A8;
+    --md-sys-color-on-success: #0C3B1F;
+    --md-sys-color-success-container: #146B3A;
+    --md-sys-color-on-success-container: #D4E9DB;
+    --md-sys-color-success-hover: #80CA99;
+    --md-sys-color-success-pressed: #71BB8A;
+
+    /* Error Colors */
+    --md-sys-color-error: #F2B8B5;
+    --md-sys-color-on-error: #601410;
+    --md-sys-color-error-container: #8C1D18;
+    --md-sys-color-on-error-container: #F9DEDC;
+    --md-sys-color-error-hover: #E3A9A6;
+    --md-sys-color-error-pressed: #D49A97;
+
+    /* Info Colors */
+    --md-sys-color-info: #81D4FA;
+    --md-sys-color-on-info: #01579B;
+    --md-sys-color-info-container: #0277BD;
+    --md-sys-color-on-info-container: #E1F5FE;
+
+    /* Warning Colors */
+    --md-sys-color-warning: #FFD180;
+    --md-sys-color-on-warning: #7A4F00;
+    --md-sys-color-warning-container: #FF8F00;
+    --md-sys-color-on-warning-container: #FFF3E0;
+
+    /* Elevation */
+    --md-sys-elevation-1: 0px 1px 3px 1px rgba(0, 0, 0, 0.30), 0px 1px 2px 0px rgba(0, 0, 0, 0.40);
+    --md-sys-elevation-2: 0px 2px 6px 2px rgba(0, 0, 0, 0.30), 0px 1px 2px 0px rgba(0, 0, 0, 0.40);
+    --md-sys-elevation-3: 0px 1px 3px 0px rgba(0, 0, 0, 0.40), 0px 4px 8px 3px rgba(0, 0, 0, 0.30);
+
+    --color-brand-accent: #6B21A8;
+  }
+}
+
+@layer components {
+
+  /* Button Styles */
+  .btn-primary {
+    @apply bg-[--md-sys-color-primary] text-[--md-sys-color-on-primary] hover:bg-[--md-sys-color-primary-hover] active:bg-[--md-sys-color-primary-pressed] transition-colors;
+  }
+
+  .btn-secondary {
+    @apply bg-[--md-sys-color-secondary] text-[--md-sys-color-on-secondary] hover:bg-[--md-sys-color-secondary-hover] active:bg-[--md-sys-color-secondary-pressed] transition-colors;
+  }
+
+  .btn-error {
+    @apply bg-[--md-sys-color-error] text-[--md-sys-color-on-error] hover:bg-[--md-sys-color-error-hover] active:bg-[--md-sys-color-error-pressed] transition-colors;
+  }
+
+  .btn-success {
+    @apply bg-[--md-sys-color-success] text-[--md-sys-color-on-success] hover:bg-[--md-sys-color-success-hover] active:bg-[--md-sys-color-success-pressed] transition-colors;
+  }
+
+  .btn-outline {
+    @apply border-2 border-[--md-sys-color-outline-variant] text-[--md-sys-color-on-surface] hover:bg-[--md-sys-color-surface-container-high] active:bg-[--md-sys-color-surface-container-highest] transition-colors;
+  }
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@keyframes indeterminate-bar {
+  0% {
+    transform: translateX(-100%);
+  }
+
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+.animate-indeterminate-bar {
+  animation: indeterminate-bar 1.5s infinite linear;
+  width: 50% !important;
+}
+
+html,
+body {
+  @apply font-sans text-body-large text-[--md-sys-color-on-surface];
+  font-feature-settings: 'ss01' on, 'ss02' on, 'cv01' on, 'cv02' on, 'cv03' on, 'cv04' on, 'cv05' on, 'cv06' on, 'cv07' on, 'cv08' on, 'cv09' on, 'cv10' on, 'cv11' on, 'cv12' on, 'cv13' on, 'cv14' on, 'cv15' on, 'cv16' on, 'cv17' on, 'cv18' on, 'cv19' on, 'cv20' on;
+}
+
+h1 {
+  @apply text-display-large font-display;
+}
+
+h2 {
+  @apply text-headline-large font-headline;
+}
+
+h3 {
+  @apply text-title-large font-title;
+}
+
+h4 {
+  @apply text-title-medium font-title;
+}
+
+h5 {
+  @apply text-title-small font-title;
+}
+
+h6 {
+  @apply text-label-large font-label;
+}
+
+label,
+.label {
+  @apply text-label-large font-label;
+}
+
+p,
+.body {
+  @apply text-body-large font-body;
+}
+
+small,
+.caption {
+  @apply text-label-small font-label;
+}
