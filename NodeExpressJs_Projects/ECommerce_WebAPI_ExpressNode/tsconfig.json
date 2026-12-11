@@ -1,0 +1,44 @@
+{
+  "files": [],
+  "references": [
+    {
+      "path": "packages/contracts"
+    },
+    {
+      "path": "packages/common"
+    },
+    {
+      "path": "services/identity"
+    },
+    {
+      "path": "services/customer"
+    },
+    {
+      "path": "services/catalog"
+    },
+    {
+      "path": "services/inventory"
+    },
+    {
+      "path": "services/cart"
+    },
+    {
+      "path": "services/order"
+    },
+    {
+      "path": "services/payment"
+    },
+    {
+      "path": "services/shipping"
+    },
+    {
+      "path": "services/notification"
+    },
+    {
+      "path": "services/review"
+    },
+    {
+      "path": "gateway"
+    }
+  ]
+}

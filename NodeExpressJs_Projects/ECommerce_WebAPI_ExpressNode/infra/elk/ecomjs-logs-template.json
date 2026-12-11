@@ -1,0 +1,99 @@
+{
+ "index_patterns": [
+  "ecomjs-logs-*"
+ ],
+ "template": {
+  "settings": {
+   "number_of_replicas": 0,
+   "number_of_shards": 1
+  },
+  "mappings": {
+   "dynamic_templates": [
+    {
+     "strings_as_keyword": {
+      "match_mapping_type": "string",
+      "mapping": {
+       "type": "keyword",
+       "ignore_above": 512
+      }
+     }
+    }
+   ],
+   "properties": {
+    "@timestamp": {
+     "type": "date"
+    },
+    "level": {
+     "type": "keyword"
+    },
+    "service": {
+     "type": "keyword"
+    },
+    "env": {
+     "type": "keyword"
+    },
+    "host": {
+     "type": "keyword"
+    },
+    "msg": {
+     "type": "text",
+     "fields": {
+      "keyword": {
+       "type": "keyword",
+       "ignore_above": 512
+      }
+     }
+    },
+    "correlationId": {
+     "type": "keyword"
+    },
+    "userId": {
+     "type": "keyword"
+    },
+    "event": {
+     "properties": {
+      "category": {
+       "type": "keyword"
+      },
+      "action": {
+       "type": "keyword"
+      },
+      "outcome": {
+       "type": "keyword"
+      }
+     }
+    },
+    "http": {
+     "properties": {
+      "method": {
+       "type": "keyword"
+      },
+      "path": {
+       "type": "keyword"
+      },
+      "status": {
+       "type": "integer"
+      },
+      "durationMs": {
+       "type": "float"
+      }
+     }
+    },
+    "error": {
+     "properties": {
+      "message": {
+       "type": "text"
+      },
+      "type": {
+       "type": "keyword"
+      },
+      "stack": {
+       "type": "text",
+       "index": false
+      }
+     }
+    }
+   }
+  }
+ }
+}

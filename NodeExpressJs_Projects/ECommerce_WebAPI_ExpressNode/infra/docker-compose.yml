@@ -1,0 +1,33 @@
+# Infrastructure ONLY for ECommerce_WebAPI_ExpressNode. Services run natively with Node; MySQL runs natively.
+# Own containers (ecomjs-*) and own ports (23xxx) so nothing collides with the .NET project's ecom-* containers.
+name: ecomjs-infra
+services:
+  redis:
+    image: redis:7-alpine
+    container_name: ecomjs-redis
+    ports: ["23379:6379"]
+    restart: unless-stopped
+  rabbitmq:
+    image: rabbitmq:3-management
+    container_name: ecomjs-rabbitmq
+    ports: ["23672:5672", "23673:15672"]
+    restart: unless-stopped
+  kafka:
+    image: apache/kafka:3.9.0
+    container_name: ecomjs-kafka
+    ports: ["23092:9092"]
+    restart: unless-stopped
+    environment:
+      KAFKA_NODE_ID: 1
+      KAFKA_PROCESS_ROLES: broker,controller
+      KAFKA_LISTENERS: PLAINTEXT://:9092,CONTROLLER://:9093,TOOLS://:29092
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://localhost:23092,TOOLS://localhost:29092
+      KAFKA_CONTROLLER_LISTENER_NAMES: CONTROLLER
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: CONTROLLER:PLAINTEXT,PLAINTEXT:PLAINTEXT,TOOLS:PLAINTEXT
+      KAFKA_CONTROLLER_QUORUM_VOTERS: 1@localhost:9093
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: 1
+      KAFKA_GROUP_INITIAL_REBALANCE_DELAY_MS: 0
+      KAFKA_AUTO_CREATE_TOPICS_ENABLE: "true"
+      KAFKA_NUM_PARTITIONS: 3

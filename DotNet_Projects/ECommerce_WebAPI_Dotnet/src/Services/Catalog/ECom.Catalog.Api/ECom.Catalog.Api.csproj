@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.Mvc.NewtonsoftJson" />
+    <PackageReference Include="Microsoft.AspNetCore.JsonPatch" />
+    <PackageReference Include="Mapster" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design"><PrivateAssets>all</PrivateAssets></PackageReference>
+    <ProjectReference Include="..\..\..\BuildingBlocks\ECom.Common\ECom.Common.csproj" />
+    <ProjectReference Include="..\..\..\BuildingBlocks\ECom.Messaging\ECom.Messaging.csproj" />
+  </ItemGroup>
+</Project>

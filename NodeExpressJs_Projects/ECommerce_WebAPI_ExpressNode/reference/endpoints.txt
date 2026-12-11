@@ -1,0 +1,111 @@
+cart         DELETE /cart [user] ()
+cart         GET    /cart [user] ()
+cart         DELETE /cart/coupon [user] ()
+cart         POST   /cart/coupon [user] () BODY{code}
+cart         POST   /cart/items [user] () BODY{productId,quantity}
+cart         DELETE /cart/items/{productId} [user] (productId*:p)
+cart         PUT    /cart/items/{productId} [user] (productId*:p) BODY{quantity}
+catalog      GET    /brands [anonymous] ()
+catalog      POST   /brands [policy:Staff] () BODY{name,description,logoUrl}
+catalog      DELETE /brands/{id} [policy:AdminOnly] (id*:p)
+catalog      PUT    /brands/{id} [policy:Staff] (id*:p) BODY{name,description,logoUrl}
+catalog      GET    /catalog/stats [policy:StaffOrService] ()
+catalog      GET    /categories [anonymous] ()
+catalog      POST   /categories [policy:Staff] () BODY{name,description,parentId}
+catalog      DELETE /categories/{id} [policy:AdminOnly] (id*:p)
+catalog      PUT    /categories/{id} [policy:Staff] (id*:p) BODY{name,description,parentId}
+catalog      GET    /coupons [policy:Staff] ()
+catalog      POST   /coupons [policy:Staff] () BODY{code,type,description,minOrderAmount,maxUses,validFrom,validTo,percent,maxDiscount,amount,tiers}
+catalog      POST   /coupons/{id}/active [policy:Staff] (id*:p,active:q)
+catalog      GET    /coupons/available [anonymous] ()
+catalog      DELETE /coupons/expired [policy:AdminOnly] ()
+catalog      POST   /coupons/validate [user] () BODY{code,subtotal,lines}
+catalog      GET    /products [anonymous] (q:q,categoryId:q,brandId:q,minPrice:q,maxPrice:q,minRating:q,sort:q,desc:q,page:q,pageSize:q)
+catalog      POST   /products [policy:Staff] () BODY{sku,name,description,price,compareAtPrice,categoryId,brandId,weightKg,lengthCm,widthCm,heightCm,specsJson,longDescription,tags,initialStock,reorderLevel}
+catalog      DELETE /products/{id} [policy:AdminOnly] (id*:p)
+catalog      GET    /products/{id} [anonymous] (id*:p)
+catalog      PATCH  /products/{id} [policy:Staff] (id*:p) BODY{}
+catalog      PUT    /products/{id} [policy:Staff] (id*:p) BODY{name,description,price,compareAtPrice,categoryId,brandId,isActive,weightKg}
+catalog      POST   /products/{id}/image [policy:Staff] (id*:p) BODY{file}
+catalog      POST   /products/bulk-price [policy:AdminOnly] () BODY{categoryId,percentChange}
+catalog      GET    /products/by-sku/{sku} [policy:Staff] (sku*:p)
+catalog      POST   /products/price-check [anonymous] () BODY{productIds}
+customer     GET    /customers [policy:Staff] (page:q,pageSize:q,q:q)
+customer     GET    /customers/{id} [user] (id*:p)
+customer     GET    /customers/me [user] ()
+customer     PUT    /customers/me [user] () BODY{firstName,lastName,phone,dateOfBirth}
+customer     GET    /customers/me/addresses [user] ()
+customer     POST   /customers/me/addresses [user] () BODY{label,fullName,line1,line2,city,state,postalCode,country,phone,isDefault}
+customer     DELETE /customers/me/addresses/{id} [user] (id*:p)
+customer     PUT    /customers/me/addresses/{id} [user] (id*:p) BODY{label,fullName,line1,line2,city,state,postalCode,country,phone,isDefault}
+customer     GET    /customers/me/wishlist [user] ()
+customer     POST   /customers/me/wishlist [user] () BODY{productId}
+customer     DELETE /customers/me/wishlist/{productId} [user] (productId*:p)
+gateway      GET    /admin/dashboard [policy:Staff] ()
+gateway      GET    /aggregate/orders/{id} [policy:user] (id*:p)
+gateway      POST   /client-logs [anonymous] () BODY{unit,events}
+gateway      GET    /gateway/info [anonymous] ()
+identity     GET    /admin/users [policy:AdminOnly] (page:q,pageSize:q,q:q)
+identity     POST   /admin/users [policy:AdminOnly] () BODY{userName,email,password,firstName,lastName,roles}
+identity     POST   /admin/users/{id}/lock [policy:AdminOnly] (id*:p,locked:q)
+identity     PUT    /admin/users/{id}/roles [policy:AdminOnly] (id*:p) BODY{roles}
+identity     GET    /admin/users/stats [policy:AdminOnly] ()
+identity     POST   /auth/change-password [user] () BODY{currentPassword,newPassword}
+identity     POST   /auth/confirm-email [anonymous] () BODY{userId,token}
+identity     GET    /auth/external/providers [anonymous] ()
+identity     POST   /auth/forgot-password [anonymous] () BODY{email}
+identity     POST   /auth/login [anonymous] () BODY{userNameOrEmail,password}
+identity     POST   /auth/logout [user] ()
+identity     GET    /auth/me [user] ()
+identity     POST   /auth/refresh [anonymous] () BODY{refreshToken}
+identity     POST   /auth/register [anonymous] () BODY{userName,email,password,firstName,lastName}
+identity     POST   /auth/reset-password [anonymous] () BODY{email,token,newPassword}
+identity     GET    /connect/authorize [user] ()
+identity     POST   /connect/authorize [user] ()
+identity     GET    /connect/logout [user] ()
+identity     POST   /connect/logout [user] ()
+identity     POST   /connect/token [user] ()
+identity     GET    /connect/userinfo [user] ()
+identity     POST   /connect/userinfo [user] ()
+inventory    GET    /inventory [policy:Staff] (page:q,pageSize:q,q:q,lowOnly:q)
+inventory    GET    /inventory/{productId} [policy:Staff] (productId*:p)
+inventory    POST   /inventory/{productId}/adjust [policy:Staff] (productId*:p) BODY{delta,reason}
+inventory    GET    /inventory/{productId}/movements [policy:Staff] (productId*:p)
+inventory    GET    /inventory/availability [anonymous] (ids:q)
+inventory    GET    /inventory/low-stock [policy:StaffOrService] ()
+notification GET    /notifications [policy:Staff] (page:q,pageSize:q,type:q)
+notification GET    /notifications/audit [policy:Staff] (page:q,pageSize:q)
+notification GET    /notifications/mine [user] (page:q,pageSize:q,unreadOnly:q)
+notification POST   /notifications/mine/read-all [user] ()
+order        GET    /internal/orders/verify-purchase [policy:ServiceOnly INTERNAL] (userId:q,productId:q)
+order        GET    /orders [policy:Staff] (page:q,pageSize:q,status:q,q:q,from:q,to:q)
+order        POST   /orders [user] (Idempotency-Key:h) BODY{shippingAddress,shippingMethod,paymentMethod,paymentToken,couponCode}
+order        GET    /orders/{id} [user] (id*:p)
+order        POST   /orders/{id}/cancel [user] (id*:p)
+order        POST   /orders/{id}/returns [user] (id*:p) BODY{reason,items}
+order        GET    /orders/mine [user] (page:q,pageSize:q,status:q)
+order        GET    /orders/stats [policy:StaffOrService] ()
+order        GET    /returns [policy:Staff] (page:q,pageSize:q,status:q)
+order        GET    /returns/{id} [user] (id*:p)
+order        POST   /returns/{id}/approve [policy:Staff] (id*:p) BODY{note}
+order        POST   /returns/{id}/receive [policy:Staff] (id*:p) BODY{note}
+order        POST   /returns/{id}/reject [policy:Staff] (id*:p) BODY{note}
+order        GET    /returns/mine [user] ()
+payment      GET    /payments [policy:Staff] (page:q,pageSize:q,status:q)
+payment      GET    /payments/methods [anonymous] ()
+payment      GET    /payments/order/{orderId} [user] (orderId*:p)
+payment      GET    /payments/stats [policy:StaffOrService] ()
+review       DELETE /reviews/{id} [user] (id*:p)
+review       PUT    /reviews/{id} [user] (id*:p) BODY{rating,title,comment}
+review       POST   /reviews/{id}/helpful [user] (id*:p)
+review       POST   /reviews/{id}/moderate [policy:Staff] (id*:p,hide*:q)
+review       GET    /reviews/mine [user] ()
+review       GET    /reviews/product/{productId} [anonymous] (productId*:p,page:q,pageSize:q,sort:q)
+review       POST   /reviews/product/{productId} [user] (productId*:p) BODY{rating,title,comment}
+review       GET    /reviews/product/{productId}/summary [anonymous] (productId*:p)
+review       GET    /reviews/stats [policy:StaffOrService] ()
+shipping     GET    /shipments [policy:Staff] (page:q,pageSize:q,status:q)
+shipping     POST   /shipments/{id}/status [policy:Staff] (id*:p) BODY{status,note}
+shipping     GET    /shipments/order/{orderId} [user] (orderId*:p)
+shipping     GET    /shipments/rates [anonymous] (quantity:q,country:q)
+shipping     GET    /shipments/track/{trackingNumber} [anonymous] (trackingNumber*:p)

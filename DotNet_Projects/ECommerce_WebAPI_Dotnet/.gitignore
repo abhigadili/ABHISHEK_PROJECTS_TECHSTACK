@@ -1,0 +1,14 @@
+bin/
+obj/
+logs/
+tools/
+.env.local
+*.user
+.vs/
+.idea/
+uploads/
+*.pid
+.run/
+
+# Identity signing/encryption keys are generated on first start
+keys/

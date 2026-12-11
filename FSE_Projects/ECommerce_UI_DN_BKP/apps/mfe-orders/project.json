@@ -1,0 +1,33 @@
+{
+  "name": "mfe_orders",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "apps/mfe-orders/src",
+  "projectType": "application",
+  "tags": [],
+  "targets": {
+    "build": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "npx next build",
+        "cwd": "apps/mfe-orders"
+      },
+      "outputs": [
+        "{projectRoot}/.next"
+      ]
+    },
+    "dev": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "npx next dev -p 27005",
+        "cwd": "apps/mfe-orders"
+      }
+    },
+    "serve": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "npx next start -p 27005",
+        "cwd": "apps/mfe-orders"
+      }
+    }
+  }
+}

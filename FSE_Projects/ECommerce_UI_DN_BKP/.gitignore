@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.next/
+.nx/
+logs/
+.run/
+.env.local
+tmp/
+*.log

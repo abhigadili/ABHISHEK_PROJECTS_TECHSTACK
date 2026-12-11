@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <title>ShopSphere</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <script>
+      // apply the saved theme (incl. accent/background tokens) before first paint — keep in sync with libs/design-tokens/src/boot.ts
+      (function(){try{var j=JSON.parse(localStorage.getItem('ecom.prefs')||'{}');var t=j.theme||{};var m=t.mode||'system';var dark=m==='dark'||(m==='system'&&matchMedia('(prefers-color-scheme: dark)').matches);var d=document.documentElement;var r=dark?'dark':'light';d.dataset.theme=r;d.style.colorScheme=r;d.lang=j.locale||'en';var k=JSON.parse(localStorage.getItem('ecom.tokens')||'null');if(k&&k.k===[r,t.accent||'ocean',t.bg||'ocean'].join('|')){for(var n in k.v){if(n.indexOf('--')===0)d.style.setProperty(n,k.v[n]);}}window.__ECOM_BOOT__=1;}catch(e){}})();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+  </body>
+</html>

@@ -1,0 +1,49 @@
+{
+  "name": "mfe_storefront",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "apps/mfe-storefront/src",
+  "projectType": "application",
+  "tags": [],
+  "targets": {
+    "build": {
+      "executor": "@nx/webpack:webpack",
+      "outputs": [
+        "{options.outputPath}"
+      ],
+      "defaultConfiguration": "production",
+      "options": {
+        "compiler": "babel",
+        "outputPath": "dist/apps/mfe-storefront",
+        "index": "apps/mfe-storefront/src/index.html",
+        "baseHref": "/",
+        "main": "apps/mfe-storefront/src/main.ts",
+        "tsConfig": "apps/mfe-storefront/tsconfig.app.json",
+        "assets": [
+          "apps/mfe-storefront/src/favicon.svg"
+        ],
+        "styles": [
+          "apps/mfe-storefront/src/styles.scss"
+        ],
+        "scripts": [],
+        "webpackConfig": "apps/mfe-storefront/webpack.config.ts"
+      },
+      "configurations": {
+        "development": {
+          "extractLicenses": false,
+          "optimization": false,
+          "sourceMap": true,
+          "vendorChunk": true
+        },
+        "production": {
+          "optimization": true,
+          "outputHashing": "all",
+          "sourceMap": false,
+          "namedChunks": false,
+          "extractLicenses": false,
+          "vendorChunk": false,
+          "webpackConfig": "apps/mfe-storefront/webpack.config.ts"
+        }
+      }
+    }
+  }
+}

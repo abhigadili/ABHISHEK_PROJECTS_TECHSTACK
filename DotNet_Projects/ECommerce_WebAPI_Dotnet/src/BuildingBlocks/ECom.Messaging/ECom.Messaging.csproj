@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+    <PackageReference Include="Confluent.Kafka" />
+    <PackageReference Include="RabbitMQ.Client" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore" />
+    <ProjectReference Include="..\ECom.Contracts\ECom.Contracts.csproj" />
+    <ProjectReference Include="..\ECom.Common\ECom.Common.csproj" />
+  </ItemGroup>
+</Project>

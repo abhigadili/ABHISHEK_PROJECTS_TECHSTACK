@@ -1,0 +1,33 @@
+{
+  "name": "mfe_checkout",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "apps/mfe-checkout/src",
+  "projectType": "application",
+  "tags": [],
+  "targets": {
+    "build": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "npx next build",
+        "cwd": "apps/mfe-checkout"
+      },
+      "outputs": [
+        "{projectRoot}/.next"
+      ]
+    },
+    "dev": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "npx next dev -p 27004",
+        "cwd": "apps/mfe-checkout"
+      }
+    },
+    "serve": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "npx next start -p 27004",
+        "cwd": "apps/mfe-checkout"
+      }
+    }
+  }
+}

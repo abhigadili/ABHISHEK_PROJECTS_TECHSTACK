@@ -1,0 +1,10 @@
+{
+  "identity.getConnectAuthorize": "OpenID Connect browser/cookie flow for third-party apps; the SPA signs in with POST /auth/login. API Explorer shows it as preview-only.",
+  "identity.postConnectAuthorize": "OpenID Connect browser/cookie flow (see GET /connect/authorize). Preview-only in the API Explorer.",
+  "identity.getConnectLogout": "OpenID Connect end-session browser flow; the SPA uses POST /auth/logout. Preview-only.",
+  "identity.postConnectLogout": "OpenID Connect end-session browser flow; the SPA uses POST /auth/logout. Preview-only.",
+  "identity.postConnectToken": "OAuth token endpoint called server-side by /auth/login and /auth/refresh; browsers never call it directly. Preview-only.",
+  "identity.getConnectUserinfo": "OIDC userinfo for third-party apps; the SPA reads GET /auth/me. Preview-only.",
+  "identity.postConnectUserinfo": "OIDC userinfo for third-party apps; the SPA reads GET /auth/me. Preview-only.",
+  "gateway.postClientLogs": "Called by the @ecom/logger batching transport (fetch/sendBeacon), not by a screen."
+}

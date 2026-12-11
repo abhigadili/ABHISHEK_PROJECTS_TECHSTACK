@@ -1,0 +1,3355 @@
+[
+ {
+  "id": "cart.deleteCart",
+  "service": "cart",
+  "method": "DELETE",
+  "path": "/api/v1/cart",
+  "auth": "user",
+  "internal": false,
+  "params": [],
+  "body": null
+ },
+ {
+  "id": "cart.getCart",
+  "service": "cart",
+  "method": "GET",
+  "path": "/api/v1/cart",
+  "auth": "user",
+  "internal": false,
+  "params": [],
+  "body": null
+ },
+ {
+  "id": "cart.deleteCartCoupon",
+  "service": "cart",
+  "method": "DELETE",
+  "path": "/api/v1/cart/coupon",
+  "auth": "user",
+  "internal": false,
+  "params": [],
+  "body": null
+ },
+ {
+  "id": "cart.postCartCoupon",
+  "service": "cart",
+  "method": "POST",
+  "path": "/api/v1/cart/coupon",
+  "auth": "user",
+  "internal": false,
+  "params": [],
+  "body": {
+   "contentType": "application/json",
+   "required": false,
+   "schema": {
+    "type": "object",
+    "properties": {
+     "code": {
+      "type": "string",
+      "nullable": true,
+      "description": "Short code / identifier"
+     }
+    },
+    "name": "ApplyCouponRequest"
+   },
+   "example": {
+    "code": "WELCOME10"
+   },
+   "isFile": false
+  }
+ },
+ {
+  "id": "cart.postCartItems",
+  "service": "cart",
+  "method": "POST",
+  "path": "/api/v1/cart/items",
+  "auth": "user",
+  "internal": false,
+  "params": [],
+  "body": {
+   "contentType": "application/json",
+   "required": false,
+   "schema": {
+    "type": "object",
+    "properties": {
+     "productId": {
+      "type": "string",
+      "format": "uuid",
+      "description": "Identifier of the product (GUID)"
+     },
+     "quantity": {
+      "type": "integer",
+      "format": "int32",
+      "description": "Number of units"
+     }
+    },
+    "name": "AddItemRequest"
+   },
+   "example": {
+    "productId": "30f9b873-a1b2-9a32-4bdd-14fa6a95fd9f",
+    "quantity": 1
+   },
+   "isFile": false
+  }
+ },
+ {
+  "id": "cart.deleteCartItemsByProductId",
+  "service": "cart",
+  "method": "DELETE",
+  "path": "/api/v1/cart/items/{productId}",
+  "auth": "user",
+  "internal": false,
+  "params": [
+   {
+    "in": "path",
+    "name": "productId",
+    "type": "string(uuid)",
+    "required": true,
+    "description": "Identifier of the product (GUID)"
+   }
+  ],
+  "body": null
+ },
+ {
+  "id": "cart.putCartItemsByProductId",
+  "service": "cart",
+  "method": "PUT",
+  "path": "/api/v1/cart/items/{productId}",
+  "auth": "user",
+  "internal": false,
+  "params": [
+   {
+    "in": "path",
+    "name": "productId",
+    "type": "string(uuid)",
+    "required": true,
+    "description": "Identifier of the product (GUID)"
+   }
+  ],
+  "body": {
+   "contentType": "application/json",
+   "required": false,
+   "schema": {
+    "type": "object",
+    "properties": {
+     "quantity": {
+      "type": "integer",
+      "format": "int32",
+      "description": "Number of units"
+     }
+    },
+    "name": "SetQtyRequest"
+   },
+   "example": {
+    "quantity": 1
+   },
+   "isFile": false
+  }
+ },
+ {
+  "id": "catalog.getBrands",
+  "service": "catalog",
+  "method": "GET",
+  "path": "/api/v1/brands",
+  "auth": "anonymous",
+  "internal": false,
+  "params": [],
+  "body": null
+ },
+ {
+  "id": "catalog.postBrands",
+  "service": "catalog",
+  "method": "POST",
+  "path": "/api/v1/brands",
+  "auth": "policy:Staff",
+  "internal": false,
+  "params": [],
+  "body": {
+   "contentType": "application/json",
+   "required": false,
+   "schema": {
+    "type": "object",
+    "properties": {
+     "name": {
+      "type": "string",
+      "nullable": true,
+      "description": "Display name"
+     },
+     "description": {
+      "type": "string",
+      "nullable": true,
+      "description": "Human-readable description"
+     },
+     "logoUrl": {
+      "type": "string",
+      "nullable": true,
+      "description": "Logo url"
+     }
+    },
+    "name": "UpsertBrandRequest"
+   },
+   "example": {
+    "name": "string",
+    "description": "string",
+    "logoUrl": "string"
+   },
+   "isFile": false
+  }
+ },
+ {
+  "id": "catalog.deleteBrandsById",
+  "service": "catalog",
+  "method": "DELETE",
+  "path": "/api/v1/brands/{id}",
+  "auth": "policy:AdminOnly",
+  "internal": false,
+  "params": [
+   {
+    "in": "path",
+    "name": "id",
+    "type": "string(uuid)",
+    "required": true,
+    "description": "Unique identifier (GUID)"
+   }
+  ],
+  "body": null
+ },
+ {
+  "id": "catalog.putBrandsById",
+  "service": "catalog",
+  "method": "PUT",
+  "path": "/api/v1/brands/{id}",
+  "auth": "policy:Staff",
+  "internal": false,
+  "params": [
+   {
+    "in": "path",
+    "name": "id",
+    "type": "string(uuid)",
+    "required": true,
+    "description": "Unique identifier (GUID)"
+   }
+  ],
+  "body": {
+   "contentType": "application/json",
+   "required": false,
+   "schema": {
+    "type": "object",
+    "properties": {
+     "name": {
+      "type": "string",
+      "nullable": true,
+      "description": "Display name"
+     },
+     "description": {
+      "type": "string",
+      "nullable": true,
+      "description": "Human-readable description"
+     },
+     "logoUrl": {
+      "type": "string",
+      "nullable": true,
+      "description": "Logo url"
+     }
+    },
+    "name": "UpsertBrandRequest"
+   },
+   "example": {
+    "name": "string",
+    "description": "string",
+    "logoUrl": "string"
+   },
+   "isFile": false
+  }
+ },
+ {
+  "id": "catalog.getCatalogStats",
+  "service": "catalog",
+  "method": "GET",
+  "path": "/api/v1/catalog/stats",
+  "auth": "policy:StaffOrService",
+  "internal": false,
+  "params": [],
+  "body": null
+ },
+ {
+  "id": "catalog.getCategories",
+  "service": "catalog",
+  "method": "GET",
+  "path": "/api/v1/categories",
+  "auth": "anonymous",
+  "internal": false,
+  "params": [],
+  "body": null
+ },
+ {
+  "id": "catalog.postCategories",
+  "service": "catalog",
+  "method": "POST",
+  "path": "/api/v1/categories",
+  "auth": "policy:Staff",
+  "internal": false,
+  "params": [],
+  "body": {
+   "contentType": "application/json",
+   "required": false,
+   "schema": {
+    "type": "object",
+    "properties": {
+     "name": {
+      "type": "string",
+      "nullable": true,
+      "description": "Display name"
+     },
+     "description": {
+      "type": "string",
+      "nullable": true,
+      "description": "Human-readable description"
+     },
+     "parentId": {
+      "type": "string",
+      "format": "uuid",
+      "nullable": true,
+      "description": "Parent id"
+     }
+    },
+    "name": "UpsertCategoryRequest"
+   },
+   "example": {
+    "name": "string",
+    "description": "string",
+    "parentId": "00000000-0000-0000-0000-000000000000"
+   },
+   "isFile": false
+  }
+ },
+ {
+  "id": "catalog.deleteCategoriesById",
+  "service": "catalog",
+  "method": "DELETE",
+  "path": "/api/v1/categories/{id}",
+  "auth": "policy:AdminOnly",
+  "internal": false,
+  "params": [
+   {
+    "in": "path",
+    "name": "id",
+    "type": "string(uuid)",
+    "required": true,
+    "description": "Unique identifier (GUID)"
+   }
+  ],
+  "body": null
+ },
+ {
+  "id": "catalog.putCategoriesById",
+  "service": "catalog",
+  "method": "PUT",
+  "path": "/api/v1/categories/{id}",
+  "auth": "policy:Staff",
+  "internal": false,
+  "params": [
+   {
+    "in": "path",
+    "name": "id",
+    "type": "string(uuid)",
+    "required": true,
+    "description": "Unique identifier (GUID)"
+   }
+  ],
+  "body": {
+   "contentType": "application/json",
+   "required": false,
+   "schema": {
+    "type": "object",
+    "properties": {
+     "name": {
+      "type": "string",
+      "nullable": true,
+      "description": "Display name"
+     },
+     "description": {
+      "type": "string",
+      "nullable": true,
+      "description": "Human-readable description"
+     },
+     "parentId": {
+      "type": "string",
+      "format": "uuid",
+      "nullable": true,
+      "description": "Parent id"
+     }
+    },
+    "name": "UpsertCategoryRequest"
+   },
+   "example": {
+    "name": "string",
+    "description": "string",
+    "parentId": "00000000-0000-0000-0000-000000000000"
+   },
+   "isFile": false
+  }
+ },
+ {
+  "id": "catalog.getCoupons",
+  "service": "catalog",
+  "method": "GET",
+  "path": "/api/v1/coupons",
+  "auth": "policy:Staff",
+  "internal": false,
+  "params": [],
+  "body": null
+ },
+ {
+  "id": "catalog.postCoupons",
+  "service": "catalog",
+  "method": "POST",
+  "path": "/api/v1/coupons",
+  "auth": "policy:Staff",
+  "internal": false,
+  "params": [],
+  "body": {
+   "contentType": "application/json",
+   "required": false,
+   "schema": {
+    "type": "object",
+    "properties": {
+     "code": {
+      "type": "string",
+      "nullable": true,
+      "description": "Short code / identifier"
+     },
+     "type": {
+      "type": "string",
+      "nullable": true,
+      "description": "Type discriminator"
+     },
+     "description": {
+      "type": "string",
+      "nullable": true,
+      "description": "Human-readable description"
+     },
+     "minOrderAmount": {
+      "type": "number",
+      "format": "double",
+      "description": "Min order amount"
+     },
+     "maxUses": {
+      "type": "integer",
+      "format": "int32",
+      "nullable": true,
+      "description": "Max uses"
+     },
+     "validFrom": {
+      "type": "string",
+      "format": "date-time",
+      "nullable": true,
+      "description": "Valid from"
+     },
+     "validTo": {
+      "type": "string",
+      "format": "date-time",
+      "nullable": true,
+      "description": "Valid to"
+     },
+     "percent": {
+      "type": "number",
+      "format": "double",
+      "nullable": true,
+      "description": "Percent"
+     },
+     "maxDiscount": {
+      "type": "number",
+      "format": "double",
+      "nullable": true,
+      "description": "Max discount"
+     },
+     "amount": {
+      "type": "number",
+      "format": "double",
+      "nullable": true,
+      "description": "Monetary amount in INR"
+     },
+     "tiers": {
+      "type": "string",
+      "nullable": true,
+      "description": "Tiers"
+     }
+    },
+    "name": "CreateCouponRequest"
+   },
+   "example": {
+    "code": "string",
+    "type": "string",
+    "description": "string",
+    "minOrderAmount": 100,
+    "maxUses": 1,
+    "validFrom": "2026-12-09T10:38:10.238Z",
+    "validTo": "2026-12-09T10:38:10.238Z",
+    "percent": 100,
+    "maxDiscount": 100,
+    "amount": 100,
+    "tiers": "string"
+   },
+   "isFile": false
+  }
+ },
+ {
+  "id": "catalog.postCouponsByIdActive",
+  "service": "catalog",
+  "method": "POST",
+  "path": "/api/v1/coupons/{id}/active",
+  "auth": "policy:Staff",
+  "internal": false,
+  "params": [
+   {
+    "in": "path",
+    "name": "id",
+    "type": "string(uuid)",
+    "required": true,
+    "description": "Unique identifier (GUID)"
+   },
+   {
+    "in": "query",
+    "name": "active",
+    "type": "boolean",
+    "required": false,
+    "description": "Active (true/false)",
+    "example": false,
+    "default": true
+   }
+  ],
+  "body": null
+ },
+ {
+  "id": "catalog.getCouponsAvailable",
+  "service": "catalog",
+  "method": "GET",
+  "path": "/api/v1/coupons/available",
+  "auth": "anonymous",
+  "internal": false,
+  "params": [],
+  "body": null
+ },
+ {
+  "id": "catalog.deleteCouponsExpired",
+  "service": "catalog",
+  "method": "DELETE",
+  "path": "/api/v1/coupons/expired",
+  "auth": "policy:AdminOnly",
+  "internal": false,
+  "params": [],
+  "body": null
+ },
+ {
+  "id": "catalog.postCouponsValidate",
+  "service": "catalog",
+  "method": "POST",
+  "path": "/api/v1/coupons/validate",
+  "auth": "user",
+  "internal": false,
+  "params": [],
+  "body": {
+   "contentType": "application/json",
+   "required": false,
+   "schema": {
+    "type": "object",
+    "properties": {
+     "code": {
+      "type": "string",
+      "nullable": true,
+      "description": "Short code / identifier"
+     },
+     "subtotal": {
+      "type": "number",
+      "format": "double",
+      "description": "Sum of line totals before discount, in INR"
+     },
+     "lines": {
+      "type": "array",
+      "nullable": true,
+      "items": {
+       "type": "object",
+       "properties": {
+        "productId": {
+         "type": "string",
+         "format": "uuid",
+         "description": "Identifier of the product (GUID)"
+        },
+        "quantity": {
+         "type": "integer",
+         "format": "int32",
+         "description": "Number of units"
+        },
+        "unitPrice": {
+         "type": "number",
+         "format": "double",
+         "description": "Unit price"
+        }
+       },
+       "name": "CouponLineDto"
+      },
+      "description": "List of lines"
+     }
+    },
+    "name": "ValidateCouponRequest"
+   },
+   "example": {
+    "code": "string",
+    "subtotal": 100,
+    "lines": [
+     {
+      "productId": "00000000-0000-0000-0000-000000000000",
+      "quantity": 1,
+      "unitPrice": 100
+     }
+    ]
+   },
+   "isFile": false
+  }
+ },
+ {
+  "id": "catalog.getProducts",
+  "service": "catalog",
+  "method": "GET",
+  "path": "/api/v1/products",
+  "auth": "anonymous",
+  "internal": false,
+  "params": [
+   {
+    "in": "query",
+    "name": "q",
+    "type": "string",
+    "required": false,
+    "description": "Free-text search term",
+    "example": "string"
+   },
+   {
+    "in": "query",
+    "name": "categoryId",
+    "type": "string(uuid)",
+    "required": false,
+    "description": "Identifier of the category (GUID)",
+    "example": "00000000-0000-0000-0000-000000000000"
+   },
+   {
+    "in": "query",
+    "name": "brandId",
+    "type": "string(uuid)",
+    "required": false,
+    "description": "Identifier of the brand (GUID)",
+    "example": "00000000-0000-0000-0000-000000000000"
+   },
+   {
+    "in": "query",
+    "name": "minPrice",
+    "type": "number(double)",
+    "required": false,
+    "description": "Min price",
+    "example": 100
+   },
+   {
+    "in": "query",
+    "name": "maxPrice",
+    "type": "number(double)",
+    "required": false,
+    "description": "Max price",
+    "example": 100
+   },
+   {
+    "in": "query",
+    "name": "minRating",
+    "type": "number(double)",
+    "required": false,
+    "description": "Min rating",
+    "example": 100
+   },
+   {
+    "in": "query",
+    "name": "sort",
+    "type": "string",
+    "required": false,
+    "description": "Sort field name",
+    "example": "string"
+   },
+   {
+    "in": "query",
+    "name": "desc",
+    "type": "boolean",
+    "required": false,
+    "description": "true = descending order",
+    "example": false,
+    "default": false
+   },
+   {
+    "in": "query",
+    "name": "page",
+    "type": "integer(int32)",
+    "required": false,
+    "description": "1-based page number",
+    "example": 1,
+    "default": 1
+   },
+   {
+    "in": "query",
+    "name": "pageSize",
+    "type": "integer(int32)",
+    "required": false,
+    "description": "Items per page (max 100)",
+    "example": 20,
+    "default": 20
+   }
+  ],
+  "body": null
+ },
+ {
+  "id": "catalog.postProducts",
+  "service": "catalog",
+  "method": "POST",
+  "path": "/api/v1/products",
+  "auth": "policy:Staff",
+  "internal": false,
+  "params": [],
+  "body": {
+   "contentType": "application/json",
+   "required": false,
+   "schema": {
+    "type": "object",
+    "properties": {
+     "sku": {
+      "type": "string",
+      "nullable": true,
+      "description": "Stock keeping unit, unique per product"
+     },
+     "name": {
+      "type": "string",
+      "nullable": true,
+      "description": "Display name"
+     },
+     "description": {
+      "type": "string",
+      "nullable": true,
+      "description": "Human-readable description"
+     },
+     "price": {
+      "type": "number",
+      "format": "double",
+      "description": "Unit price in INR"
+     },
+     "compareAtPrice": {
+      "type": "number",
+      "format": "double",
+      "nullable": true,
+      "description": "Compare at price"
+     },
+     "categoryId": {
+      "type": "string",
+      "format": "uuid",
+      "description": "Identifier of the category (GUID)"
+     },
+     "brandId": {
+      "type": "string",
+      "format": "uuid",
+      "description": "Identifier of the brand (GUID)"
+     },
+     "weightKg": {
+      "type": "number",
+      "format": "double",
+      "description": "Weight kg"
+     },
+     "lengthCm": {
+      "type": "number",
+      "format": "double",
+      "description": "Length cm"
+     },
+     "widthCm": {
+      "type": "number",
+      "format": "double",
+      "description": "Width cm"
+     },
+     "heightCm": {
+      "type": "number",
+      "format": "double",
+      "description": "Height cm"
+     },
+     "specsJson": {
+      "type": "string",
+      "nullable": true,
+      "description": "Specs json"
+     },
+     "longDescription": {
+      "type": "string",
+      "nullable": true,
+      "description": "Long description"
+     },
+     "tags": {
+      "type": "array",
+      "nullable": true,
+      "items": {
+       "type": "string"
+      },
+      "description": "List of tags"
+     },
+     "initialStock": {
+      "type": "integer",
+      "format": "int32",
+      "description": "Initial stock"
+     },
+     "reorderLevel": {
+      "type": "integer",
+      "format": "int32",
+      "description": "Reorder level"
+     }
+    },
+    "name": "CreateProductRequest"
+   },
+   "example": {
+    "sku": "E2E-0D57DE",
+    "name": "E2E Gadget 0d57de",
+    "description": "created by e2e",
+    "price": 1000,
+    "categoryId": "8f5a5bdd-2d65-3363-39c1-de1e84c00148",
+    "brandId": "df5c593e-cbbf-e92d-6265-70816d336d33",
+    "initialStock": 5,
+    "tags": [
+     "e2e",
+     "gadget"
+    ],
+    "weightKg": 0.5
+   },
+   "isFile": false
+  }
+ },
+ {
+  "id": "catalog.deleteProductsById",
+  "service": "catalog",
+  "method": "DELETE",
+  "path": "/api/v1/products/{id}",
+  "auth": "policy:AdminOnly",
+  "internal": false,
+  "params": [
+   {
+    "in": "path",
+    "name": "id",
+    "type": "string(uuid)",
+    "required": true,
+    "description": "Unique identifier (GUID)"
+   }
+  ],
+  "body": null
+ },
+ {
+  "id": "catalog.getProductsById",
+  "service": "catalog",
+  "method": "GET",
+  "path": "/api/v1/products/{id}",
+  "auth": "anonymous",
+  "internal": false,
+  "params": [
+   {
+    "in": "path",
+    "name": "id",
+    "type": "string(uuid)",
+    "required": true,
+    "description": "Unique identifier (GUID)"
+   }
+  ],
+  "body": null
+ },
+ {
+  "id": "catalog.patchProductsById",
+  "service": "catalog",
+  "method": "PATCH",
+  "path": "/api/v1/products/{id}",
+  "auth": "policy:Staff",
+  "internal": false,
+  "params": [
+   {
+    "in": "path",
+    "name": "id",
+    "type": "string(uuid)",
+    "required": true,
+    "description": "Unique identifier (GUID)"
+   }
+  ],
+  "body": {
+   "contentType": "application/json-patch+json",
+   "required": false,
+   "schema": {
+    "type": "array",
+    "description": "JSON Patch (RFC 6902) operations",
+    "items": {
+     "type": "object",
+     "properties": {
+      "op": {
+       "type": "string",
+       "enum": [
+        "add",
+        "replace",
+        "remove"
+       ],
+       "description": "Patch operation"
+      },
+      "path": {
+       "type": "string",
+       "description": "JSON pointer to the property"
+      },
+      "value": {
+       "type": "string",
+       "description": "New value"
+      }
+     }
+    }
+   },
+   "example": [
+    {
+     "op": "replace",
+     "path": "/price",
+     "value": 999
+    }
+   ],
+   "isFile": false
+  }
+ },
+ {
+  "id": "catalog.putProductsById",
+  "service": "catalog",
+  "method": "PUT",
+  "path": "/api/v1/products/{id}",
+  "auth": "policy:Staff",
+  "internal": false,
+  "params": [
+   {
+    "in": "path",
+    "name": "id",
+    "type": "string(uuid)",
+    "required": true,
+    "description": "Unique identifier (GUID)"
+   }
+  ],
+  "body": {
+   "contentType": "application/json",
+   "required": false,
+   "schema": {
+    "type": "object",
+    "properties": {
+     "name": {
+      "type": "string",
+      "nullable": true,
+      "description": "Display name"
+     },
+     "description": {
+      "type": "string",
+      "nullable": true,
+      "description": "Human-readable description"
+     },
+     "price": {
+      "type": "number",
+      "format": "double",
+      "description": "Unit price in INR"
+     },
+     "compareAtPrice": {
+      "type": "number",
+      "format": "double",
+      "nullable": true,
+      "description": "Compare at price"
+     },
+     "categoryId": {
+      "type": "string",
+      "format": "uuid",
+      "description": "Identifier of the category (GUID)"
+     },
+     "brandId": {
+      "type": "string",
+      "format": "uuid",
+      "description": "Identifier of the brand (GUID)"
+     },
+     "isActive": {
+      "type": "boolean",
+      "description": "Whether the item is active/visible"
+     },
+     "weightKg": {
+      "type": "number",
+      "format": "double",
+      "description": "Weight kg"
+     }
+    },
+    "name": "UpdateProductRequest"
+   },
+   "example": {
+    "name": "string",
+    "description": "string",
+    "price": 100,
+    "compareAtPrice": 100,
+    "categoryId": "00000000-0000-0000-0000-000000000000",
+    "brandId": "00000000-0000-0000-0000-000000000000",
+    "isActive": false,
+    "weightKg": 100
+   },
+   "isFile": false
+  }
+ },
+ {
+  "id": "catalog.postProductsByIdImage",
+  "service": "catalog",
+  "method": "POST",
+  "path": "/api/v1/products/{id}/image",
+  "auth": "policy:Staff",
+  "internal": false,
+  "params": [
+   {
+    "in": "path",
+    "name": "id",
+    "type": "string(uuid)",
+    "required": true,
+    "description": "Unique identifier (GUID)"
+   }
+  ],
+  "body": {
+   "contentType": "multipart/form-data",
+   "required": false,
+   "schema": {
+    "type": "object",
+    "properties": {
+     "file": {
+      "type": "string",
+      "format": "binary",
+      "description": "File"
+     }
+    }
+   },
+   "example": {
+    "file": "string"
+   },
+   "isFile": true
+  }
+ },
+ {
+  "id": "catalog.postProductsBulkPrice",
+  "service": "catalog",
+  "method": "POST",
+  "path": "/api/v1/products/bulk-price",
+  "auth": "policy:AdminOnly",
+  "internal": false,
+  "params": [],
+  "body": {
+   "contentType": "application/json",
+   "required": false,
+   "schema": {
+    "type": "object",
+    "properties": {
+     "categoryId": {
+      "type": "string",
+      "format": "uuid",
+      "description": "Identifier of the category (GUID)"
+     },
+     "percentChange": {
+      "type": "number",
+      "format": "double",
+      "description": "Percent change"
+     }
+    },
+    "name": "BulkPriceRequest"
+   },
+   "example": {
+    "categoryId": "8f5a5bdd-2d65-3363-39c1-de1e84c00148",
+    "percentChange": 0
+   },
+   "isFile": false
+  }
+ },
+ {
+  "id": "catalog.getProductsBySkuBySku",
+  "service": "catalog",
+  "method": "GET",
+  "path": "/api/v1/products/by-sku/{sku}",
+  "auth": "policy:Staff",
+  "internal": false,
+  "params": [
+   {
+    "in": "path",
+    "name": "sku",
+    "type": "string",
+    "required": true,
+    "description": "Stock keeping unit, unique per product"
+   }
+  ],
+  "body": null
+ },
+ {
+  "id": "catalog.postProductsPriceCheck",
+  "service": "catalog",
+  "method": "POST",
+  "path": "/api/v1/products/price-check",
+  "auth": "anonymous",
+  "internal": false,
+  "params": [],
+  "body": {
+   "contentType": "application/json",
+   "required": false,
+   "schema": {
+    "type": "object",
+    "properties": {
+     "productIds": {
+      "type": "array",
+      "nullable": true,
+      "items": {
+       "type": "string",
+       "format": "uuid"
+      },
+      "description": "List of product ids"
+     }
+    },
+    "name": "PriceCheckRequest"
+   },
+   "example": {
+    "productIds": [
+     "00000000-0000-0000-0000-000000000000"
+    ]
+   },
+   "isFile": false
+  }
+ },
+ {
+  "id": "customer.getCustomers",
+  "service": "customer",
+  "method": "GET",
+  "path": "/api/v1/customers",
+  "auth": "policy:Staff",
+  "internal": false,
+  "params": [
+   {
+    "in": "query",
+    "name": "page",
+    "type": "integer(int32)",
+    "required": false,
+    "description": "1-based page number",
+    "example": 1,
+    "default": 1
+   },
+   {
+    "in": "query",
+    "name": "pageSize",
+    "type": "integer(int32)",
+    "required": false,
+    "description": "Items per page (max 100)",
+    "example": 20,
+    "default": 20
+   },
+   {
+    "in": "query",
+    "name": "q",
+    "type": "string",
+    "required": false,
+    "description": "Free-text search term",
+    "example": "string"
+   }
+  ],
+  "body": null
+ },
+ {
+  "id": "customer.getCustomersById",
+  "service": "customer",
+  "method": "GET",
+  "path": "/api/v1/customers/{id}",
+  "auth": "user",
+  "internal": false,
+  "params": [
+   {
+    "in": "path",
+    "name": "id",
+    "type": "string(uuid)",
+    "required": true,
+    "description": "Unique identifier (GUID)"
+   }
+  ],
+  "body": null
+ },
+ {
+  "id": "customer.getCustomersMe",
+  "service": "customer",
+  "method": "GET",
+  "path": "/api/v1/customers/me",
+  "auth": "user",
+  "internal": false,
+  "params": [],
+  "body": null
+ },
+ {
+  "id": "customer.putCustomersMe",
+  "service": "customer",
+  "method": "PUT",
+  "path": "/api/v1/customers/me",
+  "auth": "user",
+  "internal": false,
+  "params": [],
+  "body": {
+   "contentType": "application/json",
+   "required": false,
+   "schema": {
+    "type": "object",
+    "properties": {
+     "firstName": {
+      "type": "string",
+      "nullable": true,
+      "description": "Given name"
+     },
+     "lastName": {
+      "type": "string",
+      "nullable": true,
+      "description": "Family name"
+     },
+     "phone": {
+      "type": "string",
+      "nullable": true,
+      "description": "Phone number"
+     },
+     "dateOfBirth": {
+      "type": "string",
+      "format": "date",
+      "nullable": true,
+      "description": "Date of birth"
+     }
+    },
+    "name": "UpdateProfileRequest"
+   },
+   "example": {
+    "firstName": "string",
+    "lastName": "string",
+    "phone": "9876543210",
+    "dateOfBirth": "string"
+   },
+   "isFile": false
+  }
+ },
+ {
+  "id": "customer.getCustomersMeAddresses",
+  "service": "customer",
+  "method": "GET",
+  "path": "/api/v1/customers/me/addresses",
+  "auth": "user",
+  "internal": false,
+  "params": [],
+  "body": null
+ },
+ {
+  "id": "customer.postCustomersMeAddresses",
+  "service": "customer",
+  "method": "POST",
+  "path": "/api/v1/customers/me/addresses",
+  "auth": "user",
+  "internal": false,
+  "params": [],
+  "body": {
+   "contentType": "application/json",
+   "required": false,
+   "schema": {
+    "type": "object",
+    "properties": {
+     "label": {
+      "type": "string",
+      "nullable": true,
+      "description": "Label"
+     },
+     "fullName": {
+      "type": "string",
+      "nullable": true,
+      "description": "Full name"
+     },
+     "line1": {
+      "type": "string",
+      "nullable": true,
+      "description": "Address line 1"
+     },
+     "line2": {
+      "type": "string",
+      "nullable": true,
+      "description": "Address line 2"
+     },
+     "city": {
+      "type": "string",
+      "nullable": true,
+      "description": "City"
+     },
+     "state": {
+      "type": "string",
+      "nullable": true,
+      "description": "State / region"
+     },
+     "postalCode": {
+      "type": "string",
+      "nullable": true,
+      "description": "Postal / PIN code"
+     },
+     "country": {
+      "type": "string",
+      "nullable": true,
+      "description": "Country"
+     },
+     "phone": {
+      "type": "string",
+      "nullable": true,
+      "description": "Phone number"
+     },
+     "isDefault": {
+      "type": "boolean",
+      "description": "Is default (true/false)"
+     }
+    },
+    "name": "AddressRequest"
+   },
+   "example": {
+    "label": "Home",
+    "fullName": "Test Customer",
+    "line1": "12 MG Road",
+    "city": "Bengaluru",
+    "state": "KA",
+    "postalCode": "560001",
+    "phone": "9999999999"
+   },
+   "isFile": false
+  }
+ },
+ {
+  "id": "customer.deleteCustomersMeAddressesById",
+  "service": "customer",
+  "method": "DELETE",
+  "path": "/api/v1/customers/me/addresses/{id}",
+  "auth": "user",
+  "internal": false,
+  "params": [
+   {
+    "in": "path",
+    "name": "id",
+    "type": "string(uuid)",
+    "required": true,
+    "description": "Unique identifier (GUID)"
+   }
+  ],
+  "body": null
+ },
+ {
+  "id": "customer.putCustomersMeAddressesById",
+  "service": "customer",
+  "method": "PUT",
+  "path": "/api/v1/customers/me/addresses/{id}",
+  "auth": "user",
+  "internal": false,
+  "params": [
+   {
+    "in": "path",
+    "name": "id",
+    "type": "string(uuid)",
+    "required": true,
+    "description": "Unique identifier (GUID)"
+   }
+  ],
+  "body": {
+   "contentType": "application/json",
+   "required": false,
+   "schema": {
+    "type": "object",
+    "properties": {
+     "label": {
+      "type": "string",
+      "nullable": true,
+      "description": "Label"
+     },
+     "fullName": {
+      "type": "string",
+      "nullable": true,
+      "description": "Full name"
+     },
+     "line1": {
+      "type": "string",
+      "nullable": true,
+      "description": "Address line 1"
+     },
+     "line2": {
+      "type": "string",
+      "nullable": true,
+      "description": "Address line 2"
+     },
+     "city": {
+      "type": "string",
+      "nullable": true,
+      "description": "City"
+     },
+     "state": {
+      "type": "string",
+      "nullable": true,
+      "description": "State / region"
+     },
+     "postalCode": {
+      "type": "string",
+      "nullable": true,
+      "description": "Postal / PIN code"
+     },
+     "country": {
+      "type": "string",
+      "nullable": true,
+      "description": "Country"
+     },
+     "phone": {
+      "type": "string",
+      "nullable": true,
+      "description": "Phone number"
+     },
+     "isDefault": {
+      "type": "boolean",
+      "description": "Is default (true/false)"
+     }
+    },
+    "name": "AddressRequest"
+   },
+   "example": {
+    "label": "string",
+    "fullName": "string",
+    "line1": "string",
+    "line2": "string",
+    "city": "Bengaluru",
+    "state": "Karnataka",
+    "postalCode": "560001",
+    "country": "string",
+    "phone": "9876543210",
+    "isDefault": false
+   },
+   "isFile": false
+  }
+ },
+ {
+  "id": "customer.getCustomersMeWishlist",
+  "service": "customer",
+  "method": "GET",
+  "path": "/api/v1/customers/me/wishlist",
+  "auth": "user",
+  "internal": false,
+  "params": [],
+  "body": null
+ },
+ {
+  "id": "customer.postCustomersMeWishlist",
+  "service": "customer",
+  "method": "POST",
+  "path": "/api/v1/customers/me/wishlist",
+  "auth": "user",
+  "internal": false,
+  "params": [],
+  "body": {
+   "contentType": "application/json",
+   "required": false,
+   "schema": {
+    "type": "object",
+    "properties": {
+     "productId": {
+      "type": "string",
+      "format": "uuid",
+      "description": "Identifier of the product (GUID)"
+     }
+    },
+    "name": "AddWishlistRequest"
+   },
+   "example": {
+    "productId": "30f9b873-a1b2-9a32-4bdd-14fa6a95fd9f"
+   },
+   "isFile": false
+  }
+ },
+ {
+  "id": "customer.deleteCustomersMeWishlistByProductId",
+  "service": "customer",
+  "method": "DELETE",
+  "path": "/api/v1/customers/me/wishlist/{productId}",
+  "auth": "user",
+  "internal": false,
+  "params": [
+   {
+    "in": "path",
+    "name": "productId",
+    "type": "string(uuid)",
+    "required": true,
+    "description": "Identifier of the product (GUID)"
+   }
+  ],
+  "body": null
+ },
+ {
+  "id": "gateway.getAdminDashboard",
+  "service": "gateway",
+  "method": "GET",
+  "path": "/api/v1/admin/dashboard",
+  "auth": "policy:Staff",
+  "internal": false,
+  "params": [],
+  "body": null
+ },
+ {
+  "id": "gateway.getAggregateOrdersById",
+  "service": "gateway",
+  "method": "GET",
+  "path": "/api/v1/aggregate/orders/{id}",
+  "auth": "policy:user",
+  "internal": false,
+  "params": [
+   {
+    "in": "path",
+    "name": "id",
+    "type": "string(uuid)",
+    "required": true,
+    "description": "Identifier of the order (GUID)"
+   }
+  ],
+  "body": null
+ },
+ {
+  "id": "gateway.postClientLogs",
+  "service": "gateway",
+  "method": "POST",
+  "path": "/api/v1/client-logs",
+  "auth": "anonymous",
+  "internal": false,
+  "params": [],
+  "body": {
+   "contentType": "application/json",
+   "required": true,
+   "schema": {
+    "type": "object",
+    "properties": {
+     "unit": {
+      "type": "string",
+      "description": "Unit"
+     },
+     "events": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "properties": {
+        "level": {
+         "type": "string",
+         "enum": [
+          "debug",
+          "info",
+          "warn",
+          "error"
+         ],
+         "description": "Level"
+        },
+        "message": {
+         "type": "string",
+         "description": "Human-readable message"
+        },
+        "route": {
+         "type": "string",
+         "description": "Route"
+        },
+        "correlationId": {
+         "type": "string",
+         "description": "Request correlation id for log tracing"
+        },
+        "timestamp": {
+         "type": "string",
+         "format": "date-time",
+         "description": "Timestamp"
+        }
+       }
+      },
+      "description": "List of events"
+     }
+    }
+   },
+   "example": {
+    "unit": "shell",
+    "events": [
+     {
+      "level": "error",
+      "message": "Example client error",
+      "route": "/",
+      "timestamp": "2026-12-09T10:38:10.316Z"
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "gateway.getGatewayInfo",
+  "service": "gateway",
+  "method": "GET",
+  "path": "/api/v1/gateway/info",
+  "auth": "anonymous",
+  "internal": false,
+  "params": [],
+  "body": null
+ },
+ {
+  "id": "identity.getAdminUsers",
+  "service": "identity",
+  "method": "GET",
+  "path": "/api/v1/admin/users",
+  "auth": "policy:AdminOnly",
+  "internal": false,
+  "params": [
+   {
+    "in": "query",
+    "name": "page",
+    "type": "integer(int32)",
+    "required": false,
+    "description": "1-based page number",
+    "example": 1,
+    "default": 1
+   },
+   {
+    "in": "query",
+    "name": "pageSize",
+    "type": "integer(int32)",
+    "required": false,
+    "description": "Items per page (max 100)",
+    "example": 20,
+    "default": 20
+   },
+   {
+    "in": "query",
+    "name": "q",
+    "type": "string",
+    "required": false,
+    "description": "Free-text search term",
+    "example": "string"
+   }
+  ],
+  "body": null
+ },
+ {
+  "id": "identity.postAdminUsers",
+  "service": "identity",
+  "method": "POST",
+  "path": "/api/v1/admin/users",
+  "auth": "policy:AdminOnly",
+  "internal": false,
+  "params": [],
+  "body": {
+   "contentType": "application/json",
+   "required": false,
+   "schema": {
+    "type": "object",
+    "properties": {
+     "userName": {
+      "type": "string",
+      "nullable": true,
+      "description": "Unique login name"
+     },
+     "email": {
+      "type": "string",
+      "nullable": true,
+      "description": "E-mail address"
+     },
+     "password": {
+      "type": "string",
+      "nullable": true,
+      "description": "Account password (sent over TLS; never logged)"
+     },
+     "firstName": {
+      "type": "string",
+      "nullable": true,
+      "description": "Given name"
+     },
+     "lastName": {
+      "type": "string",
+      "nullable": true,
+      "description": "Family name"
+     },
+     "roles": {
+      "type": "array",
+      "nullable": true,
+      "items": {
+       "type": "string"
+      },
+      "description": "Role names granted to the user"
+     }
+    },
+    "name": "CreateStaffRequest"
+   },
+   "example": {
+    "userName": "alice",
+    "email": "alice@example.com",
+    "password": "Pass@123",
+    "firstName": "string",
+    "lastName": "string",
+    "roles": [
+     "string"
+    ]
+   },
+   "isFile": false
+  }
+ },
+ {
+  "id": "identity.postAdminUsersByIdLock",
+  "service": "identity",
+  "method": "POST",
+  "path": "/api/v1/admin/users/{id}/lock",
+  "auth": "policy:AdminOnly",
+  "internal": false,
+  "params": [
+   {
+    "in": "path",
+    "name": "id",
+    "type": "string(uuid)",
+    "required": true,
+    "description": "Unique identifier (GUID)"
+   },
+   {
+    "in": "query",
+    "name": "locked",
+    "type": "boolean",
+    "required": false,
+    "description": "Locked (true/false)",
+    "example": false,
+    "default": true
+   }
+  ],
+  "body": null
+ },
+ {
+  "id": "identity.putAdminUsersByIdRoles",
+  "service": "identity",
+  "method": "PUT",
+  "path": "/api/v1/admin/users/{id}/roles",
+  "auth": "policy:AdminOnly",
+  "internal": false,
+  "params": [
+   {
+    "in": "path",
+    "name": "id",
+    "type": "string(uuid)",
+    "required": true,
+    "description": "Unique identifier (GUID)"
+   }
+  ],
+  "body": {
+   "contentType": "application/json",
+   "required": false,
+   "schema": {
+    "type": "object",
+    "properties": {
+     "roles": {
+      "type": "array",
+      "nullable": true,
+      "items": {
+       "type": "string"
+      },
+      "description": "Role names granted to the user"
+     }
+    },
+    "name": "SetRolesRequest"
+   },
+   "example": {
+    "roles": [
+     "string"
+    ]
+   },
+   "isFile": false
+  }
+ },
+ {
+  "id": "identity.getAdminUsersStats",
+  "service": "identity",
+  "method": "GET",
+  "path": "/api/v1/admin/users/stats",
+  "auth": "policy:AdminOnly",
+  "internal": false,
+  "params": [],
+  "body": null
+ },
+ {
+  "id": "identity.postAuthChangePassword",
+  "service": "identity",
+  "method": "POST",
+  "path": "/api/v1/auth/change-password",
+  "auth": "user",
+  "internal": false,
+  "params": [],
+  "body": {
+   "contentType": "application/json",
+   "required": false,
+   "schema": {
+    "type": "object",
+    "properties": {
+     "currentPassword": {
+      "type": "string",
+      "nullable": true,
+      "description": "Current password"
+     },
+     "newPassword": {
+      "type": "string",
+      "nullable": true,
+      "description": "New password"
+     }
+    },
+    "name": "ChangePasswordRequest"
+   },
+   "example": {
+    "currentPassword": "Pass@123",
+    "newPassword": "Pass@123"
+   },
+   "isFile": false
+  }
+ },
+ {
+  "id": "identity.postAuthConfirmEmail",
+  "service": "identity",
+  "method": "POST",
+  "path": "/api/v1/auth/confirm-email",
+  "auth": "anonymous",
+  "internal": false,
+  "params": [],
+  "body": {
+   "contentType": "application/json",
+   "required": false,
+   "schema": {
+    "type": "object",
+    "properties": {
+     "userId": {
+      "type": "string",
+      "nullable": true,
+      "description": "Identifier of the user (GUID)"
+     },
+     "token": {
+      "type": "string",
+      "nullable": true,
+      "description": "Opaque token"
+     }
+    },
+    "name": "ConfirmEmailRequest"
+   },
+   "example": {
+    "userId": "string",
+    "token": "string"
+   },
+   "isFile": false
+  }
+ },
+ {
+  "id": "identity.getAuthExternalProviders",
+  "service": "identity",
+  "method": "GET",
+  "path": "/api/v1/auth/external/providers",
+  "auth": "anonymous",
+  "internal": false,
+  "params": [],
+  "body": null
+ },
+ {
+  "id": "identity.postAuthForgotPassword",
+  "service": "identity",
+  "method": "POST",
+  "path": "/api/v1/auth/forgot-password",
+  "auth": "anonymous",
+  "internal": false,
+  "params": [],
+  "body": {
+   "contentType": "application/json",
+   "required": false,
+   "schema": {
+    "type": "object",
+    "properties": {
+     "email": {
+      "type": "string",
+      "nullable": true,
+      "description": "E-mail address"
+     }
+    },
+    "name": "ForgotPasswordRequest"
+   },
+   "example": {
+    "email": "alice@example.com"
+   },
+   "isFile": false
+  }
+ },
+ {
+  "id": "identity.postAuthLogin",
+  "service": "identity",
+  "method": "POST",
+  "path": "/api/v1/auth/login",
+  "auth": "anonymous",
+  "internal": false,
+  "params": [],
+  "body": {
+   "contentType": "application/json",
+   "required": false,
+   "schema": {
+    "type": "object",
+    "properties": {
+     "userNameOrEmail": {
+      "type": "string",
+      "nullable": true,
+      "description": "User name or email"
+     },
+     "password": {
+      "type": "string",
+      "nullable": true,
+      "description": "Account password (sent over TLS; never logged)"
+     }
+    },
+    "name": "LoginRequest"
+   },
+   "example": {
+    "userNameOrEmail": "cust_0d57de",
+    "password": "Cust@1234"
+   },
+   "isFile": false
+  }
+ },
+ {
+  "id": "identity.postAuthLogout",
+  "service": "identity",
+  "method": "POST",
+  "path": "/api/v1/auth/logout",
+  "auth": "user",
+  "internal": false,
+  "params": [],
+  "body": null
+ },
+ {
+  "id": "identity.getAuthMe",
+  "service": "identity",
+  "method": "GET",
+  "path": "/api/v1/auth/me",
+  "auth": "user",
+  "internal": false,
+  "params": [],
+  "body": null
+ },
+ {
+  "id": "identity.postAuthRefresh",
+  "service": "identity",
+  "method": "POST",
+  "path": "/api/v1/auth/refresh",
+  "auth": "anonymous",
+  "internal": false,
+  "params": [],
+  "body": {
+   "contentType": "application/json",
+   "required": false,
+   "schema": {
+    "type": "object",
+    "properties": {
+     "refreshToken": {
+      "type": "string",
+      "nullable": true,
+      "description": "Opaque refresh token (7 days)"
+     }
+    },
+    "name": "RefreshRequest"
+   },
+   "example": {
+    "refreshToken": "eyJhbGciOiJBMjU2S1ciLCJlbmMiOiJBMjU2Q0JDLUhTNTEyIiwidHlwIjoib2lfcmVmdCtqd3QiLCJjdHkiOiJKV1QifQ.Ua3HlABICwvbgSz78FM78nDnwOmy4JODQeNDaPMsAa6hejW_eSN0amKEyaehA1nyw44vmLU20tkhcNTDxkK6UKefI-Kk2_93.A2QZmo0R6hiF2Lj9TDPUIw.AExLzvn1K1dgHUeK8rkADcvwQMklVPYNBssmUkHlZFXmFcxJ9lhkpdlfOHwk4nwz3TOxSBTakubkmNBefudeH48hPsSCD8OIjn4hcWFnmwYqCYRtUr0Cg7dUcHFutK0glEXUiMipEjm8gRIbjUQhKkjuG5Va9nF-ev9LBLp33Lyc-_2OiBnUwPotA94XzWvQEoZb1WIvCl_d8o-tGmoSV7LkT6ZgO-kgDRvYpJ99wp7khPN9VjzLcXI7yWWdjNsV6jIy2QOhwOd5-amJBUvTKyx_l-sD6kKiZx0D-Sv27c-D5B8LsXFBS_8GUdVc60RTMOfVWM7HXbonUrYZnQ04f921Cb_8oheWcWqK7tpao74CEs8cH8qYCwSDowrVg38W86h41luM0xWDNsDzdYH7ntUcdAdJLktp-CB57T7au2qBEdU2L2OR5hTUolpqRp72-x3Dg5INwTQvDGESig10KbzHDuGxcJ1dm_3UFgprmjatJnsv3fwn2rW515aci9MiggmZ4TyPCU9lqGAF9DmNB6MxiId12aq3n0MGzr66KZNZjYEXIrsuZYzWp4qI42JTvd6I-TfNo8QkkEYROcMrqLLd9wfr7nL0INDuHa-bM0x2_KmvK7m9XjYUt7mxwFgsfZAa0d1LUvwSUJqw5AzM0dfEbbR-jVjo_nhyE3B9bZitgb7EtjcCK0U4ty3FWyQJ1q2twLvWoLBUfkTPkZqLhUtln-ze3_eWb94xgGNP_UrRadHgd-8vNPj3AIEKiwFNfPgry26QByHGNST_h0CjW-ZhXKJ7ra_9Waz3E-iQBOmixB5slrbRG7JFFYFHjogr-ZBP-uPw_ZrlrvDfokKfZEdf722F0YTXDd4HjLu0crU-at1lgiRov2RwoWs0cihOmY4ubXalx6uoWNrkpv8tAVVYag-O4VMxztkQhrua8sP-ZozvuURuwgucjvksGDdc7fXNMfNJUsgXaEuApnA8bWl4zpMbMux6MoGzEGNvGYCSPIt-SiWlXPxHd6W_AIrAOBh-UWWA64-SZfLqwMxdjCZZDcxKXZr76VVWBw1RYBl9OEIh45jj6wJNu09Tm0fT42gt19F-gmsSUGLF7FKZ03Yl771eMUMnBvxiOxfTydKKtuX9iejQf9__107GUQ_g_ZIiZUZxHsPFhzC9uqcoydEC7pQ51vZ3Um0Aw5oL2KD3cbDp-rUUYYmbzd4nsYZEe73mPpGOjh8YwmkOtK0H2pdtgd3ooccWpE-_smKoffGRstabkZH8O3AJo5Uj5RW0ZtYEc4WvpFuexnqhKh6P2iu_8DqIT7lanE7Et2IhUvYL8w3WOFPVr5YkERJv9w232zKUUCc6t2CdpbAn3F-d4THaMcXvGeAjELaV75XPtObmDslfstwwJOmWi1ChdMD1wUyR2wfrdgolkCZf3Arwxi0rJgqvlpaJsZw89QambeVjIsGRAcgjjo7Cjm0KKTSquz5ARwiOaAACXwW6B2SwurN1pu82QKEcCPYDUARm8AgOqDYZZY8bXU2xkeGSmsliZjDUec62BbK4w667nfbZlLcxd8_qlRpwdM3ePP4UYaTcbPP3sxlISXRUUozM7n-VH0VFc-Ifv7gPB6D-3hvXzaRPHFmHJndwrhZdMRKcC8NMU_GTCFomNnjst-iGYlFqkID8g7Qid7cDVi_SAvtESgS10-fBn0xXxleyneaALlWTwPDLKmuYRWlMAQgnS47YcSh_kqDsynltNwfENb4PSPpFERjEeHie70CBitW1cvyE-7NAj0uSM6kIoLxI2sug-bbnOl4MKMya1j4b0JboYMWULiKf0FcY21KIEtZuevik1b-f3Q6RFEQ0kWMJi7Xh.QweVcW5f9VMkoiiTlCfQUIrBY0bmZIQDK8EUyll0DeA"
+   },
+   "isFile": false
+  }
+ },
+ {
+  "id": "identity.postAuthRegister",
+  "service": "identity",
+  "method": "POST",
+  "path": "/api/v1/auth/register",
+  "auth": "anonymous",
+  "internal": false,
+  "params": [],
+  "body": {
+   "contentType": "application/json",
+   "required": false,
+   "schema": {
+    "type": "object",
+    "properties": {
+     "userName": {
+      "type": "string",
+      "nullable": true,
+      "description": "Unique login name"
+     },
+     "email": {
+      "type": "string",
+      "nullable": true,
+      "description": "E-mail address"
+     },
+     "password": {
+      "type": "string",
+      "nullable": true,
+      "description": "Account password (sent over TLS; never logged)"
+     },
+     "firstName": {
+      "type": "string",
+      "nullable": true,
+      "description": "Given name"
+     },
+     "lastName": {
+      "type": "string",
+      "nullable": true,
+      "description": "Family name"
+     }
+    },
+    "name": "RegisterRequest"
+   },
+   "example": {
+    "userName": "cust_0d57de",
+    "email": "cust_0d57de@ecom.local",
+    "password": "Cust@1234",
+    "firstName": "Test",
+    "lastName": "Customer"
+   },
+   "isFile": false
+  }
+ },
+ {
+  "id": "identity.postAuthResetPassword",
+  "service": "identity",
+  "method": "POST",
+  "path": "/api/v1/auth/reset-password",
+  "auth": "anonymous",
+  "internal": false,
+  "params": [],
+  "body": {
+   "contentType": "application/json",
+   "required": false,
+   "schema": {
+    "type": "object",
+    "properties": {
+     "email": {
+      "type": "string",
+      "nullable": true,
+      "description": "E-mail address"
+     },
+     "token": {
+      "type": "string",
+      "nullable": true,
+      "description": "Opaque token"
+     },
+     "newPassword": {
+      "type": "string",
+      "nullable": true,
+      "description": "New password"
+     }
+    },
+    "name": "ResetPasswordRequest"
+   },
+   "example": {
+    "email": "alice@example.com",
+    "token": "string",
+    "newPassword": "Pass@123"
+   },
+   "isFile": false
+  }
+ },
+ {
+  "id": "identity.getConnectAuthorize",
+  "service": "identity",
+  "method": "GET",
+  "path": "/connect/authorize",
+  "auth": "user",
+  "internal": false,
+  "params": [],
+  "body": null
+ },
+ {
+  "id": "identity.postConnectAuthorize",
+  "service": "identity",
+  "method": "POST",
+  "path": "/connect/authorize",
+  "auth": "user",
+  "internal": false,
+  "params": [],
+  "body": null
+ },
+ {
+  "id": "identity.getConnectLogout",
+  "service": "identity",
+  "method": "GET",
+  "path": "/connect/logout",
+  "auth": "user",
+  "internal": false,
+  "params": [],
+  "body": null
+ },
+ {
+  "id": "identity.postConnectLogout",
+  "service": "identity",
+  "method": "POST",
+  "path": "/connect/logout",
+  "auth": "user",
+  "internal": false,
+  "params": [],
+  "body": null
+ },
+ {
+  "id": "identity.postConnectToken",
+  "service": "identity",
+  "method": "POST",
+  "path": "/connect/token",
+  "auth": "user",
+  "internal": false,
+  "params": [],
+  "body": null
+ },
+ {
+  "id": "identity.getConnectUserinfo",
+  "service": "identity",
+  "method": "GET",
+  "path": "/connect/userinfo",
+  "auth": "user",
+  "internal": false,
+  "params": [],
+  "body": null
+ },
+ {
+  "id": "identity.postConnectUserinfo",
+  "service": "identity",
+  "method": "POST",
+  "path": "/connect/userinfo",
+  "auth": "user",
+  "internal": false,
+  "params": [],
+  "body": null
+ },
+ {
+  "id": "inventory.getInventory",
+  "service": "inventory",
+  "method": "GET",
+  "path": "/api/v1/inventory",
+  "auth": "policy:Staff",
+  "internal": false,
+  "params": [
+   {
+    "in": "query",
+    "name": "page",
+    "type": "integer(int32)",
+    "required": false,
+    "description": "1-based page number",
+    "example": 1,
+    "default": 1
+   },
+   {
+    "in": "query",
+    "name": "pageSize",
+    "type": "integer(int32)",
+    "required": false,
+    "description": "Items per page (max 100)",
+    "example": 20,
+    "default": 20
+   },
+   {
+    "in": "query",
+    "name": "q",
+    "type": "string",
+    "required": false,
+    "description": "Free-text search term",
+    "example": "string"
+   },
+   {
+    "in": "query",
+    "name": "lowOnly",
+    "type": "boolean",
+    "required": false,
+    "description": "Low only (true/false)",
+    "example": false,
+    "default": false
+   }
+  ],
+  "body": null
+ },
+ {
+  "id": "inventory.getInventoryByProductId",
+  "service": "inventory",
+  "method": "GET",
+  "path": "/api/v1/inventory/{productId}",
+  "auth": "policy:Staff",
+  "internal": false,
+  "params": [
+   {
+    "in": "path",
+    "name": "productId",
+    "type": "string(uuid)",
+    "required": true,
+    "description": "Identifier of the product (GUID)"
+   }
+  ],
+  "body": null
+ },
+ {
+  "id": "inventory.postInventoryByProductIdAdjust",
+  "service": "inventory",
+  "method": "POST",
+  "path": "/api/v1/inventory/{productId}/adjust",
+  "auth": "policy:Staff",
+  "internal": false,
+  "params": [
+   {
+    "in": "path",
+    "name": "productId",
+    "type": "string(uuid)",
+    "required": true,
+    "description": "Identifier of the product (GUID)"
+   }
+  ],
+  "body": {
+   "contentType": "application/json",
+   "required": false,
+   "schema": {
+    "type": "object",
+    "properties": {
+     "delta": {
+      "type": "integer",
+      "format": "int32",
+      "description": "Delta"
+     },
+     "reason": {
+      "type": "string",
+      "nullable": true,
+      "description": "Free-text reason"
+     }
+    },
+    "name": "AdjustStockRequest"
+   },
+   "example": {
+    "delta": 1,
+    "reason": "string"
+   },
+   "isFile": false
+  }
+ },
+ {
+  "id": "inventory.getInventoryByProductIdMovements",
+  "service": "inventory",
+  "method": "GET",
+  "path": "/api/v1/inventory/{productId}/movements",
+  "auth": "policy:Staff",
+  "internal": false,
+  "params": [
+   {
+    "in": "path",
+    "name": "productId",
+    "type": "string(uuid)",
+    "required": true,
+    "description": "Identifier of the product (GUID)"
+   }
+  ],
+  "body": null
+ },
+ {
+  "id": "inventory.getInventoryAvailability",
+  "service": "inventory",
+  "method": "GET",
+  "path": "/api/v1/inventory/availability",
+  "auth": "anonymous",
+  "internal": false,
+  "params": [
+   {
+    "in": "query",
+    "name": "ids",
+    "type": "array",
+    "required": false,
+    "description": "List of ids",
+    "example": [
+     "00000000-0000-0000-0000-000000000000"
+    ]
+   }
+  ],
+  "body": null
+ },
+ {
+  "id": "inventory.getInventoryLowStock",
+  "service": "inventory",
+  "method": "GET",
+  "path": "/api/v1/inventory/low-stock",
+  "auth": "policy:StaffOrService",
+  "internal": false,
+  "params": [],
+  "body": null
+ },
+ {
+  "id": "notification.getNotifications",
+  "service": "notification",
+  "method": "GET",
+  "path": "/api/v1/notifications",
+  "auth": "policy:Staff",
+  "internal": false,
+  "params": [
+   {
+    "in": "query",
+    "name": "page",
+    "type": "integer(int32)",
+    "required": false,
+    "description": "1-based page number",
+    "example": 1,
+    "default": 1
+   },
+   {
+    "in": "query",
+    "name": "pageSize",
+    "type": "integer(int32)",
+    "required": false,
+    "description": "Items per page (max 100)",
+    "example": 20,
+    "default": 20
+   },
+   {
+    "in": "query",
+    "name": "type",
+    "type": "string",
+    "required": false,
+    "description": "Type discriminator",
+    "example": "string"
+   }
+  ],
+  "body": null
+ },
+ {
+  "id": "notification.getNotificationsAudit",
+  "service": "notification",
+  "method": "GET",
+  "path": "/api/v1/notifications/audit",
+  "auth": "policy:Staff",
+  "internal": false,
+  "params": [
+   {
+    "in": "query",
+    "name": "page",
+    "type": "integer(int32)",
+    "required": false,
+    "description": "1-based page number",
+    "example": 1,
+    "default": 1
+   },
+   {
+    "in": "query",
+    "name": "pageSize",
+    "type": "integer(int32)",
+    "required": false,
+    "description": "Items per page (max 100)",
+    "example": 20,
+    "default": 50
+   }
+  ],
+  "body": null
+ },
+ {
+  "id": "notification.getNotificationsMine",
+  "service": "notification",
+  "method": "GET",
+  "path": "/api/v1/notifications/mine",
+  "auth": "user",
+  "internal": false,
+  "params": [
+   {
+    "in": "query",
+    "name": "page",
+    "type": "integer(int32)",
+    "required": false,
+    "description": "1-based page number",
+    "example": 1,
+    "default": 1
+   },
+   {
+    "in": "query",
+    "name": "pageSize",
+    "type": "integer(int32)",
+    "required": false,
+    "description": "Items per page (max 100)",
+    "example": 20,
+    "default": 20
+   },
+   {
+    "in": "query",
+    "name": "unreadOnly",
+    "type": "boolean",
+    "required": false,
+    "description": "Unread only (true/false)",
+    "example": false,
+    "default": false
+   }
+  ],
+  "body": null
+ },
+ {
+  "id": "notification.postNotificationsMineReadAll",
+  "service": "notification",
+  "method": "POST",
+  "path": "/api/v1/notifications/mine/read-all",
+  "auth": "user",
+  "internal": false,
+  "params": [],
+  "body": null
+ },
+ {
+  "id": "order.getInternalOrdersVerifyPurchase",
+  "service": "order",
+  "method": "GET",
+  "path": "/api/v1/internal/orders/verify-purchase",
+  "auth": "policy:ServiceOnly",
+  "internal": true,
+  "params": [
+   {
+    "in": "query",
+    "name": "userId",
+    "type": "string(uuid)",
+    "required": false,
+    "description": "Identifier of the user (GUID)",
+    "example": "00000000-0000-0000-0000-000000000000"
+   },
+   {
+    "in": "query",
+    "name": "productId",
+    "type": "string(uuid)",
+    "required": false,
+    "description": "Identifier of the product (GUID)",
+    "example": "00000000-0000-0000-0000-000000000000"
+   }
+  ],
+  "body": null
+ },
+ {
+  "id": "order.getOrders",
+  "service": "order",
+  "method": "GET",
+  "path": "/api/v1/orders",
+  "auth": "policy:Staff",
+  "internal": false,
+  "params": [
+   {
+    "in": "query",
+    "name": "page",
+    "type": "integer(int32)",
+    "required": false,
+    "description": "1-based page number",
+    "example": 1,
+    "default": 1
+   },
+   {
+    "in": "query",
+    "name": "pageSize",
+    "type": "integer(int32)",
+    "required": false,
+    "description": "Items per page (max 100)",
+    "example": 20,
+    "default": 20
+   },
+   {
+    "in": "query",
+    "name": "status",
+    "type": "string",
+    "required": false,
+    "description": "Current lifecycle status",
+    "example": "string"
+   },
+   {
+    "in": "query",
+    "name": "q",
+    "type": "string",
+    "required": false,
+    "description": "Free-text search term",
+    "example": "string"
+   },
+   {
+    "in": "query",
+    "name": "from",
+    "type": "string(date-time)",
+    "required": false,
+    "description": "From",
+    "example": "2026-12-09T10:38:10.264Z"
+   },
+   {
+    "in": "query",
+    "name": "to",
+    "type": "string(date-time)",
+    "required": false,
+    "description": "To",
+    "example": "2026-12-09T10:38:10.264Z"
+   }
+  ],
+  "body": null
+ },
+ {
+  "id": "order.postOrders",
+  "service": "order",
+  "method": "POST",
+  "path": "/api/v1/orders",
+  "auth": "user",
+  "internal": false,
+  "params": [
+   {
+    "in": "header",
+    "name": "Idempotency-Key",
+    "type": "string",
+    "required": false,
+    "description": "Idempotency key",
+    "example": "string"
+   }
+  ],
+  "body": {
+   "contentType": "application/json",
+   "required": false,
+   "schema": {
+    "type": "object",
+    "properties": {
+     "shippingAddress": {
+      "type": "object",
+      "properties": {
+       "fullName": {
+        "type": "string",
+        "nullable": true,
+        "description": "Full name"
+       },
+       "line1": {
+        "type": "string",
+        "nullable": true,
+        "description": "Address line 1"
+       },
+       "line2": {
+        "type": "string",
+        "nullable": true,
+        "description": "Address line 2"
+       },
+       "city": {
+        "type": "string",
+        "nullable": true,
+        "description": "City"
+       },
+       "state": {
+        "type": "string",
+        "nullable": true,
+        "description": "State / region"
+       },
+       "postalCode": {
+        "type": "string",
+        "nullable": true,
+        "description": "Postal / PIN code"
+       },
+       "country": {
+        "type": "string",
+        "nullable": true,
+        "description": "Country"
+       },
+       "phone": {
+        "type": "string",
+        "nullable": true,
+        "description": "Phone number"
+       }
+      },
+      "name": "AddressDto",
+      "description": "Shipping address"
+     },
+     "shippingMethod": {
+      "type": "string",
+      "nullable": true,
+      "description": "Shipping method key (economy, standard, express)"
+     },
+     "paymentMethod": {
+      "type": "string",
+      "nullable": true,
+      "description": "Payment method key (card, upi, wallet, cod)"
+     },
+     "paymentToken": {
+      "type": "string",
+      "nullable": true,
+      "description": "Demo payment token (tok_ok, tok_decline, tok_flaky)"
+     },
+     "couponCode": {
+      "type": "string",
+      "nullable": true,
+      "description": "Coupon code applied"
+     }
+    },
+    "name": "PlaceOrderRequest"
+   },
+   "example": {
+    "shippingAddress": {
+     "fullName": "Test Customer",
+     "line1": "12 MG Road",
+     "city": "Bengaluru",
+     "state": "KA",
+     "postalCode": "560001",
+     "phone": "9999999999"
+    },
+    "shippingMethod": "express",
+    "paymentMethod": "card",
+    "paymentToken": "tok_ok"
+   },
+   "isFile": false
+  }
+ },
+ {
+  "id": "order.getOrdersById",
+  "service": "order",
+  "method": "GET",
+  "path": "/api/v1/orders/{id}",
+  "auth": "user",
+  "internal": false,
+  "params": [
+   {
+    "in": "path",
+    "name": "id",
+    "type": "string(uuid)",
+    "required": true,
+    "description": "Unique identifier (GUID)"
+   }
+  ],
+  "body": null
+ },
+ {
+  "id": "order.postOrdersByIdCancel",
+  "service": "order",
+  "method": "POST",
+  "path": "/api/v1/orders/{id}/cancel",
+  "auth": "user",
+  "internal": false,
+  "params": [
+   {
+    "in": "path",
+    "name": "id",
+    "type": "string(uuid)",
+    "required": true,
+    "description": "Unique identifier (GUID)"
+   }
+  ],
+  "body": null
+ },
+ {
+  "id": "order.postOrdersByIdReturns",
+  "service": "order",
+  "method": "POST",
+  "path": "/api/v1/orders/{id}/returns",
+  "auth": "user",
+  "internal": false,
+  "params": [
+   {
+    "in": "path",
+    "name": "id",
+    "type": "string(uuid)",
+    "required": true,
+    "description": "Unique identifier (GUID)"
+   }
+  ],
+  "body": {
+   "contentType": "application/json",
+   "required": false,
+   "schema": {
+    "type": "object",
+    "properties": {
+     "reason": {
+      "type": "string",
+      "nullable": true,
+      "description": "Free-text reason"
+     },
+     "items": {
+      "type": "array",
+      "nullable": true,
+      "items": {
+       "type": "object",
+       "properties": {
+        "orderItemId": {
+         "type": "string",
+         "format": "uuid",
+         "description": "Order item id"
+        },
+        "quantity": {
+         "type": "integer",
+         "format": "int32",
+         "description": "Number of units"
+        }
+       },
+       "name": "ReturnLineDto"
+      },
+      "description": "Items of the current page"
+     }
+    },
+    "name": "RequestReturnBody"
+   },
+   "example": {
+    "reason": "string",
+    "items": [
+     {
+      "orderItemId": "00000000-0000-0000-0000-000000000000",
+      "quantity": 1
+     }
+    ]
+   },
+   "isFile": false
+  }
+ },
+ {
+  "id": "order.getOrdersMine",
+  "service": "order",
+  "method": "GET",
+  "path": "/api/v1/orders/mine",
+  "auth": "user",
+  "internal": false,
+  "params": [
+   {
+    "in": "query",
+    "name": "page",
+    "type": "integer(int32)",
+    "required": false,
+    "description": "1-based page number",
+    "example": 1,
+    "default": 1
+   },
+   {
+    "in": "query",
+    "name": "pageSize",
+    "type": "integer(int32)",
+    "required": false,
+    "description": "Items per page (max 100)",
+    "example": 20,
+    "default": 20
+   },
+   {
+    "in": "query",
+    "name": "status",
+    "type": "string",
+    "required": false,
+    "description": "Current lifecycle status",
+    "example": "string"
+   }
+  ],
+  "body": null
+ },
+ {
+  "id": "order.getOrdersStats",
+  "service": "order",
+  "method": "GET",
+  "path": "/api/v1/orders/stats",
+  "auth": "policy:StaffOrService",
+  "internal": false,
+  "params": [],
+  "body": null
+ },
+ {
+  "id": "order.getReturns",
+  "service": "order",
+  "method": "GET",
+  "path": "/api/v1/returns",
+  "auth": "policy:Staff",
+  "internal": false,
+  "params": [
+   {
+    "in": "query",
+    "name": "page",
+    "type": "integer(int32)",
+    "required": false,
+    "description": "1-based page number",
+    "example": 1,
+    "default": 1
+   },
+   {
+    "in": "query",
+    "name": "pageSize",
+    "type": "integer(int32)",
+    "required": false,
+    "description": "Items per page (max 100)",
+    "example": 20,
+    "default": 20
+   },
+   {
+    "in": "query",
+    "name": "status",
+    "type": "string",
+    "required": false,
+    "description": "Current lifecycle status",
+    "example": "string"
+   }
+  ],
+  "body": null
+ },
+ {
+  "id": "order.getReturnsById",
+  "service": "order",
+  "method": "GET",
+  "path": "/api/v1/returns/{id}",
+  "auth": "user",
+  "internal": false,
+  "params": [
+   {
+    "in": "path",
+    "name": "id",
+    "type": "string(uuid)",
+    "required": true,
+    "description": "Unique identifier (GUID)"
+   }
+  ],
+  "body": null
+ },
+ {
+  "id": "order.postReturnsByIdApprove",
+  "service": "order",
+  "method": "POST",
+  "path": "/api/v1/returns/{id}/approve",
+  "auth": "policy:Staff",
+  "internal": false,
+  "params": [
+   {
+    "in": "path",
+    "name": "id",
+    "type": "string(uuid)",
+    "required": true,
+    "description": "Unique identifier (GUID)"
+   }
+  ],
+  "body": {
+   "contentType": "application/json",
+   "required": false,
+   "schema": {
+    "type": "object",
+    "properties": {
+     "note": {
+      "type": "string",
+      "nullable": true,
+      "description": "Note"
+     }
+    },
+    "name": "DecisionBody"
+   },
+   "example": {
+    "note": "string"
+   },
+   "isFile": false
+  }
+ },
+ {
+  "id": "order.postReturnsByIdReceive",
+  "service": "order",
+  "method": "POST",
+  "path": "/api/v1/returns/{id}/receive",
+  "auth": "policy:Staff",
+  "internal": false,
+  "params": [
+   {
+    "in": "path",
+    "name": "id",
+    "type": "string(uuid)",
+    "required": true,
+    "description": "Unique identifier (GUID)"
+   }
+  ],
+  "body": {
+   "contentType": "application/json",
+   "required": false,
+   "schema": {
+    "type": "object",
+    "properties": {
+     "note": {
+      "type": "string",
+      "nullable": true,
+      "description": "Note"
+     }
+    },
+    "name": "DecisionBody"
+   },
+   "example": {
+    "note": "string"
+   },
+   "isFile": false
+  }
+ },
+ {
+  "id": "order.postReturnsByIdReject",
+  "service": "order",
+  "method": "POST",
+  "path": "/api/v1/returns/{id}/reject",
+  "auth": "policy:Staff",
+  "internal": false,
+  "params": [
+   {
+    "in": "path",
+    "name": "id",
+    "type": "string(uuid)",
+    "required": true,
+    "description": "Unique identifier (GUID)"
+   }
+  ],
+  "body": {
+   "contentType": "application/json",
+   "required": false,
+   "schema": {
+    "type": "object",
+    "properties": {
+     "note": {
+      "type": "string",
+      "nullable": true,
+      "description": "Note"
+     }
+    },
+    "name": "DecisionBody"
+   },
+   "example": {
+    "note": "string"
+   },
+   "isFile": false
+  }
+ },
+ {
+  "id": "order.getReturnsMine",
+  "service": "order",
+  "method": "GET",
+  "path": "/api/v1/returns/mine",
+  "auth": "user",
+  "internal": false,
+  "params": [],
+  "body": null
+ },
+ {
+  "id": "payment.getPayments",
+  "service": "payment",
+  "method": "GET",
+  "path": "/api/v1/payments",
+  "auth": "policy:Staff",
+  "internal": false,
+  "params": [
+   {
+    "in": "query",
+    "name": "page",
+    "type": "integer(int32)",
+    "required": false,
+    "description": "1-based page number",
+    "example": 1,
+    "default": 1
+   },
+   {
+    "in": "query",
+    "name": "pageSize",
+    "type": "integer(int32)",
+    "required": false,
+    "description": "Items per page (max 100)",
+    "example": 20,
+    "default": 20
+   },
+   {
+    "in": "query",
+    "name": "status",
+    "type": "string",
+    "required": false,
+    "description": "Current lifecycle status",
+    "example": "string"
+   }
+  ],
+  "body": null
+ },
+ {
+  "id": "payment.getPaymentsMethods",
+  "service": "payment",
+  "method": "GET",
+  "path": "/api/v1/payments/methods",
+  "auth": "anonymous",
+  "internal": false,
+  "params": [],
+  "body": null
+ },
+ {
+  "id": "payment.getPaymentsOrderByOrderId",
+  "service": "payment",
+  "method": "GET",
+  "path": "/api/v1/payments/order/{orderId}",
+  "auth": "user",
+  "internal": false,
+  "params": [
+   {
+    "in": "path",
+    "name": "orderId",
+    "type": "string(uuid)",
+    "required": true,
+    "description": "Identifier of the order (GUID)"
+   }
+  ],
+  "body": null
+ },
+ {
+  "id": "payment.getPaymentsStats",
+  "service": "payment",
+  "method": "GET",
+  "path": "/api/v1/payments/stats",
+  "auth": "policy:StaffOrService",
+  "internal": false,
+  "params": [],
+  "body": null
+ },
+ {
+  "id": "review.deleteReviewsById",
+  "service": "review",
+  "method": "DELETE",
+  "path": "/api/v1/reviews/{id}",
+  "auth": "user",
+  "internal": false,
+  "params": [
+   {
+    "in": "path",
+    "name": "id",
+    "type": "string(uuid)",
+    "required": true,
+    "description": "Unique identifier (GUID)"
+   }
+  ],
+  "body": null
+ },
+ {
+  "id": "review.putReviewsById",
+  "service": "review",
+  "method": "PUT",
+  "path": "/api/v1/reviews/{id}",
+  "auth": "user",
+  "internal": false,
+  "params": [
+   {
+    "in": "path",
+    "name": "id",
+    "type": "string(uuid)",
+    "required": true,
+    "description": "Unique identifier (GUID)"
+   }
+  ],
+  "body": {
+   "contentType": "application/json",
+   "required": true,
+   "schema": {
+    "type": "object",
+    "properties": {
+     "rating": {
+      "type": "integer",
+      "format": "int32",
+      "description": "Rating from 1 to 5"
+     },
+     "title": {
+      "type": "string",
+      "nullable": true,
+      "description": "Short title"
+     },
+     "comment": {
+      "type": "string",
+      "nullable": true,
+      "description": "Free-text comment"
+     }
+    },
+    "name": "ReviewBody"
+   },
+   "example": {
+    "rating": 1,
+    "title": "string",
+    "comment": "string"
+   },
+   "isFile": false
+  }
+ },
+ {
+  "id": "review.postReviewsByIdHelpful",
+  "service": "review",
+  "method": "POST",
+  "path": "/api/v1/reviews/{id}/helpful",
+  "auth": "user",
+  "internal": false,
+  "params": [
+   {
+    "in": "path",
+    "name": "id",
+    "type": "string(uuid)",
+    "required": true,
+    "description": "Unique identifier (GUID)"
+   }
+  ],
+  "body": null
+ },
+ {
+  "id": "review.postReviewsByIdModerate",
+  "service": "review",
+  "method": "POST",
+  "path": "/api/v1/reviews/{id}/moderate",
+  "auth": "policy:Staff",
+  "internal": false,
+  "params": [
+   {
+    "in": "path",
+    "name": "id",
+    "type": "string(uuid)",
+    "required": true,
+    "description": "Unique identifier (GUID)"
+   },
+   {
+    "in": "query",
+    "name": "hide",
+    "type": "boolean",
+    "required": true,
+    "description": "true = hide, false = show",
+    "example": false
+   }
+  ],
+  "body": null
+ },
+ {
+  "id": "review.getReviewsMine",
+  "service": "review",
+  "method": "GET",
+  "path": "/api/v1/reviews/mine",
+  "auth": "user",
+  "internal": false,
+  "params": [],
+  "body": null
+ },
+ {
+  "id": "review.getReviewsProductByProductId",
+  "service": "review",
+  "method": "GET",
+  "path": "/api/v1/reviews/product/{productId}",
+  "auth": "anonymous",
+  "internal": false,
+  "params": [
+   {
+    "in": "path",
+    "name": "productId",
+    "type": "string(uuid)",
+    "required": true,
+    "description": "Identifier of the product (GUID)"
+   },
+   {
+    "in": "query",
+    "name": "page",
+    "type": "integer(int32)",
+    "required": false,
+    "description": "1-based page number",
+    "example": 1,
+    "default": 1
+   },
+   {
+    "in": "query",
+    "name": "pageSize",
+    "type": "integer(int32)",
+    "required": false,
+    "description": "Items per page (max 100)",
+    "example": 20,
+    "default": 10
+   },
+   {
+    "in": "query",
+    "name": "sort",
+    "type": "string",
+    "required": false,
+    "description": "Sort field name",
+    "example": "string",
+    "default": "newest"
+   }
+  ],
+  "body": null
+ },
+ {
+  "id": "review.postReviewsProductByProductId",
+  "service": "review",
+  "method": "POST",
+  "path": "/api/v1/reviews/product/{productId}",
+  "auth": "user",
+  "internal": false,
+  "params": [
+   {
+    "in": "path",
+    "name": "productId",
+    "type": "string(uuid)",
+    "required": true,
+    "description": "Identifier of the product (GUID)"
+   }
+  ],
+  "body": {
+   "contentType": "application/json",
+   "required": true,
+   "schema": {
+    "type": "object",
+    "properties": {
+     "rating": {
+      "type": "integer",
+      "format": "int32",
+      "description": "Rating from 1 to 5"
+     },
+     "title": {
+      "type": "string",
+      "nullable": true,
+      "description": "Short title"
+     },
+     "comment": {
+      "type": "string",
+      "nullable": true,
+      "description": "Free-text comment"
+     }
+    },
+    "name": "ReviewBody"
+   },
+   "example": {
+    "rating": 1,
+    "title": "string",
+    "comment": "string"
+   },
+   "isFile": false
+  }
+ },
+ {
+  "id": "review.getReviewsProductByProductIdSummary",
+  "service": "review",
+  "method": "GET",
+  "path": "/api/v1/reviews/product/{productId}/summary",
+  "auth": "anonymous",
+  "internal": false,
+  "params": [
+   {
+    "in": "path",
+    "name": "productId",
+    "type": "string(uuid)",
+    "required": true,
+    "description": "Identifier of the product (GUID)"
+   }
+  ],
+  "body": null
+ },
+ {
+  "id": "review.getReviewsStats",
+  "service": "review",
+  "method": "GET",
+  "path": "/api/v1/reviews/stats",
+  "auth": "policy:StaffOrService",
+  "internal": false,
+  "params": [],
+  "body": null
+ },
+ {
+  "id": "shipping.getShipments",
+  "service": "shipping",
+  "method": "GET",
+  "path": "/api/v1/shipments",
+  "auth": "policy:Staff",
+  "internal": false,
+  "params": [
+   {
+    "in": "query",
+    "name": "page",
+    "type": "integer(int32)",
+    "required": false,
+    "description": "1-based page number",
+    "example": 1,
+    "default": 1
+   },
+   {
+    "in": "query",
+    "name": "pageSize",
+    "type": "integer(int32)",
+    "required": false,
+    "description": "Items per page (max 100)",
+    "example": 20,
+    "default": 20
+   },
+   {
+    "in": "query",
+    "name": "status",
+    "type": "string",
+    "required": false,
+    "description": "Current lifecycle status",
+    "example": "string"
+   }
+  ],
+  "body": null
+ },
+ {
+  "id": "shipping.postShipmentsByIdStatus",
+  "service": "shipping",
+  "method": "POST",
+  "path": "/api/v1/shipments/{id}/status",
+  "auth": "policy:Staff",
+  "internal": false,
+  "params": [
+   {
+    "in": "path",
+    "name": "id",
+    "type": "string(uuid)",
+    "required": true,
+    "description": "Unique identifier (GUID)"
+   }
+  ],
+  "body": {
+   "contentType": "application/json",
+   "required": false,
+   "schema": {
+    "type": "object",
+    "properties": {
+     "status": {
+      "type": "string",
+      "nullable": true,
+      "description": "Current lifecycle status"
+     },
+     "note": {
+      "type": "string",
+      "nullable": true,
+      "description": "Note"
+     }
+    },
+    "name": "UpdateStatusRequest"
+   },
+   "example": {
+    "status": "string",
+    "note": "string"
+   },
+   "isFile": false
+  }
+ },
+ {
+  "id": "shipping.getShipmentsOrderByOrderId",
+  "service": "shipping",
+  "method": "GET",
+  "path": "/api/v1/shipments/order/{orderId}",
+  "auth": "user",
+  "internal": false,
+  "params": [
+   {
+    "in": "path",
+    "name": "orderId",
+    "type": "string(uuid)",
+    "required": true,
+    "description": "Identifier of the order (GUID)"
+   }
+  ],
+  "body": null
+ },
+ {
+  "id": "shipping.getShipmentsRates",
+  "service": "shipping",
+  "method": "GET",
+  "path": "/api/v1/shipments/rates",
+  "auth": "anonymous",
+  "internal": false,
+  "params": [
+   {
+    "in": "query",
+    "name": "quantity",
+    "type": "integer(int32)",
+    "required": false,
+    "description": "Number of units",
+    "example": 1,
+    "default": 1
+   },
+   {
+    "in": "query",
+    "name": "country",
+    "type": "string",
+    "required": false,
+    "description": "Country",
+    "example": "string",
+    "default": "India"
+   }
+  ],
+  "body": null
+ },
+ {
+  "id": "shipping.getShipmentsTrackByTrackingNumber",
+  "service": "shipping",
+  "method": "GET",
+  "path": "/api/v1/shipments/track/{trackingNumber}",
+  "auth": "anonymous",
+  "internal": false,
+  "params": [
+   {
+    "in": "path",
+    "name": "trackingNumber",
+    "type": "string",
+    "required": true,
+    "description": "Carrier tracking number"
+   }
+  ],
+  "body": null
+ }
+]

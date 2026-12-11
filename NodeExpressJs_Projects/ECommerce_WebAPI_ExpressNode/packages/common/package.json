@@ -1,0 +1,32 @@
+{
+  "name": "@ecomjs/common",
+  "version": "1.0.0",
+  "private": true,
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "dependencies": {
+    "@ecomjs/contracts": "*",
+    "express": "^5.1.0",
+    "helmet": "^8.0.0",
+    "cors": "^2.8.5",
+    "compression": "^1.7.5",
+    "express-rate-limit": "^7.5.0",
+    "rate-limit-redis": "^4.2.0",
+    "pino": "^9.5.0",
+    "zod": "^3.23.8",
+    "zod-to-json-schema": "^3.23.5",
+    "jose": "^5.9.6",
+    "knex": "^3.1.0",
+    "mysql2": "^3.11.5",
+    "ioredis": "^5.4.1",
+    "kafkajs": "^2.2.4",
+    "amqplib": "^0.10.5",
+    "opossum": "^8.1.4",
+    "node-cron": "^3.0.3",
+    "dotenv": "^16.4.5",
+    "swagger-ui-express": "^5.0.1",
+    "fast-json-patch": "^3.1.1",
+    "@grpc/grpc-js": "^1.12.2",
+    "@grpc/proto-loader": "^0.7.13"
+  }
+}

@@ -1,0 +1,38 @@
+# Elasticsearch + Kibana for the structured logs (single node, security off: LOCAL DEVELOPMENT ONLY).
+# Ports are in the project's 2xxxx range: Elasticsearch 29200, Kibana 25601.
+name: ecom-elk
+services:
+  elasticsearch:
+    image: docker.elastic.co/elasticsearch/elasticsearch:8.15.3
+    container_name: ecom-elasticsearch
+    environment:
+      discovery.type: single-node
+      xpack.security.enabled: "false"
+      xpack.ml.enabled: "false"
+      ES_JAVA_OPTS: "-Xms512m -Xmx512m"
+      cluster.routing.allocation.disk.threshold_enabled: "false"
+    ports: ["29200:9200"]
+    volumes: ["ecom-es-data:/usr/share/elasticsearch/data"]
+    ulimits: { memlock: { soft: -1, hard: -1 } }
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fs http://localhost:9200/_cluster/health | grep -qE '\"status\":\"(green|yellow)\"'"]
+      interval: 10s
+      timeout: 5s
+      retries: 20
+  kibana:
+    image: docker.elastic.co/kibana/kibana:8.15.3
+    container_name: ecom-kibana
+    depends_on: { elasticsearch: { condition: service_healthy } }
+    environment:
+      ELASTICSEARCH_HOSTS: http://elasticsearch:9200
+      SERVER_PUBLICBASEURL: http://localhost:25601
+      TELEMETRY_ENABLED: "false"
+      SERVER_DEFAULTROUTE: /app/dashboards#/view/ecom-operations      # http://localhost:25601/ opens the dashboard
+    ports: ["25601:5601"]
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fs http://localhost:5601/api/status | grep -q '\"level\":\"available\"'"]
+      interval: 10s
+      timeout: 5s
+      retries: 30
+volumes:
+  ecom-es-data:

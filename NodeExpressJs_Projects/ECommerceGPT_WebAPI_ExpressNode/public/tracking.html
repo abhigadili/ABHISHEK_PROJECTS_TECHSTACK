@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>ECommerce GPT - live order tracking (Socket.IO demo)</title>
+    <style>
+      body {
+        font: 15px system-ui;
+        margin: 2rem auto;
+        max-width: 760px;
+        padding: 0 1rem;
+        color: #1b1f24;
+      }
+      input,
+      button {
+        font: inherit;
+        padding: 0.45rem 0.6rem;
+        margin: 0.15rem;
+      }
+      pre {
+        background: #0f172a;
+        color: #e2e8f0;
+        padding: 1rem;
+        border-radius: 8px;
+        min-height: 10rem;
+        overflow: auto;
+      }
+      .ok {
+        color: #15803d;
+      }
+      .bad {
+        color: #b91c1c;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Live order tracking</h1>
+    <p>
+      Sign in, enter an order id you own, and watch status / shipment /
+      notification events arrive in real time over Socket.IO (JWT handshake,
+      per-order rooms).
+    </p>
+    <div>
+      <input id="email" placeholder="email" value="alice@example.com" /><input
+        id="pw"
+        type="password"
+        placeholder="password"
+        value="Demo@12345"
+      /><button id="login">Sign in</button> <span id="who"></span>
+    </div>
+    <div>
+      <input id="order" placeholder="order id" size="8" /><button
+        id="track"
+        disabled
+      >
+        Track order
+      </button>
+    </div>
+    <h3>Events</h3>
+    <pre id="log"></pre>
+    <script src="https://cdn.socket.io/4.8.1/socket.io.min.js"></script>
+    <script>
+      const log = (m, c) => {
+        const el = document.getElementById("log");
+        el.innerHTML += `<span class="${c || ""}">${new Date().toLocaleTimeString()}  ${m}</span>\n`;
+        el.scrollTop = el.scrollHeight;
+      };
+      let socket;
+      document.getElementById("login").onclick = async () => {
+        const r = await fetch("/api/v1/auth/login", {
+          method: "POST",
+          headers: { "content-type": "application/json" },
+          body: JSON.stringify({ email: email.value, password: pw.value }),
+        });
+        const j = await r.json();
+        if (!j.success) return log("login failed: " + j.error.message, "bad");
+        who.textContent = "signed in as " + j.data.user.email;
+        socket = io({
+          auth: { token: j.data.accessToken },
+          transports: ["websocket"],
+        });
+        socket.on("ready", (d) => {
+          log("connected, rooms for user " + d.userId, "ok");
+          track.disabled = false;
+        });
+        socket.on("connect_error", (e) =>
+          log("socket error: " + e.message, "bad"),
+        );
+        for (const ev of ["order:status", "shipment:status", "notification"])
+          socket.on(ev, (d) => log(ev + "  " + JSON.stringify(d)));
+      };
+      document.getElementById("track").onclick = () =>
+        socket.emit("track:order", { orderId: Number(order.value) }, (a) =>
+          log(
+            a.ok
+              ? "joined order room " + order.value
+              : "not allowed to track that order",
+            a.ok ? "ok" : "bad",
+          ),
+        );
+    </script>
+  </body>
+</html>

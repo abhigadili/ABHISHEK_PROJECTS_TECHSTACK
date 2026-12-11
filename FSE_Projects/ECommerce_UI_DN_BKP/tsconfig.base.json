@@ -1,0 +1,73 @@
+{
+  "compileOnSave": false,
+  "compilerOptions": {
+    "rootDir": ".",
+    "sourceMap": true,
+    "declaration": false,
+    "moduleResolution": "node",
+    "emitDecoratorMetadata": true,
+    "experimentalDecorators": true,
+    "importHelpers": true,
+    "target": "es2022",
+    "module": "esnext",
+    "lib": [
+      "es2022",
+      "dom",
+      "dom.iterable"
+    ],
+    "skipLibCheck": true,
+    "skipDefaultLibCheck": true,
+    "baseUrl": ".",
+    "paths": {
+      "@ecom/api-contract": [
+        "libs/api-contract/src/index.ts"
+      ],
+      "@ecom/design-tokens": [
+        "libs/design-tokens/src/index.ts"
+      ],
+      "@ecom/i18n": [
+        "libs/i18n/src/index.ts"
+      ],
+      "@ecom/logger": [
+        "libs/logger/src/index.ts"
+      ],
+      "@ecom/remote-contract": [
+        "libs/remote-contract/src/index.ts"
+      ],
+      "@ecom/session": [
+        "libs/session/src/index.ts"
+      ],
+      "@ecom/ui-angular": [
+        "libs/ui-angular/src/index.ts"
+      ],
+      "@ecom/ui-react": [
+        "libs/ui-react/src/index.ts"
+      ],
+      "mfe_storefront/mount": [
+        "apps/mfe-storefront/src/mount.tsx"
+      ],
+      "mfe_account/mount": [
+        "apps/mfe-account/src/mount.ts"
+      ],
+      "mfe_admin/mount": [
+        "apps/mfe-admin/src/mount.ts"
+      ],
+      "@ecom/api-contract/endpoints": [
+        "libs/api-contract/src/endpoints.ts"
+      ],
+      "@ecom/ui-core": [
+        "libs/ui-core/src/index.ts"
+      ],
+      "@ecom/next-bridge": [
+        "libs/next-bridge/src/index.tsx"
+      ]
+    },
+    "jsx": "react-jsx",
+    "resolveJsonModule": true,
+    "esModuleInterop": true
+  },
+  "exclude": [
+    "node_modules",
+    "tmp"
+  ]
+}
