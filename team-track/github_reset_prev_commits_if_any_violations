@@ -1,0 +1,188 @@
+The reason is that **you removed the files from your working directory, but the original commit containing the npm tokens still exists in your Git history.**
+
+Your error confirms this:
+
+```
+commit: d27796c6e9ac218d3475458b5f1a084c2570a6ee
+```
+
+GitHub is still detecting the secrets in this original commit.
+
+Simply deleting the files and creating another commit does not remove the secrets from previous commits.
+
+You need to **rewrite your local Git history to remove the affected commit or remove the secrets from that commit.**
+
+## **Step 1: Check your Git history**
+
+Run:
+
+```
+git log --oneline -5
+```
+
+Check whether `d27796c` is your latest commit or an older commit.
+
+## **Step 2: If you want to remove the affected commit from history**
+
+If `d27796c` is your latest commit and you haven't pushed it successfully, you can use:
+
+```
+git reset --soft d27796c^
+```
+
+Then stage the current files (including your file deletions):
+
+```
+git add -A
+```
+
+Create a fresh commit:
+
+```
+git commit -m "Update project files and remove credentials"
+```
+
+Push:
+
+```
+git push origin main
+```
+
+This recreates the commit without the original commit containing the token. It also combines subsequent local commits into one new commit, if any.
+
+**Important:** If `d27796c` is an older commit and you have other commits after it, don't run these commands yet.
+
+## **Step 3: Revoke the exposed npm token**
+
+Revoke the old token from npm because it was committed locally, even though GitHub rejected the push.
+
+**Before proceeding, share the output of these two commands:**
+
+```
+git log --oneline -5
+```
+
+```
+git status
+```
+
+I'll give you the exact commands based on your current Git history so that you don't accidentally lose your project changes.
+
+
+
+
+
+
+
+
+
+
+
+e1d976a (HEAD -> main) Added FSE Proj
+1defb1a Added FSE Proj
+473f5f6 Added FSE Proj
+d27796c Added FSE Proj
+ea0f38e (origin/main, origin/HEAD) added HR Portal Java projects
+
+
+ABHISHEK_PROJECTS_TECHSTACK (main) $ git status
+On branch main
+Your branch is ahead of 'origin/main' by 4 commits.
+  (use "git push" to publish your local commits)
+
+nothing to commit, working tree clean
+
+
+
+
+
+
+
+
+
+
+
+Thanks. Now the issue is clear.
+
+Your Git history is:
+
+```
+e1d976a (HEAD -> main) Added FSE Proj
+1defb1a Added FSE Proj
+473f5f6 Added FSE Proj
+d27796c Added FSE Proj   <-- Contains npm tokens
+ea0f38e (origin/main) added HR Portal Java projects
+```
+
+You have **4 local commits**, and the problematic commit is the oldest of those four.
+
+Since your working tree is clean, the simplest solution is to recreate all four local commits as one new commit, without the original secret-containing commit.
+
+## **Recommended solution**
+
+Execute these commands one by one.
+
+**1. Reset the four local commits but preserve all file changes:**
+
+```
+git reset --soft origin/main
+```
+
+**2. Remove the affected files from Git staging if they still exist:**
+
+```
+git rm --cached --ignore-unmatch \
+FSE_Projects/mStudio/mstudio-app/rcx-mstudio/apps/feedx/.npmrc \
+FSE_Projects/mStudio/mstudio-app/rcx-mstudio/.npmrc \
+FSE_Projects/mStudio/mstudio-app/rcx-mstudio/claude-review-output/05-production-readiness-review.md \
+FSE_Projects/mStudio/rcx-fx-ui/.npmrc
+```
+
+**3. Stage all remaining changes:**
+
+```
+git add -A
+```
+
+**4. Create a fresh commit:**
+
+```
+git commit -m "Added FSE Projects"
+```
+
+**5. Push to GitHub:**
+
+```
+git push origin main
+```
+
+## **What happens after this?**
+
+Before:
+
+```
+e1d976a
+1defb1a
+473f5f6
+d27796c  <-- Secret detected
+ea0f38e  <-- origin/main
+```
+
+After:
+
+```
+NEW_COMMIT  <-- All four commits consolidated, without the secret files
+ea0f38e     <-- origin/main
+```
+
+
+
+Expected result
+
+&#x20;GitHub should accept the push if no other secrets remain in the commits.
+
+
+
+**Important:** This approach preserves your current project files and changes, but combines your four local commits into one. Also, revoke the exposed npm token.
+
+One more thing: If the Markdown file is useful for your project, you can retain it after removing the actual token from its contents.
