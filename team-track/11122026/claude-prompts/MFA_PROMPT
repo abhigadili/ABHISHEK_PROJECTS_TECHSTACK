@@ -1,0 +1,1060 @@
+For your HR Portal sample project, I recommend building a **Unified Enterprise HR Management Platform using Angular + React**, where both frontend applications work together seamlessly, share common functionality, and communicate with the same backend APIs.
+
+Rather than simply creating two independent frontend applications, we can build a Micro-Frontend architecture using **Webpack Module Federation or preferably the modern Module Federation approach with Native Federation / Nx**.
+
+The objective is to create a realistic enterprise HR application covering the complete employee lifecycle, from recruitment and onboarding to payroll, performance management, and exit formalities.
+
+# **1. Recommended project architecture**
+
+## **Unified HR Portal**
+
+Single application experience · Multiple frontend technologies
+
+**HR Portal Shell / Host Application**
+
+Authentication · Routing · Navigation · Layout · Notifications
+
+Angular
+
+**Angular Remote**
+
+Employee management, attendance, leave, payroll, recruitment
+
+React
+
+**React Remote**
+
+Analytics, dashboards, performance, projects, reports
+
+**Shared Libraries / Common Packages**
+
+Authentication · UI components · API clients · Types · Utilities · State contracts
+
+**Backend API / Microservices**
+
+Authentication · Employee · Leave · Payroll · Attendance · Recruitment · Performance
+
+**MySQL Database**
+
+Business data · Transactions · Audit records
+
+## **Technology distribution**
+
+| Component         | Recommended technology                      |
+| ----------------- | ------------------------------------------- |
+| Host / Shell      | React or Angular                            |
+| Frontend 1        | Angular                                     |
+| Frontend 2        | React                                       |
+| Micro-frontends   | Module Federation                           |
+| Monorepo          | Nx                                          |
+| UI libraries      | Angular Material, MUI, shared design system |
+| API communication | REST APIs                                   |
+| Server state      | TanStack Query / Angular services           |
+| React state       | Redux Toolkit                               |
+| Angular state     | NgRx or Signals                             |
+| Backend           | Java Spring Boot or .NET                    |
+| Database          | MySQL                                       |
+| Authentication    | JWT + Refresh Tokens                        |
+| Charts            | Recharts / Chart.js / ECharts               |
+
+**My architectural recommendation:** Use Nx with Module Federation. Keep Angular and React as separate independently deployable applications, and use a shared design system and API contracts. Avoid tightly coupling their internal state management.
+
+# **2. Complete HR Portal functional modules**
+
+Below is the feature catalogue I recommend including in the project.
+
+## **A. Employee self-service portal**
+
+Essential
+
+This is the primary portal used by all employees.
+
+[ADP Lyric - HRMS Pricing, Demo & Comparisons](https://images.openai.com/static-rsc-4/BLKy1-i6dSAE-Je0oLVjbU0htnW1dOomDuMU82D-QaSnnopJOmkx91l0dM-nR3yh1AhtXohEugMnvXitTNh0RB1lwahb1etRCNtgIISbEMqwqIJKSOyQhtjMdnkAMfTJClkB8aQFz-CkyftoPfh7nMY_tMfD2PjIId4EVgStUaQ?purpose=inline)
+
+[SkizzleHR HR Tools – Manage Employee Data & HR Tasks](https://images.openai.com/static-rsc-4/gHAxmATwvaJ2ZyLEYhBNLZ_q55C5OgHVCjen7dIXxnHrXE27KKT5isN1bbBKr7FRculv1n9Of5DWfEUu-DevvSZVf1ObHHwR8nLfILgPrzZeGMrspeZjftOk1CKhmiFinM_Ya-X4B6WP5sFv2cTYm29ssqUszMdX9npqJ-atTzc?purpose=inline)
+
+[VANTAiO Software for your SAP HR Portal](https://images.openai.com/static-rsc-4/lMtYT3P5LtEF4FyNIdBzVsA1erRgMCZQubbkkhsW1JLWBswJxcyxpekTtnPyfP3wrvMcmMyPka9Yx5mPLwuhlZvtxBqzvl9CqYASX9_8CLPVvitbie_SRmOcSXf9fefpXiu9a93uaVKW5C1Wy1zhMK1sJuTfgyt1FymTETj5jww?purpose=inline)
+
+12
+
+1\. Employee dashboard
+
+- Personalized welcome dashboard.
+- Profile completion percentage.
+- Upcoming holidays and birthdays.
+- Leave balance summary.
+- Attendance summary.
+- Upcoming meetings and events.
+- Pending approvals and tasks.
+- Recent announcements.
+- Quick actions and shortcuts.
+
+2\. My Profile
+
+- Personal information.
+- Contact information.
+- Emergency contacts.
+- Family and dependents.
+- Education details.
+- Employment history.
+- Skills and certifications.
+- Bank account details.
+- Tax information.
+- Profile photo upload.
+- Edit profile requests and approval.
+
+3\. My Documents
+
+- Upload personal documents.
+- Download employment documents.
+- Offer letter and appointment letter.
+- ID proof and address proof.
+- Educational certificates.
+- Experience letters.
+- Salary documents.
+- Document expiry reminders.
+
+4\. Employee Directory
+
+- Search employees.
+- Filter by department, location and designation.
+- Employee profile cards.
+- Contact details.
+- Reporting manager information.
+- Team members.
+- Employee availability.
+- Organization hierarchy.
+
+## **B. Leave management**
+
+[Browse thousands of Employee Leave Dashboard images for design inspiration | Dribbble](https://images.openai.com/static-rsc-4/pJj8PZZjRlXxc9J214ocsC7z2knPMkpSHuAIJwcOsgeAaaq8gHVnCvaHtpPIlD_Za3BpLbPp4mwt64ujUvguZ_E7LLAp23ElzeBSwLLhaXyoiuY5IYCKWOVEO5mDZdd-05g33Kg4vpJsTDEfGkXMTYD3z5pDERJ66WYJmtZAdGw?purpose=inline)
+
+[Overview · HR · Developer Portal](https://images.openai.com/static-rsc-4/hilI7FqUe7OodjLEPfUCga6nuXUQYLwSZ5LRL9ERhD4IjiOILZjZdlmKXkRsBgY2jMTmxM785B_5f6eTiMRxCA5FfE84U5Xew4v-jct5P-Q3BfY7jum5BUA4bL2Wlej1hNgam0eaO--yPARAByzTYGPToVPFgxVqYhpDkN5UiYg?purpose=inline)
+
+[Managing Leave Across Multiple Companies from One Dashboard - BreezeLeave Blog](https://images.openai.com/static-rsc-4/UEI9zCpb35FhbEMPzoCX8rrnd5fJ-i7RJMom7kE7t3cDhLRI_TYJF_WZAK3WtEH66uaiyS3PpZrghybdHTh2DzYf1bAvsfzRb_LsRD5rJdG9BvbUr_uPh3UaLMRQ9-SJibv-g4klE5Ts1lH9TDB57FmZYo7Fq9lvWLEp7QgyP7Q?purpose=inline)
+
+18
+
+- Apply for leave.
+- Casual leave.
+- Sick leave.
+- Earned / Privilege leave.
+- Paid and unpaid leave.
+- Maternity and paternity leave.
+- Bereavement leave.
+- Compensatory off.
+- Work from home requests.
+- Half-day leave.
+- Short leave.
+- Leave cancellation.
+- Leave modification.
+- Leave balance.
+- Leave accrual and carry-forward.
+- Leave encashment.
+- Leave calendar.
+- Team leave calendar.
+- Holiday calendar.
+- Leave approval workflow.
+- Multi-level manager approval.
+- HR approval.
+- Leave history.
+- Leave policy configuration.
+- Leave balance adjustment.
+- Automatic leave balance calculation.
+- Leave notifications and reminders.
+
+## **C. Attendance and time tracking**
+
+[Smart Time & Attendance Tracking | PiERP Attendance Management](https://images.openai.com/static-rsc-4/QyZWvRRYWwp74_cF4fDPKWfXhZXIkXW2AxxZITmWU0fMLjHKabp65ktFXexNo1lUxJsk3VobDBiubQ5VkD6xPvhjyC2TRFV0V9rCou76Qxh_eSY7aGGSumVEVxLMw5_-xzwRS1jV9d5kTind1QR8ar_5cYn2_dN2AC2_jMqZpXA?purpose=inline)
+
+[pierp.software](https://pierp.software/attendance?utm_source=chatgpt.com)
+
+- Daily attendance.
+- Clock-in and clock-out.
+- Check-in/check-out history.
+- Working hours calculation.
+- Break duration.
+- Late arrivals.
+- Early departures.
+- Missing punch requests.
+- Attendance regularization.
+- Overtime tracking.
+- Shift management.
+- Flexible working hours.
+- Night shifts.
+- Rotational shifts.
+- Weekend working.
+- Work-from-home attendance.
+- On-duty requests.
+- Biometric attendance integration simulation.
+- Attendance calendar.
+- Monthly attendance reports.
+- Manager attendance approvals.
+- Payroll attendance integration.
+
+## **D. Payroll and compensation management**
+
+Essential
+
+[Business Software Products — ERP, Payroll, HRMS, Fleet | ARA Softwares](https://images.openai.com/static-rsc-4/FfLtWDRwni9Mq19IqWwve7E7BRNlXPEJItdl6WV7E2jZ0rFE3p9oRc2fdAheKnMCB71NH0606uf9DDdKVwTHiYpBxcYOQbH_SbrO5_TC4cfAM3uOQu-a5yZQAFAGgV_C_efUTTPwgTw8hY1Z4xL1HgvgFaUb8PxxW8bAgPKJ3Uo?purpose=inline)
+
+[SAP SuccessFactors 2H 2025 Release  | SAP News Center](https://images.openai.com/static-rsc-4/m0_mrQxZgrRX61ChLSoMSupqr9d9F8yKlVsbQ3_-KLrzZ86unILyOM9ZaH7AH5PgkE_a_4hMuZgnFN9thxxfBeR5nSnLDGSULB2KLxTjbbhrupiq5nih_yxT_soSdNvmVUX_qjZobz3OtkrFIRl_Z2-AzsV-hOU9KhjFuFCARXY?purpose=inline)
+
+15
+
+1\. Salary management
+
+- Salary structure configuration.
+- Basic salary.
+- HRA.
+- Special allowance.
+- Conveyance allowance.
+- Medical allowance.
+- Other earnings.
+- Variable pay.
+- Bonus.
+- Incentives.
+- Salary revisions.
+- Salary history.
+
+2\. Payroll processing
+
+- Monthly payroll processing.
+- Employee-wise payroll.
+- Department-wise payroll.
+- Attendance-based salary calculation.
+- Leave without pay deductions.
+- Overtime calculations.
+- Arrears.
+- Salary adjustments.
+- Payroll approval.
+- Payroll processing history.
+
+3\. Employee payroll services
+
+- Monthly payslips.
+- Annual salary statements.
+- IT declarations.
+- Investment proof submissions.
+- Tax projections.
+- Tax deductions.
+- Form 16 management.
+- Salary revision letters.
+- Bonus statements.
+
+4\. Deductions and benefits
+
+- Provident Fund (PF).
+- Employee State Insurance (ESI).
+- Professional Tax.
+- Income Tax / TDS.
+- Gratuity estimates.
+- Employee loans.
+- Salary advances.
+- Loan repayment schedules.
+
+*For an Indian HRMS demonstration, use configurable tax and statutory rules rather than hardcoding rates. Clearly label payroll calculations as demo calculations unless validated against applicable rules.*
+
+## **E. Recruitment and applicant tracking system (ATS)**
+
+[Devlumiq ATS - Full-Stack Recruitment Platform | Codester](https://images.openai.com/static-rsc-4/FeGkirPy-JGz8pDGpELd8dF2XkK6feTJoGWwsjOHusYpwb-GawCs82uUkAGns8DYGispkeiN2Oq0I2xgC47Ua8EQ6xZoUpY9bf-A7UHnQnVainuJIA_bZNpb9yiHotxNg1WwH4mQ3Ih9qlSDconpvjK3_JqBuJKZ2MgnJAQJhh0?purpose=inline)
+
+[codester.com](https://www.codester.com/items/65323/devlumiq-ats-full-stack-recruitment-platform?utm_source=chatgpt.com)
+
+- Job requisition creation.
+- Job openings.
+- Job descriptions.
+- Department-wise vacancies.
+- Candidate registration.
+- Resume upload.
+- Resume parsing.
+- Candidate database.
+- Candidate search.
+- Skills-based filtering.
+- Candidate pipeline.
+- Application tracking.
+- Interview scheduling.
+- Interview panel assignment.
+- Interview feedback.
+- Technical assessment.
+- HR interview.
+- Candidate selection.
+- Rejection management.
+- Offer letter generation.
+- Offer acceptance/rejection.
+- Candidate communication.
+- Recruitment analytics.
+- Hiring cost and time-to-hire reports.
+
+## **F. Employee onboarding**
+
+- New employee registration.
+- Pre-joining formalities.
+- Personal details collection.
+- Document collection.
+- Identity verification status.
+- Education verification status.
+- Previous employment verification.
+- Offer letter acceptance.
+- Employment agreement.
+- Employee ID generation.
+- Department assignment.
+- Manager assignment.
+- Asset allocation.
+- Laptop and access provisioning checklist.
+- Email account creation checklist.
+- Induction schedule.
+- Training assignments.
+- Probation period tracking.
+- Onboarding completion tracking.
+
+## **G. Performance management and appraisal**
+
+[Performance Management | MangoApps Apps Directory](https://images.openai.com/static-rsc-4/VZ1raTevor2mOa8mTI5OxKnixq-FhDrzcOarkg8xobYN1x4AIjg2aP8HcQuVslzuoXT_MQkDJIH0WQVuY0USBnYJLl0y6JvXwINJ5YSE22PwFerKO4Mv0FhaR93oqCa0DHYGFMOOsqRzevjxD7zbSAhZgDVshc2ExTznh5eLtEI?purpose=inline)
+
+[11 Employee Performance Dashboard Examples (That Wow You!)](https://images.openai.com/static-rsc-4/NvZSz1Z4BYOevQdam6ZvelYM1XUYWrhflXTJssHrvyZFYGgUZ6X3qhOg7PF7E5tYXlS_wRAFjc5k9CU0f9ewwkiaMqbmkD-IPEOpdUwIA78agXPRRedtPnx93A-tgyFXrRYmpJzReduV0D1W24suBemaonI98tZhft5Inx7DmQk?purpose=inline)
+
+16
+
+- Performance review cycles.
+- Self-evaluation forms.
+- Manager evaluation forms.
+- Peer reviews.
+- 360-degree feedback.
+- Goal setting.
+- OKR management.
+- KPI tracking.
+- Key Result Areas (KRAs).
+- Quarterly reviews.
+- Half-yearly reviews.
+- Annual performance reviews.
+- Employee ratings.
+- Manager feedback.
+- Strengths and improvement areas.
+- Career development plans.
+- Promotion recommendations.
+- Salary revision recommendations.
+- Performance history.
+- Appraisal approval workflows.
+- Performance analytics.
+- Calibration and rating distribution.
+
+## **H. Learning and development (L&D)**
+
+- Training catalog.
+- Technical training.
+- Soft skills training.
+- Mandatory compliance training.
+- Course enrollment.
+- Learning paths.
+- Training calendar.
+- Internal training sessions.
+- External training programs.
+- Video-based learning.
+- Learning materials.
+- Assessments and quizzes.
+- Certifications.
+- Certification expiry reminders.
+- Training completion tracking.
+- Skill gap analysis.
+- Employee skill matrix.
+- Training feedback.
+- Learning analytics.
+
+## **I. Organization and workforce management**
+
+[Browse thousands of Hr Dashboard UI images for design inspiration | Dribbble](https://images.openai.com/static-rsc-4/yE8-jBCu1lvD7BHucbtFeUFwPgflZN4WDiNz1TjfBCTZQLiRlMETevhlhgqiPzTnixpUJku-8Q-ZDt2BKXZmCjAjp4gTHNgAlbNrZH6v19MURGAcqWWowubpNvzj7hn4QnZVBb5JDxbm-pFo9CKeiNYcPvP-6tbt7o1uyCVU7W8?purpose=inline)
+
+[dribbble.com](https://dribbble.com/search/hr-dashboard-ui?utm_source=chatgpt.com)
+
+- Company management.
+- Business units.
+- Departments.
+- Teams.
+- Designations.
+- Job levels.
+- Locations and branches.
+- Reporting hierarchy.
+- Interactive organization chart.
+- Employee-manager mapping.
+- Team allocation.
+- Workforce planning.
+- Employee transfers.
+- Internal movements.
+- Promotions.
+- Role changes.
+- Headcount planning.
+- Employee strength reports.
+- Department-wise workforce analytics.
+
+## **J. Projects and customer management**
+
+This is particularly useful for IT organizations.
+
+- Customer management.
+- Customer contacts.
+- Project creation.
+- Project descriptions.
+- Project managers.
+- Project members.
+- Project allocation.
+- Employee availability.
+- Project start/end dates.
+- Project budgets.
+- Project billing information.
+- Employee allocation percentage.
+- Resource utilization.
+- Project status tracking.
+- Project milestones.
+- Project timelines.
+- Skills-based resource allocation.
+- Bench management.
+- Customer-wise employee mapping.
+- Project-wise workforce reports.
+
+## **K. Timesheet management**
+
+- Daily timesheets.
+- Weekly timesheets.
+- Monthly timesheets.
+- Project-wise timesheets.
+- Task-wise hours.
+- Billable hours.
+- Non-billable hours.
+- Leave integration.
+- Holiday integration.
+- Timesheet submission.
+- Timesheet modification.
+- Manager approval.
+- Timesheet rejection.
+- Timesheet resubmission.
+- Missing timesheet reminders.
+- Timesheet locking.
+- Employee utilization reports.
+- Project effort reports.
+
+## **L. Expense and reimbursement management**
+
+- Expense claims.
+- Travel expenses.
+- Food expenses.
+- Accommodation expenses.
+- Transportation expenses.
+- Internet and mobile reimbursements.
+- Medical reimbursements.
+- Fuel expenses.
+- Receipt uploads.
+- Expense categorization.
+- Expense policy configuration.
+- Claim submission.
+- Manager approval.
+- Finance approval.
+- Claim rejection.
+- Reimbursement tracking.
+- Expense history.
+- Monthly expense reports.
+
+## **M. Employee benefits and insurance**
+
+- Health insurance details.
+- Employee and dependent coverage.
+- Insurance policy details.
+- Insurance card download.
+- Insurance renewal reminders.
+- Wellness benefits.
+- Meal benefits.
+- Transport benefits.
+- Flexible benefits.
+- Benefits enrollment.
+- Benefits eligibility.
+- Benefits utilization reports.
+
+## **N. Employee engagement and communication**
+
+- Company announcements.
+- Internal news.
+- Employee birthdays.
+- Work anniversaries.
+- Employee recognition.
+- Rewards and badges.
+- Employee surveys.
+- Employee satisfaction surveys.
+- Polls and voting.
+- Employee feedback.
+- Suggestion box.
+- Team events.
+- Company events.
+- Internal communication.
+- Discussion forums.
+- Employee appreciation posts.
+
+## **O. Employee helpdesk and HR support**
+
+- HR support tickets.
+- Payroll-related queries.
+- Leave-related queries.
+- Attendance-related queries.
+- Employee profile corrections.
+- IT support requests.
+- Asset-related requests.
+- Ticket assignment.
+- Ticket categorization.
+- Ticket priority.
+- SLA tracking.
+- Ticket escalation.
+- Ticket comments.
+- File attachments.
+- Ticket history.
+- Resolution feedback.
+- Frequently asked questions (FAQ).
+- Knowledge base.
+
+## **P. Employee exit and offboarding**
+
+[OffboardSafe - Employee Onboarding & Offboarding Management](https://images.openai.com/static-rsc-4/a2W-bm-LNwQ_GEGglDNTLTgGzIW-hFKHayLIxDcPlmbvr_97U-FwbV9cj-1gTocKdE2KZHQQo_6tyFAgetSThPO8UVY7Qh4Q3I7hh4JWMI6UY4JhLf9tgHfgaJw78vac58XsfWuOJ2tT7Q2qboj15e_9cr-a9O8wB7Q93HxVMQs?purpose=inline)
+
+[offboardsafe.com](https://offboardsafe.com/?utm_source=chatgpt.com)
+
+- Employee resignation.
+- Resignation reason.
+- Resignation approval.
+- Notice period calculation.
+- Notice period waiver.
+- Last working day.
+- Exit interview scheduling.
+- Exit interview feedback.
+- Knowledge transfer checklist.
+- Project handover.
+- Asset return.
+- Laptop return.
+- Access revocation checklist.
+- Department clearance.
+- Finance clearance.
+- HR clearance.
+- Full and final settlement.
+- Pending salary.
+- Leave encashment.
+- Experience letter.
+- Relieving letter.
+- Employee exit history.
+- Alumni management.
+
+## **Q. HR administration and configuration**
+
+This module is for HR administrators and super administrators.
+
+- Employee master management.
+- Department configuration.
+- Designation configuration.
+- Location management.
+- Holiday configuration.
+- Leave policy configuration.
+- Attendance policy configuration.
+- Shift configuration.
+- Salary components.
+- Payroll configuration.
+- Approval hierarchy.
+- Workflow configuration.
+- Email templates.
+- Notification templates.
+- Document templates.
+- Company policies.
+- User management.
+- Role management.
+- Permission management.
+- System settings.
+- Application configuration.
+- Feature toggles.
+- Audit logs.
+- Data import/export.
+
+## **R. HR analytics and reporting**
+
+[Workforce Analytics Product Tour | Oracle United Arab Emirates](https://images.openai.com/static-rsc-4/d8gAAwiCmoLZPN7tV638Qc3qwAr1cgoVzPniY3Vep_3cJQ80E3QdUTLxoZSzm3AGRShmqMqRX8sTYL0eOFf-Twp6zU-cTvZ3taw1EVCkHeoPS-ro3Q1dCjbEhHofLhGNTZGtpuiupWmByA82aE45fYpN2dSkumfX-kfD_A78Nkk?purpose=inline)
+
+[oracle.com](https://www.oracle.com/ae/fusion-ai-data-platform/hcm-analytics/workforce-analytics-product-tour/?utm_source=chatgpt.com)
+
+Create a dedicated analytics module with:
+
+- Total employee count.
+- Active and inactive employees.
+- New joiners.
+- Employee exits.
+- Attrition rate.
+- Employee retention.
+- Department-wise headcount.
+- Gender distribution.
+- Employee age distribution.
+- Attendance trends.
+- Leave utilization.
+- Absenteeism reports.
+- Payroll cost analysis.
+- Salary distribution.
+- Employee performance distribution.
+- Training completion.
+- Recruitment funnel.
+- Time-to-hire.
+- Project resource utilization.
+- Employee engagement.
+- Expense analysis.
+- Employee turnover trends.
+
+Support:
+
+- Interactive charts.
+- Date-range filters.
+- Department filters.
+- Employee filters.
+- Export to Excel.
+- Export to PDF.
+- Custom report builder.
+- Scheduled reports.
+
+## **S. Notifications and task management**
+
+- In-app notifications.
+- Email notifications.
+- Approval reminders.
+- Leave reminders.
+- Attendance reminders.
+- Timesheet reminders.
+- Birthday notifications.
+- Work anniversary notifications.
+- Payroll notifications.
+- Document expiry reminders.
+- Training reminders.
+- Pending task notifications.
+- Notification preferences.
+- Read/unread status.
+- Notification history.
+- Centralized task inbox.
+
+## **T. Security and access management**
+
+- Login and logout.
+- Employee registration.
+- Forgot password.
+- Reset password.
+- Change password.
+- JWT authentication.
+- Refresh token management.
+- Role-based access control (RBAC).
+- Permission-based access control.
+- Multi-role support.
+- Session management.
+- Account lockout.
+- Password policy.
+- Two-factor authentication (demo).
+- Login history.
+- Audit trails.
+- Sensitive field masking.
+- Secure document access.
+- Data access restrictions.
+- Admin activity tracking.
+
+Recommended roles:
+
+| Role               | Access                                   |
+| ------------------ | ---------------------------------------- |
+| Super Admin        | Entire application                       |
+| HR Admin           | HR configuration and employee management |
+| HR Executive       | Employee records and HR operations       |
+| Payroll Admin      | Payroll and salary                       |
+| Finance Admin      | Expenses and reimbursements              |
+| Department Manager | Team and department                      |
+| Project Manager    | Projects and timesheets                  |
+| Recruiter          | Recruitment and onboarding               |
+| Employee           | Own profile and self-service             |
+| IT Admin           | Assets and IT support                    |
+
+# **3. How to divide Angular and React responsibilities**
+
+I recommend assigning complete business modules to each framework rather than splitting individual components between Angular and React.
+
+**Angular application**
+
+Angular
+
+[Kuber - AI-Powered Angular 22+ HR, Projects & Employee Management Material Design Admin Template by redstartheme](https://images.openai.com/static-rsc-4/brjA406BcwEwH12_cgiOxW9w_uGcOS6o_QrMTb-v8gH0XVBLYVbaBfG2_gUoO3DSjixz7bAlgvKgq7VJve6DSHzULJTLJmKA3hYxxvwbexcDEKvg_Iunds0FPfiOsYZK3jjCm1oqNBleSOSBDBFLUaFpo_GkliXve1w6zIQd2cI?purpose=inline)
+
+[themeforest.net](https://themeforest.net/item/kuber-angular-13-material-design-admin-template/35858437?utm_source=chatgpt.com)
+
+- Employee management
+- Employee directory
+- Employee profile
+- Leave management
+- Attendance management
+- Payroll management
+- Recruitment and onboarding
+- Employee documents
+- Organization management
+- HR administration
+- Benefits and insurance
+- Employee exit management
+
+**React application**
+
+React
+
+[MarcoHR - Performance Dashboard by Wavespace – Web Design Agency for Wavespace - UI/UX Design Agency  on Dribbble](https://images.openai.com/static-rsc-4/0pHsLn3TxmEbvGE8BmJwMuRE88-G28O6Er0jj3qwgf-JBil6Y0jzpb8AicWnBPGMrkhpmKLY8vi-SPgVeKis33RQufJ08hHgBh2OiqnKFFnHOkDmff0JIAVL6RL3ocJ-WdUIu6mDx8pJxEahamsnQwsEACFZbr6xhxPeu_G4zEU?purpose=inline)
+
+[dribbble.com](https://dribbble.com/shots/27049018-MarcoHR-Performance-Dashboard?utm_source=chatgpt.com)
+
+- Main analytics dashboard
+- Performance management
+- Self-evaluation forms
+- Project management
+- Customer management
+- Timesheet management
+- Expense management
+- Learning management
+- Employee engagement
+- HR helpdesk
+- Reports and analytics
+- Task and notification center
+
+Both applications should be accessible through the same navigation and login experience.
+
+For example:
+
+- Employee clicks Leave Management → Angular application loads.
+- Employee clicks Performance Review → React application loads.
+- Employee clicks Payroll → Angular application loads.
+- Employee clicks Timesheets → React application loads.
+
+The employee should not feel that two different applications are being used.
+
+# **4. Recommended architecture for Angular + React**
+
+There are three possible approaches.
+
+| Approach                                | Description                                                                              | Recommendation |
+| --------------------------------------- | ---------------------------------------------------------------------------------------- | -------------- |
+| Webpack Module Federation               | Independently built frontend applications composed at runtime                            | Suitable       |
+| Nx + Module Federation                  | Monorepo, shared libraries, independent applications and deployment                      | Recommended    |
+| Separate applications + shared packages | Angular and React deployed independently, connected through a common shell and contracts | Also suitable  |
+
+**One important architectural consideration:** Angular and React cannot directly share framework-specific components. For example, an Angular Material component cannot simply be imported into React.
+
+Instead, share framework-independent resources:
+
+- TypeScript interfaces and DTOs.
+- API client contracts.
+- Authentication contracts.
+- Permission definitions.
+- Validation schemas.
+- Date and currency utilities.
+- Design tokens.
+- CSS variables.
+- Common icons.
+- Event contracts.
+- Notification contracts.
+
+For cross-framework UI integration, Angular Elements (custom elements) can expose Angular components as browser custom elements that a React shell can load. Alternatively, use independently federated applications with explicit mounting adapters.
+
+### **My recommended setup**
+
+Given that you want both Angular and React to be genuine applications, I would use:
+
+## **HR Portal Monorepo**
+
+**apps/hr-shell**
+
+React host · Main layout · Authentication · Navigation · Routing
+
+**apps/hr-angular**
+
+Angular remote
+
+Employee, leave, attendance, payroll, recruitment
+
+**apps/hr-react**
+
+React remote
+
+Performance, analytics, projects, timesheets, expenses
+
+**libs/shared**
+
+api-contracts · auth-contracts · permissions · types · utilities · design-tokens · event-bus
+
+**Backend**
+
+REST APIs · Authentication · Business logic · Database
+
+**Important implementation detail:** Nx's current documentation has evolved its Module Federation integrations. For a new project, don't blindly use older Nx Angular/React federation generators. Nx v24 uses official federation plugins for React, while its Angular guidance points to Angular Architects Native Federation or the supported official federation integration, depending on the chosen bundler. Verify compatibility before generating the workspace.&#x20;
+
+[image](https://www.google.com/s2/favicons?domain=https://nx.dev\&sz=32)
+
+Nx+2
+
+
+
+Official references:
+
+- [Nx Module Federation](https://nx.dev/docs/technologies/module-federation/introduction?utm_source=chatgpt.com)
+- [Micro-Frontend Architecture](https://nx.dev/docs/kb/micro-frontend-architecture?utm_source=chatgpt.com)
+- [Angular Architects](https://www.angulararchitects.io/en/blog/?utm_source=chatgpt.com)
+
+# **5. Features that should be shared across both applications**
+
+These features should not be independently implemented in Angular and React.
+
+| Shared functionality | Expected behavior                  |
+| -------------------- | ---------------------------------- |
+| Authentication       | Single login experience            |
+| Authorization        | Common roles and permissions       |
+| User profile         | Same employee information          |
+| Navigation           | Unified sidebar and menus          |
+| Header               | Same application header            |
+| Theme                | Light/dark mode                    |
+| Notifications        | Centralized notification system    |
+| Search               | Global employee and module search  |
+| API contracts        | Shared request/response DTOs       |
+| Error handling       | Consistent error messages          |
+| Loading indicators   | Common behavior                    |
+| File upload          | Common upload service              |
+| Localization         | Common language configuration      |
+| Audit                | Common activity tracking           |
+| Design system        | Common colors, spacing, typography |
+
+### **Cross-application communication examples**
+
+1. Angular Leave Management submits a leave request.
+2. Backend saves the leave request.
+3. React Dashboard refreshes pending leave statistics.
+4. Notification service updates the notification count.
+5. Manager sees the request in their approval inbox.
+
+Use backend events and API-driven refresh for business data. Use typed browser events or a lightweight event bus for navigation and UI-level communication. Avoid sharing framework-specific global stores.
+
+# **6. Additional enterprise-level features**
+
+For a more impressive sample project, include these features as well:
+
+| Feature                 | Description                                 |
+| ----------------------- | ------------------------------------------- |
+| Multi-company support   | Multiple organizations in one platform      |
+| Multi-location support  | Different offices and branches              |
+| Multi-language support  | English, Telugu, Hindi and more             |
+| Dark/light themes       | User-selectable themes                      |
+| Dynamic dashboards      | Customizable dashboard widgets              |
+| Workflow engine         | Configurable approval workflows             |
+| Form builder            | Dynamic HR forms                            |
+| Document generation     | PDF offer letters and salary documents      |
+| Bulk operations         | Import/export employees using Excel         |
+| Global search           | Search across all HR modules                |
+| Calendar integration    | Meetings, holidays and leave                |
+| Activity timeline       | Employee-related activity history           |
+| AI HR assistant         | HR policy questions and employee assistance |
+| AI resume screening     | Candidate resume analysis                   |
+| AI performance insights | Summarize feedback and development areas    |
+| AI report generation    | Natural-language HR report requests         |
+
+# **7. Suggested development phases**
+
+Don't ask Claude to generate all 20 modules in one step without establishing the architecture first.
+
+| Phase    | Implementation scope                                           |
+| -------- | -------------------------------------------------------------- |
+| Phase 1  | Nx workspace, React shell, Angular and React remotes           |
+| Phase 2  | Authentication, authorization, navigation and shared libraries |
+| Phase 3  | Employee management, profile and directory                     |
+| Phase 4  | Leave, attendance and holiday management                       |
+| Phase 5  | Payroll, compensation and employee documents                   |
+| Phase 6  | Recruitment and onboarding                                     |
+| Phase 7  | Performance reviews and self-evaluation                        |
+| Phase 8  | Projects, customers and timesheets                             |
+| Phase 9  | Expenses, benefits and helpdesk                                |
+| Phase 10 | Exit management and HR administration                          |
+| Phase 11 | Reports, analytics and notifications                           |
+| Phase 12 | AI integration, multilingual support and UI refinement         |
+
+# **8. Claude AI project creation prompt**
+
+Here is the project-level prompt I recommend using to establish the architecture before implementing the individual modules.
+
+# Project: Enterprise HR Portal – Angular + React Micro-Frontend Architecture
+
+## Objective
+
+Build a comprehensive, enterprise-grade Human Resource Management System (HRMS) using Angular and React as two separate frontend applications integrated into a unified application experience.
+
+The application should cover the complete employee lifecycle, including recruitment, onboarding, employee management, attendance, leave, payroll, performance, projects, timesheets, expenses, learning, employee engagement and exit management.
+
+## 1. Frontend Architecture
+
+Use Nx Monorepo with a Micro-Frontend architecture.
+
+Create the following applications:
+
+- `hr-shell`: React host application responsible for application layout, authentication integration, routing, sidebar navigation and remote application loading.
+- `hr-angular`: Angular application responsible for employee management, employee directory, leave, attendance, payroll, recruitment, onboarding, organization management, employee documents, benefits and exit management.
+- `hr-react`: React application responsible for analytics, performance reviews, self-evaluation, projects, customers, timesheets, expense management, learning, engagement, helpdesk and reports.
+
+Implement runtime integration using compatible Module Federation technology.
+
+Evaluate the currently supported Angular and React federation integrations before selecting the bundler and federation implementation. Do not assume older Nx federation generators or APIs are still supported.
+
+The Angular and React applications must remain independently buildable and deployable.
+
+## 2. Shared Libraries
+
+Create framework-independent shared libraries:
+
+- `shared-types`
+- `shared-api-contracts`
+- `shared-auth-contracts`
+- `shared-permissions`
+- `shared-utilities`
+- `shared-date-utils`
+- `shared-validation`
+- `shared-design-tokens`
+- `shared-event-contracts`
+- `shared-localization`
+- `shared-constants`
+
+Use consistent TypeScript interfaces and API contracts across both applications.
+
+Do not attempt to directly share Angular-specific components with React or React-specific components with Angular.
+
+Implement cross-application communication using typed browser events and backend APIs.
+
+## 3. Common Application Experience
+
+Both applications must share:
+
+- Unified login and logout experience.
+- Common authentication and authorization.
+- Common employee profile information.
+- Common application header.
+- Common sidebar navigation.
+- Consistent UI design.
+- Light and dark themes.
+- Common notification center.
+- Global search.
+- Role-based menu visibility.
+- Common error handling.
+- Common loading indicators.
+- Consistent routing experience.
+- Multilingual support.
+
+The user must be able to navigate between Angular and React modules without experiencing a separate application login or a full-page reload.
+
+## 4. Business Modules
+
+Implement all the HR modules described below:
+
+1. Employee Self-Service.
+2. Employee Profile Management.
+3. Employee Directory.
+4. Leave Management.
+5. Attendance Management.
+6. Holiday and Shift Management.
+7. Payroll and Compensation.
+8. Tax Declarations and Payslips.
+9. Recruitment and Applicant Tracking.
+10. Employee Onboarding.
+11. Performance Management.
+12. Self-Evaluation and 360-Degree Reviews.
+13. Learning and Development.
+14. Organization Management.
+15. Customer and Project Management.
+16. Resource Allocation.
+17. Timesheet Management.
+18. Expense and Reimbursement Management.
+19. Employee Benefits and Insurance.
+20. Employee Engagement.
+21. HR Helpdesk.
+22. Employee Exit and Offboarding.
+23. HR Administration.
+24. Analytics and Reporting.
+25. Notification and Task Management.
+
+Each module must include appropriate CRUD operations, search, sorting, filtering, pagination, detailed views, forms, validations and business workflows.
+
+## 5. Roles and Permissions
+
+Implement:
+
+- Super Admin
+- HR Admin
+- HR Executive
+- Payroll Admin
+- Finance Admin
+- Department Manager
+- Project Manager
+- Recruiter
+- Employee
+- IT Admin
+
+Support role-based and permission-based access control.
+
+## 6. UI/UX Requirements
+
+Build a modern enterprise HR portal with:
+
+- Responsive layouts.
+- Professional dashboards.
+- Reusable tables and forms.
+- Advanced filtering.
+- Interactive charts.
+- Calendar views.
+- Kanban boards.
+- Approval workflows.
+- Profile cards.
+- Timeline views.
+- Confirmation dialogs.
+- Toast notifications.
+- Skeleton loaders.
+- Empty states.
+- Error states.
+- Accessibility support.
+
+Use Angular Material for Angular and MUI for React, with shared design tokens to maintain a consistent visual appearance.
+
+## 7. Backend Integration
+
+Integrate both applications with a common backend API.
+
+Use strongly typed API clients and centralized API configuration.
+
+Implement appropriate authentication headers, refresh token handling, error handling, request cancellation and loading states.
+
+Maintain consistent business rules and validation between frontend and backend.
+
+## 8. Quality and Maintainability
+
+Follow clean architecture and modular development practices.
+
+Ensure that each application can be developed and deployed independently.
+
+Avoid unnecessary duplication of business logic.
+
+Maintain consistent naming conventions and project structure.
+
+Create reusable components within each framework and framework-independent shared libraries wherever possible.
+
+## 9. Execution Instructions
+
+First establish the Nx workspace, applications, shared libraries, federation configuration, routing and authentication integration.
+
+Verify that the React shell can load both Angular and React modules.
+
+Then implement the HR modules incrementally, ensuring that shared functionality works across both applications.
+
+Do not implement the entire project as one large component or a monolithic frontend.
+
+Prioritize functional end-to-end business workflows over static UI screens.
+
+# **9. Final recommendation**
+
+For this project, I would prioritize these five things:
+
+1. **Genuine Micro-Frontend architecture:** Angular and React should both be real applications, not just folders inside one frontend.
+2. **Shared authentication and permissions:** Users should log in once and navigate between both frameworks seamlessly.
+3. **Complete HR workflows:** Leave approval should update leave balance, attendance should influence payroll, and resignation should trigger exit clearance.
+4. **Enterprise UI/UX:** Consistent design, dashboards, tables, calendars, approval flows and reporting.
+5. **AI integration:** Add an HR assistant, resume screening, policy Q&A and performance-summary assistance after the core modules work.
+
+The most important part is the integration between modules. A sample HR Portal with connected business workflows will be much more valuable as a full-stack learning and demonstration project than one with dozens of disconnected CRUD screens.

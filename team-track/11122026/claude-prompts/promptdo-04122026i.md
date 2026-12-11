@@ -1,0 +1,15 @@
+Fix all the above issues without impacting the functionality.
+
+1. API Explorer should allow a options like Preview and Try Now options. Preview is to show a popup of endpoint, request structure, response structure, sample request of same request model, sample output of same response data model. If we hit try now option, should have real endpoint by taking any data from backend mysql or your wish.
+2. In API Explorer & Endpoint Coverage page, cards are mis-aligned. Like few are showing some height are not unique. It should be consistent. Please refer screenshot '/home/agadili/Pictures/cardsIssue.png'.
+3. In all Pages, In buttons or link buttons or all, we are seeing mis-alignments of text and icon in it. Please refer screenshot '/home/agadili/Pictures/Design2.png'.
+4. We are seeing Huge Gap or padding between Navbar and content. Please fix the design and try to have good design. Refer screenshot '/home/agadili/Pictures/Design3.png'.
+5. We are seeing overlay is opening but behind the first overlay when we edit any role or others. refer screenshot '/home/agadili/Pictures/Design4.png'.
+6. It should be better if we provide dropdown instead of entering the exact role in Add role section by end user. Please refer screenshot '/home/agadili/Pictures/Design5.png'.
+7. Rename the UI application name as 'CompleteHRPortal_MFA' instead of 'HR_Portal_MFA_CompleteHRPortal'. Please make sure no functionality is impacted.
+8. In All tables, if the column content is more, instead of showing lengthy content, show ellipsis and links kind of columns, so that the entire info can be viewed in popup or tooltips. Please refer API explorer screenshot '/home/agadili/Pictures/Design6.png'
+9. In API Explorer, Preview is good now, but if we show these, then it would be great. Like Show the endpoint base location(Request URL) whether it is localhost, or deployed serever or anything. Show What is remote address, cors handling. And In Try Now, after hit Try now, show a popup, share the Request details along with base address. and post the response of endpoint, Update the same in the already opened popup along with the deatils what are there in preview details.
+10. Language change - Nav menu is changing but content is not fully changing in all pages according to selected language, still showing English only. The focus should be Buttons, Titles, Menu Names, which are important. ensure this applies to all pages. example is the button text New Request is not changed fully. similarly for all.
+11. I don't want any open space, the content should be occupied. See the popup content, why we are making the content adjusted even though we have sufficient space? Check the screenshot - '/home/agadili/Pictures/Design7.png'.
+12. In so many Context menus, the text and icons are not in same line or ceneterd. there is gap b/w text and icon. fix it. refer screenshot '/home/agadili/Pictures/Design8.png'.
+13. In code base, for every angular project, the HTML part is integrated in template of component.ts instead of component.html. so separate this html part of ts file and make in separate file and make sure better formating is applied for all code files.

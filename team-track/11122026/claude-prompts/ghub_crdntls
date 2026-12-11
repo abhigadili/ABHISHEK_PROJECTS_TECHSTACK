@@ -1,0 +1,51 @@
+DotNet_Projects/README.md
+Java_Projects/README.md
+React_Projects/README.md
+Angular_Projects/README.md
+NodeExpressJs_Projects/README.md
+NextJs_Projects/README.md
+Python_Projects/README.md
+FSE_Projects/README.md
+
+
+
+
+This folder is for Java Sample Projects
+
+
+
+
+git config --global user.name "abhigadili"
+git config --global user.email "abhigadili@gmail.com"
+git config --global user.password ""
+
+
+
+
+GIT_TERMINAL_PROMPT=1 
+
+git \
+-c credential.helper= \
+-c credential.username=abhigadili \
+push origin main
+
+
+
+git -c credential.helper= -c credential.username=abhigadili push origin main
+
+
+
+
+
+
+https://github.com/abhigadili
+
+https://github.com/abhigadili/ABHISHEK_PROJECTS_TECHSTACK
+
+https://github.com/abhigadili/ABHISHEK_PROJECTS_TECHSTACK.git
+
+git -c credential.helper= -c credential.username=abhigadili push origin main
+
+git config --global user.name "abhigadili"
+git config --global user.email "abhigadili@gmail.com"
+git config --global user.password ""

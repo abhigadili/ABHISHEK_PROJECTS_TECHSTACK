@@ -1,0 +1,9 @@
+service list
+service crud-api
+seclce crud-api
+service info crud-api
+export AWS_REGION=us-east-1
+service info wumw --target canary
+exit
+export AWS_REGION=us-eas
+service info wumw --target canary

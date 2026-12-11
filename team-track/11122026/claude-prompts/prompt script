@@ -1,0 +1,277 @@
+generate a claude code prompt for below.
+Create a HR portal API using Java with Micro-services and it's all components (like springboot, JDBC, Hibernate, JPA, servlets, REST APIS, Kafka, Redis, Sync Communication using Feign client and Webclient, 
+Middleware & filters & request pipeline, Dependency Injection, Java ORM, Spring MVC, All Java Streams, All Collections and Collectors, async programming and concurrency, Future/CompleteableFuture, HTTP CLient and Service to service communication, Validation & serialization & mapping, Logging, preventing sql injections, usage of mySql Stored Procedures, Funcions, Views and more) which includes features leaves section (like Leave Apply, Leave Balance, Leave Calendar, Holiday Calendar), Salary section (like payslip, IT payslip, IT statements, IT decalarations), attendance, upcoming holidays, Employee directory, org chart, performace reviews/self evalution forms, customers & projects, Timesheets, Exit Interview and more of HR sections.
+
+Please note that, no Testcases/Testing written in this project, no monitoring.
+
+
+
+
+### Project details
+
+- **Solution path:** `Documents/PROJECTS_TECKSTACK/Java_Projects/`
+- **Project name:** `HR_Portal_API`
+- **Complete project path:** `Documents/PROJECTS_TECKSTACK/Java_Projects/HR_Portal_API`
+- **Database:** Create Databases in MySQL and use
+
+
+
+
+
+
+
+
+
+
+
+generate a claude code prompt for below.
+Create a HR portal API using Express.js & Node.js with Micro-services and it's all components which includes features leaves section (like Leave Apply, Leave Balance, Leave Calendar, Holiday Calendar), Salary section (like payslip, IT payslip, IT statements, IT decalarations), attendance, upcoming holidays, Employee directory, org chart, performace reviews/self evalution forms, customers & projects, Timesheets, Exit Interview and more of HR sections.
+
+Please note that, no Testcases/Testing written in this project, no monitoring, No Documentation Requirements.
+
+Use mysql and use existing databases of previous request(of Java application), the credentials have been shared in the previous requests.
+
+
+
+
+
+
+
+
+
+generate a claude code prompt for below.
+
+Create a HR portal API using .Net with Micro-services and it's all components (like ASP.NET CORE, WEBAPI, EF and EF Core, REST APIS, Kafka, Redis, Sync and Async Communications, 
+Middleware & filters & request pipeline, Dependency Injection, ORMs, MVC, All Collections and LINQ, async programming and concurrency, Threading, HTTP CLient and Service to service communication, Authentications and Authorisations, Security, Design Patterns, API Gateway, Configuration, Tracing, Migration,  Validation & serialization & mapping, Logging, preventing sql injections, usage of mySql Stored Procedures, Funcions, Views and more) which includes features leaves section (like Leave Apply, Leave Balance, Leave Calendar, Holiday Calendar), Salary section (like payslip, IT payslip, IT statements, IT decalarations), attendance, upcoming holidays, Employee directory, org chart, performace reviews/self evalution forms, customers & projects, Timesheets, Exit Interview and more of HR sections.
+
+Please note that, no Testcases/Testing written in this project, no monitoring, No Documentation Requirements.
+
+Use mysql and use existing databases of previous request(of Java application), the credentials have been shared in the previous requests.
+
+Project location should be 'Documents/PROJECTS_TECKSTACK/DotNet_Projects/HR_Portal_API'
+
+
+
+
+
+
+
+
+
+
+Create a HR PORTAL Application using React with all of it's components - not using next.js. Use all features of HR Portal which are leaves section (like Leave Apply, Leave Balance, Leave Calendar, Holiday Calendar), Salary section (like payslip, IT payslip, IT statements, IT decalarations), attendance, upcoming holidays, Employee directory, org chart, performace reviews/self evalution forms, customers & projects, Timesheets, Exit Interview and more of HR sections.
+We have Backend project of HR Portal - in the path 'Documents/PROJECTS_TECKSTACK/Java_Projects/HR_Portal_API', please check and use each and every endpoint from HR_Portal_API. 
+Name this UI application as 'HR_Portal_React_With_JavaAPI' in the path 'Documents/PROJECTS_TECKSTACK/React_Projects' folder.
+In this application we should have login, registration, change and reset passwords, Security, authentication etc.
+In this application, we should have Dashboard Page along with all charts using Chart.js or Recharts. Should have animations too like using Motion library.
+Should have Toasters in this application using react-tostify or using other libraries.
+Application should be Multi-Language support like using i18next or other library. For now, application should have English, Telugu, Hindi Languages supported.
+Add much more advanced features in this application.
+UI should be Rich and ensure there are no UI glitchs.
+If there 100+ endpoints in backend project, then all of them should be utilized in this UI project and should be useful in UI as well when we are running the application.
+Use Bootstrap, Tailwindcss, shad/cn UIs, Material UI, sass for rich UI.
+Use Vite, Tanstack query, jod, both Zustand and Redux along with Context API.
+No Testcases, no monitoring, no documentation in this project.
+
+
+
+
+
+
+Create a HR PORTAL Application using Angular with all of it's components. Use all features of HR Portal which are leaves section (like Leave Apply, Leave Balance, Leave Calendar, Holiday Calendar), Salary section (like payslip, IT payslip, IT statements, IT decalarations), attendance, upcoming holidays, Employee directory, org chart, performace reviews/self evalution forms, customers & projects, Timesheets, Exit Interview and more of HR sections.
+We have Backend project of HR Portal - in the path 'Documents/PROJECTS_TECKSTACK/Java_Projects/HR_Portal_API', please check and use each and every endpoint from HR_Portal_API. 
+Name this UI application as 'HR_Portal_Angular_With_JavaAPI' in the path 'Documents/PROJECTS_TECKSTACK/Angular_Projects' folder.
+In this application we should have login, registration, change and reset passwords, Security, authentication etc.
+In this application, we should have Dashboard Page along with all charts using any angular best chart libraries. Should have animations too like using similar like Motion library in react.
+Should have Toasters in this application.
+Application should be Multi-Language support like using i18 or other library. For now, application should have English, Telugu, Hindi Languages supported.
+Add much more advanced features in this application.
+UI should be Rich and ensure there are no UI glitchs.
+If there 100+ endpoints in backend project, then all of them should be utilized in this UI project and should be useful in UI as well when we are running the application.
+Use Bootstrap, Material UI, sass, best UI libraries for rich UI.
+Use Tanstack query, jod, both Zustand or Redux. Both Forms like All Reactive Forms and Template Forms, without missing any.
+No Testcases, no monitoring, no documentation in this project.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Generate a claude code prompt below. 
+Now the same type of HR Portal application, but based on the above 2 react and angular prompts, please create three independent applications like one app is in react for all employee's Leave section, Salary section, attendence, upcoming holidays, settings, Help.
+Create angular application for Employee Directory, Employee Org Chart, customers & projects
+
+
+
+
+
+
+
+like give admin provision to CRUD of employees, organizations, projects, customers
+
+
+
+
+
+Generate claude code prompt for the above ChatGPT's request's 2nd point 'Complete HR Portal functional modules', share all features section, using 1st point's Technology distribution like Micro-frontends, API communication, all components of section Technology distribution.
+Name this UI application as 'HR_Portal_MFA_CompleteHRPortal' in the path 'Documents/PROJECTS_TECKSTACK/FSE_Projects' folder. Understand and decide which are best to keep in which app like project1, project 2, projec 3, etc using different technolgies. Please use React, Angular technologies both, choice is yours like which technology for what Front-end Application.
+
+FYI, below are the features in the above 2nd point. 
+
+A. Employee self-service portal
+B. Leave management
+C. Attendance and time tracking
+D. Payroll and compensation management
+E. Recruitment and applicant tracking system (ATS)
+F. Employee onboarding
+G. Performance management and appraisal
+H. Learning and development (L&D)
+I. Organization and workforce management
+J. Projects and customer management
+K. Timesheet management
+L. Expense and reimbursement management
+M. Employee benefits and insurance
+N. Employee engagement and communication
+O. Employee helpdesk and HR support
+P. Employee exit and offboarding
+Q. HR administration and configuration
+R. HR analytics and reporting
+S. Notifications and task management
+T. Security and access management
+
+We have Backend project of HR Portal - in the path 'Documents/PROJECTS_TECKSTACK/Java_Projects/HR_Portal_API', take a replica of the same project and rename as 'Complete_HR_Portal'. 
+If there are no endpoints for the specific requirement or if you want to modify the existing endpoints, try to add/modify them in the API project if required. In the this requirement, we have so many new features I think, so mostly required backend changes too, understand the above Micro-frontend requirement and modify the backend as per that.
+
+
+
+
+
+
+
+A. Employee self-service portal
+B. Leave management
+C. Attendance and time tracking
+D. Payroll and compensation management
+E. Recruitment and applicant tracking system (ATS)
+F. Employee onboarding
+G. Performance management and appraisal
+H. Learning and development (L&D)
+I. Organization and workforce management
+J. Projects and customer management
+K. Timesheet management
+L. Expense and reimbursement management
+M. Employee benefits and insurance
+N. Employee engagement and communication
+O. Employee helpdesk and HR support
+P. Employee exit and offboarding
+Q. HR administration and configuration
+R. HR analytics and reporting
+S. Notifications and task management
+T. Security and access management
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Generate claude code prompt for the below.
+Consider the angular and react tech features from the prompts in the paths '/home/agadili/claude-prompts/promptdo-27112026a.md', '/home/agadili/claude-prompts/promptdo-27112026r.md'.
+above ChatGPT's request's 2nd point 'Complete HR Portal functional modules', share all features section, using 1st point's Technology distribution like Micro-frontends, API communication, all components of section Technology distribution.
+Name this UI application as 'HR_Portal_MFA_CompleteHRPortal' in the path 'Documents/PROJECTS_TECKSTACK/FSE_Projects' folder. Understand and decide which are best to keep in which app like project1, project 2, projec 3, etc using different technolgies. Please use React, Angular technologies both, choice is yours like which technology for what Front-end Application.
+
+FYI, below are the features in the above 2nd point. 
+
+A. Employee self-service portal
+B. Leave management
+C. Attendance and time tracking
+D. Payroll and compensation management
+E. Recruitment and applicant tracking system (ATS)
+F. Employee onboarding
+G. Performance management and appraisal
+H. Learning and development (L&D)
+I. Organization and workforce management
+J. Projects and customer management
+K. Timesheet management
+L. Expense and reimbursement management
+M. Employee benefits and insurance
+N. Employee engagement and communication
+O. Employee helpdesk and HR support
+P. Employee exit and offboarding
+Q. HR administration and configuration
+R. HR analytics and reporting
+S. Notifications and task management
+T. Security and access management
+
+We have Backend project of HR Portal - in the path 'Documents/PROJECTS_TECKSTACK/Java_Projects/HR_Portal_API', take a replica of the same project and rename as 'Complete_HR_Portal'. 
+If there are no endpoints for the specific requirement or if you want to modify the existing endpoints, try to add/modify them in the API project if required. In the this requirement, we have so many new features I think, so mostly required backend changes too, understand the above Micro-frontend requirement and modify the backend as per that.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

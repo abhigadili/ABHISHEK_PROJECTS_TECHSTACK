@@ -1,0 +1,191 @@
+chmod +x backup_all_mysql_dbs.sh
+
+./backup_all_mysql_dbs.sh
+
+
+
+mysql_config_editor set \
+  --login-path=backup \
+  --host=localhost \
+  --user=abhig \
+  --password
+
+
+
+
+
+
+
+
+
+
+~ $ mysql_config_editor set \
+>   --login-path=backup \
+>   --host=localhost \
+>   --user=abhig \
+>   --password
+
+
+Enter password: 
+
+
+~ $ chmod +x backup_all_mysql_dbs2.sh
+~ $ ./backup_all_mysql_dbs2.sh
+Getting available databases...
+Found 76 databases.
+Backing up: AppointmentDB
+SUCCESS: AppointmentDB
+Backing up: BillingDB
+SUCCESS: BillingDB
+Backing up: CourseDB
+SUCCESS: CourseDB
+Backing up: DeliveryDB
+SUCCESS: DeliveryDB
+Backing up: DoctorDB
+SUCCESS: DoctorDB
+Backing up: EnrollmentDB
+SUCCESS: EnrollmentDB
+Backing up: HospitalDB
+SUCCESS: HospitalDB
+Backing up: LaboratoryDB
+SUCCESS: LaboratoryDB
+Backing up: MedicalRecordsDB
+SUCCESS: MedicalRecordsDB
+Backing up: NotificationDB
+SUCCESS: NotificationDB
+Backing up: OrderDB
+SUCCESS: OrderDB
+Backing up: PatientDB
+SUCCESS: PatientDB
+Backing up: PaymentDB
+SUCCESS: PaymentDB
+Backing up: PharmacyDB
+SUCCESS: PharmacyDB
+Backing up: PrescriptionDB
+SUCCESS: PrescriptionDB
+Backing up: RestaurantDB
+SUCCESS: RestaurantDB
+Backing up: StudentDB
+SUCCESS: StudentDB
+Backing up: StudentManagementAuthDB
+SUCCESS: StudentManagementAuthDB
+Backing up: StudentManagementCourseDB
+SUCCESS: StudentManagementCourseDB
+Backing up: StudentManagementEnrollmentDB
+SUCCESS: StudentManagementEnrollmentDB
+Backing up: StudentManagementNotificationDB
+SUCCESS: StudentManagementNotificationDB
+Backing up: StudentManagementStudentDB
+SUCCESS: StudentManagementStudentDB
+Backing up: cricket_universe
+SUCCESS: cricket_universe
+Backing up: ems_expressjs
+SUCCESS: ems_expressjs
+Backing up: ems_expressjs_test
+SUCCESS: ems_expressjs_test
+Backing up: food_admin_db
+SUCCESS: food_admin_db
+Backing up: food_admin_db_gen
+SUCCESS: food_admin_db_gen
+Backing up: food_cart_db
+SUCCESS: food_cart_db
+Backing up: food_cart_db_gen
+SUCCESS: food_cart_db_gen
+Backing up: food_coupon_db
+SUCCESS: food_coupon_db
+Backing up: food_coupon_db_gen
+SUCCESS: food_coupon_db_gen
+Backing up: food_customer_db
+SUCCESS: food_customer_db
+Backing up: food_customer_db_gen
+SUCCESS: food_customer_db_gen
+Backing up: food_delivery_db
+SUCCESS: food_delivery_db
+Backing up: food_delivery_db_gen
+SUCCESS: food_delivery_db_gen
+Backing up: food_event_audit_db
+SUCCESS: food_event_audit_db
+Backing up: food_event_audit_db_gen
+SUCCESS: food_event_audit_db_gen
+Backing up: food_fktest
+SUCCESS: food_fktest
+Backing up: food_inventory_db
+SUCCESS: food_inventory_db
+Backing up: food_inventory_db_gen
+SUCCESS: food_inventory_db_gen
+Backing up: food_menu_db
+SUCCESS: food_menu_db
+Backing up: food_menu_db_gen
+SUCCESS: food_menu_db_gen
+Backing up: food_notification_db
+SUCCESS: food_notification_db
+Backing up: food_notification_db_gen
+SUCCESS: food_notification_db_gen
+Backing up: food_order_db
+SUCCESS: food_order_db
+Backing up: food_order_db_gen
+SUCCESS: food_order_db_gen
+Backing up: food_payment_db
+SUCCESS: food_payment_db
+Backing up: food_payment_db_gen
+SUCCESS: food_payment_db_gen
+Backing up: food_restaurant_db
+SUCCESS: food_restaurant_db
+Backing up: food_restaurant_db_gen
+SUCCESS: food_restaurant_db_gen
+Backing up: food_review_db
+SUCCESS: food_review_db
+Backing up: food_review_db_gen
+SUCCESS: food_review_db_gen
+Backing up: food_search_db
+SUCCESS: food_search_db
+Backing up: food_search_db_gen
+SUCCESS: food_search_db_gen
+Backing up: food_user_db
+SUCCESS: food_user_db
+Backing up: food_user_db_gen
+SUCCESS: food_user_db_gen
+Backing up: hr_attendance_db
+SUCCESS: hr_attendance_db
+Backing up: hr_auth_db
+SUCCESS: hr_auth_db
+Backing up: hr_document_db
+SUCCESS: hr_document_db
+Backing up: hr_employee_db
+SUCCESS: hr_employee_db
+Backing up: hr_exit_db
+SUCCESS: hr_exit_db
+Backing up: hr_holiday_db
+SUCCESS: hr_holiday_db
+Backing up: hr_leave_db
+SUCCESS: hr_leave_db
+Backing up: hr_notification_db
+SUCCESS: hr_notification_db
+Backing up: hr_organization_db
+SUCCESS: hr_organization_db
+Backing up: hr_payroll_db
+SUCCESS: hr_payroll_db
+Backing up: hr_performance_db
+SUCCESS: hr_performance_db
+Backing up: hr_project_db
+SUCCESS: hr_project_db
+Backing up: hr_reporting_db
+SUCCESS: hr_reporting_db
+Backing up: hr_tax_db
+SUCCESS: hr_tax_db
+Backing up: hr_timesheet_db
+SUCCESS: hr_timesheet_db
+Backing up: library_management
+SUCCESS: library_management
+Backing up: library_management_test
+SUCCESS: library_management_test
+Backing up: shop
+SUCCESS: shop
+Backing up: shop_intl
+SUCCESS: shop_intl
+Backing up: train_ticket_booking
+SUCCESS: train_ticket_booking
+
+Database backup process completed.
+Backup location: /home/agadili/mysql-backups
+

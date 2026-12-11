@@ -1,0 +1,25 @@
+Read the file from the path '/home/agadili/claude-prompts/promptdo-10122026xl.xlsx', for each and every function, share 3+ lines of description, syntax, Existing Output - Before example(if possible), example, example output. Do not miss any function unless it is not important or not required in interviews in future.
+Create a md and pdf files for this, ensure content should be visible and beautifully aligned inetems of designs, fonts(color and sizes), bg color etc.
+File should be saved in 'Documents/ALL_FILES_25112026' and file name should be current date with file_name. the same format of very long back files formats what we did earlier.
+
+
+
+
+For the application '/home/agadili/Documents/PROJECTS_TECKSTACK/NodeJS_Projects/ECommerceGPT_WebAPI_ExpressNode', you made changes related to docker right. If it is new machine, what are all changes we have to make?
+I am new to this docker. you created some docker compose files, and made/wrote few changes, what those changes? if any new service need be added, what should we done?
+and where and how these compose files will be called or hitten? how the infrastructure read these files? any more files we need to write?
+example, kafka or redis or ElasticSearch - you wrote some changes, what are those? how, when and where we use these?
+
+create a md and pdf files and store them in the path 'Documents/ALL_FILES_25112026/Converted_Docs_Claude' folder.
+ensure pdf file font sizes are good one to look.
+so basically I need full setup and inside components/changes regarding docker.
+I need full understanding document since I am very new to this.
+
+
+
+
+
+
+Read the file from the path '/home/agadili/claude-prompts/promptdo-10122026ms.md', for every topic, share 7+ lines of description, syntax, Existing Output - Before example(if possible), example, example output. if required provide more examples if that is important, Do not miss any line or topic unless it is not important or not required in interviews in future.
+Create a md and pdf files for this, ensure content should be visible and beautifully aligned inetems of designs, fonts(color and sizes), bg color etc.
+File should be saved in 'Documents/ALL_FILES_25112026' and file name should be current date with file_name. the same format of very long back files formats what we did earlier.
