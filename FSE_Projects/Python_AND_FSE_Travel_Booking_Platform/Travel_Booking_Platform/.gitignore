@@ -1,0 +1,22 @@
+# secrets
+.env
+.env.*
+!.env.example
+# python
+__pycache__/
+*.pyc
+backend/venv/
+.pytest_cache/
+# runtime files
+backend/storage/*
+!backend/storage/.gitkeep
+# node
+node_modules/
+dist/
+.next/
+.angular/
+*.log
+.DS_Store
+
+backend/.bootstrap_credentials
+.bootstrap_credentials

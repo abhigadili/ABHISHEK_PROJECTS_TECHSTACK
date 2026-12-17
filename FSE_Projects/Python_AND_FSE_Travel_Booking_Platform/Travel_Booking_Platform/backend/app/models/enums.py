@@ -1,0 +1,127 @@
+from __future__ import annotations
+
+from enum import StrEnum
+
+
+class RoleName(StrEnum):
+    SUPER_ADMIN = "SUPER_ADMIN"
+    ADMIN = "ADMIN"
+    CUSTOMER = "CUSTOMER"
+    SUPPORT_AGENT = "SUPPORT_AGENT"
+    TRAVEL_OPERATOR = "TRAVEL_OPERATOR"
+    HOTEL_MANAGER = "HOTEL_MANAGER"
+
+
+class Category(StrEnum):
+    TRAIN = "TRAIN"
+    BUS = "BUS"
+    FLIGHT = "FLIGHT"
+    HOTEL = "HOTEL"
+
+
+class BookingStatus(StrEnum):
+    INITIATED = "INITIATED"
+    PENDING_PAYMENT = "PENDING_PAYMENT"
+    PAYMENT_PROCESSING = "PAYMENT_PROCESSING"
+    CONFIRMED = "CONFIRMED"
+    FAILED = "FAILED"
+    CANCEL_REQUESTED = "CANCEL_REQUESTED"
+    CANCELLED = "CANCELLED"
+    PARTIALLY_CANCELLED = "PARTIALLY_CANCELLED"
+    REFUND_PENDING = "REFUND_PENDING"
+    PARTIALLY_REFUNDED = "PARTIALLY_REFUNDED"
+    REFUNDED = "REFUNDED"
+    EXPIRED = "EXPIRED"
+
+
+class ReservationStatus(StrEnum):
+    HELD = "HELD"
+    CONFIRMED = "CONFIRMED"
+    RELEASED = "RELEASED"
+    EXPIRED = "EXPIRED"
+
+
+class OrderStatus(StrEnum):
+    PENDING_PAYMENT = "PENDING_PAYMENT"
+    PAYMENT_PROCESSING = "PAYMENT_PROCESSING"
+    CONFIRMED = "CONFIRMED"
+    PARTIALLY_CANCELLED = "PARTIALLY_CANCELLED"
+    CANCELLED = "CANCELLED"
+    FAILED = "FAILED"
+    EXPIRED = "EXPIRED"
+
+
+class OrderPaymentStatus(StrEnum):
+    UNPAID = "UNPAID"
+    PROCESSING = "PROCESSING"
+    PAID = "PAID"
+    FAILED = "FAILED"
+    PARTIALLY_REFUNDED = "PARTIALLY_REFUNDED"
+    REFUNDED = "REFUNDED"
+
+
+class PaymentStatus(StrEnum):
+    CREATED = "CREATED"
+    SUCCESS = "SUCCESS"
+    FAILED = "FAILED"
+    EXPIRED = "EXPIRED"
+
+
+class RefundStatus(StrEnum):
+    INITIATED = "INITIATED"
+    PROCESSING = "PROCESSING"
+    SUCCESS = "SUCCESS"
+    FAILED = "FAILED"
+    REVERSED = "REVERSED"
+
+
+class SeatStatus(StrEnum):
+    AVAILABLE = "AVAILABLE"
+    HELD = "HELD"
+    BOOKED = "BOOKED"
+    BLOCKED = "BLOCKED"
+
+
+class PassengerStatus(StrEnum):
+    ACTIVE = "ACTIVE"
+    CANCELLED = "CANCELLED"
+
+
+class CancellationStatus(StrEnum):
+    COMPLETED = "COMPLETED"
+    REJECTED = "REJECTED"
+
+
+class Gender(StrEnum):
+    M = "M"
+    F = "F"
+    O = "O"  # noqa: E741
+
+
+class PassengerType(StrEnum):
+    ADULT = "ADULT"
+    CHILD = "CHILD"
+    INFANT = "INFANT"
+
+
+class CabinClass(StrEnum):
+    ECONOMY = "ECONOMY"
+    PREMIUM_ECONOMY = "PREMIUM_ECONOMY"
+    BUSINESS = "BUSINESS"
+
+
+class ReviewTarget(StrEnum):
+    TRAIN = "TRAIN"
+    BUS_OPERATOR = "BUS_OPERATOR"
+    AIRLINE = "AIRLINE"
+    HOTEL = "HOTEL"
+
+
+class CheckInStatus(StrEnum):
+    NOT_CHECKED_IN = "NOT_CHECKED_IN"
+    CHECKED_IN = "CHECKED_IN"
+    CHECKED_OUT = "CHECKED_OUT"
+    NO_SHOW = "NO_SHOW"
+
+
+INVENTORY_SOURCE_SIMULATED = "SIMULATED_LOCAL_INVENTORY"

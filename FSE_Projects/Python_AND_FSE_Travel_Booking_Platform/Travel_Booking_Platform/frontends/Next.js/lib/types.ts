@@ -1,0 +1,19 @@
+/* Shapes returned by the API (only the fields this UI reads). */
+export type User = { id: number; email: string; full_name: string; phone: string | null; roles: string[]; permissions: string[]; is_active: boolean; is_email_verified: boolean; profile_picture_url: string | null };
+export type Page<T> = { items: T[]; total: number; page: number; page_size: number; pages: number };
+export type Line = { label: string; base: number; tax: number; fee: number; total: number; kind: string; passenger_type: string | null };
+export type Reservation = { id: number; category: string; status: string; expires_at: string; seconds_left: number; quote: { lines: Line[]; base_total: number; tax_total: number; fee_total: number; total: number }; selection: Record<string, unknown> };
+export type Passenger = { id: number; full_name: string; age: number; gender: string; passenger_type: string; seat_label: string | null; meal_preference: string | null; extra_baggage_kg: number; room_index: number | null; paid_amount: number; status: string; ticket_number: string | null };
+export type Booking = {
+  id: number; booking_ref: string; category: "TRAIN" | "BUS" | "FLIGHT" | "HOTEL"; status: string; summary: string; base_amount: number; tax_amount: number; fee_amount: number; total_amount: number; refunded_amount: number;
+  contact_name: string; contact_email: string; contact_phone: string; travel_start: string | null; travel_end: string | null; expires_at: string | null; confirmed_at: string | null; created_at: string;
+  inventory_source: string; order_id: number | null; order_number: string | null; passengers: Passenger[]; details: Record<string, unknown>; can_cancel: boolean; can_review: boolean; ticket_available: boolean; simulated_payment: boolean;
+};
+export type BookingItem = { id: number; booking_ref: string; category: string; status: string; summary: string; total_amount: number; travel_start: string | null; created_at: string; passenger_count: number; order_number: string | null; can_cancel: boolean };
+export type OrderItem = { id: number; booking_id: number; category: string; description: string; total_amount: number; status: string; booking_ref: string | null; discount_amount: number };
+export type Order = { id: number; order_number: string; status: string; payment_status: string; subtotal: number; tax_total: number; fees_total: number; discount_total: number; total_amount: number; coupon_code: string | null; expires_at: string; paid_at: string | null; created_at: string; items: OrderItem[]; payment_simulated: boolean };
+export type Payment = { id: number; payment_ref: string; order_id: number; provider: string; is_simulated: boolean; provider_order_id: string | null; provider_payment_id: string | null; amount: number; refunded_amount: number; status: string; method: string | null; failure_reason: string | null; created_at: string; paid_at: string | null };
+export type Refund = { id: number; refund_ref: string; booking_id: number; amount: number; status: string; provider: string; is_simulated: boolean; failure_reason: string | null; created_at: string; processed_at: string | null; booking_ref: string | null };
+export type Notification = { id: number; type: string; title: string; message: string; is_read: boolean; created_at: string; data: Record<string, unknown> };
+export type Offer = { id: number; title: string; subtitle: string | null; description: string | null; category: string | null; coupon_code: string | null; banner_color: string };
+export type CancelQuote = { booking_id: number; eligible: boolean; reason_not_eligible: string | null; is_partial: boolean; hours_before_travel: number; policy_name: string | null; gross_amount: number; charge_amount: number; refund_amount: number; units: { passenger_id: number | null; label: string; paid: number; non_refundable_fee: number; charge: number; refund: number; rule: string }[]; refund_simulated: boolean; note: string | null };
