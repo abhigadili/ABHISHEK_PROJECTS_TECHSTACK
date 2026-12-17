@@ -1,0 +1,12 @@
+.env
+.env.*
+!.env.example
+venv/
+__pycache__/
+*.pyc
+*.log
+*.db
+storage/uploads/*
+storage/extracted/*
+storage/generated/*
+!storage/*/.gitkeep

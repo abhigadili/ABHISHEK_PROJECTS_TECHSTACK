@@ -1,0 +1,1793 @@
+agadili@agadili-ThinkPad-T14-Gen-2i:~$ sudo apt update
+[sudo] password for agadili: 
+Get:1 https://packages.microsoft.com/repos/code stable InRelease [3,590 B]
+Get:2 https://dl.google.com/linux/chrome-stable/deb stable InRelease [2,548 B] 
+Get:3 https://packages.microsoft.com/repos/code stable/main amd64 Packages [31.4 kB]
+Hit:4 http://in.archive.ubuntu.com/ubuntu noble InRelease                      
+Get:5 http://security.ubuntu.com/ubuntu noble-security InRelease [126 kB]
+Get:6 http://in.archive.ubuntu.com/ubuntu noble-updates InRelease [126 kB]     
+Get:7 https://dl.google.com/linux/chrome-stable/deb stable/main amd64 Packages [1,406 B]
+Get:8 http://in.archive.ubuntu.com/ubuntu noble-backports InRelease [126 kB]   
+Get:9 http://security.ubuntu.com/ubuntu noble-security/main amd64 Packages [1,312 kB]
+Get:10 http://in.archive.ubuntu.com/ubuntu noble-updates/main amd64 Components [189 kB]
+Get:11 http://in.archive.ubuntu.com/ubuntu noble-updates/universe amd64 Components [388 kB]
+Get:12 http://in.archive.ubuntu.com/ubuntu noble-updates/multiverse amd64 Components [940 B]
+Get:13 http://in.archive.ubuntu.com/ubuntu noble-backports/main amd64 Components [5,760 B]
+Get:14 http://in.archive.ubuntu.com/ubuntu noble-backports/universe amd64 Components [12.7 kB]
+Get:15 http://security.ubuntu.com/ubuntu noble-security/main Translation-en [260 kB]
+Get:16 http://security.ubuntu.com/ubuntu noble-security/main amd64 Components [55.0 kB]
+Get:17 http://security.ubuntu.com/ubuntu noble-security/universe amd64 Packages [1,290 kB]
+Get:18 http://security.ubuntu.com/ubuntu noble-security/universe Translation-en [274 kB]
+Get:19 http://security.ubuntu.com/ubuntu noble-security/universe amd64 Components [76.8 kB]
+Fetched 4,282 kB in 3s (1,632 kB/s)                                  
+Reading package lists... Done
+Building dependency tree... Done
+Reading state information... Done
+28 packages can be upgraded. Run 'apt list --upgradable' to see them.
+agadili@agadili-ThinkPad-T14-Gen-2i:~$ sudo apt upgrade -y
+Reading package lists... Done
+Building dependency tree... Done
+Reading state information... Done
+Calculating upgrade... Done
+Get more security updates through Ubuntu Pro with 'esm-apps' enabled:
+  gstreamer1.0-plugins-ugly libzvbi-common va-driver-all libsrt1.5-gnutls
+  libass9 libaacs0 libgme0 libva-x11-2 libcjson1 libpostproc57
+  libmbedcrypto7t64 libavcodec60 libgstreamer-plugins-bad1.0-0 libzvbi0t64
+  libavutil58 libswscale7 libswresample4 libva-wayland2 libavformat60
+  libva-drm2 libva2 libavfilter9
+Learn more about Ubuntu Pro at https://ubuntu.com/pro
+The following packages will be upgraded:
+  binutils binutils-common binutils-x86-64-linux-gnu code dpkg
+  gir1.2-pango-1.0 google-chrome-stable libbinutils libbpf1 libctf-nobfd0
+  libctf0 libgphoto2-6t64 libgphoto2-l10n libgphoto2-port12t64 libgprofng0
+  libpango-1.0-0 libpangocairo-1.0-0 libpangoft2-1.0-0 libpangoxft-1.0-0
+  libperl5.38t64 libsframe1 patch perl perl-base perl-modules-5.38 sudo wget
+  xdg-dbus-proxy
+28 upgraded, 0 newly installed, 0 to remove and 0 not upgraded.
+26 standard LTS security updates
+Need to get 433 MB of archives.
+After this operation, 2,035 kB of additional disk space will be used.
+Get:1 https://dl.google.com/linux/chrome-stable/deb stable/main amd64 google-chrome-stable amd64 159.0.8154.107-1 [151 MB]
+Get:2 https://packages.microsoft.com/repos/code stable/main amd64 code amd64 1.151.0-1797318014 [263 MB]
+Get:3 http://security.ubuntu.com/ubuntu noble-security/main amd64 dpkg amd64 1.22.6ubuntu6.7 [1,282 kB]
+Get:4 http://security.ubuntu.com/ubuntu noble-security/main amd64 libperl5.38t64 amd64 5.38.2-3.2ubuntu0.8 [4,866 kB]
+Get:5 http://security.ubuntu.com/ubuntu noble-security/main amd64 perl amd64 5.38.2-3.2ubuntu0.8 [231 kB]
+Get:6 http://security.ubuntu.com/ubuntu noble-security/main amd64 perl-base amd64 5.38.2-3.2ubuntu0.8 [1,826 kB]
+Get:7 http://security.ubuntu.com/ubuntu noble-security/main amd64 perl-modules-5.38 all 5.38.2-3.2ubuntu0.8 [3,111 kB]
+Get:8 http://security.ubuntu.com/ubuntu noble-security/main amd64 gir1.2-pango-1.0 amd64 1.52.1+ds-1ubuntu0.24.04.1 [34.9 kB]
+Get:9 http://security.ubuntu.com/ubuntu noble-security/main amd64 libpangoxft-1.0-0 amd64 1.52.1+ds-1ubuntu0.24.04.1 [20.3 kB]
+Get:10 http://security.ubuntu.com/ubuntu noble-security/main amd64 libpangocairo-1.0-0 amd64 1.52.1+ds-1ubuntu0.24.04.1 [28.8 kB]
+Get:11 http://security.ubuntu.com/ubuntu noble-security/main amd64 libpangoft2-1.0-0 amd64 1.52.1+ds-1ubuntu0.24.04.1 [42.6 kB]
+Get:12 http://security.ubuntu.com/ubuntu noble-security/main amd64 libpango-1.0-0 amd64 1.52.1+ds-1ubuntu0.24.04.1 [232 kB]
+Get:13 http://security.ubuntu.com/ubuntu noble-security/main amd64 wget amd64 1.21.4-1ubuntu4.6 [335 kB]
+Get:14 http://security.ubuntu.com/ubuntu noble-security/main amd64 libbpf1 amd64 1:1.3.0-2ubuntu0.1 [166 kB]
+Get:15 http://security.ubuntu.com/ubuntu noble-security/main amd64 sudo amd64 1.9.15p5-3ubuntu5.24.04.5 [955 kB]
+Get:16 http://security.ubuntu.com/ubuntu noble-security/main amd64 libgprofng0 amd64 2.42-4ubuntu2.12 [849 kB]
+Get:17 http://security.ubuntu.com/ubuntu noble-security/main amd64 libctf0 amd64 2.42-4ubuntu2.12 [94.5 kB]
+Get:18 http://security.ubuntu.com/ubuntu noble-security/main amd64 libctf-nobfd0 amd64 2.42-4ubuntu2.12 [98.9 kB]
+Get:19 http://security.ubuntu.com/ubuntu noble-security/main amd64 binutils-x86-64-linux-gnu amd64 2.42-4ubuntu2.12 [2,463 kB]
+Get:20 http://security.ubuntu.com/ubuntu noble-security/main amd64 libbinutils amd64 2.42-4ubuntu2.12 [578 kB]
+Get:21 http://security.ubuntu.com/ubuntu noble-security/main amd64 binutils amd64 2.42-4ubuntu2.12 [18.1 kB]
+Get:22 http://security.ubuntu.com/ubuntu noble-security/main amd64 binutils-common amd64 2.42-4ubuntu2.12 [241 kB]
+Get:23 http://security.ubuntu.com/ubuntu noble-security/main amd64 libsframe1 amd64 2.42-4ubuntu2.12 [16.6 kB]
+Get:24 http://security.ubuntu.com/ubuntu noble-security/main amd64 libgphoto2-port12t64 amd64 2.5.31-2.1ubuntu1.3 [59.5 kB]
+Get:25 http://security.ubuntu.com/ubuntu noble-security/main amd64 libgphoto2-6t64 amd64 2.5.31-2.1ubuntu1.3 [735 kB]
+Get:26 http://security.ubuntu.com/ubuntu noble-security/main amd64 libgphoto2-l10n all 2.5.31-2.1ubuntu1.3 [16.0 kB]
+Get:27 http://security.ubuntu.com/ubuntu noble-security/main amd64 patch amd64 2.7.6-7ubuntu0.24.04.2 [104 kB]
+Get:28 http://security.ubuntu.com/ubuntu noble-security/main amd64 xdg-dbus-proxy amd64 0.1.5-1ubuntu0.3 [27.1 kB]
+Fetched 433 MB in 24s (18.4 MB/s)                                              
+Preconfiguring packages ...
+(Reading database… 171748 files and directories currently installed.)
+Preparing to unpack …/dpkg_1.22.6ubuntu6.7_amd64.deb…
+Unpacking dpkg (1.22.6ubuntu6.7) over (1.22.6ubuntu6.6)…
+Setting up dpkg (1.22.6ubuntu6.7)…
+(Reading database… 171748 files and directories currently installed.)
+Preparing to unpack …/libperl5.38t64_5.38.2-3.2ubuntu0.8_amd64.deb…
+Unpacking libperl5.38t64:amd64 (5.38.2-3.2ubuntu0.8) over (5.38.2-3.2ubuntu0.7)…
+Preparing to unpack …/perl_5.38.2-3.2ubuntu0.8_amd64.deb…
+Unpacking perl (5.38.2-3.2ubuntu0.8) over (5.38.2-3.2ubuntu0.7)…
+Preparing to unpack …/perl-base_5.38.2-3.2ubuntu0.8_amd64.deb…
+Unpacking perl-base (5.38.2-3.2ubuntu0.8) over (5.38.2-3.2ubuntu0.7)…
+Setting up perl-base (5.38.2-3.2ubuntu0.8)…
+(Reading database… 171748 files and directories currently installed.)
+Preparing to unpack …/00-perl-modules-5.38_5.38.2-3.2ubuntu0.8_all.deb…
+Unpacking perl-modules-5.38 (5.38.2-3.2ubuntu0.8) over (5.38.2-3.2ubuntu0.7)…
+Preparing to unpack …/01-gir1.2-pango-1.0_1.52.1+ds-1ubuntu0.24.04.1_amd64.deb…
+Unpacking gir1.2-pango-1.0:amd64 (1.52.1+ds-1ubuntu0.24.04.1) over (1.52.1+ds-1b
+uild1)…
+Preparing to unpack …/02-libpangoxft-1.0-0_1.52.1+ds-1ubuntu0.24.04.1_amd64.deb…
+Unpacking libpangoxft-1.0-0:amd64 (1.52.1+ds-1ubuntu0.24.04.1) over (1.52.1+ds-1
+build1)…
+Preparing to unpack …/03-libpangocairo-1.0-0_1.52.1+ds-1ubuntu0.24.04.1_amd64.de
+b…
+Unpacking libpangocairo-1.0-0:amd64 (1.52.1+ds-1ubuntu0.24.04.1) over (1.52.1+ds
+-1build1)…
+Preparing to unpack …/04-libpangoft2-1.0-0_1.52.1+ds-1ubuntu0.24.04.1_amd64.deb…
+Unpacking libpangoft2-1.0-0:amd64 (1.52.1+ds-1ubuntu0.24.04.1) over (1.52.1+ds-1
+build1)…
+Preparing to unpack …/05-libpango-1.0-0_1.52.1+ds-1ubuntu0.24.04.1_amd64.deb…
+Unpacking libpango-1.0-0:amd64 (1.52.1+ds-1ubuntu0.24.04.1) over (1.52.1+ds-1bui
+ld1)…
+Preparing to unpack …/06-wget_1.21.4-1ubuntu4.6_amd64.deb…
+Unpacking wget (1.21.4-1ubuntu4.6) over (1.21.4-1ubuntu4.5)…
+Preparing to unpack …/07-google-chrome-stable_159.0.8154.107-1_amd64.deb…
+Unpacking google-chrome-stable (159.0.8154.107-1) over (159.0.8154.58-1)…
+Preparing to unpack …/08-libbpf1_1%3a1.3.0-2ubuntu0.1_amd64.deb…
+Unpacking libbpf1:amd64 (1:1.3.0-2ubuntu0.1) over (1:1.3.0-2build2)…
+Preparing to unpack …/09-sudo_1.9.15p5-3ubuntu5.24.04.5_amd64.deb…
+Unpacking sudo (1.9.15p5-3ubuntu5.24.04.5) over (1.9.15p5-3ubuntu5.24.04.4)…
+Preparing to unpack …/10-libgprofng0_2.42-4ubuntu2.12_amd64.deb…
+Unpacking libgprofng0:amd64 (2.42-4ubuntu2.12) over (2.42-4ubuntu2.11)…
+Preparing to unpack …/11-libctf0_2.42-4ubuntu2.12_amd64.deb…
+Unpacking libctf0:amd64 (2.42-4ubuntu2.12) over (2.42-4ubuntu2.11)…
+Preparing to unpack …/12-libctf-nobfd0_2.42-4ubuntu2.12_amd64.deb…
+Unpacking libctf-nobfd0:amd64 (2.42-4ubuntu2.12) over (2.42-4ubuntu2.11)…
+Preparing to unpack …/13-binutils-x86-64-linux-gnu_2.42-4ubuntu2.12_amd64.deb…
+Unpacking binutils-x86-64-linux-gnu (2.42-4ubuntu2.12) over (2.42-4ubuntu2.11)…
+Preparing to unpack …/14-libbinutils_2.42-4ubuntu2.12_amd64.deb…
+Unpacking libbinutils:amd64 (2.42-4ubuntu2.12) over (2.42-4ubuntu2.11)…
+Preparing to unpack …/15-binutils_2.42-4ubuntu2.12_amd64.deb…
+Unpacking binutils (2.42-4ubuntu2.12) over (2.42-4ubuntu2.11)…
+Preparing to unpack …/16-binutils-common_2.42-4ubuntu2.12_amd64.deb…
+Unpacking binutils-common:amd64 (2.42-4ubuntu2.12) over (2.42-4ubuntu2.11)…
+Preparing to unpack …/17-libsframe1_2.42-4ubuntu2.12_amd64.deb…
+Unpacking libsframe1:amd64 (2.42-4ubuntu2.12) over (2.42-4ubuntu2.11)…
+Preparing to unpack …/18-code_1.151.0-1797318014_amd64.deb…
+Unpacking code (1.151.0-1797318014) over (1.150.0-1796795979)…
+Preparing to unpack …/19-libgphoto2-port12t64_2.5.31-2.1ubuntu1.3_amd64.deb…
+Unpacking libgphoto2-port12t64:amd64 (2.5.31-2.1ubuntu1.3) over (2.5.31-2.1ubunt
+u1.2)…
+Preparing to unpack …/20-libgphoto2-6t64_2.5.31-2.1ubuntu1.3_amd64.deb…
+Adding “diversion of /lib/udev/hwdb.d/20-libgphoto2-6.hwdb to /lib/udev/hwdb.d/2
+0-libgphoto2-6.hwdb.usr-is-merged by usr-is-merged”
+Adding “diversion of /lib/udev/rules.d/60-libgphoto2-6.rules to /lib/udev/rules.
+d/60-libgphoto2-6.rules.usr-is-merged by usr-is-merged”
+Unpacking libgphoto2-6t64:amd64 (2.5.31-2.1ubuntu1.3) over (2.5.31-2.1ubuntu1.2)
+…
+Preparing to unpack …/21-libgphoto2-l10n_2.5.31-2.1ubuntu1.3_all.deb…
+Unpacking libgphoto2-l10n (2.5.31-2.1ubuntu1.3) over (2.5.31-2.1ubuntu1.2)…
+Preparing to unpack …/22-patch_2.7.6-7ubuntu0.24.04.2_amd64.deb…
+Unpacking patch (2.7.6-7ubuntu0.24.04.2) over (2.7.6-7ubuntu0.24.04.1)…
+Preparing to unpack …/23-xdg-dbus-proxy_0.1.5-1ubuntu0.3_amd64.deb…
+Unpacking xdg-dbus-proxy (0.1.5-1ubuntu0.3) over (0.1.5-1ubuntu0.2)…
+Setting up wget (1.21.4-1ubuntu4.6)…
+Setting up libpango-1.0-0:amd64 (1.52.1+ds-1ubuntu0.24.04.1)…
+Setting up binutils-common:amd64 (2.42-4ubuntu2.12)…
+Setting up libctf-nobfd0:amd64 (2.42-4ubuntu2.12)…
+Setting up libgphoto2-l10n (2.5.31-2.1ubuntu1.3)…
+Setting up libsframe1:amd64 (2.42-4ubuntu2.12)…
+Setting up perl-modules-5.38 (5.38.2-3.2ubuntu0.8)…
+Setting up patch (2.7.6-7ubuntu0.24.04.2)…
+Setting up sudo (1.9.15p5-3ubuntu5.24.04.5)…
+Setting up xdg-dbus-proxy (0.1.5-1ubuntu0.3)…
+Setting up libgphoto2-port12t64:amd64 (2.5.31-2.1ubuntu1.3)…
+Setting up libperl5.38t64:amd64 (5.38.2-3.2ubuntu0.8)…
+Setting up libpangoft2-1.0-0:amd64 (1.52.1+ds-1ubuntu0.24.04.1)…
+Setting up libbinutils:amd64 (2.42-4ubuntu2.12)…
+Setting up libbpf1:amd64 (1:1.3.0-2ubuntu0.1)…
+Setting up libpangocairo-1.0-0:amd64 (1.52.1+ds-1ubuntu0.24.04.1)…
+Setting up libctf0:amd64 (2.42-4ubuntu2.12)…
+Setting up code (1.151.0-1797318014)…
+Setting up google-chrome-stable (159.0.8154.107-1)…
+Setting up libpangoxft-1.0-0:amd64 (1.52.1+ds-1ubuntu0.24.04.1)…
+Setting up perl (5.38.2-3.2ubuntu0.8)…
+Setting up gir1.2-pango-1.0:amd64 (1.52.1+ds-1ubuntu0.24.04.1)…
+Setting up libgprofng0:amd64 (2.42-4ubuntu2.12)…
+Setting up libgphoto2-6t64:amd64 (2.5.31-2.1ubuntu1.3)…
+Removing “diversion of /lib/udev/hwdb.d/20-libgphoto2-6.hwdb to /lib/udev/hwdb.d
+/20-libgphoto2-6.hwdb.usr-is-merged by usr-is-merged”
+Removing “diversion of /lib/udev/rules.d/60-libgphoto2-6.rules to /lib/udev/rule
+s.d/60-libgphoto2-6.rules.usr-is-merged by usr-is-merged”
+Setting up binutils-x86-64-linux-gnu (2.42-4ubuntu2.12)…
+Setting up binutils (2.42-4ubuntu2.12)…
+Processing triggers for shared-mime-info (2.4-4)…
+Processing triggers for udev (255.4-1ubuntu8.19)…
+Processing triggers for install-info (7.1-3build2)…
+Processing triggers for desktop-file-utils (0.27-2build1)…
+Processing triggers for gnome-menus (3.36.0-1.1ubuntu3)…
+Processing triggers for libc-bin (2.39-0ubuntu8.13)…
+Processing triggers for man-db (2.12.0-4build2)…
+agadili@agadili-ThinkPad-T14-Gen-2i:~$ sudo apt install python3 -y
+Reading package lists... Done
+Building dependency tree... Done
+Reading state information... Done
+python3 is already the newest version (3.12.3-0ubuntu2.1).
+python3 set to manually installed.
+0 upgraded, 0 newly installed, 0 to remove and 0 not upgraded.
+agadili@agadili-ThinkPad-T14-Gen-2i:~$ python3 --version
+Python 3.12.3
+agadili@agadili-ThinkPad-T14-Gen-2i:~$ pip3 --version
+Command 'pip3' not found, but can be installed with:
+sudo apt install python3-pip
+agadili@agadili-ThinkPad-T14-Gen-2i:~$ sudo apt install python3-pip python3-venv python3-dev -y
+Reading package lists... Done
+Building dependency tree... Done
+Reading state information... Done
+The following additional packages will be installed:
+  build-essential bzip2 dpkg-dev fakeroot g++ g++-13 g++-13-x86-64-linux-gnu
+  g++-x86-64-linux-gnu gcc gcc-13 gcc-13-x86-64-linux-gnu gcc-x86-64-linux-gnu
+  javascript-common libalgorithm-diff-perl libalgorithm-diff-xs-perl
+  libalgorithm-merge-perl libasan8 libcc1-0 libdpkg-perl libexpat1-dev
+  libfakeroot libfile-fcntllock-perl libgcc-13-dev libhwasan0 libitm1
+  libjs-jquery libjs-sphinxdoc libjs-underscore liblsan0 libpython3-dev
+  libpython3.12-dev libquadmath0 libstdc++-13-dev libtsan2 libubsan1
+  lto-disabled-list make python3-pip-whl python3-setuptools
+  python3-setuptools-whl python3-wheel python3.12-dev python3.12-venv
+  zlib1g-dev
+Suggested packages:
+  bzip2-doc debian-keyring g++-multilib g++-13-multilib gcc-13-doc
+  gcc-multilib autoconf automake libtool flex bison gcc-doc gcc-13-multilib
+  gcc-13-locales gdb-x86-64-linux-gnu apache2 | lighttpd | httpd git bzr
+  libstdc++-13-doc make-doc python-setuptools-doc
+The following NEW packages will be installed:
+  build-essential bzip2 dpkg-dev fakeroot g++ g++-13 g++-13-x86-64-linux-gnu
+  g++-x86-64-linux-gnu gcc gcc-13 gcc-13-x86-64-linux-gnu gcc-x86-64-linux-gnu
+  javascript-common libalgorithm-diff-perl libalgorithm-diff-xs-perl
+  libalgorithm-merge-perl libasan8 libcc1-0 libdpkg-perl libexpat1-dev
+  libfakeroot libfile-fcntllock-perl libgcc-13-dev libhwasan0 libitm1
+  libjs-jquery libjs-sphinxdoc libjs-underscore liblsan0 libpython3-dev
+  libpython3.12-dev libquadmath0 libstdc++-13-dev libtsan2 libubsan1
+  lto-disabled-list make python3-dev python3-pip python3-pip-whl
+  python3-setuptools python3-setuptools-whl python3-venv python3-wheel
+  python3.12-dev python3.12-venv zlib1g-dev
+0 upgraded, 47 newly installed, 0 to remove and 0 not upgraded.
+Need to get 62.9 MB of archives.
+After this operation, 221 MB of additional disk space will be used.
+Get:1 http://security.ubuntu.com/ubuntu noble-security/main amd64 libcc1-0 amd64 14.2.0-4ubuntu2~24.04.2 [48.1 kB]
+Get:2 http://in.archive.ubuntu.com/ubuntu noble/main amd64 gcc-x86-64-linux-gnu amd64 4:13.2.0-7ubuntu1 [1,212 B]
+Get:3 http://in.archive.ubuntu.com/ubuntu noble/main amd64 gcc amd64 4:13.2.0-7ubuntu1 [5,018 B]
+Get:4 http://in.archive.ubuntu.com/ubuntu noble/main amd64 g++-x86-64-linux-gnu amd64 4:13.2.0-7ubuntu1 [964 B]
+Get:5 http://in.archive.ubuntu.com/ubuntu noble/main amd64 g++ amd64 4:13.2.0-7ubuntu1 [1,100 B]
+Get:6 http://in.archive.ubuntu.com/ubuntu noble/main amd64 make amd64 4.3-4.1build2 [180 kB]
+Get:7 http://security.ubuntu.com/ubuntu noble-security/main amd64 libitm1 amd64 14.2.0-4ubuntu2~24.04.2 [29.7 kB]
+Get:8 http://security.ubuntu.com/ubuntu noble-security/main amd64 libasan8 amd64 14.2.0-4ubuntu2~24.04.2 [3,027 kB]
+Get:9 http://in.archive.ubuntu.com/ubuntu noble-updates/main amd64 bzip2 amd64 1.0.8-5.1ubuntu0.1 [34.6 kB]
+Get:10 http://in.archive.ubuntu.com/ubuntu noble/main amd64 lto-disabled-list all 47 [12.4 kB]
+Get:11 http://in.archive.ubuntu.com/ubuntu noble/main amd64 build-essential amd64 12.10ubuntu1 [4,928 B]
+Get:12 http://in.archive.ubuntu.com/ubuntu noble/main amd64 libfakeroot amd64 1.33-1 [32.4 kB]
+Get:13 http://in.archive.ubuntu.com/ubuntu noble/main amd64 fakeroot amd64 1.33-1 [67.2 kB]
+Get:14 http://in.archive.ubuntu.com/ubuntu noble/main amd64 javascript-common all 11+nmu1 [5,936 B]
+Get:15 http://in.archive.ubuntu.com/ubuntu noble/main amd64 libalgorithm-diff-perl all 1.201-1 [41.8 kB]
+Get:16 http://in.archive.ubuntu.com/ubuntu noble/main amd64 libalgorithm-diff-xs-perl amd64 0.04-8build3 [11.2 kB]
+Get:17 http://in.archive.ubuntu.com/ubuntu noble/main amd64 libalgorithm-merge-perl all 0.08-5 [11.4 kB]
+Get:18 http://in.archive.ubuntu.com/ubuntu noble-updates/main amd64 libexpat1-dev amd64 2.6.1-2ubuntu0.9 [153 kB]
+Get:19 http://in.archive.ubuntu.com/ubuntu noble/main amd64 libfile-fcntllock-perl amd64 0.22-4ubuntu5 [30.7 kB]
+Get:20 http://in.archive.ubuntu.com/ubuntu noble/main amd64 libjs-jquery all 3.6.1+dfsg+~3.5.14-1 [328 kB]
+Get:21 http://in.archive.ubuntu.com/ubuntu noble/main amd64 libjs-underscore all 1.13.4~dfsg+~1.11.4-3 [118 kB]
+Get:22 http://in.archive.ubuntu.com/ubuntu noble/main amd64 libjs-sphinxdoc all 7.2.6-6 [149 kB]
+Get:23 http://in.archive.ubuntu.com/ubuntu noble-updates/main amd64 zlib1g-dev amd64 1:1.3.dfsg-3.1ubuntu2.3 [894 kB]
+Get:24 http://security.ubuntu.com/ubuntu noble-security/main amd64 liblsan0 amd64 14.2.0-4ubuntu2~24.04.2 [1,322 kB]
+Get:25 http://in.archive.ubuntu.com/ubuntu noble-updates/main amd64 libpython3.12-dev amd64 3.12.3-1ubuntu0.18 [5,684 kB]
+Get:26 http://security.ubuntu.com/ubuntu noble-security/main amd64 libtsan2 amd64 14.2.0-4ubuntu2~24.04.2 [2,772 kB]
+Get:27 http://security.ubuntu.com/ubuntu noble-security/main amd64 libubsan1 amd64 14.2.0-4ubuntu2~24.04.2 [1,184 kB]
+Get:28 http://in.archive.ubuntu.com/ubuntu noble-updates/main amd64 libpython3-dev amd64 3.12.3-0ubuntu2.1 [10.3 kB]
+Get:29 http://in.archive.ubuntu.com/ubuntu noble-updates/main amd64 python3.12-dev amd64 3.12.3-1ubuntu0.18 [498 kB]
+Get:30 http://security.ubuntu.com/ubuntu noble-security/main amd64 libhwasan0 amd64 14.2.0-4ubuntu2~24.04.2 [1,641 kB]
+Get:31 http://in.archive.ubuntu.com/ubuntu noble-updates/main amd64 python3-dev amd64 3.12.3-0ubuntu2.1 [26.7 kB]
+Get:32 http://in.archive.ubuntu.com/ubuntu noble-updates/main amd64 python3-setuptools all 68.1.2-2ubuntu1.2 [397 kB]
+Get:33 http://in.archive.ubuntu.com/ubuntu noble/universe amd64 python3-wheel all 0.42.0-2 [53.1 kB]
+Get:34 http://in.archive.ubuntu.com/ubuntu noble-updates/universe amd64 python3-pip all 24.0+dfsg-1ubuntu1.3 [1,320 kB]
+Get:35 http://in.archive.ubuntu.com/ubuntu noble-updates/universe amd64 python3-pip-whl all 24.0+dfsg-1ubuntu1.3 [1,707 kB]
+Get:36 http://in.archive.ubuntu.com/ubuntu noble-updates/universe amd64 python3-setuptools-whl all 68.1.2-2ubuntu1.2 [716 kB]
+Get:37 http://security.ubuntu.com/ubuntu noble-security/main amd64 libquadmath0 amd64 14.2.0-4ubuntu2~24.04.2 [153 kB]
+Get:38 http://security.ubuntu.com/ubuntu noble-security/main amd64 libgcc-13-dev amd64 13.3.0-6ubuntu2~24.04.2 [2,681 kB]
+Get:39 http://in.archive.ubuntu.com/ubuntu noble-updates/universe amd64 python3.12-venv amd64 3.12.3-1ubuntu0.18 [5,682 B]
+Get:40 http://in.archive.ubuntu.com/ubuntu noble-updates/universe amd64 python3-venv amd64 3.12.3-0ubuntu2.1 [1,032 B]
+Get:41 http://security.ubuntu.com/ubuntu noble-security/main amd64 gcc-13-x86-64-linux-gnu amd64 13.3.0-6ubuntu2~24.04.2 [21.1 MB]
+Get:42 http://security.ubuntu.com/ubuntu noble-security/main amd64 gcc-13 amd64 13.3.0-6ubuntu2~24.04.2 [494 kB]
+Get:43 http://security.ubuntu.com/ubuntu noble-security/main amd64 libstdc++-13-dev amd64 13.3.0-6ubuntu2~24.04.2 [2,420 kB]
+Get:44 http://security.ubuntu.com/ubuntu noble-security/main amd64 g++-13-x86-64-linux-gnu amd64 13.3.0-6ubuntu2~24.04.2 [12.2 MB]
+Get:45 http://security.ubuntu.com/ubuntu noble-security/main amd64 g++-13 amd64 13.3.0-6ubuntu2~24.04.2 [16.1 kB]
+Get:46 http://security.ubuntu.com/ubuntu noble-security/main amd64 libdpkg-perl all 1.22.6ubuntu6.7 [268 kB]
+Get:47 http://security.ubuntu.com/ubuntu noble-security/main amd64 dpkg-dev all 1.22.6ubuntu6.7 [1,074 kB]
+Fetched 62.9 MB in 6s (10.4 MB/s)                                              
+Extracting templates from packages: 100%
+Selecting previously unselected package libcc1-0:amd64.
+(Reading database… 171831 files and directories currently installed.)
+Preparing to unpack …/00-libcc1-0_14.2.0-4ubuntu2~24.04.2_amd64.deb…
+Unpacking libcc1-0:amd64 (14.2.0-4ubuntu2~24.04.2)…
+Selecting previously unselected package libitm1:amd64.
+Preparing to unpack …/01-libitm1_14.2.0-4ubuntu2~24.04.2_amd64.deb…
+Unpacking libitm1:amd64 (14.2.0-4ubuntu2~24.04.2)…
+Selecting previously unselected package libasan8:amd64.
+Preparing to unpack …/02-libasan8_14.2.0-4ubuntu2~24.04.2_amd64.deb…
+Unpacking libasan8:amd64 (14.2.0-4ubuntu2~24.04.2)…
+Selecting previously unselected package liblsan0:amd64.
+Preparing to unpack …/03-liblsan0_14.2.0-4ubuntu2~24.04.2_amd64.deb…
+Unpacking liblsan0:amd64 (14.2.0-4ubuntu2~24.04.2)…
+Selecting previously unselected package libtsan2:amd64.
+Preparing to unpack …/04-libtsan2_14.2.0-4ubuntu2~24.04.2_amd64.deb…
+Unpacking libtsan2:amd64 (14.2.0-4ubuntu2~24.04.2)…
+Selecting previously unselected package libubsan1:amd64.
+Preparing to unpack …/05-libubsan1_14.2.0-4ubuntu2~24.04.2_amd64.deb…
+Unpacking libubsan1:amd64 (14.2.0-4ubuntu2~24.04.2)…
+Selecting previously unselected package libhwasan0:amd64.
+Preparing to unpack …/06-libhwasan0_14.2.0-4ubuntu2~24.04.2_amd64.deb…
+Unpacking libhwasan0:amd64 (14.2.0-4ubuntu2~24.04.2)…
+Selecting previously unselected package libquadmath0:amd64.
+Preparing to unpack …/07-libquadmath0_14.2.0-4ubuntu2~24.04.2_amd64.deb…
+Unpacking libquadmath0:amd64 (14.2.0-4ubuntu2~24.04.2)…
+Selecting previously unselected package libgcc-13-dev:amd64.
+Preparing to unpack …/08-libgcc-13-dev_13.3.0-6ubuntu2~24.04.2_amd64.deb…
+Unpacking libgcc-13-dev:amd64 (13.3.0-6ubuntu2~24.04.2)…
+Selecting previously unselected package gcc-13-x86-64-linux-gnu.
+Preparing to unpack …/09-gcc-13-x86-64-linux-gnu_13.3.0-6ubuntu2~24.04.2_amd64.d
+eb…
+Unpacking gcc-13-x86-64-linux-gnu (13.3.0-6ubuntu2~24.04.2)…
+Selecting previously unselected package gcc-13.
+Preparing to unpack …/10-gcc-13_13.3.0-6ubuntu2~24.04.2_amd64.deb…
+Unpacking gcc-13 (13.3.0-6ubuntu2~24.04.2)…
+Selecting previously unselected package gcc-x86-64-linux-gnu.
+Preparing to unpack …/11-gcc-x86-64-linux-gnu_4%3a13.2.0-7ubuntu1_amd64.deb…
+Unpacking gcc-x86-64-linux-gnu (4:13.2.0-7ubuntu1)…
+Selecting previously unselected package gcc.
+Preparing to unpack …/12-gcc_4%3a13.2.0-7ubuntu1_amd64.deb…
+Unpacking gcc (4:13.2.0-7ubuntu1)…
+Selecting previously unselected package libstdc++-13-dev:amd64.
+Preparing to unpack …/13-libstdc++-13-dev_13.3.0-6ubuntu2~24.04.2_amd64.deb…
+Unpacking libstdc++-13-dev:amd64 (13.3.0-6ubuntu2~24.04.2)…
+Selecting previously unselected package g++-13-x86-64-linux-gnu.
+Preparing to unpack …/14-g++-13-x86-64-linux-gnu_13.3.0-6ubuntu2~24.04.2_amd64.d
+eb…
+Unpacking g++-13-x86-64-linux-gnu (13.3.0-6ubuntu2~24.04.2)…
+Selecting previously unselected package g++-13.
+Preparing to unpack …/15-g++-13_13.3.0-6ubuntu2~24.04.2_amd64.deb…
+Unpacking g++-13 (13.3.0-6ubuntu2~24.04.2)…
+Selecting previously unselected package g++-x86-64-linux-gnu.
+Preparing to unpack …/16-g++-x86-64-linux-gnu_4%3a13.2.0-7ubuntu1_amd64.deb…
+Unpacking g++-x86-64-linux-gnu (4:13.2.0-7ubuntu1)…
+Selecting previously unselected package g++.
+Preparing to unpack …/17-g++_4%3a13.2.0-7ubuntu1_amd64.deb…
+Unpacking g++ (4:13.2.0-7ubuntu1)…
+Selecting previously unselected package make.
+Preparing to unpack …/18-make_4.3-4.1build2_amd64.deb…
+Unpacking make (4.3-4.1build2)…
+Selecting previously unselected package libdpkg-perl.
+Preparing to unpack …/19-libdpkg-perl_1.22.6ubuntu6.7_all.deb…
+Unpacking libdpkg-perl (1.22.6ubuntu6.7)…
+Selecting previously unselected package bzip2.
+Preparing to unpack …/20-bzip2_1.0.8-5.1ubuntu0.1_amd64.deb…
+Unpacking bzip2 (1.0.8-5.1ubuntu0.1)…
+Selecting previously unselected package lto-disabled-list.
+Preparing to unpack …/21-lto-disabled-list_47_all.deb…
+Unpacking lto-disabled-list (47)…
+Selecting previously unselected package dpkg-dev.
+Preparing to unpack …/22-dpkg-dev_1.22.6ubuntu6.7_all.deb…
+Unpacking dpkg-dev (1.22.6ubuntu6.7)…
+Selecting previously unselected package build-essential.
+Preparing to unpack …/23-build-essential_12.10ubuntu1_amd64.deb…
+Unpacking build-essential (12.10ubuntu1)…
+Selecting previously unselected package libfakeroot:amd64.
+Preparing to unpack …/24-libfakeroot_1.33-1_amd64.deb…
+Unpacking libfakeroot:amd64 (1.33-1)…
+Selecting previously unselected package fakeroot.
+Preparing to unpack …/25-fakeroot_1.33-1_amd64.deb…
+Unpacking fakeroot (1.33-1)…
+Selecting previously unselected package javascript-common.
+Preparing to unpack …/26-javascript-common_11+nmu1_all.deb…
+Unpacking javascript-common (11+nmu1)…
+Selecting previously unselected package libalgorithm-diff-perl.
+Preparing to unpack …/27-libalgorithm-diff-perl_1.201-1_all.deb…
+Unpacking libalgorithm-diff-perl (1.201-1)…
+Selecting previously unselected package libalgorithm-diff-xs-perl:amd64.
+Preparing to unpack …/28-libalgorithm-diff-xs-perl_0.04-8build3_amd64.deb…
+Unpacking libalgorithm-diff-xs-perl:amd64 (0.04-8build3)…
+Selecting previously unselected package libalgorithm-merge-perl.
+Preparing to unpack …/29-libalgorithm-merge-perl_0.08-5_all.deb…
+Unpacking libalgorithm-merge-perl (0.08-5)…
+Selecting previously unselected package libexpat1-dev:amd64.
+Preparing to unpack …/30-libexpat1-dev_2.6.1-2ubuntu0.9_amd64.deb…
+Unpacking libexpat1-dev:amd64 (2.6.1-2ubuntu0.9)…
+Selecting previously unselected package libfile-fcntllock-perl.
+Preparing to unpack …/31-libfile-fcntllock-perl_0.22-4ubuntu5_amd64.deb…
+Unpacking libfile-fcntllock-perl (0.22-4ubuntu5)…
+Selecting previously unselected package libjs-jquery.
+Preparing to unpack …/32-libjs-jquery_3.6.1+dfsg+~3.5.14-1_all.deb…
+Unpacking libjs-jquery (3.6.1+dfsg+~3.5.14-1)…
+Selecting previously unselected package libjs-underscore.
+Preparing to unpack …/33-libjs-underscore_1.13.4~dfsg+~1.11.4-3_all.deb…
+Unpacking libjs-underscore (1.13.4~dfsg+~1.11.4-3)…
+Selecting previously unselected package libjs-sphinxdoc.
+Preparing to unpack …/34-libjs-sphinxdoc_7.2.6-6_all.deb…
+Unpacking libjs-sphinxdoc (7.2.6-6)…
+Selecting previously unselected package zlib1g-dev:amd64.
+Preparing to unpack …/35-zlib1g-dev_1%3a1.3.dfsg-3.1ubuntu2.3_amd64.deb…
+Unpacking zlib1g-dev:amd64 (1:1.3.dfsg-3.1ubuntu2.3)…
+Selecting previously unselected package libpython3.12-dev:amd64.
+Preparing to unpack …/36-libpython3.12-dev_3.12.3-1ubuntu0.18_amd64.deb…
+Unpacking libpython3.12-dev:amd64 (3.12.3-1ubuntu0.18)…
+Selecting previously unselected package libpython3-dev:amd64.
+Preparing to unpack …/37-libpython3-dev_3.12.3-0ubuntu2.1_amd64.deb…
+Unpacking libpython3-dev:amd64 (3.12.3-0ubuntu2.1)…
+Selecting previously unselected package python3.12-dev.
+Preparing to unpack …/38-python3.12-dev_3.12.3-1ubuntu0.18_amd64.deb…
+Unpacking python3.12-dev (3.12.3-1ubuntu0.18)…
+Selecting previously unselected package python3-dev.
+Preparing to unpack …/39-python3-dev_3.12.3-0ubuntu2.1_amd64.deb…
+Unpacking python3-dev (3.12.3-0ubuntu2.1)…
+Selecting previously unselected package python3-setuptools.
+Preparing to unpack …/40-python3-setuptools_68.1.2-2ubuntu1.2_all.deb…
+Unpacking python3-setuptools (68.1.2-2ubuntu1.2)…
+Selecting previously unselected package python3-wheel.
+Preparing to unpack …/41-python3-wheel_0.42.0-2_all.deb…
+Unpacking python3-wheel (0.42.0-2)…
+Selecting previously unselected package python3-pip.
+Preparing to unpack …/42-python3-pip_24.0+dfsg-1ubuntu1.3_all.deb…
+Unpacking python3-pip (24.0+dfsg-1ubuntu1.3)…
+Selecting previously unselected package python3-pip-whl.
+Preparing to unpack …/43-python3-pip-whl_24.0+dfsg-1ubuntu1.3_all.deb…
+Unpacking python3-pip-whl (24.0+dfsg-1ubuntu1.3)…
+Selecting previously unselected package python3-setuptools-whl.
+Preparing to unpack …/44-python3-setuptools-whl_68.1.2-2ubuntu1.2_all.deb…
+Unpacking python3-setuptools-whl (68.1.2-2ubuntu1.2)…
+Selecting previously unselected package python3.12-venv.
+Preparing to unpack …/45-python3.12-venv_3.12.3-1ubuntu0.18_amd64.deb…
+Unpacking python3.12-venv (3.12.3-1ubuntu0.18)…
+Selecting previously unselected package python3-venv.
+Preparing to unpack …/46-python3-venv_3.12.3-0ubuntu2.1_amd64.deb…
+Unpacking python3-venv (3.12.3-0ubuntu2.1)…
+Setting up javascript-common (11+nmu1)…
+Setting up python3-setuptools-whl (68.1.2-2ubuntu1.2)…
+Setting up lto-disabled-list (47)…
+Setting up python3-setuptools (68.1.2-2ubuntu1.2)…
+Setting up libfile-fcntllock-perl (0.22-4ubuntu5)…
+Setting up python3-pip-whl (24.0+dfsg-1ubuntu1.3)…
+Setting up libalgorithm-diff-perl (1.201-1)…
+Setting up bzip2 (1.0.8-5.1ubuntu0.1)…
+Setting up python3-wheel (0.42.0-2)…
+Setting up libfakeroot:amd64 (1.33-1)…
+Setting up fakeroot (1.33-1)…
+update-alternatives: using /usr/bin/fakeroot-sysv to provide /usr/bin/fakeroot (
+fakeroot) in auto mode
+Setting up libexpat1-dev:amd64 (2.6.1-2ubuntu0.9)…
+Setting up make (4.3-4.1build2)…
+Setting up libquadmath0:amd64 (14.2.0-4ubuntu2~24.04.2)…
+Setting up python3-pip (24.0+dfsg-1ubuntu1.3)…
+Setting up libdpkg-perl (1.22.6ubuntu6.7)…
+Setting up libubsan1:amd64 (14.2.0-4ubuntu2~24.04.2)…
+Setting up zlib1g-dev:amd64 (1:1.3.dfsg-3.1ubuntu2.3)…
+Setting up libhwasan0:amd64 (14.2.0-4ubuntu2~24.04.2)…
+Setting up libasan8:amd64 (14.2.0-4ubuntu2~24.04.2)…
+Setting up libtsan2:amd64 (14.2.0-4ubuntu2~24.04.2)…
+Setting up libjs-jquery (3.6.1+dfsg+~3.5.14-1)…
+Setting up libalgorithm-diff-xs-perl:amd64 (0.04-8build3)…
+Setting up libcc1-0:amd64 (14.2.0-4ubuntu2~24.04.2)…
+Setting up liblsan0:amd64 (14.2.0-4ubuntu2~24.04.2)…
+Setting up libitm1:amd64 (14.2.0-4ubuntu2~24.04.2)…
+Setting up libjs-underscore (1.13.4~dfsg+~1.11.4-3)…
+Setting up libalgorithm-merge-perl (0.08-5)…
+Setting up python3.12-venv (3.12.3-1ubuntu0.18)…
+Setting up libpython3.12-dev:amd64 (3.12.3-1ubuntu0.18)…
+Setting up dpkg-dev (1.22.6ubuntu6.7)…
+Setting up python3-venv (3.12.3-0ubuntu2.1)…
+Setting up python3.12-dev (3.12.3-1ubuntu0.18)…
+Setting up libjs-sphinxdoc (7.2.6-6)…
+Setting up libgcc-13-dev:amd64 (13.3.0-6ubuntu2~24.04.2)…
+Setting up libstdc++-13-dev:amd64 (13.3.0-6ubuntu2~24.04.2)…
+Setting up libpython3-dev:amd64 (3.12.3-0ubuntu2.1)…
+Setting up gcc-13-x86-64-linux-gnu (13.3.0-6ubuntu2~24.04.2)…
+Setting up python3-dev (3.12.3-0ubuntu2.1)…
+Setting up gcc-13 (13.3.0-6ubuntu2~24.04.2)…
+Setting up g++-13-x86-64-linux-gnu (13.3.0-6ubuntu2~24.04.2)…
+Setting up gcc-x86-64-linux-gnu (4:13.2.0-7ubuntu1)…
+Setting up gcc (4:13.2.0-7ubuntu1)…
+Setting up g++-x86-64-linux-gnu (4:13.2.0-7ubuntu1)…
+Setting up g++-13 (13.3.0-6ubuntu2~24.04.2)…
+Setting up g++ (4:13.2.0-7ubuntu1)…
+update-alternatives: using /usr/bin/g++ to provide /usr/bin/c++ (c++) in auto mo
+de
+Setting up build-essential (12.10ubuntu1)…
+Processing triggers for man-db (2.12.0-4build2)…
+Processing triggers for libc-bin (2.39-0ubuntu8.13)…
+agadili@agadili-ThinkPad-T14-Gen-2i:~$ pip3 --version
+pip 24.0 from /usr/lib/python3/dist-packages/pip (python 3.12)
+agadili@agadili-ThinkPad-T14-Gen-2i:~$ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+agadili@agadili-ThinkPad-T14-Gen-2i:~$ lsb_release -a
+No LSB modules are available.
+Distributor ID:	Ubuntu
+Description:	Ubuntu 24.04.5 LTS
+Release:	24.04
+Codename:	noble
+agadili@agadili-ThinkPad-T14-Gen-2i:~$ uname -m
+x86_64
+agadili@agadili-ThinkPad-T14-Gen-2i:~$ sudo apt update
+[sudo] password for agadili: 
+Hit:1 https://packages.microsoft.com/repos/code stable InRelease
+Hit:2 https://dl.google.com/linux/chrome-stable/deb stable InRelease                                                            
+Hit:3 http://security.ubuntu.com/ubuntu noble-security InRelease                                                                
+Hit:4 http://in.archive.ubuntu.com/ubuntu noble InRelease
+Hit:5 http://in.archive.ubuntu.com/ubuntu noble-updates InRelease
+Hit:6 http://in.archive.ubuntu.com/ubuntu noble-backports InRelease
+Reading package lists... Done
+Building dependency tree... Done
+Reading state information... Done
+All packages are up to date.
+agadili@agadili-ThinkPad-T14-Gen-2i:~$ sudo apt upgrade -y
+Reading package lists... Done
+Building dependency tree... Done
+Reading state information... Done
+Calculating upgrade... Done
+Get more security updates through Ubuntu Pro with 'esm-apps' enabled:
+  gstreamer1.0-plugins-ugly libzvbi-common va-driver-all libsrt1.5-gnutls
+  libass9 libaacs0 python3-pip-whl libgme0 libva-x11-2 libcjson1 libpostproc57
+  python3-wheel libmbedcrypto7t64 libavcodec60 libgstreamer-plugins-bad1.0-0
+  libzvbi0t64 libavutil58 libswscale7 python3-pip libswresample4
+  libva-wayland2 libavformat60 libva-drm2 libva2 libavfilter9
+Learn more about Ubuntu Pro at https://ubuntu.com/pro
+0 upgraded, 0 newly installed, 0 to remove and 0 not upgraded.
+agadili@agadili-ThinkPad-T14-Gen-2i:~$ sudo apt remove -y docker.io docker-compose docker-compose-v2 \
+docker-doc podman-docker containerd runc
+Reading package lists... Done
+Building dependency tree... Done
+Reading state information... Done
+Package 'docker.io' is not installed, so not removed
+Package 'docker-compose' is not installed, so not removed
+Package 'docker-compose-v2' is not installed, so not removed
+Package 'docker-doc' is not installed, so not removed
+Package 'podman-docker' is not installed, so not removed
+Package 'containerd' is not installed, so not removed
+Package 'runc' is not installed, so not removed
+0 upgraded, 0 newly installed, 0 to remove and 0 not upgraded.
+agadili@agadili-ThinkPad-T14-Gen-2i:~$ 
+agadili@agadili-ThinkPad-T14-Gen-2i:~$ 
+agadili@agadili-ThinkPad-T14-Gen-2i:~$ sudo apt install -y ca-certificates curl
+Reading package lists... Done
+Building dependency tree... Done
+Reading state information... Done
+ca-certificates is already the newest version (20261130ubuntu0.24.04.1).
+ca-certificates set to manually installed.
+curl is already the newest version (8.5.0-2ubuntu10.16).
+0 upgraded, 0 newly installed, 0 to remove and 0 not upgraded.
+agadili@agadili-ThinkPad-T14-Gen-2i:~$ sudo install -m 0755 -d /etc/apt/keyrings
+agadili@agadili-ThinkPad-T14-Gen-2i:~$ sudo curl -fsSL https://download.docker.com/linux/ubuntu/gpg \
+-o /etc/apt/keyrings/docker.asc
+agadili@agadili-ThinkPad-T14-Gen-2i:~$ sudo chmod a+r /etc/apt/keyrings/docker.asc
+agadili@agadili-ThinkPad-T14-Gen-2i:~$ sudo tee /etc/apt/sources.list.d/docker.sources <<EOF
+Types: deb
+URIs: https://download.docker.com/linux/ubuntu
+Suites: $(. /etc/os-release && echo "${UBUNTU_CODENAME:-$VERSION_CODENAME}")
+Components: stable
+Architectures: $(dpkg --print-architecture)
+Signed-By: /etc/apt/keyrings/docker.asc
+EOF
+Types: deb
+URIs: https://download.docker.com/linux/ubuntu
+Suites: noble
+Components: stable
+Architectures: amd64
+Signed-By: /etc/apt/keyrings/docker.asc
+agadili@agadili-ThinkPad-T14-Gen-2i:~$ 
+agadili@agadili-ThinkPad-T14-Gen-2i:~$ 
+agadili@agadili-ThinkPad-T14-Gen-2i:~$ sudo apt update
+Get:1 https://download.docker.com/linux/ubuntu noble InRelease [48.5 kB]
+Get:2 https://download.docker.com/linux/ubuntu noble/stable amd64 Packages [77.1 kB]                                                                                                         
+Hit:3 https://packages.microsoft.com/repos/code stable InRelease                                                                                                                       
+Hit:4 https://dl.google.com/linux/chrome-stable/deb stable InRelease                                                                                  
+Hit:5 http://in.archive.ubuntu.com/ubuntu noble InRelease                                        
+Hit:6 http://security.ubuntu.com/ubuntu noble-security InRelease
+Hit:7 http://in.archive.ubuntu.com/ubuntu noble-updates InRelease
+Hit:8 http://in.archive.ubuntu.com/ubuntu noble-backports InRelease
+Fetched 126 kB in 1s (124 kB/s)
+Reading package lists... Done
+Building dependency tree... Done
+Reading state information... Done
+All packages are up to date.
+agadili@agadili-ThinkPad-T14-Gen-2i:~$ sudo apt install -y docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin
+Reading package lists... Done
+Building dependency tree... Done
+Reading state information... Done
+The following additional packages will be installed:
+  docker-ce-rootless-extras git git-man liberror-perl pigz
+Suggested packages:
+  cgroupfs-mount | cgroup-lite docker-model-plugin git-daemon-run | git-daemon-sysvinit git-doc git-email git-gui gitk gitweb git-cvs git-mediawiki git-svn
+The following NEW packages will be installed:
+  containerd.io docker-buildx-plugin docker-ce docker-ce-cli docker-ce-rootless-extras docker-compose-plugin git git-man liberror-perl pigz
+0 upgraded, 10 newly installed, 0 to remove and 0 not upgraded.
+Need to get 99.1 MB of archives.
+After this operation, 404 MB of additional disk space will be used.
+Get:1 https://download.docker.com/linux/ubuntu noble/stable amd64 containerd.io amd64 2.4.3-1~ubuntu.24.04~noble [23.3 MB]
+Get:2 http://in.archive.ubuntu.com/ubuntu noble/universe amd64 pigz amd64 2.8-1 [65.6 kB]
+Get:3 http://in.archive.ubuntu.com/ubuntu noble/main amd64 liberror-perl all 0.17029-2 [25.6 kB]
+Get:4 http://in.archive.ubuntu.com/ubuntu noble-updates/main amd64 git-man all 1:2.43.0-1ubuntu7.5 [1,101 kB]
+Get:5 https://download.docker.com/linux/ubuntu noble/stable amd64 docker-ce-cli amd64 5:29.10.2-1~ubuntu.24.04~noble [8,624 kB]
+Get:6 https://download.docker.com/linux/ubuntu noble/stable amd64 docker-ce amd64 5:29.10.2-1~ubuntu.24.04~noble [25.0 MB]
+Get:7 http://in.archive.ubuntu.com/ubuntu noble-updates/main amd64 git amd64 1:2.43.0-1ubuntu7.5 [3,687 kB]
+Get:8 https://download.docker.com/linux/ubuntu noble/stable amd64 docker-buildx-plugin amd64 0.39.1-1~ubuntu.24.04~noble [18.0 MB]
+Get:9 https://download.docker.com/linux/ubuntu noble/stable amd64 docker-ce-rootless-extras amd64 5:29.10.2-1~ubuntu.24.04~noble [10.8 MB]
+Get:10 https://download.docker.com/linux/ubuntu noble/stable amd64 docker-compose-plugin amd64 5.8.1-1~ubuntu.24.04~noble [8,497 kB]
+Fetched 99.1 MB in 3s (30.9 MB/s)                 
+Selecting previously unselected package containerd.io.
+(Reading database… 175049 files and directories currently installed.)
+Preparing to unpack …/0-containerd.io_2.4.3-1~ubuntu.24.04~noble_amd64.deb…
+Unpacking containerd.io (2.4.3-1~ubuntu.24.04~noble)…
+Selecting previously unselected package docker-ce-cli.
+Preparing to unpack …/1-docker-ce-cli_5%3a29.10.2-1~ubuntu.24.04~noble_amd64.deb…
+Unpacking docker-ce-cli (5:29.10.2-1~ubuntu.24.04~noble)…
+Selecting previously unselected package docker-ce.
+Preparing to unpack …/2-docker-ce_5%3a29.10.2-1~ubuntu.24.04~noble_amd64.deb…
+Unpacking docker-ce (5:29.10.2-1~ubuntu.24.04~noble)…
+Selecting previously unselected package pigz.
+Preparing to unpack …/3-pigz_2.8-1_amd64.deb…
+Unpacking pigz (2.8-1)…
+Selecting previously unselected package docker-buildx-plugin.
+Preparing to unpack …/4-docker-buildx-plugin_0.39.1-1~ubuntu.24.04~noble_amd64.deb…
+Unpacking docker-buildx-plugin (0.39.1-1~ubuntu.24.04~noble)…
+Selecting previously unselected package docker-ce-rootless-extras.
+Preparing to unpack …/5-docker-ce-rootless-extras_5%3a29.10.2-1~ubuntu.24.04~noble_amd64.deb…
+Unpacking docker-ce-rootless-extras (5:29.10.2-1~ubuntu.24.04~noble)…
+Selecting previously unselected package docker-compose-plugin.
+Preparing to unpack …/6-docker-compose-plugin_5.8.1-1~ubuntu.24.04~noble_amd64.deb…
+Unpacking docker-compose-plugin (5.8.1-1~ubuntu.24.04~noble)…
+Selecting previously unselected package liberror-perl.
+Preparing to unpack …/7-liberror-perl_0.17029-2_all.deb…
+Unpacking liberror-perl (0.17029-2)…
+Selecting previously unselected package git-man.
+Preparing to unpack …/8-git-man_1%3a2.43.0-1ubuntu7.5_all.deb…
+Unpacking git-man (1:2.43.0-1ubuntu7.5)…
+Selecting previously unselected package git.
+Preparing to unpack …/9-git_1%3a2.43.0-1ubuntu7.5_amd64.deb…
+Unpacking git (1:2.43.0-1ubuntu7.5)…
+Setting up liberror-perl (0.17029-2)…
+Setting up docker-buildx-plugin (0.39.1-1~ubuntu.24.04~noble)…
+Setting up containerd.io (2.4.3-1~ubuntu.24.04~noble)…
+Created symlink /etc/systemd/system/multi-user.target.wants/containerd.service → /usr/lib/systemd/system/containerd.service.
+Setting up docker-compose-plugin (5.8.1-1~ubuntu.24.04~noble)…
+Setting up docker-ce-cli (5:29.10.2-1~ubuntu.24.04~noble)…
+Setting up pigz (2.8-1)…
+Setting up git-man (1:2.43.0-1ubuntu7.5)…
+Setting up docker-ce-rootless-extras (5:29.10.2-1~ubuntu.24.04~noble)…
+Setting up docker-ce (5:29.10.2-1~ubuntu.24.04~noble)…
+Created symlink /etc/systemd/system/multi-user.target.wants/docker.service → /usr/lib/systemd/system/docker.service.
+Created symlink /etc/systemd/system/sockets.target.wants/docker.socket → /usr/lib/systemd/system/docker.socket.
+Setting up git (1:2.43.0-1ubuntu7.5)…
+Processing triggers for man-db (2.12.0-4build2)…
+agadili@agadili-ThinkPad-T14-Gen-2i:~$ 
+agadili@agadili-ThinkPad-T14-Gen-2i:~$ 
+agadili@agadili-ThinkPad-T14-Gen-2i:~$ sudo systemctl status docker
+● docker.service - Docker Application Container Engine
+     Loaded: loaded (/usr/lib/systemd/system/docker.service; enabled; preset: enabled)
+     Active: active (running) since Wed 2026-12-16 11:12:29 IST; 21s ago
+TriggeredBy: ● docker.socket
+       Docs: https://docs.docker.com
+   Main PID: 9313 (dockerd)
+      Tasks: 14
+     Memory: 29.0M (peak: 30.5M)
+        CPU: 267ms
+     CGroup: /system.slice/docker.service
+             └─9313 /usr/bin/dockerd -H fd:// --containerd=/run/containerd/containerd.sock
+
+Dec 16 11:12:29 agadili-ThinkPad-T14-Gen-2i dockerd[9313]: time="2026-12-16T11:12:29.657349405+05:30" level=info msg="Restoring containers: start."
+Dec 16 11:12:29 agadili-ThinkPad-T14-Gen-2i dockerd[9313]: time="2026-12-16T11:12:29.681172821+05:30" level=info msg="Deleting nftables IPv4 rules" error="running nft: /dev/stdin:1:17-30: E>
+Dec 16 11:12:29 agadili-ThinkPad-T14-Gen-2i dockerd[9313]: time="2026-12-16T11:12:29.691881878+05:30" level=info msg="Deleting nftables IPv6 rules" error="running nft: /dev/stdin:1:18-31: E>
+Dec 16 11:12:29 agadili-ThinkPad-T14-Gen-2i dockerd[9313]: time="2026-12-16T11:12:29.913884700+05:30" level=info msg="Loading containers: done."
+Dec 16 11:12:29 agadili-ThinkPad-T14-Gen-2i dockerd[9313]: time="2026-12-16T11:12:29.918029835+05:30" level=info msg="Docker daemon" commit=d47b472 containerd-snapshotter=true storage-drive>
+Dec 16 11:12:29 agadili-ThinkPad-T14-Gen-2i dockerd[9313]: time="2026-12-16T11:12:29.918140992+05:30" level=info msg="Initializing buildkit"
+Dec 16 11:12:29 agadili-ThinkPad-T14-Gen-2i dockerd[9313]: time="2026-12-16T11:12:29.995807574+05:30" level=info msg="Completed buildkit initialization"
+Dec 16 11:12:29 agadili-ThinkPad-T14-Gen-2i dockerd[9313]: time="2026-12-16T11:12:29.999510035+05:30" level=info msg="Daemon has completed initialization"
+Dec 16 11:12:29 agadili-ThinkPad-T14-Gen-2i dockerd[9313]: time="2026-12-16T11:12:29.999569540+05:30" level=info msg="API listen on /run/docker.sock"
+Dec 16 11:12:29 agadili-ThinkPad-T14-Gen-2i systemd[1]: Started docker.service - Docker Application Container Engine.
+agadili@agadili-ThinkPad-T14-Gen-2i:~$ sudo systemctl enable docker
+Synchronizing state of docker.service with SysV service script with /usr/lib/systemd/systemd-sysv-install.
+Executing: /usr/lib/systemd/systemd-sysv-install enable docker
+agadili@agadili-ThinkPad-T14-Gen-2i:~$ sudo systemctl start docker
+agadili@agadili-ThinkPad-T14-Gen-2i:~$ sudo systemctl status docker
+● docker.service - Docker Application Container Engine
+     Loaded: loaded (/usr/lib/systemd/system/docker.service; enabled; preset: enabled)
+     Active: active (running) since Wed 2026-12-16 11:12:29 IST; 1min 2s ago
+TriggeredBy: ● docker.socket
+       Docs: https://docs.docker.com
+   Main PID: 9313 (dockerd)
+      Tasks: 14
+     Memory: 29.0M (peak: 30.5M)
+        CPU: 269ms
+     CGroup: /system.slice/docker.service
+             └─9313 /usr/bin/dockerd -H fd:// --containerd=/run/containerd/containerd.sock
+
+Dec 16 11:12:29 agadili-ThinkPad-T14-Gen-2i dockerd[9313]: time="2026-12-16T11:12:29.657349405+05:30" level=info msg="Restoring containers: start."
+Dec 16 11:12:29 agadili-ThinkPad-T14-Gen-2i dockerd[9313]: time="2026-12-16T11:12:29.681172821+05:30" level=info msg="Deleting nftables IPv4 rules" error="running nft: /dev/stdin:1:17-30: E>
+Dec 16 11:12:29 agadili-ThinkPad-T14-Gen-2i dockerd[9313]: time="2026-12-16T11:12:29.691881878+05:30" level=info msg="Deleting nftables IPv6 rules" error="running nft: /dev/stdin:1:18-31: E>
+Dec 16 11:12:29 agadili-ThinkPad-T14-Gen-2i dockerd[9313]: time="2026-12-16T11:12:29.913884700+05:30" level=info msg="Loading containers: done."
+Dec 16 11:12:29 agadili-ThinkPad-T14-Gen-2i dockerd[9313]: time="2026-12-16T11:12:29.918029835+05:30" level=info msg="Docker daemon" commit=d47b472 containerd-snapshotter=true storage-drive>
+Dec 16 11:12:29 agadili-ThinkPad-T14-Gen-2i dockerd[9313]: time="2026-12-16T11:12:29.918140992+05:30" level=info msg="Initializing buildkit"
+Dec 16 11:12:29 agadili-ThinkPad-T14-Gen-2i dockerd[9313]: time="2026-12-16T11:12:29.995807574+05:30" level=info msg="Completed buildkit initialization"
+Dec 16 11:12:29 agadili-ThinkPad-T14-Gen-2i dockerd[9313]: time="2026-12-16T11:12:29.999510035+05:30" level=info msg="Daemon has completed initialization"
+Dec 16 11:12:29 agadili-ThinkPad-T14-Gen-2i dockerd[9313]: time="2026-12-16T11:12:29.999569540+05:30" level=info msg="API listen on /run/docker.sock"
+Dec 16 11:12:29 agadili-ThinkPad-T14-Gen-2i systemd[1]: Started docker.service - Docker Application Container Engine.
+agadili@agadili-ThinkPad-T14-Gen-2i:~$ 
+agadili@agadili-ThinkPad-T14-Gen-2i:~$ 
+agadili@agadili-ThinkPad-T14-Gen-2i:~$ docker --version
+Docker version 29.10.2, build 57d3ebd
+agadili@agadili-ThinkPad-T14-Gen-2i:~$ docker ps
+permission denied while trying to connect to the docker API at unix:///var/run/docker.sock
+agadili@agadili-ThinkPad-T14-Gen-2i:~$ sudo usermod -aG docker $USER
+agadili@agadili-ThinkPad-T14-Gen-2i:~$ newgrp docker
+agadili@agadili-ThinkPad-T14-Gen-2i:~$ docker --version
+Docker version 29.10.2, build 57d3ebd
+agadili@agadili-ThinkPad-T14-Gen-2i:~$ docker ps
+CONTAINER ID   IMAGE     COMMAND   CREATED   STATUS    PORTS     NAMES
+agadili@agadili-ThinkPad-T14-Gen-2i:~$ 
+agadili@agadili-ThinkPad-T14-Gen-2i:~$ docker --version
+Docker version 29.10.2, build 57d3ebd
+agadili@agadili-ThinkPad-T14-Gen-2i:~$ docker compose version
+Docker Compose version v5.8.1
+agadili@agadili-ThinkPad-T14-Gen-2i:~$ docker buildx version
+github.com/docker/buildx v0.39.1 334b63fe2bb0f0e89a8fd067704a0d113f57ec25
+agadili@agadili-ThinkPad-T14-Gen-2i:~$ docker info
+Client: Docker Engine - Community
+ Version:    29.10.2
+ Context:    default
+ Debug Mode: false
+ Plugins:
+  buildx: Docker Buildx (Docker Inc.)
+    Version:  v0.39.1
+    Path:     /usr/libexec/docker/cli-plugins/docker-buildx
+  compose: Docker Compose (Docker Inc.)
+    Version:  v5.8.1
+    Path:     /usr/libexec/docker/cli-plugins/docker-compose
+
+Server:
+ Containers: 0
+  Running: 0
+  Paused: 0
+  Stopped: 0
+ Images: 0
+ Server Version: 29.10.2
+ Storage Driver: overlayfs
+  driver-type: io.containerd.snapshotter.v1
+ Logging Driver: json-file
+ Cgroup Driver: systemd
+ Cgroup Version: 2
+ Plugins:
+  Volume: local
+  Network: bridge host ipvlan macvlan null overlay
+  Log: awslogs fluentd gcplogs gelf journald json-file local splunk syslog
+ CDI spec directories:
+  /etc/cdi
+  /var/run/cdi
+ Swarm: inactive
+ Runtimes: io.containerd.runc.v2 runc
+ Default Runtime: runc
+ Init Binary: docker-init
+ containerd version: 4c315d1b6e22360ebab31214e9e4302f503988df
+ runc version: v1.5.3-0-g46365c62
+ init version: de40ad0
+ Security Options:
+  apparmor
+   Profile: default
+  seccomp
+   Profile: builtin
+  cgroupns
+ Kernel Version: 7.0.0-44-generic
+ Operating System: Ubuntu 24.04.5 LTS
+ OSType: linux
+ Architecture: x86_64
+ CPUs: 8
+ Total Memory: 31.07GiB
+ Name: agadili-ThinkPad-T14-Gen-2i
+ ID: 9a642221-df43-4e4c-9950-2d8cefe9adf2
+ Docker Root Dir: /var/lib/docker
+ Debug Mode: false
+ Experimental: false
+ Insecure Registries:
+  127.0.0.0/8
+  ::1/128
+ Live Restore Enabled: false
+ Firewall Backend: iptables
+  EnableUserlandProxy: true
+  UserlandProxyPath: /usr/bin/docker-proxy
+
+agadili@agadili-ThinkPad-T14-Gen-2i:~$ 
+agadili@agadili-ThinkPad-T14-Gen-2i:~$ 
+agadili@agadili-ThinkPad-T14-Gen-2i:~$ docker run hello-world
+Unable to find image 'hello-world:latest' locally
+latest: Pulling from library/hello-world
+4f55086f7dd0: Pull complete 
+d5e71e642bf5: Download complete 
+Digest: sha256:8c1bdbe92e92a6c632bd8ece95b3547a40c7607df1e44fd91f649a030a4abdd1
+Status: Downloaded newer image for hello-world:latest
+
+Hello from Docker!
+This message shows that your installation appears to be working correctly.
+
+To generate this message, Docker took the following steps:
+ 1. The Docker client contacted the Docker daemon.
+ 2. The Docker daemon pulled the "hello-world" image from the Docker Hub.
+    (amd64)
+ 3. The Docker daemon created a new container from that image which runs the
+    executable that produces the output you are currently reading.
+ 4. The Docker daemon streamed that output to the Docker client, which sent it
+    to your terminal.
+
+To try something more ambitious, you can run an Ubuntu container with:
+ $ docker run -it ubuntu bash
+
+Share images, automate workflows, and more with a free Docker ID:
+ https://hub.docker.com/
+
+For more examples and ideas, visit:
+ https://docs.docker.com/get-started/
+
+agadili@agadili-ThinkPad-T14-Gen-2i:~$ docker ps
+CONTAINER ID   IMAGE     COMMAND   CREATED   STATUS    PORTS     NAMES
+agadili@agadili-ThinkPad-T14-Gen-2i:~$ docker ps -a
+CONTAINER ID   IMAGE         COMMAND    CREATED          STATUS                      PORTS     NAMES
+eebf873b6fc4   hello-world   "/hello"   32 seconds ago   Exited (0) 32 seconds ago             modest_pare
+agadili@agadili-ThinkPad-T14-Gen-2i:~$ docker start eebf873b6fc4
+eebf873b6fc4
+agadili@agadili-ThinkPad-T14-Gen-2i:~$ docker ps
+CONTAINER ID   IMAGE     COMMAND   CREATED   STATUS    PORTS     NAMES
+agadili@agadili-ThinkPad-T14-Gen-2i:~$ 
+
+
+
+
+
+
+
+
+
+
+
+agadili@agadili-ThinkPad-T14-Gen-2i:~$ 
+agadili@agadili-ThinkPad-T14-Gen-2i:~$ 
+agadili@agadili-ThinkPad-T14-Gen-2i:~$ sudo apt update && sudo apt upgrade
+[sudo] password for agadili: 
+Hit:1 https://download.docker.com/linux/ubuntu noble InRelease
+Hit:2 https://dl.google.com/linux/chrome-stable/deb stable InRelease                      
+Hit:3 http://in.archive.ubuntu.com/ubuntu noble InRelease                                 
+Hit:4 http://security.ubuntu.com/ubuntu noble-security InRelease    
+Hit:5 https://packages.microsoft.com/repos/code stable InRelease    
+Get:6 http://in.archive.ubuntu.com/ubuntu noble-updates InRelease [126 kB]
+Get:7 http://in.archive.ubuntu.com/ubuntu noble-backports InRelease [126 kB]
+Get:8 http://in.archive.ubuntu.com/ubuntu noble-updates/main amd64 Components [189 kB]
+Get:9 http://in.archive.ubuntu.com/ubuntu noble-updates/universe amd64 Components [388 kB]
+Get:10 http://in.archive.ubuntu.com/ubuntu noble-updates/multiverse amd64 Components [940 B]
+Get:11 http://in.archive.ubuntu.com/ubuntu noble-backports/main amd64 Components [5,760 B]
+Get:12 http://in.archive.ubuntu.com/ubuntu noble-backports/universe amd64 Components [12.6 kB]
+Fetched 849 kB in 2s (365 kB/s)                                             
+Reading package lists... Done
+Building dependency tree... Done
+Reading state information... Done
+All packages are up to date.
+Reading package lists... Done
+Building dependency tree... Done
+Reading state information... Done
+Calculating upgrade... Done
+Get more security updates through Ubuntu Pro with 'esm-apps' enabled:
+  gstreamer1.0-plugins-ugly libzvbi-common va-driver-all libsrt1.5-gnutls
+  libass9 libaacs0 python3-pip-whl libgme0 libva-x11-2 libcjson1 libpostproc57
+  python3-wheel libmbedcrypto7t64 libavcodec60 libgstreamer-plugins-bad1.0-0
+  libzvbi0t64 libavutil58 libswscale7 python3-pip libswresample4
+  libva-wayland2 libavformat60 libva-drm2 libva2 libavfilter9
+Learn more about Ubuntu Pro at https://ubuntu.com/pro
+0 upgraded, 0 newly installed, 0 to remove and 0 not upgraded.
+agadili@agadili-ThinkPad-T14-Gen-2i:~$ sudo apt install curl libplist-utils apt-transport-https
+Reading package lists... Done
+Building dependency tree... Done
+Reading state information... Done
+curl is already the newest version (8.5.0-2ubuntu10.16).
+The following NEW packages will be installed:
+  apt-transport-https libplist-utils
+0 upgraded, 2 newly installed, 0 to remove and 0 not upgraded.
+Need to get 40.6 kB of archives.
+After this operation, 84.0 kB of additional disk space will be used.
+Do you want to continue? [Y/n] Y
+Get:1 http://in.archive.ubuntu.com/ubuntu noble-updates/universe amd64 apt-transport-https all 2.8.4ubuntu0.1 [26.2 kB]
+Get:2 http://in.archive.ubuntu.com/ubuntu noble/universe amd64 libplist-utils amd64 2.3.0-1~exp2build2 [14.3 kB]
+Fetched 40.6 kB in 1s (41.1 kB/s)          
+Selecting previously unselected package apt-transport-https.
+(Reading database… 176371 files and directories currently installed.)
+Preparing to unpack …/apt-transport-https_2.8.4ubuntu0.1_all.deb…
+Unpacking apt-transport-https (2.8.4ubuntu0.1)…
+Selecting previously unselected package libplist-utils.
+Preparing to unpack …/libplist-utils_2.3.0-1~exp2build2_amd64.deb…
+Unpacking libplist-utils (2.3.0-1~exp2build2)…
+Setting up libplist-utils (2.3.0-1~exp2build2)…
+Setting up apt-transport-https (2.8.4ubuntu0.1)…
+Processing triggers for man-db (2.12.0-4build2)…
+agadili@agadili-ThinkPad-T14-Gen-2i:~$ curl -o microsoft.asc https://packages.microsoft.com/keys/microsoft.asc
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+100   975  100   975    0     0   7116      0 --:--:-- --:--:-- --:--:--  7169
+agadili@agadili-ThinkPad-T14-Gen-2i:~$ sudo apt-key add microsoft.asc
+Warning: apt-key is deprecated. Manage keyring files in trusted.gpg.d instead (see apt-key(8)).
+OK
+agadili@agadili-ThinkPad-T14-Gen-2i:~$ 
+agadili@agadili-ThinkPad-T14-Gen-2i:~$ sudo sh -c 'echo "deb [arch=amd64] https://packages.microsoft.com/ubuntu/$(lsb_release -rs)/prod $(lsb_release -cs) main" > /etc/apt/sources.list.d/microsoft-prod.list'
+agadili@agadili-ThinkPad-T14-Gen-2i:~$ sudo apt update
+Hit:1 https://download.docker.com/linux/ubuntu noble InRelease
+Get:2 https://packages.microsoft.com/ubuntu/24.04/prod noble InRelease [3,600 B]                                                                      
+Hit:3 https://packages.microsoft.com/repos/code stable InRelease                                                                                                   
+Hit:4 https://dl.google.com/linux/chrome-stable/deb stable InRelease                                                            
+Get:5 http://security.ubuntu.com/ubuntu noble-security InRelease [126 kB]
+Hit:6 http://in.archive.ubuntu.com/ubuntu noble InRelease
+Get:7 https://packages.microsoft.com/ubuntu/24.04/prod noble/main amd64 Packages [965 kB]
+Get:8 https://packages.microsoft.com/ubuntu/24.04/prod noble/main all Packages [640 B]                
+Hit:9 http://in.archive.ubuntu.com/ubuntu noble-updates InRelease                                             
+Hit:10 http://in.archive.ubuntu.com/ubuntu noble-backports InRelease
+Get:11 http://security.ubuntu.com/ubuntu noble-security/main amd64 Components [55.1 kB]
+Get:12 http://security.ubuntu.com/ubuntu noble-security/universe amd64 Components [76.8 kB]
+Fetched 1,227 kB in 2s (727 kB/s)            
+Reading package lists... Done
+Building dependency tree... Done
+Reading state information... Done
+All packages are up to date.
+W: https://packages.microsoft.com/ubuntu/24.04/prod/dists/noble/InRelease: Key is stored in legacy trusted.gpg keyring (/etc/apt/trusted.gpg), see the DEPRECATION section in apt-key(8) for details.
+agadili@agadili-ThinkPad-T14-Gen-2i:~$ sudo apt install mdatp
+Reading package lists... Done
+Building dependency tree... Done
+Reading state information... Done
+The following NEW packages will be installed:
+  mdatp
+0 upgraded, 1 newly installed, 0 to remove and 0 not upgraded.
+Need to get 155 MB of archives.
+After this operation, 430 MB of additional disk space will be used.
+Get:1 https://packages.microsoft.com/ubuntu/24.04/prod noble/main amd64 mdatp amd64 101.26102.0001 [155 MB]
+Fetched 155 MB in 29s (5,258 kB/s)                                                                                                                                                           
+Selecting previously unselected package mdatp.
+(Reading database… 176383 files and directories currently installed.)
+Preparing to unpack …/mdatp_101.26102.0001_amd64.deb…
+Unpacking mdatp (101.26102.0001)…
+Setting up mdatp (101.26102.0001)…
+agadili@agadili-ThinkPad-T14-Gen-2i:~$ mdatp health
+ATTENTION: No license found. Contact your administrator for help.
+healthy                                     : false
+health_issues                               : ["missing license"]
+licensed                                    : false
+engine_version                              : "1.1.26100.2000"
+engine_load_status                          : "Engine not loaded"
+app_version                                 : "101.26102.0001"
+org_id                                      : ""
+log_level                                   : "info"
+machine_guid                                : "de2d19cc-3480-11b2-a85c-d07357b35136"
+release_ring                                : "Production"
+product_expiration                          : unavailable
+cloud_enabled                               : true
+cloud_automatic_sample_submission_consent   : "safe"
+cloud_diagnostic_enabled                    : false
+cloud_pin_certificate_thumbs                : false
+passive_mode_enabled                        : true
+behavior_monitoring                         : "disabled"
+behavior_monitoring_status                  : "disabled"
+behavior_monitoring_status_reason           : "disabled"
+real_time_protection_enabled                : false
+real_time_protection_available              : true
+real_time_protection_subsystem              : "fanotify"
+supplementary_events_subsystem              : "ebpf"
+automatic_definition_update_enabled         : true
+definitions_updated                         : Dec 16, 2026 at 11:45:06 AM
+definitions_updated_minutes_ago             : 3
+definitions_version                         : "1.461.37.0"
+definitions_status                          : "up_to_date"
+edr_early_preview_enabled                   : "disabled"
+edr_device_tags                             : []
+edr_group_ids                               : ""
+edr_configuration_version                   : unavailable
+edr_machine_id                              : "b55edfc2ddec1beebb2a44fdb67b9c77625bf998"
+ecs_updated                                 : Dec 16, 2026 at 06:15:27 AM UTC
+conflicting_applications                    : []
+network_protection_status                   : "stopped"
+network_protection_enforcement_level        : "disabled"
+antivirus_enforcement_level                 : "passive"
+advanced_settings                           : "0/1 enabled"
+agadili@agadili-ThinkPad-T14-Gen-2i:~$ sudo systemctl start mdatp
+agadili@agadili-ThinkPad-T14-Gen-2i:~$ sudo systemctl enable mdatp
+agadili@agadili-ThinkPad-T14-Gen-2i:~$ mdatp status
+Unrecognized command 'status'. Expected one of:
+  config                    	Manage product configuration
+  connectivity              	Troubleshoot cloud connectivity
+  definitions               	Manage security intelligence updates
+  diagnostic                	Troubleshoot product issues and collect diagnostics
+  edr                       	Manage Endpoint Detection & Response (EDR) configuration
+  exclusion                 	Manage antivirus exclusions
+  health                    	Display product health information
+  help                      	Display all available options for this tool
+  log                       	Manage product logging
+  notice                    	Display the Third-Party Notice
+  scan                      	Scan for malicious software
+  network-protection        	Manage network protection
+  threat                    	Manage threats and configure threat handling policies
+  version                   	Display the product version
+
+agadili@agadili-ThinkPad-T14-Gen-2i:~$ sudo mdatp definitions update
+ATTENTION: No license found. Contact your administrator for help.
+Security intelligence update finished
+agadili@agadili-ThinkPad-T14-Gen-2i:~$ 
+agadili@agadili-ThinkPad-T14-Gen-2i:~$ 
+agadili@agadili-ThinkPad-T14-Gen-2i:~$ python3 --version
+Python 3.12.3
+agadili@agadili-ThinkPad-T14-Gen-2i:~$ sudo ln -s /usr/bin/python3 /usr/bin/python
+agadili@agadili-ThinkPad-T14-Gen-2i:~$ cd Downloads/
+agadili@agadili-ThinkPad-T14-Gen-2i:~/Downloads$ cd GatewayWindowsDefenderATPOnboardingPackage/
+agadili@agadili-ThinkPad-T14-Gen-2i:~/Downloads/GatewayWindowsDefenderATPOnboardingPackage$ MicrosoftDefenderATPOnboardingLinuxServer.py
+MicrosoftDefenderATPOnboardingLinuxServer.py: command not found
+agadili@agadili-ThinkPad-T14-Gen-2i:~/Downloads/GatewayWindowsDefenderATPOnboardingPackage$ python3 MicrosoftDefenderATPOnboardingLinuxServer.py
+/home/agadili/Downloads/GatewayWindowsDefenderATPOnboardingPackage/MicrosoftDefenderATPOnboardingLinuxServer.py:11: SyntaxWarning: invalid escape sequence '\o'
+  print ("""Usage: %s
+Re-running as sudo (you may be required to enter sudos password)
+/home/agadili/Downloads/GatewayWindowsDefenderATPOnboardingPackage/MicrosoftDefenderATPOnboardingLinuxServer.py:11: SyntaxWarning: invalid escape sequence '\o'
+  print ("""Usage: %s
+Generating /etc/opt/microsoft/mdatp/mdatp_onboard.json ...
+agadili@agadili-ThinkPad-T14-Gen-2i:~/Downloads/GatewayWindowsDefenderATPOnboardingPackage$ sudo python3 MicrosoftDefenderATPOnboardingLinuxServer.py
+/home/agadili/Downloads/GatewayWindowsDefenderATPOnboardingPackage/MicrosoftDefenderATPOnboardingLinuxServer.py:11: SyntaxWarning: invalid escape sequence '\o'
+  print ("""Usage: %s
+Generating /etc/opt/microsoft/mdatp/mdatp_onboard.json ...
+agadili@agadili-ThinkPad-T14-Gen-2i:~/Downloads/GatewayWindowsDefenderATPOnboardingPackage$ sudo mdatp definitions update
+[sudo] password for agadili: 
+Security intelligence is up to date
+agadili@agadili-ThinkPad-T14-Gen-2i:~/Downloads/GatewayWindowsDefenderATPOnboardingPackage$ 
+
+
+
+
+
+
+
+
+
+
+
+agadili@agadili-ThinkPad-T14-Gen-2i:~/Downloads/GatewayWindowsDefenderATPOnboardingPackage$ cd ~
+agadili@agadili-ThinkPad-T14-Gen-2i:~$ sudo ls -l /etc/opt/microsoft/mdatp/mdatp_onboard.json
+[sudo] password for agadili: 
+-rw-r--r-- 1 root root 7575 Dec 16 11:56 /etc/opt/microsoft/mdatp/mdatp_onboard.json
+agadili@agadili-ThinkPad-T14-Gen-2i:~$ cd Downloads/GatewayWindowsDefenderATPOnboardingPackage/
+agadili@agadili-ThinkPad-T14-Gen-2i:~/Downloads/GatewayWindowsDefenderATPOnboardingPackage$ sudo ls -l /etc/opt/microsoft/mdatp/mdatp_onboard.json
+-rw-r--r-- 1 root root 7575 Dec 16 11:56 /etc/opt/microsoft/mdatp/mdatp_onboard.json
+agadili@agadili-ThinkPad-T14-Gen-2i:~/Downloads/GatewayWindowsDefenderATPOnboardingPackage$ cd ~
+agadili@agadili-ThinkPad-T14-Gen-2i:~$ mdatp health --field onboarding_status
+Invalid argument
+agadili@agadili-ThinkPad-T14-Gen-2i:~$ mdatp health
+healthy                                     : true
+health_issues                               : []
+licensed                                    : true
+engine_version                              : "1.1.26110.2000"
+engine_load_status                          : "Engine not loaded"
+app_version                                 : "101.26102.0001"
+org_id                                      : "f4d5f52c-7759-474e-a719-fa68664b6bf4"
+log_level                                   : "info"
+machine_guid                                : "de2d19cc-3480-11b2-a85c-d07357b35136"
+release_ring                                : "Production"
+product_expiration                          : Aug 22, 2027 at 09:07:59 PM
+cloud_enabled                               : true
+cloud_automatic_sample_submission_consent   : "safe"
+cloud_diagnostic_enabled                    : false
+cloud_pin_certificate_thumbs                : false
+passive_mode_enabled                        : true
+behavior_monitoring                         : "disabled"
+behavior_monitoring_status                  : "disabled"
+behavior_monitoring_status_reason           : "disabled"
+real_time_protection_enabled                : false
+real_time_protection_available              : true
+real_time_protection_subsystem              : "fanotify"
+supplementary_events_subsystem              : "ebpf"
+automatic_definition_update_enabled         : true
+definitions_updated                         : Dec 16, 2026 at 11:49:06 AM
+definitions_updated_minutes_ago             : 11
+definitions_version                         : "1.467.21.0"
+definitions_status                          : "up_to_date"
+edr_early_preview_enabled                   : "disabled"
+edr_device_tags                             : []
+edr_group_ids                               : ""
+edr_configuration_version                   : "30.199999.main.2026.12.05.01-2eb5f02dd2c628cef395ceb2ab91539cc42a0a72"
+edr_machine_id                              : "b55edfc2ddec1beebb2a44fdb67b9c77625bf998"
+ecs_updated                                 : Dec 16, 2026 at 06:15:27 AM UTC
+conflicting_applications                    : []
+network_protection_status                   : "stopped"
+network_protection_enforcement_level        : "disabled"
+antivirus_enforcement_level                 : "passive"
+advanced_settings                           : "0/1 enabled"
+agadili@agadili-ThinkPad-T14-Gen-2i:~$ 
+agadili@agadili-ThinkPad-T14-Gen-2i:~$ dpkg -l | grep mdatp
+ii  mdatp                                            101.26102.0001                                   amd64        Microsoft Defender (Production)
+agadili@agadili-ThinkPad-T14-Gen-2i:~$ sudo systemctl status mdatp
+● mdatp.service - Microsoft Defender
+     Loaded: loaded (/usr/lib/systemd/system/mdatp.service; enabled; preset: enabled)
+     Active: active (running) since Wed 2026-12-16 11:45:21 IST; 19min ago
+   Main PID: 13752 (wdavdaemon)
+      Tasks: 0 (limit: 34648)
+     Memory: 37.9M (peak: 301.1M)
+        CPU: 1.829s
+     CGroup: /system.slice/mdatp.service
+             ‣ 13752 /opt/microsoft/mdatp/sbin/wdavdaemon
+
+Dec 16 11:45:21 agadili-ThinkPad-T14-Gen-2i systemd[1]: Started mdatp.service - Microsoft Defender.
+Dec 16 11:45:24 agadili-ThinkPad-T14-Gen-2i systemd[1]: mdatp.service: Got notification message from PID 13860, but reception only permitted for main PID 13752
+Dec 16 11:45:24 agadili-ThinkPad-T14-Gen-2i systemd[1]: mdatp.service: Got notification message from PID 13881, but reception only permitted for main PID 13752
+Dec 16 11:45:24 agadili-ThinkPad-T14-Gen-2i systemd[1]: mdatp.service: Got notification message from PID 13915, but reception only permitted for main PID 13752
+Dec 16 11:45:26 agadili-ThinkPad-T14-Gen-2i systemd[1]: mdatp.service: Got notification message from PID 13982, but reception only permitted for main PID 13752
+agadili@agadili-ThinkPad-T14-Gen-2i:~$ 
+agadili@agadili-ThinkPad-T14-Gen-2i:~$ 
+agadili@agadili-ThinkPad-T14-Gen-2i:~$ sudo systemctl enable mdatp
+agadili@agadili-ThinkPad-T14-Gen-2i:~$ mdatp health --output json
+{"$type":"getHealthAllResult","advancedSettings":"0/1 enabled","antivirusEnforcementLevel":{"displayValue":true,"isManaged":false,"value":"passive"},"appVersion":"101.26102.0001","automaticDefinitionUpdateEnabled":{"displayValue":true,"isManaged":false,"value":true},"behaviorMonitoring":{"displayValue":true,"isManaged":false,"value":"disabled"},"behaviorMonitoringStatus":"disabled","behaviorMonitoringStatusReason":"disabled","cloudAutomaticSampleSubmissionConsent":{"displayValue":true,"isManaged":false,"value":"safe"},"cloudDiagnosticEnabled":{"displayValue":true,"isManaged":false,"value":false},"cloudEnabled":{"displayValue":true,"isManaged":false,"value":true},"cloudPinCertificateThumbs":{"displayValue":true,"isManaged":false,"value":false},"conflictingApplications":[],"definitionsStatus":{"$type":"upToDate"},"definitionsUpdated":"1797401946470","definitionsUpdatedMinutesAgo":16,"definitionsVersion":"1.467.21.0","ecsConfigurationVersion":"P-R-67109670-20-9,P-R-67109686-32-20,P-R-67109663-32-12,P-R-67109656-32-11,P-R-67109657-32-11,P-R-67109654-36-14,P-R-67109639-32-23,P-R-67109440-22-13,P-R-67109435-32-6,P-R-67109326-2-32","ecsUpdated":"Dec 16, 2026 at 06:15:27 AM UTC","edrConfigurationVersion":"30.199999.main.2026.12.05.01-2eb5f02dd2c628cef395ceb2ab91539cc42a0a72","edrDeviceTags":{"displayValue":true,"isManaged":false,"value":[]},"edrEarlyPreviewEnabled":{"displayValue":true,"isManaged":false,"value":"disabled"},"edrGroupIds":{"displayValue":true,"isManaged":false,"value":""},"edrMachineId":"b55edfc2ddec1beebb2a44fdb67b9c77625bf998","engineLoadStatus":"Engine not loaded","engineVersion":"1.1.26110.2000","functionalityMode":{"displayValue":false,"isManaged":false,"value":"default"},"healthIssues":[],"healthy":true,"licensed":true,"logLevel":"info","machineGuid":"de2d19cc-3480-11b2-a85c-d07357b35136","managedBy":{"displayValue":false,"isManaged":false,"value":""},"networkProtectionEnforcementLevel":{"displayValue":true,"isManaged":false,"value":"disabled"},"networkProtectionStatus":"stopped","orgId":"f4d5f52c-7759-474e-a719-fa68664b6bf4","passiveModeEnabled":{"displayValue":true,"isManaged":false,"value":true},"productExpiration":"1818949079000","proxy":{"displayValue":false,"isManaged":false,"value":"None"},"realTimeProtectionAvailable":true,"realTimeProtectionEnabled":{"displayValue":true,"isManaged":false,"value":false},"realTimeProtectionSubsystem":"fanotify","releaseRing":"Production","supplementaryEventsSubsystem":"ebpf","tamperProtectionEnforcementLevel":{"displayValue":false,"isManaged":false,"value":"disabled"},"tamperProtectionErrors":{"displayValue":false,"isManaged":false,"value":[]},"telemetryClient":{"displayValue":false,"isManaged":false,"value":"OneDs"}}
+agadili@agadili-ThinkPad-T14-Gen-2i:~$ 
+agadili@agadili-ThinkPad-T14-Gen-2i:~$ 
+agadili@agadili-ThinkPad-T14-Gen-2i:~$ mdatp version
+Product version: 101.26102.0001
+agadili@agadili-ThinkPad-T14-Gen-2i:~$ mdatp health
+healthy                                     : true
+health_issues                               : []
+licensed                                    : true
+engine_version                              : "1.1.26110.2000"
+engine_load_status                          : "Engine not loaded"
+app_version                                 : "101.26102.0001"
+org_id                                      : "f4d5f52c-7759-474e-a719-fa68664b6bf4"
+log_level                                   : "info"
+machine_guid                                : "de2d19cc-3480-11b2-a85c-d07357b35136"
+release_ring                                : "Production"
+product_expiration                          : Aug 22, 2027 at 09:07:59 PM
+cloud_enabled                               : true
+cloud_automatic_sample_submission_consent   : "safe"
+cloud_diagnostic_enabled                    : false
+cloud_pin_certificate_thumbs                : false
+passive_mode_enabled                        : true
+behavior_monitoring                         : "disabled"
+behavior_monitoring_status                  : "disabled"
+behavior_monitoring_status_reason           : "disabled"
+real_time_protection_enabled                : false
+real_time_protection_available              : true
+real_time_protection_subsystem              : "fanotify"
+supplementary_events_subsystem              : "ebpf"
+automatic_definition_update_enabled         : true
+definitions_updated                         : Dec 16, 2026 at 11:49:06 AM
+definitions_updated_minutes_ago             : 16
+definitions_version                         : "1.467.21.0"
+definitions_status                          : "up_to_date"
+edr_early_preview_enabled                   : "disabled"
+edr_device_tags                             : []
+edr_group_ids                               : ""
+edr_configuration_version                   : "30.199999.main.2026.12.05.01-2eb5f02dd2c628cef395ceb2ab91539cc42a0a72"
+edr_machine_id                              : "b55edfc2ddec1beebb2a44fdb67b9c77625bf998"
+ecs_updated                                 : Dec 16, 2026 at 06:15:27 AM UTC
+conflicting_applications                    : []
+network_protection_status                   : "stopped"
+network_protection_enforcement_level        : "disabled"
+antivirus_enforcement_level                 : "passive"
+advanced_settings                           : "0/1 enabled"
+agadili@agadili-ThinkPad-T14-Gen-2i:~$ sudo systemctl status mdatp
+● mdatp.service - Microsoft Defender
+     Loaded: loaded (/usr/lib/systemd/system/mdatp.service; enabled; preset: enabled)
+     Active: active (running) since Wed 2026-12-16 11:45:21 IST; 20min ago
+   Main PID: 13752 (wdavdaemon)
+      Tasks: 0 (limit: 34648)
+     Memory: 37.9M (peak: 301.1M)
+        CPU: 1.829s
+     CGroup: /system.slice/mdatp.service
+             ‣ 13752 /opt/microsoft/mdatp/sbin/wdavdaemon
+
+Dec 16 11:45:21 agadili-ThinkPad-T14-Gen-2i systemd[1]: Started mdatp.service - Microsoft Defender.
+Dec 16 11:45:24 agadili-ThinkPad-T14-Gen-2i systemd[1]: mdatp.service: Got notification message from PID 13860, but reception only permitted for main PID 13752
+Dec 16 11:45:24 agadili-ThinkPad-T14-Gen-2i systemd[1]: mdatp.service: Got notification message from PID 13881, but reception only permitted for main PID 13752
+Dec 16 11:45:24 agadili-ThinkPad-T14-Gen-2i systemd[1]: mdatp.service: Got notification message from PID 13915, but reception only permitted for main PID 13752
+Dec 16 11:45:26 agadili-ThinkPad-T14-Gen-2i systemd[1]: mdatp.service: Got notification message from PID 13982, but reception only permitted for main PID 13752
+agadili@agadili-ThinkPad-T14-Gen-2i:~$ 
+
+
+
+
+
+
+
+
+
+agadili@agadili-ThinkPad-T14-Gen-2i:~$ ! sudo bash /home/agadili/Install_AV_DrSprinto_and_mdatp/fix_drsprinto_and_defender.sh
+[sudo] password for agadili: 
+== 1. AppArmor profile so DrSprinto (Electron) can use its sandbox on Ubuntu 24.04 ==
+AppArmor profile loaded.
+== 2. Microsoft Defender: update definitions and enable active protection ==
+Unrecognized command 'definition'. Expected one of:
+  config                    	Manage product configuration
+  connectivity              	Troubleshoot cloud connectivity
+  definitions               	Manage security intelligence updates
+  diagnostic                	Troubleshoot product issues and collect diagnostics
+  edr                       	Manage Endpoint Detection & Response (EDR) configuration
+  exclusion                 	Manage antivirus exclusions
+  health                    	Display product health information
+  help                      	Display all available options for this tool
+  log                       	Manage product logging
+  notice                    	Display the Third-Party Notice
+  scan                      	Scan for malicious software
+  network-protection        	Manage network protection
+  threat                    	Manage threats and configure threat handling policies
+  version                   	Display the product version
+
+Configuration property updated. 
+Configuration not updated
+	New setting value is the same as the current value
+agadili@agadili-ThinkPad-T14-Gen-2i:~$ ! /home/agadili/Install_AV_DrSprinto_and_mdatp/DrSprinto-4.0.8.AppImage &
+[1] 16763
+agadili@agadili-ThinkPad-T14-Gen-2i:~$ Checking for update
+GraphQL server listening on 37370
+Update for version 4.0.8 is not available (latest version: 4.0.8, downgrade is disallowed).
+^C
+agadili@agadili-ThinkPad-T14-Gen-2i:~$ 
+
+
+
+
+
+
+agadili@agadili-ThinkPad-T14-Gen-2i:~$ mdatp health
+healthy                                     : true
+health_issues                               : []
+licensed                                    : true
+engine_version                              : "1.1.26110.2000"
+engine_load_status                          : "Engine load succeeded"
+app_version                                 : "101.26102.0001"
+org_id                                      : "f4d5f52c-7759-474e-a719-fa68664b6bf4"
+log_level                                   : "info"
+machine_guid                                : "de2d19cc-3480-11b2-a85c-d07357b35136"
+release_ring                                : "Production"
+product_expiration                          : Aug 22, 2027 at 09:07:59 PM
+cloud_enabled                               : true
+cloud_automatic_sample_submission_consent   : "safe"
+cloud_diagnostic_enabled                    : false
+cloud_pin_certificate_thumbs                : false
+passive_mode_enabled                        : false
+behavior_monitoring                         : "disabled"
+behavior_monitoring_status                  : "disabled"
+behavior_monitoring_status_reason           : "disabled"
+real_time_protection_enabled                : true
+real_time_protection_available              : true
+real_time_protection_subsystem              : "fanotify"
+supplementary_events_subsystem              : "ebpf"
+automatic_definition_update_enabled         : true
+definitions_updated                         : Dec 16, 2026 at 11:49:06 AM
+definitions_updated_minutes_ago             : 25
+definitions_version                         : "1.467.21.0"
+definitions_status                          : "up_to_date"
+edr_early_preview_enabled                   : "disabled"
+edr_device_tags                             : []
+edr_group_ids                               : ""
+edr_configuration_version                   : "30.199999.main.2026.12.05.01-2eb5f02dd2c628cef395ceb2ab91539cc42a0a72"
+edr_machine_id                              : "b55edfc2ddec1beebb2a44fdb67b9c77625bf998"
+ecs_updated                                 : Dec 16, 2026 at 06:15:27 AM UTC
+conflicting_applications                    : []
+network_protection_status                   : "stopped"
+network_protection_enforcement_level        : "disabled"
+antivirus_enforcement_level                 : "real_time"
+advanced_settings                           : "0/1 enabled"
+agadili@agadili-ThinkPad-T14-Gen-2i:~$ 
+
+
+
+
+
+
+
+
+
+
+
+#	Install DBeaver and MySql Steps
+
+
+
+agadili@agadili-ThinkPad-T14-Gen-2i:~$ sudo apt update
+[sudo] password for agadili: 
+Get:1 https://download.docker.com/linux/ubuntu noble InRelease [48.5 kB]
+Get:2 https://download.docker.com/linux/ubuntu noble/stable amd64 Packages [77.6 kB]                                                                                                         
+Get:3 https://packages.microsoft.com/ubuntu/24.04/prod noble InRelease [3,600 B]                                       
+Get:4 https://packages.microsoft.com/repos/code stable InRelease [3,590 B]                                                                                           
+Get:5 https://dl.google.com/linux/chrome-stable/deb stable InRelease [2,548 B]                                                                             
+Hit:6 http://in.archive.ubuntu.com/ubuntu noble InRelease                                                                            
+Get:7 https://packages.microsoft.com/ubuntu/24.04/prod noble/main amd64 Packages [977 kB]
+Get:8 http://in.archive.ubuntu.com/ubuntu noble-updates InRelease [126 kB]   
+Get:9 http://security.ubuntu.com/ubuntu noble-security InRelease [126 kB]               
+Get:10 https://dl.google.com/linux/chrome-stable/deb stable/main amd64 Packages [1,406 B]                                
+Hit:11 http://in.archive.ubuntu.com/ubuntu noble-backports InRelease                                                                  
+Get:12 http://in.archive.ubuntu.com/ubuntu noble-updates/main amd64 Packages [1,549 kB] 
+Get:13 https://packages.microsoft.com/repos/code stable/main amd64 Packages [31.6 kB]               
+Get:14 http://security.ubuntu.com/ubuntu noble-security/main amd64 Packages [1,315 kB]       
+Get:15 http://security.ubuntu.com/ubuntu noble-security/main Translation-en [261 kB]
+Get:16 http://security.ubuntu.com/ubuntu noble-security/universe amd64 Packages [1,292 kB]
+Get:17 http://security.ubuntu.com/ubuntu noble-security/universe Translation-en [275 kB]
+Fetched 6,090 kB in 6s (1,015 kB/s)                                                                                                                                                          
+Reading package lists... Done
+Building dependency tree... Done
+Reading state information... Done
+5 packages can be upgraded. Run 'apt list --upgradable' to see them.
+W: https://packages.microsoft.com/ubuntu/24.04/prod/dists/noble/InRelease: Key is stored in legacy trusted.gpg keyring (/etc/apt/trusted.gpg), see the DEPRECATION section in apt-key(8) for details.
+agadili@agadili-ThinkPad-T14-Gen-2i:~$ sudo apt upgrade -y
+Reading package lists... Done
+Building dependency tree... Done
+Reading state information... Done
+Calculating upgrade... Done
+Get more security updates through Ubuntu Pro with 'esm-apps' enabled:
+  gstreamer1.0-plugins-ugly libzvbi-common va-driver-all libsrt1.5-gnutls
+  libass9 libaacs0 python3-pip-whl libgme0 libva-x11-2 libcjson1 libpostproc57
+  python3-wheel libjxl0.7 libmbedcrypto7t64 libavcodec60
+  libgstreamer-plugins-bad1.0-0 libzvbi0t64 libavutil58 libswscale7
+  python3-pip libswresample4 libva-wayland2 libavformat60 libva-drm2 libva2
+  libavfilter9
+Learn more about Ubuntu Pro at https://ubuntu.com/pro
+The following packages will be upgraded:
+  gir1.2-gstreamer-1.0 gstreamer1.0-tools libgstreamer1.0-0 login passwd
+5 upgraded, 0 newly installed, 0 to remove and 0 not upgraded.
+5 standard LTS security updates
+Need to get 2,369 kB of archives.
+After this operation, 5,120 B disk space will be freed.
+Get:1 http://security.ubuntu.com/ubuntu noble-security/main amd64 login amd64 1:4.13+dfsg1-4ubuntu3.4 [203 kB]
+Get:2 http://security.ubuntu.com/ubuntu noble-security/main amd64 passwd amd64 1:4.13+dfsg1-4ubuntu3.4 [845 kB]
+Get:3 http://security.ubuntu.com/ubuntu noble-security/main amd64 libgstreamer1.0-0 amd64 1.24.2-1ubuntu0.3 [1,166 kB]
+Get:4 http://security.ubuntu.com/ubuntu noble-security/main amd64 gir1.2-gstreamer-1.0 amd64 1.24.2-1ubuntu0.3 [88.4 kB]
+Get:5 http://security.ubuntu.com/ubuntu noble-security/main amd64 gstreamer1.0-tools amd64 1.24.2-1ubuntu0.3 [67.1 kB]                                                                       
+Fetched 2,369 kB in 6s (384 kB/s)                                                                                                                                                            
+(Reading database… 176774 files and directories currently installed.)
+Preparing to unpack …/login_1%3a4.13+dfsg1-4ubuntu3.4_amd64.deb…
+Unpacking login (1:4.13+dfsg1-4ubuntu3.4) over (1:4.13+dfsg1-4ubuntu3.2)…
+Setting up login (1:4.13+dfsg1-4ubuntu3.4)…
+(Reading database… 176774 files and directories currently installed.)
+Preparing to unpack …/passwd_1%3a4.13+dfsg1-4ubuntu3.4_amd64.deb…
+Unpacking passwd (1:4.13+dfsg1-4ubuntu3.4) over (1:4.13+dfsg1-4ubuntu3.2)…
+Setting up passwd (1:4.13+dfsg1-4ubuntu3.4)…
+(Reading database… 176774 files and directories currently installed.)
+Preparing to unpack …/libgstreamer1.0-0_1.24.2-1ubuntu0.3_amd64.deb…
+Unpacking libgstreamer1.0-0:amd64 (1.24.2-1ubuntu0.3) over (1.24.2-1ubuntu0.2)…
+Preparing to unpack …/gir1.2-gstreamer-1.0_1.24.2-1ubuntu0.3_amd64.deb…
+Unpacking gir1.2-gstreamer-1.0:amd64 (1.24.2-1ubuntu0.3) over (1.24.2-1ubuntu0.2)…
+Preparing to unpack …/gstreamer1.0-tools_1.24.2-1ubuntu0.3_amd64.deb…
+Unpacking gstreamer1.0-tools (1.24.2-1ubuntu0.3) over (1.24.2-1ubuntu0.2)…
+Setting up libgstreamer1.0-0:amd64 (1.24.2-1ubuntu0.3)…
+Setcap worked! gst-ptp-helper is not suid!
+Setting up gir1.2-gstreamer-1.0:amd64 (1.24.2-1ubuntu0.3)…
+Setting up gstreamer1.0-tools (1.24.2-1ubuntu0.3)…
+Processing triggers for man-db (2.12.0-4build2)…
+Processing triggers for libc-bin (2.39-0ubuntu8.13)…
+agadili@agadili-ThinkPad-T14-Gen-2i:~$ sudo apt install mysql-server -y
+Reading package lists... Done
+Building dependency tree... Done
+Reading state information... Done
+The following additional packages will be installed:
+  libcgi-fast-perl libcgi-pm-perl libevent-core-2.1-7t64 libevent-pthreads-2.1-7t64 libfcgi-bin libfcgi-perl libfcgi0t64 libhtml-template-perl libmecab2 libprotobuf-lite32t64 mecab-ipadic
+  mecab-ipadic-utf8 mecab-utils mysql-client-8.0 mysql-client-core-8.0 mysql-common mysql-server-8.0 mysql-server-core-8.0
+Suggested packages:
+  libipc-sharedcache-perl mailx tinyca
+The following NEW packages will be installed:
+  libcgi-fast-perl libcgi-pm-perl libevent-core-2.1-7t64 libevent-pthreads-2.1-7t64 libfcgi-bin libfcgi-perl libfcgi0t64 libhtml-template-perl libmecab2 libprotobuf-lite32t64 mecab-ipadic
+  mecab-ipadic-utf8 mecab-utils mysql-client-8.0 mysql-client-core-8.0 mysql-common mysql-server mysql-server-8.0 mysql-server-core-8.0
+0 upgraded, 19 newly installed, 0 to remove and 0 not upgraded.
+Need to get 29.3 MB of archives.
+After this operation, 242 MB of additional disk space will be used.
+Get:1 http://in.archive.ubuntu.com/ubuntu noble/main amd64 mysql-common all 5.8+1.1.0build1 [6,746 B]
+Get:2 http://in.archive.ubuntu.com/ubuntu noble-updates/main amd64 mysql-client-core-8.0 amd64 8.0.46-0ubuntu0.24.04.6 [2,642 kB]
+Get:3 http://in.archive.ubuntu.com/ubuntu noble-updates/main amd64 mysql-client-8.0 amd64 8.0.46-0ubuntu0.24.04.6 [22.5 kB]
+Get:4 http://in.archive.ubuntu.com/ubuntu noble-updates/main amd64 libevent-core-2.1-7t64 amd64 2.1.12-stable-9ubuntu2.3 [92.0 kB]
+Get:5 http://in.archive.ubuntu.com/ubuntu noble-updates/main amd64 libevent-pthreads-2.1-7t64 amd64 2.1.12-stable-9ubuntu2.3 [7,984 B]
+Get:6 http://in.archive.ubuntu.com/ubuntu noble/main amd64 libmecab2 amd64 0.996-14ubuntu4 [201 kB]
+Get:7 http://in.archive.ubuntu.com/ubuntu noble-updates/main amd64 libprotobuf-lite32t64 amd64 3.21.12-8.2ubuntu0.4 [239 kB]
+Get:8 http://in.archive.ubuntu.com/ubuntu noble-updates/main amd64 mysql-server-core-8.0 amd64 8.0.46-0ubuntu0.24.04.6 [17.6 MB]
+Get:9 http://in.archive.ubuntu.com/ubuntu noble-updates/main amd64 mysql-server-8.0 amd64 8.0.46-0ubuntu0.24.04.6 [1,444 kB]
+Get:10 http://in.archive.ubuntu.com/ubuntu noble/main amd64 libcgi-pm-perl all 4.63-1 [185 kB]
+Get:11 http://in.archive.ubuntu.com/ubuntu noble-updates/main amd64 libfcgi0t64 amd64 2.4.2-2.1ubuntu0.24.04.1 [27.0 kB]
+Get:12 http://in.archive.ubuntu.com/ubuntu noble/main amd64 libfcgi-perl amd64 0.82+ds-3build2 [21.7 kB]
+Get:13 http://in.archive.ubuntu.com/ubuntu noble/main amd64 libcgi-fast-perl all 1:2.17-1 [10.3 kB]
+Get:14 http://in.archive.ubuntu.com/ubuntu noble-updates/main amd64 libfcgi-bin amd64 2.4.2-2.1ubuntu0.24.04.1 [11.2 kB]
+Get:15 http://in.archive.ubuntu.com/ubuntu noble/main amd64 libhtml-template-perl all 2.97-2 [60.2 kB]
+Get:16 http://in.archive.ubuntu.com/ubuntu noble/main amd64 mecab-utils amd64 0.996-14ubuntu4 [4,804 B]
+Get:17 http://in.archive.ubuntu.com/ubuntu noble/main amd64 mecab-ipadic all 2.7.0-20070801+main-3 [6,718 kB]
+Get:18 http://in.archive.ubuntu.com/ubuntu noble/main amd64 mecab-ipadic-utf8 all 2.7.0-20070801+main-3 [4,384 B]
+Get:19 http://in.archive.ubuntu.com/ubuntu noble-updates/main amd64 mysql-server all 8.0.46-0ubuntu0.24.04.6 [9,524 B]
+Fetched 29.3 MB in 4s (7,405 kB/s)        
+Preconfiguring packages ...
+Selecting previously unselected package mysql-common.
+(Reading database… 176774 files and directories currently installed.)
+Preparing to unpack …/0-mysql-common_5.8+1.1.0build1_all.deb…
+Unpacking mysql-common (5.8+1.1.0build1)…
+Selecting previously unselected package mysql-client-core-8.0.
+Preparing to unpack …/1-mysql-client-core-8.0_8.0.46-0ubuntu0.24.04.6_amd64.deb…
+Unpacking mysql-client-core-8.0 (8.0.46-0ubuntu0.24.04.6)…
+Selecting previously unselected package mysql-client-8.0.
+Preparing to unpack …/2-mysql-client-8.0_8.0.46-0ubuntu0.24.04.6_amd64.deb…
+Unpacking mysql-client-8.0 (8.0.46-0ubuntu0.24.04.6)…
+Selecting previously unselected package libevent-core-2.1-7t64:amd64.
+Preparing to unpack …/3-libevent-core-2.1-7t64_2.1.12-stable-9ubuntu2.3_amd64.deb…
+Unpacking libevent-core-2.1-7t64:amd64 (2.1.12-stable-9ubuntu2.3)…
+Selecting previously unselected package libevent-pthreads-2.1-7t64:amd64.
+Preparing to unpack …/4-libevent-pthreads-2.1-7t64_2.1.12-stable-9ubuntu2.3_amd64.deb…
+Unpacking libevent-pthreads-2.1-7t64:amd64 (2.1.12-stable-9ubuntu2.3)…
+Selecting previously unselected package libmecab2:amd64.
+Preparing to unpack …/5-libmecab2_0.996-14ubuntu4_amd64.deb…
+Unpacking libmecab2:amd64 (0.996-14ubuntu4)…
+Selecting previously unselected package libprotobuf-lite32t64:amd64.
+Preparing to unpack …/6-libprotobuf-lite32t64_3.21.12-8.2ubuntu0.4_amd64.deb…
+Unpacking libprotobuf-lite32t64:amd64 (3.21.12-8.2ubuntu0.4)…
+Selecting previously unselected package mysql-server-core-8.0.
+Preparing to unpack …/7-mysql-server-core-8.0_8.0.46-0ubuntu0.24.04.6_amd64.deb…
+Unpacking mysql-server-core-8.0 (8.0.46-0ubuntu0.24.04.6)…
+Setting up mysql-common (5.8+1.1.0build1)…
+update-alternatives: using /etc/mysql/my.cnf.fallback to provide /etc/mysql/my.cnf (my.cnf) in auto mode
+Selecting previously unselected package mysql-server-8.0.
+(Reading database… 176999 files and directories currently installed.)
+Preparing to unpack …/00-mysql-server-8.0_8.0.46-0ubuntu0.24.04.6_amd64.deb…
+Unpacking mysql-server-8.0 (8.0.46-0ubuntu0.24.04.6)…
+Selecting previously unselected package libcgi-pm-perl.
+Preparing to unpack …/01-libcgi-pm-perl_4.63-1_all.deb…
+Unpacking libcgi-pm-perl (4.63-1)…
+Selecting previously unselected package libfcgi0t64:amd64.
+Preparing to unpack …/02-libfcgi0t64_2.4.2-2.1ubuntu0.24.04.1_amd64.deb…
+Unpacking libfcgi0t64:amd64 (2.4.2-2.1ubuntu0.24.04.1)…
+Selecting previously unselected package libfcgi-perl.
+Preparing to unpack …/03-libfcgi-perl_0.82+ds-3build2_amd64.deb…
+Unpacking libfcgi-perl (0.82+ds-3build2)…
+Selecting previously unselected package libcgi-fast-perl.
+Preparing to unpack …/04-libcgi-fast-perl_1%3a2.17-1_all.deb…
+Unpacking libcgi-fast-perl (1:2.17-1)…
+Selecting previously unselected package libfcgi-bin.
+Preparing to unpack …/05-libfcgi-bin_2.4.2-2.1ubuntu0.24.04.1_amd64.deb…
+Unpacking libfcgi-bin (2.4.2-2.1ubuntu0.24.04.1)…
+Selecting previously unselected package libhtml-template-perl.
+Preparing to unpack …/06-libhtml-template-perl_2.97-2_all.deb…
+Unpacking libhtml-template-perl (2.97-2)…
+Selecting previously unselected package mecab-utils.
+Preparing to unpack …/07-mecab-utils_0.996-14ubuntu4_amd64.deb…
+Unpacking mecab-utils (0.996-14ubuntu4)…
+Selecting previously unselected package mecab-ipadic.
+Preparing to unpack …/08-mecab-ipadic_2.7.0-20070801+main-3_all.deb…
+Unpacking mecab-ipadic (2.7.0-20070801+main-3)…
+Selecting previously unselected package mecab-ipadic-utf8.
+Preparing to unpack …/09-mecab-ipadic-utf8_2.7.0-20070801+main-3_all.deb…
+Unpacking mecab-ipadic-utf8 (2.7.0-20070801+main-3)…
+Selecting previously unselected package mysql-server.
+Preparing to unpack …/10-mysql-server_8.0.46-0ubuntu0.24.04.6_all.deb…
+Unpacking mysql-server (8.0.46-0ubuntu0.24.04.6)…
+Setting up libprotobuf-lite32t64:amd64 (3.21.12-8.2ubuntu0.4)…
+Setting up libmecab2:amd64 (0.996-14ubuntu4)…
+Setting up mysql-client-core-8.0 (8.0.46-0ubuntu0.24.04.6)…
+Setting up libfcgi0t64:amd64 (2.4.2-2.1ubuntu0.24.04.1)…
+Setting up libcgi-pm-perl (4.63-1)…
+Setting up libfcgi-bin (2.4.2-2.1ubuntu0.24.04.1)…
+Setting up libhtml-template-perl (2.97-2)…
+Setting up mecab-utils (0.996-14ubuntu4)…
+Setting up mysql-client-8.0 (8.0.46-0ubuntu0.24.04.6)…
+Setting up libfcgi-perl (0.82+ds-3build2)…
+Setting up libevent-core-2.1-7t64:amd64 (2.1.12-stable-9ubuntu2.3)…
+Setting up mecab-ipadic (2.7.0-20070801+main-3)…
+Compiling IPA dictionary for Mecab.  This takes long time...
+reading /usr/share/mecab/dic/ipadic/unk.def ... 40
+emitting double-array: 100% |###########################################| 
+/usr/share/mecab/dic/ipadic/model.def is not found. skipped.
+reading /usr/share/mecab/dic/ipadic/Postp-col.csv ... 91
+reading /usr/share/mecab/dic/ipadic/Conjunction.csv ... 171
+reading /usr/share/mecab/dic/ipadic/Noun.org.csv ... 16668
+reading /usr/share/mecab/dic/ipadic/Auxil.csv ... 199
+reading /usr/share/mecab/dic/ipadic/Adj.csv ... 27210
+reading /usr/share/mecab/dic/ipadic/Noun.verbal.csv ... 12146
+reading /usr/share/mecab/dic/ipadic/Noun.demonst.csv ... 120
+reading /usr/share/mecab/dic/ipadic/Adverb.csv ... 3032
+reading /usr/share/mecab/dic/ipadic/Noun.number.csv ... 42
+reading /usr/share/mecab/dic/ipadic/Postp.csv ... 146
+reading /usr/share/mecab/dic/ipadic/Noun.csv ... 60477
+reading /usr/share/mecab/dic/ipadic/Adnominal.csv ... 135
+reading /usr/share/mecab/dic/ipadic/Interjection.csv ... 252
+reading /usr/share/mecab/dic/ipadic/Noun.name.csv ... 34202
+reading /usr/share/mecab/dic/ipadic/Noun.place.csv ... 72999
+reading /usr/share/mecab/dic/ipadic/Noun.others.csv ... 151
+reading /usr/share/mecab/dic/ipadic/Suffix.csv ... 1393
+reading /usr/share/mecab/dic/ipadic/Others.csv ... 2
+reading /usr/share/mecab/dic/ipadic/Filler.csv ... 19
+reading /usr/share/mecab/dic/ipadic/Noun.adverbal.csv ... 795
+reading /usr/share/mecab/dic/ipadic/Prefix.csv ... 221
+reading /usr/share/mecab/dic/ipadic/Noun.nai.csv ... 42
+reading /usr/share/mecab/dic/ipadic/Noun.proper.csv ... 27328
+reading /usr/share/mecab/dic/ipadic/Verb.csv ... 130750
+reading /usr/share/mecab/dic/ipadic/Noun.adjv.csv ... 3328
+reading /usr/share/mecab/dic/ipadic/Symbol.csv ... 208
+emitting double-array: 100% |###########################################| 
+reading /usr/share/mecab/dic/ipadic/matrix.def ... 1316x1316
+emitting matrix      : 100% |###########################################| 
+
+done!
+update-alternatives: using /var/lib/mecab/dic/ipadic to provide /var/lib/mecab/dic/debian (mecab-dictionary) in auto mode
+Setting up libcgi-fast-perl (1:2.17-1)…
+Setting up libevent-pthreads-2.1-7t64:amd64 (2.1.12-stable-9ubuntu2.3)…
+Setting up mysql-server-core-8.0 (8.0.46-0ubuntu0.24.04.6)…
+Setting up mecab-ipadic-utf8 (2.7.0-20070801+main-3)…
+Compiling IPA dictionary for Mecab.  This takes long time...
+reading /usr/share/mecab/dic/ipadic/unk.def ... 40
+emitting double-array: 100% |###########################################| 
+/usr/share/mecab/dic/ipadic/model.def is not found. skipped.
+reading /usr/share/mecab/dic/ipadic/Postp-col.csv ... 91
+reading /usr/share/mecab/dic/ipadic/Conjunction.csv ... 171
+reading /usr/share/mecab/dic/ipadic/Noun.org.csv ... 16668
+reading /usr/share/mecab/dic/ipadic/Auxil.csv ... 199
+reading /usr/share/mecab/dic/ipadic/Adj.csv ... 27210
+reading /usr/share/mecab/dic/ipadic/Noun.verbal.csv ... 12146
+reading /usr/share/mecab/dic/ipadic/Noun.demonst.csv ... 120
+reading /usr/share/mecab/dic/ipadic/Adverb.csv ... 3032
+reading /usr/share/mecab/dic/ipadic/Noun.number.csv ... 42
+reading /usr/share/mecab/dic/ipadic/Postp.csv ... 146
+reading /usr/share/mecab/dic/ipadic/Noun.csv ... 60477
+reading /usr/share/mecab/dic/ipadic/Adnominal.csv ... 135
+reading /usr/share/mecab/dic/ipadic/Interjection.csv ... 252
+reading /usr/share/mecab/dic/ipadic/Noun.name.csv ... 34202
+reading /usr/share/mecab/dic/ipadic/Noun.place.csv ... 72999
+reading /usr/share/mecab/dic/ipadic/Noun.others.csv ... 151
+reading /usr/share/mecab/dic/ipadic/Suffix.csv ... 1393
+reading /usr/share/mecab/dic/ipadic/Others.csv ... 2
+reading /usr/share/mecab/dic/ipadic/Filler.csv ... 19
+reading /usr/share/mecab/dic/ipadic/Noun.adverbal.csv ... 795
+reading /usr/share/mecab/dic/ipadic/Prefix.csv ... 221
+reading /usr/share/mecab/dic/ipadic/Noun.nai.csv ... 42
+reading /usr/share/mecab/dic/ipadic/Noun.proper.csv ... 27328
+reading /usr/share/mecab/dic/ipadic/Verb.csv ... 130750
+reading /usr/share/mecab/dic/ipadic/Noun.adjv.csv ... 3328
+reading /usr/share/mecab/dic/ipadic/Symbol.csv ... 208
+emitting double-array: 100% |###########################################| 
+reading /usr/share/mecab/dic/ipadic/matrix.def ... 1316x1316
+emitting matrix      : 100% |###########################################| 
+
+done!
+update-alternatives: using /var/lib/mecab/dic/ipadic-utf8 to provide /var/lib/mecab/dic/debian (mecab-dictionary) in auto mode
+Setting up mysql-server-8.0 (8.0.46-0ubuntu0.24.04.6)…
+update-alternatives: using /etc/mysql/mysql.cnf to provide /etc/mysql/my.cnf (my.cnf) in auto mode
+Renaming removed key_buffer and myisam-recover options (if present)
+mysqld will log errors to /var/log/mysql/error.log
+mysqld is running as pid 18378
+Created symlink /etc/systemd/system/multi-user.target.wants/mysql.service → /usr/lib/systemd/system/mysql.service.
+Setting up mysql-server (8.0.46-0ubuntu0.24.04.6)…
+Processing triggers for man-db (2.12.0-4build2)…
+Processing triggers for libc-bin (2.39-0ubuntu8.13)…
+agadili@agadili-ThinkPad-T14-Gen-2i:~$ sudo systemctl enable mysql
+Synchronizing state of mysql.service with SysV service script with /usr/lib/systemd/systemd-sysv-install.
+Executing: /usr/lib/systemd/systemd-sysv-install enable mysql
+agadili@agadili-ThinkPad-T14-Gen-2i:~$ sudo systemctl start mysql
+agadili@agadili-ThinkPad-T14-Gen-2i:~$ sudo systemctl status mysql
+● mysql.service - MySQL Community Server
+     Loaded: loaded (/usr/lib/systemd/system/mysql.service; enabled; preset: enabled)
+     Active: active (running) since Thu 2026-12-17 11:42:13 IST; 23s ago
+   Main PID: 18681 (mysqld)
+     Status: "Server is operational"
+      Tasks: 38 (limit: 34648)
+     Memory: 363.9M (peak: 378.7M)
+        CPU: 820ms
+     CGroup: /system.slice/mysql.service
+             └─18681 /usr/sbin/mysqld
+
+Dec 17 11:42:12 agadili-ThinkPad-T14-Gen-2i systemd[1]: Starting mysql.service - MySQL Community Server...
+Dec 17 11:42:13 agadili-ThinkPad-T14-Gen-2i systemd[1]: Started mysql.service - MySQL Community Server.
+agadili@agadili-ThinkPad-T14-Gen-2i:~$ mysql --version
+mysql  Ver 8.0.46-0ubuntu0.24.04.6 for Linux on x86_64 ((Ubuntu))
+agadili@agadili-ThinkPad-T14-Gen-2i:~$ sudo mysql
+Welcome to the MySQL monitor.  Commands end with ; or \g.
+Your MySQL connection id is 8
+Server version: 8.0.46-0ubuntu0.24.04.6 (Ubuntu)
+
+Copyright (c) 2000, 2026, Oracle and/or its affiliates.
+
+Oracle is a registered trademark of Oracle Corporation and/or its
+affiliates. Other names may be trademarks of their respective
+owners.
+
+Type 'help;' or '\h' for help. Type '\c' to clear the current input statement.
+
+mysql> CREATE USER 'abhig'@'localhost' IDENTIFIED BY 'Pass@123';
+Query OK, 0 rows affected (0.03 sec)
+
+mysql> GRANT ALL PRIVILEGES ON *.* TO 'abhig'@'localhost' WITH GRANT OPTION;
+Query OK, 0 rows affected (0.01 sec)
+
+mysql> FLUSH PRIVILEGES;
+Query OK, 0 rows affected (0.04 sec)
+
+mysql> EXIT;
+Bye
+agadili@agadili-ThinkPad-T14-Gen-2i:~$ mysql -u abhig -p
+Enter password: 
+Welcome to the MySQL monitor.  Commands end with ; or \g.
+Your MySQL connection id is 9
+Server version: 8.0.46-0ubuntu0.24.04.6 (Ubuntu)
+
+Copyright (c) 2000, 2026, Oracle and/or its affiliates.
+
+Oracle is a registered trademark of Oracle Corporation and/or its
+affiliates. Other names may be trademarks of their respective
+owners.
+
+Type 'help;' or '\h' for help. Type '\c' to clear the current input statement.
+
+mysql> SELECT USER();
++-----------------+
+| USER()          |
++-----------------+
+| abhig@localhost |
++-----------------+
+1 row in set (0.00 sec)
+
+mysql> EXIT;
+Bye
+agadili@agadili-ThinkPad-T14-Gen-2i:~$ sudo snap install dbeaver-ce
+error: This revision of snap "dbeaver-ce" was published using classic confinement and thus may
+       perform arbitrary system changes outside of the security sandbox that snaps are usually
+       confined to, which may put your system at risk.
+
+       If you understand and want to proceed repeat the command including --classic.
+agadili@agadili-ThinkPad-T14-Gen-2i:~$ sudo snap install dbeaver-ce --classic
+dbeaver-ce 26.3.0 from DBeaver (dbeaver-corp) installed
+agadili@agadili-ThinkPad-T14-Gen-2i:~$ snap list dbeaver-ce
+Name        Version  Rev  Tracking       Publisher     Notes
+dbeaver-ce  26.3.0   581  latest/stable  dbeaver-corp  classic
+agadili@agadili-ThinkPad-T14-Gen-2i:~$ dbeaver-ce
+Picked up _JAVA_OPTIONS: -Duser.home=/home/agadili/snap/dbeaver-ce/581
+2026-12-17 11:47:49.294 - Start [org.jkiss.dbeaver.ui.app.standalone]
+2026-12-17 11:47:49.336 - Start [org.eclipse.core.jobs]
+2026-12-17 11:47:49.337 - Start [org.eclipse.ui.ide.application]
+2026-12-17 11:47:49.357 - Start [org.jkiss.dbeaver.model.cli]
+2026-12-17 11:47:49.423 - Start [org.eclipse.core.expressions]
+2026-12-17 11:47:49.540 - Start [org.eclipse.ui.ide]
+2026-12-17 11:47:49.595 - Start [org.jkiss.dbeaver.registry]
+2026-12-17 11:47:49.651 - Start [com.sun.jna]
+2026-12-17 11:47:49.654 - Start [org.jkiss.dbeaver.ui.editors.base]
+2026-12-17 11:47:49.680 - Start [org.jkiss.dbeaver.ui]
+2026-12-17 11:47:50.028 - Start [org.jkiss.dbeaver.core]
+2026-12-17 11:47:50.217 - DBeaver 26.3.0.202611300918 is starting
+2026-12-17 11:47:50.218 - OS: Linux 7.0.0-44-generic (amd64)
+2026-12-17 11:47:50.218 - Java version: 25.0.5.1 by Eclipse Adoptium (64bit)
+2026-12-17 11:47:50.218 - Install path: '/snap/dbeaver-ce/581/usr/share/dbeaver-ce'
+2026-12-17 11:47:50.218 - Instance path: 'file:/home/agadili/snap/dbeaver-ce/581/.local/share/DBeaverData/workspace6/'
+2026-12-17 11:47:50.219 - Memory available 110Mb/1024Mb
+2026-12-17 11:47:50.220 - Initialize desktop platform...
+2026-12-17 11:47:50.611 - BounceCastle bundle found. Use JCE provider BC
+2026-12-17 11:47:50.708 - Start [org.eclipse.core.filesystem]
+2026-12-17 11:47:50.770 - Start [org.eclipse.core.resources]
+2026-12-17 11:47:50.782 - Start [org.eclipse.team.core]
+2026-12-17 11:47:50.800 - Start [org.jkiss.dbeaver.ui.navigator]
+2026-12-17 11:47:50.846 - Start [org.eclipse.jface.text]
+2026-12-17 11:47:50.847 - Start [org.eclipse.text]
+2026-12-17 11:47:50.923 - Initialize base platform...
+2026-12-17 11:47:50.940 - Start [org.jkiss.dbeaver.ui.statistics]
+2026-12-17 11:47:50.942 - Platform initialized (722ms)
+2026-12-17 11:47:50.946 - 	Create display
+
+(java:19768): Gdk-CRITICAL **: 11:47:50.969: gdk_threads_set_lock_functions: assertion 'gdk_threads_lock == NULL && gdk_threads_unlock == NULL' failed
+2026-12-17 11:47:51.051 - 	Patch workbench configuration
+2026-12-17 11:47:51.111 - 	Starting instance server at http://localhost:45471
+2026-12-17 11:47:51.129 - Run workbench
+2026-12-17 11:47:51.170 - Start [org.eclipse.e4.ui.workbench.swt]
+2026-12-17 11:47:51.171 - Start [org.eclipse.e4.core.services]
+2026-12-17 11:47:51.183 - Start [org.eclipse.e4.ui.services]
+2026-12-17 11:47:51.184 - Start [org.eclipse.e4.ui.progress]
+2026-12-17 11:47:51.185 - Start [org.eclipse.e4.ui.bindings]
+2026-12-17 11:47:51.186 - Start [org.eclipse.e4.core.commands]
+2026-12-17 11:47:51.426 - Start [org.eclipse.e4.ui.workbench.addons.swt]
+2026-12-17 11:47:51.488 - Start [org.eclipse.e4.ui.workbench.renderers.swt]
+2026-12-17 11:47:51.636 - Start [org.eclipse.e4.core.di.extensions]
+2026-12-17 11:47:51.874 - Start [org.jkiss.dbeaver.model.ai]
+2026-12-17 11:47:52.133 - Start [org.eclipse.e4.ui.css.swt]
+2026-12-17 11:47:52.333 - Start [org.eclipse.core.net]
+2026-12-17 11:47:52.337 - Start [org.eclipse.equinox.security]
+2026-12-17 11:47:52.348 - Start [org.eclipse.ui.net]
+2026-12-17 11:47:52.362 - Start [org.eclipse.e4.ui.css.swt.theme]
+2026-12-17 11:47:52.525 - Start [org.eclipse.ui.themes]
+2026-12-17 11:47:52.791 - Configure workbench window
+2026-12-17 11:47:52.794 - Start [org.jkiss.dbeaver.ui.app.config]
+2026-12-17 11:47:52.825 - Start [org.jkiss.dbeaver.ui.forms]
+2026-12-17 11:47:52.964 - Start [org.jkiss.dbeaver.ui.config.sample]
+2026-12-17 11:48:21.222 - Start [org.jkiss.dbeaver.model.sql]
+2026-12-17 11:48:21.339 - Start [org.jkiss.dbeaver.model.jdbc]
+2026-12-17 11:48:21.339 - Start [org.jkiss.dbeaver.ext.generic]
+2026-12-17 11:48:21.342 - Start [org.jkiss.dbeaver.ext.cdata]
+2026-12-17 11:48:21.361 - Open [https://dbeaver.com/info/cdata-driver-settings.json]
+2026-12-17 11:48:21.416 - Total database drivers: 369 (369)
+2026-12-17 11:48:21.419 - Start [org.eclipse.help]
+2026-12-17 11:48:21.472 - Create actions
+2026-12-17 11:48:22.152 - Start [org.eclipse.ui.editors]
+2026-12-17 11:48:22.155 - Start [org.eclipse.ui.workbench.texteditor]
+2026-12-17 11:48:22.188 - Start [org.jkiss.dbeaver.ui.editors.data]
+2026-12-17 11:48:22.253 - Start [org.jkiss.dbeaver.ui.editors.sql]
+2026-12-17 11:48:22.618 - Start [org.jkiss.dbeaver.ui.ai]
+2026-12-17 11:48:22.852 - Open [<redacted>]
+2026-12-17 11:48:23.160 - Start [org.jkiss.dbeaver.ui.editors.connection]
+2026-12-17 11:48:23.190 - Initialize workbench window
+2026-12-17 11:48:23.214 - Finish initialization
+
+(DBeaver:19768): Gtk-CRITICAL **: 11:48:23.273: gtk_box_gadget_distribute: assertion 'size >= 0' failed in GtkScrollbar
+
+(DBeaver:19768): Gtk-CRITICAL **: 11:48:23.438: gtk_box_gadget_distribute: assertion 'size >= 0' failed in GtkScrollbar
+2026-12-17 11:48:23.658 - Start [org.jkiss.dbeaver.ext.sqlite]
+
+(DBeaver:19768): Gtk-CRITICAL **: 11:48:23.782: gtk_box_gadget_distribute: assertion 'size >= 0' failed in GtkScrollbar
+
+(DBeaver:19768): Gtk-CRITICAL **: 11:48:23.806: gtk_box_gadget_distribute: assertion 'size >= 0' failed in GtkScrollbar
+2026-12-17 11:48:23.834 - Start [org.jkiss.dbeaver.model.nio]
+2026-12-17 11:48:23.939 - Open [https://dbeaver.io/product/version.xml]
+
+(DBeaver:19768): Gtk-CRITICAL **: 11:48:24.110: gtk_box_gadget_distribute: assertion 'size >= 0' failed in GtkScrollbar
+
+(DBeaver:19768): Gtk-CRITICAL **: 11:48:24.132: gtk_box_gadget_distribute: assertion 'size >= 0' failed in GtkScrollbar
+
+(DBeaver:19768): Gtk-CRITICAL **: 11:48:26.109: gtk_box_gadget_distribute: assertion 'size >= 0' failed in GtkScrollbar
+
+(DBeaver:19768): Gtk-CRITICAL **: 11:48:26.156: gtk_box_gadget_distribute: assertion 'size >= 0' failed in GtkScrollbar
+
+(DBeaver:19768): Gtk-CRITICAL **: 11:48:26.186: gtk_box_gadget_distribute: assertion 'size >= 0' failed in GtkScrollbar
+
+(DBeaver:19768): Gtk-CRITICAL **: 11:48:26.207: gtk_box_gadget_distribute: assertion 'size >= 0' failed in GtkScrollbar
+
+(DBeaver:19768): Gtk-CRITICAL **: 11:48:26.239: gtk_box_gadget_distribute: assertion 'size >= 0' failed in GtkScrollbar
+
+(DBeaver:19768): Gtk-CRITICAL **: 11:48:26.282: gtk_box_gadget_distribute: assertion 'size >= 0' failed in GtkScrollbar
+
+(DBeaver:19768): Gtk-CRITICAL **: 11:49:24.669: gtk_box_gadget_distribute: assertion 'size >= 0' failed in GtkScrollbar
+
+(DBeaver:19768): Gtk-CRITICAL **: 11:49:24.720: gtk_box_gadget_distribute: assertion 'size >= 0' failed in GtkScrollbar
+
+(DBeaver:19768): Gtk-CRITICAL **: 11:49:24.732: gtk_box_gadget_distribute: assertion 'size >= 0' failed in GtkScrollbar
+
+(DBeaver:19768): Gtk-CRITICAL **: 11:49:24.757: gtk_box_gadget_distribute: assertion 'size >= 0' failed in GtkScrollbar
+
+(DBeaver:19768): Gtk-CRITICAL **: 11:49:24.787: gtk_box_gadget_distribute: assertion 'size >= 0' failed in GtkScrollbar
+
+(DBeaver:19768): Gtk-CRITICAL **: 11:49:24.804: gtk_box_gadget_distribute: assertion 'size >= 0' failed in GtkScrollbar
+
+(DBeaver:19768): Gtk-CRITICAL **: 11:49:24.818: gtk_box_gadget_distribute: assertion 'size >= 0' failed in GtkScrollbar
+
+(DBeaver:19768): Gtk-CRITICAL **: 11:49:24.833: gtk_box_gadget_distribute: assertion 'size >= 0' failed in GtkScrollbar
+
+(DBeaver:19768): Gtk-CRITICAL **: 11:49:24.851: gtk_box_gadget_distribute: assertion 'size >= 0' failed in GtkScrollbar
+
+(DBeaver:19768): Gtk-CRITICAL **: 11:49:24.869: gtk_box_gadget_distribute: assertion 'size >= 0' failed in GtkScrollbar
+
+(DBeaver:19768): Gtk-CRITICAL **: 11:49:24.885: gtk_box_gadget_distribute: assertion 'size >= 0' failed in GtkScrollbar
+
+(DBeaver:19768): Gtk-CRITICAL **: 11:49:24.901: gtk_box_gadget_distribute: assertion 'size >= 0' failed in GtkScrollbar
+
+(DBeaver:19768): Gtk-CRITICAL **: 11:49:24.920: gtk_box_gadget_distribute: assertion 'size >= 0' failed in GtkScrollbar
+
+(DBeaver:19768): Gtk-CRITICAL **: 11:49:24.936: gtk_box_gadget_distribute: assertion 'size >= 0' failed in GtkScrollbar
+2026-12-17 11:49:35.077 - Open [https://repo1.maven.org/maven2/org/xerial/sqlite-jdbc/maven-metadata.xml]
+2026-12-17 11:49:35.348 - Open [https://repo1.maven.org/maven2/org/xerial/sqlite-jdbc/3.55.0.0/sqlite-jdbc-3.55.0.0.pom]
+2026-12-17 11:49:35.440 - Open [https://repo1.maven.org/maven2/org/junit/junit-bom/5.12.2/junit-bom-5.12.2.pom]
+2026-12-17 11:49:44.734 - Open [https://repo1.maven.org/maven2/org/xerial/sqlite-jdbc/3.55.0.0/sqlite-jdbc-3.55.0.0.jar]
+2026-12-17 11:49:45.338 - Connect with 'DBeaver Sample Database (SQLite)' (dbeaver-sample-database-sqlite-1)
+2026-12-17 11:49:45.405 - Execution context opened (DBeaver Sample Database (SQLite); Main; 0)
+2026-12-17 11:49:45.611 - Connected to a datasource: id='dbeaver-sample-database-sqlite-1', databaseProductName='SQLite', databaseProductVersion='3.55.0', driverName='SQLite JDBC', driverVersion='3.55.0.0'.
+2026-12-17 11:50:40.342 - Start [org.jkiss.dbeaver.ext.mysql]
+2026-12-17 11:50:45.463 - Start [org.jkiss.dbeaver.ext.mysql.ui]
+2026-12-17 11:50:45.537 - Service 'org.jkiss.dbeaver.ui.UIServiceConnectionEditor' not found
+2026-12-17 11:50:45.578 - Service 'org.jkiss.dbeaver.runtime.ui.UIServiceSecurity' not found
+2026-12-17 11:51:38.815 - Open [https://repo1.maven.org/maven2/com/mysql/mysql-connector-j/8.2.0/mysql-connector-j-8.2.0.pom]
+2026-12-17 11:51:38.969 - Open [https://repo1.maven.org/maven2/com/google/protobuf/protobuf-java/3.21.9/protobuf-java-3.21.9.pom]
+2026-12-17 11:51:39.006 - Open [https://repo1.maven.org/maven2/com/google/protobuf/protobuf-parent/3.21.9/protobuf-parent-3.21.9.pom]
+2026-12-17 11:51:39.043 - Open [https://repo1.maven.org/maven2/com/google/protobuf/protobuf-bom/3.21.9/protobuf-bom-3.21.9.pom]
+2026-12-17 11:51:47.717 - Open [https://repo1.maven.org/maven2/com/mysql/mysql-connector-j/8.2.0/mysql-connector-j-8.2.0.jar]
+2026-12-17 11:51:47.997 - Open [https://repo1.maven.org/maven2/com/google/protobuf/protobuf-java/3.21.9/protobuf-java-3.21.9.jar]
+2026-12-17 11:51:48.088 - Connect with 'MySQL@localhost' (mysql8-1a282a9d78c-3b43a5ed54fa2a7c)
+2026-12-17 11:51:48.097 - Execution context opened (MySQL@localhost; Main; 1)
+2026-12-17 11:51:48.105 - Start [org.jkiss.dbeaver.data.gis]
+2026-12-17 11:51:48.384 - Connected to a datasource: id='mysql8-1a282a9d78c-3b43a5ed54fa2a7c', databaseProductName='MySQL', databaseProductVersion='8.0.46-0ubuntu0.24.04.6', driverName='MySQL Connector/J', driverVersion='mysql-connector-j-8.2.0 (Revision: 06a1f724497fd81c6a659131fda822c9e5085b6c)'.
+2026-12-17 11:51:48.400 - Execution context closed (MySQL@localhost, 1)
+2026-12-17 11:51:48.400 - Disconnected (mysql8-1a282a9d78c-3b43a5ed54fa2a7c)
+2026-12-17 11:56:17.559 - Dispose navigator model
+2026-12-17 11:56:17.606 - DBeaver is stopping
+2026-12-17 11:56:17.607 - Stop instance server
+2026-12-17 11:56:17.608 - Instance server has been stopped
+2026-12-17 11:56:17.617 - DBeaver shutdown completed
+2026-12-17 11:56:17.647 - Shutdown desktop platform...
+2026-12-17 11:56:17.660 - Execution context closed (DBeaver Sample Database (SQLite), 0)
+2026-12-17 11:56:17.660 - Disconnected (dbeaver-sample-database-sqlite-1)
+2026-12-17 11:56:17.775 - Platform shutdown completed (128ms)
+2026-12-17 11:56:17.786 - Metadata is read before workspace initialization
+2026-12-17 11:56:17.789 - Metadata is read before workspace initialization
+2026-12-17 11:56:17.792 - Send collected statistics
+2026-12-17 11:56:17.793 - Metadata is read before workspace initialization
+2026-12-17 11:56:17.794 - Open [https://stats.dbeaver.com/send-statistics?session=fb46d785-4201-44ea-9f73-696d92ada460&time=1797488777]
+2026-12-17 11:56:18.676 - Statistics sent (OK)
+agadili@agadili-ThinkPad-T14-Gen-2i:~$ 
+

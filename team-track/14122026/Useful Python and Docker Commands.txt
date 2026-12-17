@@ -1,0 +1,93 @@
+3. Useful Python and Docker commands
+Python commands
+Command	Description
+python3 --version	Check Python version
+python3	Open Python interactive shell
+python3 filename.py	Execute Python file
+python3 -m pip --version	Check pip
+python3 -m venv .venv	Create virtual environment
+source .venv/bin/activate	Activate environment
+deactivate	Deactivate environment
+python -m pip install requests	Install a package inside venv
+python -m pip list	List installed packages
+Important: Ubuntu 24.04 protects its system-managed Python installation. Install project dependencies inside virtual environments instead of using global sudo pip install. 
+Ubuntu for Developers+1
+
+Docker commands
+Command	Description
+docker --version	Check Docker version
+docker info	Display Docker information
+docker ps	Show running containers
+docker ps -a	Show all containers
+docker images	List downloaded images
+docker pull nginx	Download an image
+docker run nginx	Run a container
+docker stop container_id	Stop a container
+docker start container_id	Start a stopped container
+docker restart container_id	Restart a container
+docker rm container_id	Remove a container
+docker rmi image_id	Remove an image
+docker logs container_id	View container logs
+docker exec -it container_id bash	Open container terminal
+docker compose up -d	Start Compose services
+docker compose down	Stop Compose services
+docker system df	Check Docker disk usage
+
+
+
+
+8. Useful Docker commands
+Keep this as a quick reference after installation.
+Command	Description
+docker --version	Check Docker version
+docker info	Display Docker configuration
+docker ps	List running containers
+docker ps -a	List all containers
+docker images	List downloaded images
+docker pull mysql	Download MySQL image
+docker pull redis	Download Redis image
+docker run hello-world	Run test container
+docker stop <container>	Stop a container
+docker start <container>	Start a stopped container
+docker restart <container>	Restart a container
+docker rm <container>	Remove a container
+docker rmi <image>	Remove an image
+docker logs <container>	View container logs
+docker exec -it <container> bash	Open container terminal
+docker compose up -d	Start Compose services
+docker compose down	Stop Compose services
+docker system df	Check Docker disk usage
+docker system prune	Remove unused Docker resources
+
+
+9. Test with MySQL and Redis
+Once Docker is installed, you can test database containers.
+
+MySQL
+docker run -d \
+  --name mysql-db \
+  -p 3306:3306 \
+  -e MYSQL_ROOT_PASSWORD=Root@123 \
+  -e MYSQL_DATABASE=ECommerceDB \
+  mysql:8.4
+
+
+Redis
+docker run -d \
+  --name redis-cache \
+  -p 6379:6379 \
+  redis:latest
+
+
+Check running containers:
+docker ps
+
+
+Stop both:
+docker stop mysql-db redis-cache
+
+
+These are sample development credentials; don't reuse them in production.
+
+
+

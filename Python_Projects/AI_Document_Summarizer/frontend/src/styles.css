@@ -1,0 +1,24 @@
+/* Global styles. The Material theme (azure-blue) and the icon font are added through angular.json "styles". */
+:root {
+  --app-font: Roboto, 'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif;
+  /* Material components take their font from these tokens; the prebuilt theme leaves them on a generic fallback */
+  --mat-sys-display-large-font: var(--app-font);
+  --mat-sys-display-medium-font: var(--app-font);
+  --mat-sys-display-small-font: var(--app-font);
+  --mat-sys-headline-large-font: var(--app-font);
+  --mat-sys-headline-medium-font: var(--app-font);
+  --mat-sys-headline-small-font: var(--app-font);
+  --mat-sys-title-large-font: var(--app-font);
+  --mat-sys-title-medium-font: var(--app-font);
+  --mat-sys-title-small-font: var(--app-font);
+  --mat-sys-body-large-font: var(--app-font);
+  --mat-sys-body-medium-font: var(--app-font);
+  --mat-sys-body-small-font: var(--app-font);
+  --mat-sys-label-large-font: var(--app-font);
+  --mat-sys-label-medium-font: var(--app-font);
+  --mat-sys-label-small-font: var(--app-font);
+}
+html, body { margin: 0; height: 100%; }
+body { font-family: var(--app-font); background: #fafafa; color: #1c1b1f; }
+a { color: var(--mat-sys-primary, #1a57db); }
+.snack-error { --mat-snack-bar-button-color: #ffb4ab; --mat-snack-bar-container-color: #8c1d18; --mat-snack-bar-supporting-text-color: #fff; }

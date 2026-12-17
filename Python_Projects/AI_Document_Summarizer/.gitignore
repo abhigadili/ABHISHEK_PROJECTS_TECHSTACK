@@ -1,0 +1,14 @@
+.env
+.env.*
+!.env.example
+backend/venv/
+backend/storage/uploads/*
+backend/storage/extracted/*
+backend/storage/generated/*
+!backend/storage/*/.gitkeep
+frontend/node_modules/
+frontend/dist/
+frontend/.angular/
+__pycache__/
+*.pyc
+*.log

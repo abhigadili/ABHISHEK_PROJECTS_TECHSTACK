@@ -1,0 +1,164 @@
+agadili@agadili-ThinkPad-T14-Gen-2i:~/Documents/PROJECTS_TECKSTACK/DotNet_Projects/ECommerce_WebAPI_Dotnet$ dotnet build
+Restore complete (1.5s)
+  ECom.Contracts net8.0 succeeded (3.6s) → src/BuildingBlocks/ECom.Contracts/bin/Debug/net8.0/ECom.Contracts.dll
+  ECom.Common net8.0 succeeded (3.6s) → src/BuildingBlocks/ECom.Common/bin/Debug/net8.0/ECom.Common.dll
+  ECom.Common.Tests.NUnit net8.0 succeeded (1.4s) → tests/ECom.Common.Tests.NUnit/bin/Debug/net8.0/ECom.Common.Tests.NUnit.dll
+  ECom.Gateway.Api net8.0 succeeded (1.9s) → src/ApiGateway/ECom.Gateway.Api/bin/Debug/net8.0/ECom.Gateway.Api.dll
+  ECom.Messaging net8.0 succeeded (1.3s) → src/BuildingBlocks/ECom.Messaging/bin/Debug/net8.0/ECom.Messaging.dll
+  ECom.Cart.Api net8.0 succeeded (5.9s) → src/Services/Cart/ECom.Cart.Api/bin/Debug/net8.0/ECom.Cart.Api.dll
+  ECom.Review.Api net8.0 succeeded (5.9s) → src/Services/Review/ECom.Review.Api/bin/Debug/net8.0/ECom.Review.Api.dll
+  ECom.Payment.Api net8.0 succeeded (2.6s) → src/Services/Payment/ECom.Payment.Api/bin/Debug/net8.0/ECom.Payment.Api.dll
+  ECom.Customer.Api net8.0 succeeded (6.2s) → src/Services/Customer/ECom.Customer.Api/bin/Debug/net8.0/ECom.Customer.Api.dll
+  ECom.Shipping.Api net8.0 succeeded (3.3s) → src/Services/Shipping/ECom.Shipping.Api/bin/Debug/net8.0/ECom.Shipping.Api.dll
+  ECom.Identity.Api net8.0 succeeded with 2 warning(s) (8.8s) → src/Services/Identity/ECom.Identity.Api/bin/Debug/net8.0/ECom.Identity.Api.dll
+    /home/agadili/Documents/PROJECTS_TECKSTACK/DotNet_Projects/ECommerce_WebAPI_Dotnet/src/Services/Identity/ECom.Identity.Api/Controllers/AdminUsersController.cs(21,95): warning CS9113: Parameter 'roles' is unread.
+    /home/agadili/Documents/PROJECTS_TECKSTACK/DotNet_Projects/ECommerce_WebAPI_Dotnet/src/Services/Identity/ECom.Identity.Api/Controllers/OAuthController.cs(43,60): warning CS8604: Possible null reference argument for parameter 'principal' in 'ImmutableArray<string> OpenIddictExtensions.GetScopes(ClaimsPrincipal principal)'.
+  ECom.Inventory.Api net8.0 succeeded (3.3s) → src/Services/Inventory/ECom.Inventory.Api/bin/Debug/net8.0/ECom.Inventory.Api.dll
+  ECom.Notification.Api net8.0 succeeded (3.2s) → src/Services/Notification/ECom.Notification.Api/bin/Debug/net8.0/ECom.Notification.Api.dll
+  ECom.Order.Api net8.0 succeeded (8.1s) → src/Services/Order/ECom.Order.Api/bin/Debug/net8.0/ECom.Order.Api.dll
+  ECom.Catalog.Api net8.0 succeeded (5.0s) → src/Services/Catalog/ECom.Catalog.Api/bin/Debug/net8.0/ECom.Catalog.Api.dll
+  ECom.Tests.Unit net8.0 succeeded with 1 warning(s) (1.5s) → tests/ECom.Tests.Unit/bin/Debug/net8.0/ECom.Tests.Unit.dll
+    /home/agadili/.local/share/dotnetup/dotnet/sdk/10.0.405/Microsoft.Common.CurrentVersion.targets(2453,5): warning MSB3277: 
+      Found conflicts between different versions of "Microsoft.EntityFrameworkCore.Relational" that could not be resolved.
+      There was a conflict between "Microsoft.EntityFrameworkCore.Relational, Version=8.0.2.0, Culture=neutral, PublicKeyToken=adb9793829ddae60" 
+      and "Microsoft.EntityFrameworkCore.Relational, Version=8.0.10.0, Culture=neutral, PublicKeyToken=adb9793829ddae60".
+          "Microsoft.EntityFrameworkCore.Relational, Version=8.0.2.0, Culture=neutral, PublicKeyToken=adb9793829ddae60" was chosen because it was
+       primary and "Microsoft.EntityFrameworkCore.Relational, Version=8.0.10.0, Culture=neutral, PublicKeyToken=adb9793829ddae60" was not.
+          References which depend on "Microsoft.EntityFrameworkCore.Relational, Version=8.0.2.0, Culture=neutral, PublicKeyToken=adb9793829ddae60
+      " [/home/agadili/.nuget/packages/microsoft.entityframeworkcore.relational/8.0.2/lib/net8.0/Microsoft.EntityFrameworkCore.Relational.dll].
+              /home/agadili/.nuget/packages/microsoft.entityframeworkcore.relational/8.0.2/lib/net8.0/Microsoft.EntityFrameworkCore.Relational.dl
+      l
+                Project file item includes which caused reference "/home/agadili/.nuget/packages/microsoft.entityframeworkcore.relational/8.0.2/l
+      ib/net8.0/Microsoft.EntityFrameworkCore.Relational.dll".
+                  /home/agadili/.nuget/packages/microsoft.entityframeworkcore.relational/8.0.2/lib/net8.0/Microsoft.EntityFrameworkCore.Relationa
+      l.dll
+          References which depend on or have been unified to "Microsoft.EntityFrameworkCore.Relational, Version=8.0.10.0, Culture=neutral, Public
+      KeyToken=adb9793829ddae60" [].
+              /home/agadili/Documents/PROJECTS_TECKSTACK/DotNet_Projects/ECommerce_WebAPI_Dotnet/src/Services/Order/ECom.Order.Api/bin/Debug/net8
+      .0/ECom.Order.Api.dll
+                Project file item includes which caused reference "/home/agadili/Documents/PROJECTS_TECKSTACK/DotNet_Projects/ECommerce_WebAPI_Do
+      tnet/src/Services/Order/ECom.Order.Api/bin/Debug/net8.0/ECom.Order.Api.dll".
+                  /home/agadili/Documents/PROJECTS_TECKSTACK/DotNet_Projects/ECommerce_WebAPI_Dotnet/src/Services/Order/ECom.Order.Api/bin/Debug/
+      net8.0/ECom.Order.Api.dll
+              /home/agadili/Documents/PROJECTS_TECKSTACK/DotNet_Projects/ECommerce_WebAPI_Dotnet/src/Services/Catalog/ECom.Catalog.Api/bin/Debug/
+      net8.0/ECom.Catalog.Api.dll
+                Project file item includes which caused reference "/home/agadili/Documents/PROJECTS_TECKSTACK/DotNet_Projects/ECommerce_WebAPI_Do
+      tnet/src/Services/Catalog/ECom.Catalog.Api/bin/Debug/net8.0/ECom.Catalog.Api.dll".
+                  /home/agadili/Documents/PROJECTS_TECKSTACK/DotNet_Projects/ECommerce_WebAPI_Dotnet/src/Services/Catalog/ECom.Catalog.Api/bin/De
+      bug/net8.0/ECom.Catalog.Api.dll
+              /home/agadili/Documents/PROJECTS_TECKSTACK/DotNet_Projects/ECommerce_WebAPI_Dotnet/src/Services/Payment/ECom.Payment.Api/bin/Debug/
+      net8.0/ECom.Payment.Api.dll
+                Project file item includes which caused reference "/home/agadili/Documents/PROJECTS_TECKSTACK/DotNet_Projects/ECommerce_WebAPI_Do
+      tnet/src/Services/Payment/ECom.Payment.Api/bin/Debug/net8.0/ECom.Payment.Api.dll".
+                  /home/agadili/Documents/PROJECTS_TECKSTACK/DotNet_Projects/ECommerce_WebAPI_Dotnet/src/Services/Payment/ECom.Payment.Api/bin/De
+      bug/net8.0/ECom.Payment.Api.dll
+              /home/agadili/Documents/PROJECTS_TECKSTACK/DotNet_Projects/ECommerce_WebAPI_Dotnet/src/Services/Shipping/ECom.Shipping.Api/bin/Debu
+      g/net8.0/ECom.Shipping.Api.dll
+                Project file item includes which caused reference "/home/agadili/Documents/PROJECTS_TECKSTACK/DotNet_Projects/ECommerce_WebAPI_Do
+      tnet/src/Services/Shipping/ECom.Shipping.Api/bin/Debug/net8.0/ECom.Shipping.Api.dll".
+                  /home/agadili/Documents/PROJECTS_TECKSTACK/DotNet_Projects/ECommerce_WebAPI_Dotnet/src/Services/Shipping/ECom.Shipping.Api/bin/
+      Debug/net8.0/ECom.Shipping.Api.dll
+              /home/agadili/Documents/PROJECTS_TECKSTACK/DotNet_Projects/ECommerce_WebAPI_Dotnet/src/Services/Inventory/ECom.Inventory.Api/bin/De
+      bug/net8.0/ECom.Inventory.Api.dll
+                Project file item includes which caused reference "/home/agadili/Documents/PROJECTS_TECKSTACK/DotNet_Projects/ECommerce_WebAPI_Do
+      tnet/src/Services/Inventory/ECom.Inventory.Api/bin/Debug/net8.0/ECom.Inventory.Api.dll".
+                  /home/agadili/Documents/PROJECTS_TECKSTACK/DotNet_Projects/ECommerce_WebAPI_Dotnet/src/Services/Inventory/ECom.Inventory.Api/bi
+      n/Debug/net8.0/ECom.Inventory.Api.dll
+              /home/agadili/Documents/PROJECTS_TECKSTACK/DotNet_Projects/ECommerce_WebAPI_Dotnet/src/Services/Cart/ECom.Cart.Api/bin/Debug/net8.0
+      /ECom.Cart.Api.dll
+                Project file item includes which caused reference "/home/agadili/Documents/PROJECTS_TECKSTACK/DotNet_Projects/ECommerce_WebAPI_Do
+      tnet/src/Services/Cart/ECom.Cart.Api/bin/Debug/net8.0/ECom.Cart.Api.dll".
+                  /home/agadili/Documents/PROJECTS_TECKSTACK/DotNet_Projects/ECommerce_WebAPI_Dotnet/src/Services/Cart/ECom.Cart.Api/bin/Debug/ne
+      t8.0/ECom.Cart.Api.dll
+              /home/agadili/Documents/PROJECTS_TECKSTACK/DotNet_Projects/ECommerce_WebAPI_Dotnet/src/Services/Notification/ECom.Notification.Api/
+      bin/Debug/net8.0/ECom.Notification.Api.dll
+                Project file item includes which caused reference "/home/agadili/Documents/PROJECTS_TECKSTACK/DotNet_Projects/ECommerce_WebAPI_Do
+      tnet/src/Services/Notification/ECom.Notification.Api/bin/Debug/net8.0/ECom.Notification.Api.dll".
+                  /home/agadili/Documents/PROJECTS_TECKSTACK/DotNet_Projects/ECommerce_WebAPI_Dotnet/src/Services/Notification/ECom.Notification.
+      Api/bin/Debug/net8.0/ECom.Notification.Api.dll
+              /home/agadili/Documents/PROJECTS_TECKSTACK/DotNet_Projects/ECommerce_WebAPI_Dotnet/src/BuildingBlocks/ECom.Common/bin/Debug/net8.0/
+      ECom.Common.dll
+                Project file item includes which caused reference "/home/agadili/Documents/PROJECTS_TECKSTACK/DotNet_Projects/ECommerce_WebAPI_Do
+      tnet/src/BuildingBlocks/ECom.Common/bin/Debug/net8.0/ECom.Common.dll".
+                  /home/agadili/Documents/PROJECTS_TECKSTACK/DotNet_Projects/ECommerce_WebAPI_Dotnet/src/BuildingBlocks/ECom.Common/bin/Debug/net
+      8.0/ECom.Common.dll
+                  /home/agadili/Documents/PROJECTS_TECKSTACK/DotNet_Projects/ECommerce_WebAPI_Dotnet/src/Services/Order/ECom.Order.Api/bin/Debug/
+      net8.0/ECom.Order.Api.dll
+                  /home/agadili/Documents/PROJECTS_TECKSTACK/DotNet_Projects/ECommerce_WebAPI_Dotnet/src/Services/Catalog/ECom.Catalog.Api/bin/De
+      bug/net8.0/ECom.Catalog.Api.dll
+                  /home/agadili/Documents/PROJECTS_TECKSTACK/DotNet_Projects/ECommerce_WebAPI_Dotnet/src/Services/Payment/ECom.Payment.Api/bin/De
+      bug/net8.0/ECom.Payment.Api.dll
+                  /home/agadili/Documents/PROJECTS_TECKSTACK/DotNet_Projects/ECommerce_WebAPI_Dotnet/src/Services/Shipping/ECom.Shipping.Api/bin/
+      Debug/net8.0/ECom.Shipping.Api.dll
+                  /home/agadili/Documents/PROJECTS_TECKSTACK/DotNet_Projects/ECommerce_WebAPI_Dotnet/src/Services/Inventory/ECom.Inventory.Api/bi
+      n/Debug/net8.0/ECom.Inventory.Api.dll
+                  /home/agadili/Documents/PROJECTS_TECKSTACK/DotNet_Projects/ECommerce_WebAPI_Dotnet/src/Services/Cart/ECom.Cart.Api/bin/Debug/ne
+      t8.0/ECom.Cart.Api.dll
+                  /home/agadili/Documents/PROJECTS_TECKSTACK/DotNet_Projects/ECommerce_WebAPI_Dotnet/src/Services/Notification/ECom.Notification.
+      Api/bin/Debug/net8.0/ECom.Notification.Api.dll
+                  /home/agadili/Documents/PROJECTS_TECKSTACK/DotNet_Projects/ECommerce_WebAPI_Dotnet/src/BuildingBlocks/ECom.Messaging/bin/Debug/
+      net8.0/ECom.Messaging.dll
+              /home/agadili/Documents/PROJECTS_TECKSTACK/DotNet_Projects/ECommerce_WebAPI_Dotnet/src/BuildingBlocks/ECom.Messaging/bin/Debug/net8
+      .0/ECom.Messaging.dll
+                Project file item includes which caused reference "/home/agadili/Documents/PROJECTS_TECKSTACK/DotNet_Projects/ECommerce_WebAPI_Do
+      tnet/src/BuildingBlocks/ECom.Messaging/bin/Debug/net8.0/ECom.Messaging.dll".
+                  /home/agadili/Documents/PROJECTS_TECKSTACK/DotNet_Projects/ECommerce_WebAPI_Dotnet/src/BuildingBlocks/ECom.Messaging/bin/Debug/
+      net8.0/ECom.Messaging.dll
+                  /home/agadili/Documents/PROJECTS_TECKSTACK/DotNet_Projects/ECommerce_WebAPI_Dotnet/src/Services/Order/ECom.Order.Api/bin/Debug/
+      net8.0/ECom.Order.Api.dll
+                  /home/agadili/Documents/PROJECTS_TECKSTACK/DotNet_Projects/ECommerce_WebAPI_Dotnet/src/Services/Catalog/ECom.Catalog.Api/bin/De
+      bug/net8.0/ECom.Catalog.Api.dll
+                  /home/agadili/Documents/PROJECTS_TECKSTACK/DotNet_Projects/ECommerce_WebAPI_Dotnet/src/Services/Payment/ECom.Payment.Api/bin/De
+      bug/net8.0/ECom.Payment.Api.dll
+                  /home/agadili/Documents/PROJECTS_TECKSTACK/DotNet_Projects/ECommerce_WebAPI_Dotnet/src/Services/Shipping/ECom.Shipping.Api/bin/
+      Debug/net8.0/ECom.Shipping.Api.dll
+                  /home/agadili/Documents/PROJECTS_TECKSTACK/DotNet_Projects/ECommerce_WebAPI_Dotnet/src/Services/Inventory/ECom.Inventory.Api/bi
+      n/Debug/net8.0/ECom.Inventory.Api.dll
+                  /home/agadili/Documents/PROJECTS_TECKSTACK/DotNet_Projects/ECommerce_WebAPI_Dotnet/src/Services/Cart/ECom.Cart.Api/bin/Debug/ne
+      t8.0/ECom.Cart.Api.dll
+                  /home/agadili/Documents/PROJECTS_TECKSTACK/DotNet_Projects/ECommerce_WebAPI_Dotnet/src/Services/Notification/ECom.Notification.
+      Api/bin/Debug/net8.0/ECom.Notification.Api.dll
+  ECom.Integration.Tests net8.0 succeeded with 1 warning(s) (1.6s) → tests/ECom.Integration.Tests/bin/Debug/net8.0/ECom.Integration.Tests.dll
+    /home/agadili/.local/share/dotnetup/dotnet/sdk/10.0.405/Microsoft.Common.CurrentVersion.targets(2453,5): warning MSB3277: 
+      Found conflicts between different versions of "Microsoft.EntityFrameworkCore.Relational" that could not be resolved.
+      There was a conflict between "Microsoft.EntityFrameworkCore.Relational, Version=8.0.2.0, Culture=neutral, PublicKeyToken=adb9793829ddae60" 
+      and "Microsoft.EntityFrameworkCore.Relational, Version=8.0.10.0, Culture=neutral, PublicKeyToken=adb9793829ddae60".
+          "Microsoft.EntityFrameworkCore.Relational, Version=8.0.2.0, Culture=neutral, PublicKeyToken=adb9793829ddae60" was chosen because it was
+       primary and "Microsoft.EntityFrameworkCore.Relational, Version=8.0.10.0, Culture=neutral, PublicKeyToken=adb9793829ddae60" was not.
+          References which depend on "Microsoft.EntityFrameworkCore.Relational, Version=8.0.2.0, Culture=neutral, PublicKeyToken=adb9793829ddae60
+      " [/home/agadili/.nuget/packages/microsoft.entityframeworkcore.relational/8.0.2/lib/net8.0/Microsoft.EntityFrameworkCore.Relational.dll].
+              /home/agadili/.nuget/packages/microsoft.entityframeworkcore.relational/8.0.2/lib/net8.0/Microsoft.EntityFrameworkCore.Relational.dl
+      l
+                Project file item includes which caused reference "/home/agadili/.nuget/packages/microsoft.entityframeworkcore.relational/8.0.2/l
+      ib/net8.0/Microsoft.EntityFrameworkCore.Relational.dll".
+                  /home/agadili/.nuget/packages/microsoft.entityframeworkcore.relational/8.0.2/lib/net8.0/Microsoft.EntityFrameworkCore.Relationa
+      l.dll
+          References which depend on or have been unified to "Microsoft.EntityFrameworkCore.Relational, Version=8.0.10.0, Culture=neutral, Public
+      KeyToken=adb9793829ddae60" [].
+              /home/agadili/Documents/PROJECTS_TECKSTACK/DotNet_Projects/ECommerce_WebAPI_Dotnet/src/Services/Catalog/ECom.Catalog.Api/bin/Debug/
+      net8.0/ECom.Catalog.Api.dll
+                Project file item includes which caused reference "/home/agadili/Documents/PROJECTS_TECKSTACK/DotNet_Projects/ECommerce_WebAPI_Do
+      tnet/src/Services/Catalog/ECom.Catalog.Api/bin/Debug/net8.0/ECom.Catalog.Api.dll".
+                  /home/agadili/Documents/PROJECTS_TECKSTACK/DotNet_Projects/ECommerce_WebAPI_Dotnet/src/Services/Catalog/ECom.Catalog.Api/bin/De
+      bug/net8.0/ECom.Catalog.Api.dll
+              /home/agadili/Documents/PROJECTS_TECKSTACK/DotNet_Projects/ECommerce_WebAPI_Dotnet/src/BuildingBlocks/ECom.Common/bin/Debug/net8.0/
+      ECom.Common.dll
+                Project file item includes which caused reference "/home/agadili/Documents/PROJECTS_TECKSTACK/DotNet_Projects/ECommerce_WebAPI_Do
+      tnet/src/BuildingBlocks/ECom.Common/bin/Debug/net8.0/ECom.Common.dll".
+                  /home/agadili/Documents/PROJECTS_TECKSTACK/DotNet_Projects/ECommerce_WebAPI_Dotnet/src/BuildingBlocks/ECom.Common/bin/Debug/net
+      8.0/ECom.Common.dll
+                  /home/agadili/Documents/PROJECTS_TECKSTACK/DotNet_Projects/ECommerce_WebAPI_Dotnet/src/Services/Catalog/ECom.Catalog.Api/bin/De
+      bug/net8.0/ECom.Catalog.Api.dll
+                  /home/agadili/Documents/PROJECTS_TECKSTACK/DotNet_Projects/ECommerce_WebAPI_Dotnet/src/BuildingBlocks/ECom.Messaging/bin/Debug/
+      net8.0/ECom.Messaging.dll
+              /home/agadili/Documents/PROJECTS_TECKSTACK/DotNet_Projects/ECommerce_WebAPI_Dotnet/src/BuildingBlocks/ECom.Messaging/bin/Debug/net8
+      .0/ECom.Messaging.dll
+                Project file item includes which caused reference "/home/agadili/Documents/PROJECTS_TECKSTACK/DotNet_Projects/ECommerce_WebAPI_Do
+      tnet/src/BuildingBlocks/ECom.Messaging/bin/Debug/net8.0/ECom.Messaging.dll".
+                  /home/agadili/Documents/PROJECTS_TECKSTACK/DotNet_Projects/ECommerce_WebAPI_Dotnet/src/BuildingBlocks/ECom.Messaging/bin/Debug/
+      net8.0/ECom.Messaging.dll
+                  /home/agadili/Documents/PROJECTS_TECKSTACK/DotNet_Projects/ECommerce_WebAPI_Dotnet/src/Services/Catalog/ECom.Catalog.Api/bin/De
+      bug/net8.0/ECom.Catalog.Api.dll
+
+Build succeeded with 4 warning(s) in 23.7s
+agadili@agadili-ThinkPad-T14-Gen-2i:~/Documents/PROJECTS_TECKSTACK/DotNet_Projects/ECommerce_WebAPI_Dotnet$ 
